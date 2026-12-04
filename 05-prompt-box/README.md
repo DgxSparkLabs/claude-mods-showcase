@@ -27,61 +27,31 @@ Plain Claude Code cannot colour part of the draft, add its own typeahead rows, o
 
 ## Behind the scenes
 
-How to read this: time runs top to bottom. Each coloured column is one actor. Arrows are messages; the step numbers match the list below.
-
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px', 'noteBkgColor': '#fff7cc'}}}%%
 sequenceDiagram
-    box rgb(255, 228, 240) You
-        participant U as 👤 You
-    end
-    box rgb(227, 242, 253) Claude Code
-        participant CC as 🖥️ Claude Code
-    end
-    box rgb(255, 236, 204) The mod
-        participant M as 🔌 The mod
-    end
-    box rgb(232, 245, 233) grep over the repo
-        participant G as 🛠️ grep over the repo
-    end
-    box rgb(237, 231, 246) Model
-        participant Mo as 🧠 Model
-    end
-    U->>CC: 1. you type in the prompt box
-    CC->>M: 2. after every key, the mod sees the draft - prompt.edit
-    M->>CC: 3. the mod paints secret looking text red - $.prompt.paint
-    U->>CC: 4. you type hash after fix
-    CC->>M: 5. Claude Code asks for typeahead rows - prompt.autocomplete
-    M->>G: 6. the mod searches the code for TODO - $.process.run
-    G-->>M: 7. file, line and text come back
-    M-->>CC: 8. the mod adds one row per TODO
-    U->>CC: 9. you press Enter
-    CC->>M: 10. the mod sees the final text - prompt.submit
-    M->>CC: 11. the mod swaps a secret for a placeholder - next
-    CC->>Mo: 12. the turn starts with the clean text
-    CC->>M: 13. after the turn, Claude Code guesses your next prompt - prompt.suggest
-    M-->>CC: 14. the mod suggests the next TODO instead
-    Note over M: the model never sees the secret
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Repo as Repo via grep
+    participant Model
+    You->>CC: type in the prompt box
+    CC->>Mod: prompt.edit
+    Mod->>CC: $.prompt.paint secret runs in red
+    You->>CC: type hash after fix
+    CC->>Mod: prompt.autocomplete
+    Mod->>Repo: $.process.run grep TODO
+    Repo-->>Mod: file, line and text rows
+    Mod-->>CC: suggestion rows added
+    You->>CC: press Enter
+    CC->>Mod: prompt.submit
+    Mod->>CC: next with secret replaced by placeholder
+    CC->>Model: turn with the clean text
+    CC->>Mod: prompt.suggest after the turn
+    Mod->>Repo: grep TODO again
+    Mod-->>CC: the second TODO as the dim suggestion
 ```
 
-**Step by step**
-
-1. You type in the prompt box. Nothing is sent yet.
-2. After each edit Claude Code gives the draft to the mod. [`prompt.edit`](../docs/DOLLAR_REFERENCE.md#event-group-prompt)
-3. The mod finds text that looks like a key, such as `sk-` followed by a long token. It paints it red with a warning after it. [`$.prompt.paint`](../docs/DOLLAR_REFERENCE.md#noun-prompt)
-4. You type `#` after the word fix, to ask for a TODO.
-5. Claude Code asks for typeahead rows for the `#` word. The mod is asked too. [`prompt.autocomplete`](../docs/DOLLAR_REFERENCE.md#event-group-prompt)
-6. The mod runs `grep` in the repo to find lines with `TODO:`. [`$.process.run`](../docs/DOLLAR_REFERENCE.md#noun-process)
-7. `grep` gives back the file, the line and the text of each TODO.
-8. The mod adds one row for each, so you can pick a TODO and the file and line are written for you.
-9. You press Enter.
-10. Claude Code gives the final text to the mod before it becomes a prompt. [`prompt.submit`](../docs/DOLLAR_REFERENCE.md#event-group-prompt)
-11. If a secret is in the text, the mod replaces it with `<secret removed>`, tells you so, and passes the clean text on. [`next`](../docs/DOLLAR_REFERENCE.md#how-to-read-this)
-12. The turn starts. The model only gets the clean text.
-13. When the turn ends, Claude Code guesses what you will ask next. The mod is asked about that guess. [`prompt.suggest`](../docs/DOLLAR_REFERENCE.md#event-group-prompt)
-14. The mod swaps in a guess of its own: fix the next open TODO. It shows dim in the empty box.
-
-The mod works on the draft before it is a prompt: it paints it, adds typeahead rows and cleans it on Enter. The model only ever sees the cleaned text. The mod never calls the model, and if its secret check fails it drops the prompt instead of sending it.
+The mod works on the draft before it is a prompt: it paints it, adds typeahead rows and cleans it on Enter. The model only ever sees the cleaned text. The mod never calls the model.
 
 ## How it works
 

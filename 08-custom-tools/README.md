@@ -31,60 +31,29 @@ The tool still looks like any MCP tool to the model. Its name is `mcp__mirror__m
 
 ## Behind the scenes
 
-How to read this: time runs top to bottom. Each coloured column is one actor. Arrows are messages; the step numbers match the list below.
-
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px', 'noteBkgColor': '#fff7cc'}}}%%
 sequenceDiagram
-    box rgb(227, 242, 253) Claude Code
-        participant CC as 🖥️ Claude Code
-    end
-    box rgb(255, 236, 204) The mod
-        participant M as 🔌 The mod
-    end
-    box rgb(232, 245, 233) Session numbers
-        participant S as 💾 Session numbers
-    end
-    box rgb(237, 231, 246) Model
-        participant Mo as 🧠 Model
-    end
-    CC->>M: 1. the session opens - session.start
-    M->>CC: 2. the mod adds two tools for the model - $.tool.register
-    CC->>M: 3. Claude Code asks for each tool description - tool.describe
-    M->>S: 4. the mod reads the context and cost numbers - $.session.usage
-    S-->>M: 5. tokens, percent and dollars come back
-    M-->>CC: 6. the description with the percent filled in
-    CC->>Mo: 7. the model gets the tool list
-    Mo->>CC: 8. the model calls my_context and my_cost
-    CC->>M: 9. Claude Code asks the mod to run them - tool.run
-    M->>S: 10. the mod reads the numbers again - $.session.usage
-    M-->>CC: 11. the mod answers with text, no real program runs
-    CC->>Mo: 12. the model reads the answers
-    CC->>M: 13. the turn ends - turn.complete
-    M->>CC: 14. the mod says descriptions are out of date - $.ui.invalidate
-    Note over M: the tools exist only in the mod
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Sess as Session usage
+    participant Model
+    CC->>Mod: session.start
+    Mod->>CC: $.tool.register my_context and my_cost
+    CC->>Mod: tool.describe for each tool
+    Mod->>Sess: $.session.usage
+    Sess-->>Mod: tokens, percent and cost
+    Mod-->>CC: description with the percent filled in
+    CC->>Model: tool list with those descriptions
+    Model->>CC: call my_context and my_cost
+    CC->>Mod: tool.run for each tool
+    Mod->>Sess: $.session.usage
+    Mod-->>CC: result text, no real tool runs
+    CC->>Model: results
+    CC->>Mod: turn.complete
+    Mod->>CC: $.ui.invalidate tool.describe
 ```
 
-**Step by step**
-
-1. The session opens and the mod's start hook runs. [`session.start`](../docs/DOLLAR_REFERENCE.md#event-group-session)
-2. The mod adds two tools that did not exist before, `my_context` and `my_cost`. [`$.tool.register`](../docs/DOLLAR_REFERENCE.md#noun-tool)
-3. Before the model sees a tool, Claude Code asks the mod for its description. [`tool.describe`](../docs/DOLLAR_REFERENCE.md#event-group-tool)
-4. The mod reads the live numbers of this session: tokens used, percent full and cost. [`$.session.usage`](../docs/DOLLAR_REFERENCE.md#noun-session)
-5. The numbers come back.
-6. The mod writes the percent into the description, such as "Right now: 12% full". The model sees it before it decides to call.
-7. The model gets the tool list with those descriptions.
-8. The model calls both tools.
-9. There is no program behind them, so Claude Code asks the mod to run them. [`tool.run`](../docs/DOLLAR_REFERENCE.md#event-group-tool)
-10. The mod reads the numbers again. [`$.session.usage`](../docs/DOLLAR_REFERENCE.md#noun-session)
-11. The mod returns text, for example how many tokens are used and how much room is left.
-12. The model reads the answers.
-13. When a turn ends, the mod is told. [`turn.complete`](../docs/DOLLAR_REFERENCE.md#event-group-turn)
-14. The mod tells Claude Code to ask for the descriptions again, so the next one shows the new percent. [`$.ui.invalidate`](../docs/DOLLAR_REFERENCE.md#noun-ui)
-
-`my_context` tells the model how full its context window is, and can size a folder in tokens before the model reads it. `my_cost` tells the model what the session has cost so far, as an estimate.
-
-The mod registers tools that have no program behind them. When the model calls one, the mod answers from the live session numbers. It also rewrites each description after every turn, so the model sees the current fill before it decides to call.
+The mod registers tools that have no program behind them. When the model calls one, the mod answers from the live session numbers. It also rewrites each tool description after every turn, so the model sees the current fill before it decides to call.
 
 ## How it works
 

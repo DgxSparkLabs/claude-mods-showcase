@@ -21,51 +21,27 @@ You type a vague prompt: `make parse.py better`. Before the model sees it, a que
 
 ## Behind the scenes
 
-How to read this: time runs top to bottom. Each coloured column is one actor. Arrows are messages; the step numbers match the list below.
-
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px', 'noteBkgColor': '#fff7cc'}}}%%
 sequenceDiagram
-    box rgb(255, 228, 240) You
-        participant U as 👤 You
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Model
+    You->>CC: type a prompt and press Enter
+    CC->>Mod: prompt.submit with the text
+    alt text matches the vague pattern
+        Mod->>You: $.ui.ask Better how
+        You-->>Mod: Faster
+        Mod->>CC: $.ui.status intake made it Faster
+        Mod->>CC: next with the rewritten text
+    else clear prompt or slash command
+        Mod->>CC: next with e unchanged
     end
-    box rgb(227, 242, 253) Claude Code
-        participant CC as 🖥️ Claude Code
-    end
-    box rgb(255, 236, 204) The mod
-        participant M as 🔌 The mod
-    end
-    box rgb(237, 231, 246) Model
-        participant Mo as 🧠 Model
-    end
-    U->>CC: 1. you type a prompt and press Enter
-    CC->>M: 2. Claude Code shows the mod your text first - prompt.submit
-    alt the text is vague, like make it better
-        M->>U: 3. the mod asks you Better how - $.ui.ask
-        U-->>M: 4. you pick Faster
-        M->>CC: 5. the mod shows a line under the prompt - $.ui.status
-        M->>CC: 6. the mod hands on a rewritten prompt - next
-    else the text is clear or a slash command
-        M->>CC: 7. the mod hands on your text as it is - next
-    end
-    CC->>Mo: 8. the turn starts with the text it got
-    Note over M: if you close the dialog, your own text goes on
+    CC->>Model: start the turn with the text it got
+    Note over Mod: a dismissed dialog passes the original text on
 ```
 
-**Step by step**
-
-1. You type a prompt, for example `make parse.py better`, and press Enter.
-2. Before the prompt becomes a turn, Claude Code gives the text to the mod. [`prompt.submit`](../docs/DOLLAR_REFERENCE.md#event-group-prompt)
-3. The text is vague: it says "better" but not how. The mod opens a question dialog, "Better how?", with three choices. [`$.ui.ask`](../docs/DOLLAR_REFERENCE.md#noun-ui)
-4. You pick one, here "Faster". You can also type your own answer under "Other".
-5. The mod writes a short note under the prompt box, `intake: made it "Faster"`. [`$.ui.status`](../docs/DOLLAR_REFERENCE.md#noun-ui)
-6. The mod adds your answer to the prompt and passes the new text on. [`next`](../docs/DOLLAR_REFERENCE.md#how-to-read-this)
-7. If the prompt is clear, or is a slash command, the mod passes it on with no change. [`next`](../docs/DOLLAR_REFERENCE.md#how-to-read-this)
-8. The turn starts. The model only sees the final text, so it never has to guess what "better" means.
-
-The question dialog is the engine's own. The mod adds no tool and no command.
-
-The mod sits between Enter and the turn. It never calls the model. It asks you one question, then rewrites the prompt with your answer before the turn begins. If you close the dialog, or the mod fails, the prompt runs as you typed it.
+The mod sits between Enter and the turn. It never calls the model. It asks you one question, then rewrites the prompt with your answer before the turn begins.
 
 ## How it works
 

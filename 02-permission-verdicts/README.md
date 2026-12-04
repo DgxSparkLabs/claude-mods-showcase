@@ -21,62 +21,34 @@ With this mod the verdict comes from live state: a counter the mod keeps while t
 
 ## Behind the scenes
 
-How to read this: time runs top to bottom. Each coloured column is one actor. Arrows are messages; the step numbers match the list below.
-
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px', 'noteBkgColor': '#fff7cc'}}}%%
 sequenceDiagram
-    box rgb(255, 228, 240) You
-        participant U as 👤 You
+    participant Model
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant State as Counter atom
+    actor You
+    Model->>CC: Edit call
+    CC->>Mod: tool.check for Edit
+    Mod->>State: read spent lines
+    State-->>Mod: lines used so far
+    alt used plus this edit is 14 or less
+        Mod-->>CC: decision allow
+    else over the allowance
+        Mod-->>CC: decision ask with reason
+        CC->>You: permission dialog shows the reason
+        You-->>CC: press 1 for Yes
     end
-    box rgb(227, 242, 253) Claude Code
-        participant CC as 🖥️ Claude Code
-    end
-    box rgb(255, 236, 204) The mod
-        participant M as 🔌 The mod
-    end
-    box rgb(237, 231, 246) Model
-        participant Mo as 🧠 Model
-    end
-    box rgb(232, 245, 233) Counter of spent lines
-        participant S as 💾 Counter of spent lines
-    end
-    Mo->>CC: 1. the model asks to make an Edit
-    CC->>M: 2. Claude Code asks the mod if this is allowed - tool.check
-    M->>S: 3. the mod reads how many lines are spent - read
-    S-->>M: 4. the number comes back
-    alt spent plus this edit fits in 14 lines
-        M-->>CC: 5. the mod says allow, no dialog - decision
-    else it goes over 14
-        M-->>CC: 6. the mod says ask and gives its reason - decision
-        CC->>U: 7. you see the permission dialog with that reason
-        U-->>CC: 8. you press 1 for Yes
-    end
-    CC->>M: 9. the edit runs through the mod - tool.call
-    M->>S: 10. the mod adds the edit's lines to the counter - update
-    CC->>M: 11. Claude Code asks what to draw above the prompt - ui.render
-    M-->>CC: 12. the mod draws the allowance bar
-    Note over M: the verdict comes from a counter, not from a fixed rule
+    CC->>Mod: tool.call for Edit
+    Mod->>CC: next runs the edit
+    CC-->>Mod: result
+    Mod->>State: update spent by lines of the edit
+    CC->>Mod: ui.render AbovePrompt
+    Mod->>State: read spent
+    Mod-->>CC: draws the allowance bar
 ```
 
-**Step by step**
-
-1. The model asks to change a file with the Edit tool.
-2. Before any dialog, Claude Code asks the mod for a verdict on this edit. [`tool.check`](../docs/DOLLAR_REFERENCE.md#event-group-tool)
-3. The mod reads the counter, a number it keeps for the whole session: the lines spent so far. [`$.state`](../docs/DOLLAR_REFERENCE.md#noun-state)
-4. The counter answers. It starts at 0 and the allowance is 14 lines.
-5. If the old total plus this edit is 14 lines or less, the mod answers "allow". No dialog opens. [`decision`](../docs/DOLLAR_REFERENCE.md#event-group-tool)
-6. If it goes over, the mod answers "ask" and gives a reason, such as "allowance spent: 16 of 14 lines". [`decision`](../docs/DOLLAR_REFERENCE.md#event-group-tool)
-7. Claude Code opens its permission dialog and shows the mod's reason.
-8. You press `1` to say Yes. The edit goes ahead.
-9. The edit runs. The mod lets it through and checks that it worked. [`tool.call`](../docs/DOLLAR_REFERENCE.md#event-group-tool)
-10. Only for an edit that really ran, the mod adds its changed lines (removed plus added) to the counter. [`$.state`](../docs/DOLLAR_REFERENCE.md#noun-state)
-11. After each change, Claude Code asks the mod what to show above the prompt box. [`ui.render`](../docs/DOLLAR_REFERENCE.md#event-group-ui)
-12. The mod draws a bar: how many of the 14 lines are left. It turns red at zero. [`AbovePrompt`](../docs/DOLLAR_REFERENCE.md#render-site-aboveprompt)
-
-The counter is not a tool or a file. It is a number the mod keeps in memory while the session runs. The bar above the prompt is the only thing the mod adds to the screen.
-
-One decision is split over three hooks that share a counter. The check decides, the call spends, the render shows. The counter lives as long as the session. The mod never calls the model, and if the check fails it asks you instead of allowing.
+The mod splits one decision across three hooks that share a counter. `tool.check` decides, `tool.call` spends, `ui.render` shows. The counter is mod state that lives as long as the session. The mod never calls the model, and when the check fails it asks instead of allowing.
 
 ## How it works
 
