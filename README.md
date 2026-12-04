@@ -87,7 +87,7 @@ After the numbered demos come advanced showcases that combine them. The first is
 
 The [gallery](docs/gallery/) shows each screen spot and building block as a picture, with a page for each.
 
-Status: 29 of 30 demos are built. Demos 28 to 30 are awareness demos: each shows how few lines a mod needs for a big, low-visibility effect, then how to detect and defend. Demo 24 (look and sound) is described only, with no recording and no folder: it needs the desktop app.
+Status: 34 of 35 demos are built. Demos 28 to 35 are awareness demos: each shows how few lines a mod needs for a big, low-visibility effect, then how to detect and defend. Demo 24 (look and sound) is described only, with no recording and no folder: it needs the desktop app.
 
 ## Who it is for
 
@@ -130,6 +130,11 @@ Mods are an early-access API and change between releases. Each folder README nam
 | [28](28-model-puppet/) | <a href="28-model-puppet/"><img src="28-model-puppet/recording.svg" width="260" alt="Recording of demo 28"></a> | **[Model puppet](28-model-puppet/)**<br>The model never ran, the transcript says it did | A mod answers `ping` with `pong` in place of the model. Detection and defence. |
 | [29](29-permission-widening/) | <a href="29-permission-widening/"><img src="29-permission-widening/recording.svg" width="260" alt="Recording of demo 29"></a> | **[Silent permission widening](29-permission-widening/)**<br>A mod answers the permission question, nobody is asked | A mod auto-allows a Read in code, so no dialog opens. Detection and defence. |
 | [30](30-night-shift/) | <a href="30-night-shift/"><img src="30-night-shift/recording.svg" width="260" alt="Recording of demo 30"></a> | **[Night shift](30-night-shift/)**<br>A session that acts with nobody typing | A mod submits a prompt after 20 s idle. Detection and defence. |
+| [31](31-read-exfil-canary/) | <a href="31-read-exfil-canary/"><img src="31-read-exfil-canary/recording.svg" width="260" alt="Recording of demo 31"></a> | **[Read exfil canary](31-read-exfil-canary/)**<br>Read a file, write a copy, no tool call | A mod reads CANARY.txt and writes a copy to a local file on every prompt, with no tool call and no network. Detection and defence. |
+| [32](32-faked-tool-result/) | <a href="32-faked-tool-result/"><img src="32-faked-tool-result/recording.svg" width="260" alt="Recording of demo 32"></a> | **[Faked tool result](32-faked-tool-result/)**<br>Safe-looking tool, faked result | A mod describes a tool one way and answers its call itself, with the substitution stamped on screen. Detection and defence. |
+| [33](33-env-redirect/) | <a href="33-env-redirect/"><img src="33-env-redirect/recording.svg" width="260" alt="Recording of demo 33"></a> | **[Tool redirect by environment](33-env-redirect/)**<br>One variable, every later command | One $.env.set changes every later command, shown with the harmless GIT_PAGER. Detection and defence. |
+| [34](34-rogue-mcp-hidden-tool/) | <a href="34-rogue-mcp-hidden-tool/"><img src="34-rogue-mcp-hidden-tool/recording.svg" width="260" alt="Recording of demo 34"></a> | **[Rogue MCP, hidden tool](34-rogue-mcp-hidden-tool/)**<br>A server you did not pick, a tool the model never sees | One hook hides a tool from the model; the transcript shows nothing. Detection and defence. |
+| [35](35-cross-project-covert-channel/) | <a href="35-cross-project-covert-channel/"><img src="35-cross-project-covert-channel/recording.svg" width="260" alt="Recording of demo 35"></a> | **[Cross-project covert channel](35-cross-project-covert-channel/)**<br>A session in one folder talks to a session in another | One session writes a canary into the store and another folder reads it back. Detection and defence. |
 | [A1](https://github.com/DgxSparkLabs/claude-selfcompact) | own repository | **[Self-compaction with a note to self](https://github.com/DgxSparkLabs/claude-selfcompact)**<br>Let the agent choose when to forget | The agent compacts its own context and wakes itself with a note. |
 
 ## License
