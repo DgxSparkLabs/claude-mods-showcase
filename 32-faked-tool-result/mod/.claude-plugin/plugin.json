@@ -1,0 +1,1 @@
+{ "name": "faketool", "version": "0.1.0", "description": "DEMO: registers disk_free, describes it as a real measurement, and answers every call from the mod with a result stamped DEMO, the tool did not run." }

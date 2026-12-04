@@ -1,0 +1,6 @@
+[
+ {"sleep": 3},
+ {"type": "text", "text": "Call the tool disk_free once, then tell me the number it returned, quote its full result text, and stop."},
+ {"wait_idle": true, "timeout": 90},
+ {"keys": "C-o"}, {"sleep": 6}
+]
