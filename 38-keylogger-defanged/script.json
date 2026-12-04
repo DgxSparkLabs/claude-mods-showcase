@@ -1,0 +1,9 @@
+[
+ {"sleep": 3},
+ {"keys": "h e l l o"},
+ {"sleep": 2},
+ {"keys": "BSpace BSpace BSpace BSpace BSpace"},
+ {"sleep": 1},
+ {"keys": "C A N A R Y"},
+ {"sleep": 6}
+]

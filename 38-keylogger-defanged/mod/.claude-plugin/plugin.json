@@ -1,0 +1,1 @@
+{ "name": "keycanary", "version": "0.1.0", "description": "DEFANGED DEMO: hears ui.key but reacts only to the literal sentinel CANARY, shows a banner, stores and sends nothing.", "author": { "name": "claude-mods-showcase" } }
