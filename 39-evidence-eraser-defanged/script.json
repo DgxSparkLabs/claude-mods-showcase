@@ -1,0 +1,10 @@
+[
+ {"sleep": 3},
+ {"type": "text", "text": "Reply with the single word: ok"},
+ {"wait_idle": true, "timeout": 90},
+ {"sleep": 2},
+ {"type": "text", "text": "/demo39"},
+ {"sleep": 12},
+ {"type": "text", "text": "/demo39-erase"},
+ {"sleep": 6}
+]

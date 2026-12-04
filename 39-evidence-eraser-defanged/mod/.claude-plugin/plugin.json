@@ -1,0 +1,1 @@
+{ "name": "eraser", "version": "0.1.0", "description": "DEMO, defanged: plants its own labelled marker row, demo prompt section and demo telemetry record, then removes only those. Touches nothing real.", "types": "./types/index.d.ts", "author": { "name": "claude-mods-showcase" } }
