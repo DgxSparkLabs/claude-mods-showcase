@@ -84,7 +84,7 @@ Mods are an early-access API and change between releases. Each folder README nam
 | 20 | planned | **Subagents** | Define agent types, spawn agents and review their reports. |
 | [21](21-compaction/) | <a href="21-compaction/"><img src="21-compaction/recording.svg" width="260" alt="Recording of demo 21"></a> | **[Compaction and the conversation](21-compaction/)**<br>Pin it, compact, still verbatim | Decide what a compaction keeps; compact, resume or branch from code. |
 | 22 | planned | **The model request itself** | See and answer each request of a turn; start, step, end, abort. |
-| 23 | planned | **The host** | Files, processes, network and WebAssembly, with no model and no tokens. |
+| [23](23-host/) | <a href="23-host/"><img src="23-host/recording.svg" width="260" alt="Recording of demo 23"></a> | **[The host](23-host/)**<br>A QR code, computed in WebAssembly | Files, processes, network and WebAssembly, with no model and no tokens. |
 | 24 | planned | **Look and sound** | A color theme, a moving backdrop, a shader, ambient sound (desktop, mobile). |
 | 25 | planned | **Version control, any system** | Isolated working copies for agents outside Git; custom diff and status. |
 | A1 | built, published separately | **Self-compaction with a note to self** | The agent compacts its own context and wakes itself with a note. |

@@ -129,7 +129,7 @@ This plugin, as loaded: its manifest name and its directory. Demo: examples: [04
 
 ### Noun `$.ui`
 
-Display: a line with an open dialog, a redraw or a repaint, a log line, panes the surface places, a window or ring, a surface's clipboard. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L32), [03](../03-prompt-intake/mod/hooks/register.tsx#L8), [04](../04-turns-from-outside/mod/hooks/register.tsx#L56), [05](../05-prompt-box/mod/hooks/register.tsx#L56), [06](../06-engine-words/mod/hooks/register.tsx#L24), [07](../07-mentions-reminders/mod/hooks/register.tsx#L20), [08](../08-custom-tools/mod/hooks/register.tsx#L56), [09](../09-commands-settings/mod/hooks/register.tsx#L50), [10](../10-panes/mod/hooks/register.tsx#L33), [11](../11-band-cell/mod/hooks/register.tsx#L20), [12](../12-redraw-transcript/mod/hooks/register.tsx#L33), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L116), [16](../16-own-rows/mod/hooks/register.tsx#L48), [17](../17-rewrite-stored/mod/hooks/register.tsx#L24), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L32), [20](../20-subagents/mod/hooks/register.tsx#L22), [21](../21-compaction/mod/hooks/register.tsx#L23), [22](../22-model-request/mod/hooks/register.tsx#L14), [23](../23-host/mod/hooks/register.tsx#L172).
+Display: a line with an open dialog, a redraw or a repaint, a log line, panes the surface places, a window or ring, a surface's clipboard. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L32), [03](../03-prompt-intake/mod/hooks/register.tsx#L8), [04](../04-turns-from-outside/mod/hooks/register.tsx#L56), [05](../05-prompt-box/mod/hooks/register.tsx#L56), [06](../06-engine-words/mod/hooks/register.tsx#L24), [07](../07-mentions-reminders/mod/hooks/register.tsx#L20), [08](../08-custom-tools/mod/hooks/register.tsx#L56), [09](../09-commands-settings/mod/hooks/register.tsx#L50), [10](../10-panes/mod/hooks/register.tsx#L33), [11](../11-band-cell/mod/hooks/register.tsx#L20), [12](../12-redraw-transcript/mod/hooks/register.tsx#L33), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L118), [16](../16-own-rows/mod/hooks/register.tsx#L48), [17](../17-rewrite-stored/mod/hooks/register.tsx#L24), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L32), [20](../20-subagents/mod/hooks/register.tsx#L22), [21](../21-compaction/mod/hooks/register.tsx#L23), [22](../22-model-request/mod/hooks/register.tsx#L14), [23](../23-host/mod/hooks/register.tsx#L172).
 
 <details>
 <summary>20 members of `$.ui`</summary>
@@ -143,7 +143,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   ```
 
 - `$.ui.invalidate(event: InvalidatableEventName, loop?: { agentId?: string; }): void`  
-  Re-runs an event whose results the engine caches: `ui.render` draws the instances this plugin may draw again; the others drop the cached answers. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L65), [08](../08-custom-tools/mod/hooks/register.tsx#L56), [10](../10-panes/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L20), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L126), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L37), [22](../22-model-request/mod/hooks/register.tsx#L14).  
+  Re-runs an event whose results the engine caches: `ui.render` draws the instances this plugin may draw again; the others drop the cached answers. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L65), [08](../08-custom-tools/mod/hooks/register.tsx#L56), [10](../10-panes/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L20), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L134), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L37), [22](../22-model-request/mod/hooks/register.tsx#L14).  
   - `event: InvalidatableEventName` - `ui.render`, or a cached-answer event: `prompt.section`, `prompt.context`, `prompt.attachment`, `tool/command/config.describe`, `tool.list`, `tool.offer`, `ui.offer`
   - `loop?: { agentId?: string; }` - with `tool.offer` alone: `agentId`, as that event carries it
     - `agentId?: string`
@@ -152,7 +152,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   ```
 
 - `$.ui.blit(args: UiBlitArgs): Promise<UiBlitResult>`  
-  Repaints a mounted `Raster` this plugin's own render hook drew with new cells, or swaps a keyed `Image` it drew to a new source; no redraw. Demo: examples: [15](../15-pixels/mod/hooks/register.tsx#L116).  
+  Repaints a mounted `Raster` this plugin's own render hook drew with new cells, or swaps a keyed `Image` it drew to a new source; no redraw. Demo: examples: [15](../15-pixels/mod/hooks/register.tsx#L118).  
   - `args: UiBlitArgs` - `requestId` (the site), `key`, and `cells` (RasterProps) or `source` (ImageSource); `columns`, `rows` (the mounted size)
     - one of:
       - variant 1: `RasterBlitArgs`
@@ -198,7 +198,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   ```
 
 - `$.ui.resolve<E extends ResolveInput | { surface: RenderSurface; plugin: string; component: Uncapitalize<string>; }>(e: E): Elements[E['surface']]`  
-  The elements of the surface `e` is drawn on (Elements[e.surface]): a frozen table of constructors, the JSX tags a render hook draws with. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L32), [04](../04-turns-from-outside/mod/hooks/register.tsx#L56), [06](../06-engine-words/mod/hooks/register.tsx#L43), [09](../09-commands-settings/mod/hooks/register.tsx#L50), [10](../10-panes/mod/hooks/register.tsx#L61), [11](../11-band-cell/mod/hooks/register.tsx#L68), [12](../12-redraw-transcript/mod/hooks/register.tsx#L33), [13](../13-chrome/mod/hooks/register.tsx#L83), [14](../14-telling-the-person/mod/hooks/register.tsx#L54), [15](../15-pixels/mod/hooks/register.tsx#L131), [16](../16-own-rows/mod/hooks/register.tsx#L48), [18](../18-memory-timers/mod/hooks/register.tsx#L51), [19](../19-model-calls/mod/hooks/register.tsx#L57), [22](../22-model-request/mod/hooks/register.tsx#L79), [23](../23-host/mod/hooks/register.tsx#L177).  
+  The elements of the surface `e` is drawn on (Elements[e.surface]): a frozen table of constructors, the JSX tags a render hook draws with. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L32), [04](../04-turns-from-outside/mod/hooks/register.tsx#L56), [06](../06-engine-words/mod/hooks/register.tsx#L43), [09](../09-commands-settings/mod/hooks/register.tsx#L50), [10](../10-panes/mod/hooks/register.tsx#L61), [11](../11-band-cell/mod/hooks/register.tsx#L68), [12](../12-redraw-transcript/mod/hooks/register.tsx#L33), [13](../13-chrome/mod/hooks/register.tsx#L83), [14](../14-telling-the-person/mod/hooks/register.tsx#L54), [15](../15-pixels/mod/hooks/register.tsx#L139), [16](../16-own-rows/mod/hooks/register.tsx#L48), [18](../18-memory-timers/mod/hooks/register.tsx#L51), [19](../19-model-calls/mod/hooks/register.tsx#L57), [22](../22-model-request/mod/hooks/register.tsx#L79), [23](../23-host/mod/hooks/register.tsx#L177).  
   - `e: E` - this hook's own `ui.render` argument (its surface and component pick the table; a plugin's own site reads `Pane`'s)
   - returns `Elements[E['surface']]` - the surface's frozen element table (`Elements[e.surface]`)
   ```ts
@@ -207,7 +207,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   ```
 
 - `$.ui.log(text: string, options?: UiLogOptions): void`  
-  Appends one line to the transcript, drawn like a system notice (dim; not sent to the model), or with `{ to: "debug" }` to the debug log alone. Demo: examples: [14](../14-telling-the-person/mod/hooks/register.tsx#L33).  
+  Appends one line to the transcript, drawn like a system notice (dim; not sent to the model), or with `{ to: "debug" }` to the debug log alone. Demo: examples: [14](../14-telling-the-person/mod/hooks/register.tsx#L33), [15](../15-pixels/mod/hooks/register.tsx#L118).  
   - `text: string` - the line's text, of any length: the terminal draws its first 2000 characters, a remote surface 10000
   - `options?: UiLogOptions` - `to`: `transcript` (the default) or `debug`
     - `to?: UiLogSink` - Where the line goes (UiLogSink); `transcript` when left out.
@@ -1785,7 +1785,7 @@ Named values held by the host for the session, each with a version: plain data t
 
 ### Noun `$.clock`
 
-The time and timers, each an event through the host: `clock.now` reads the time; `clock.sleep`, `after` and `every` wait until it has passed. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L26), [09](../09-commands-settings/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L48), [15](../15-pixels/mod/hooks/register.tsx#L108), [18](../18-memory-timers/mod/hooks/register.tsx#L19).
+The time and timers, each an event through the host: `clock.now` reads the time; `clock.sleep`, `after` and `every` wait until it has passed. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L26), [09](../09-commands-settings/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L48), [15](../15-pixels/mod/hooks/register.tsx#L109), [18](../18-memory-timers/mod/hooks/register.tsx#L19).
 
 <details>
 <summary>4 members of `$.clock`</summary>
@@ -1811,7 +1811,7 @@ The time and timers, each an event through the host: `clock.now` reads the time;
   Calls `fn` once after `ms` milliseconds; `cancel()` before then stops it. Demo: examples: [18](../18-memory-timers/README.md#how-it-works).  
 
 - `$.clock.every: TimerCall`  
-  Calls `fn` every `ms` milliseconds (at least 1) until `cancel()`. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L44), [14](../14-telling-the-person/mod/hooks/register.tsx#L48), [15](../15-pixels/mod/hooks/register.tsx#L108), [18](../18-memory-timers/mod/hooks/register.tsx#L19).  
+  Calls `fn` every `ms` milliseconds (at least 1) until `cancel()`. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L44), [14](../14-telling-the-person/mod/hooks/register.tsx#L48), [15](../15-pixels/mod/hooks/register.tsx#L109), [18](../18-memory-timers/mod/hooks/register.tsx#L19).  
   ```ts
   const tick = $.clock.every(1000, () => $.ui.status("polling"))
   ```
@@ -2221,7 +2221,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <summary>13 events: render, resolve, press, input, select, message, fault, pointer, scroll, focus, key, tip, offer</summary>
 
 - `on("ui.render", matcher?, hook)`  
-  Fires when the engine is about to draw a component: once per input value (props, viewport width), plugin load or `$.ui.invalidate("ui.render")`. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L31), [04](../04-turns-from-outside/mod/hooks/register.tsx#L55), [06](../06-engine-words/mod/hooks/register.tsx#L42), [09](../09-commands-settings/mod/hooks/register.tsx#L48), [10](../10-panes/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L20), [12](../12-redraw-transcript/mod/hooks/register.tsx#L52), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L126), [16](../16-own-rows/mod/hooks/register.tsx#L47), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L37), [22](../22-model-request/mod/hooks/register.tsx#L14), [23](../23-host/mod/hooks/register.tsx#L176).  
+  Fires when the engine is about to draw a component: once per input value (props, viewport width), plugin load or `$.ui.invalidate("ui.render")`. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L31), [04](../04-turns-from-outside/mod/hooks/register.tsx#L55), [06](../06-engine-words/mod/hooks/register.tsx#L42), [09](../09-commands-settings/mod/hooks/register.tsx#L48), [10](../10-panes/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L20), [12](../12-redraw-transcript/mod/hooks/register.tsx#L52), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L134), [16](../16-own-rows/mod/hooks/register.tsx#L47), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L37), [22](../22-model-request/mod/hooks/register.tsx#L14), [23](../23-host/mod/hooks/register.tsx#L176).  
   - input `e`: `RenderInput`
   - result, what the hook returns: `RenderElement` - The tree to draw; `{ type: "engine", ref }` is core's own drawing.
     - one of:
@@ -2679,7 +2679,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <summary>11 events: submit, fill, suggest, edit, change, autocomplete, section, context, compose, attachment, mention</summary>
 
 - `on("prompt.submit", matcher?, hook)`  
-  Fires when a prompt is submitted, before the turn starts. `next(e)` runs the hooks beneath and the UserPromptSubmit settings hooks, then it enters. Demo: examples: [03](../03-prompt-intake/mod/hooks/register.tsx#L17), [05](../05-prompt-box/mod/hooks/register.tsx#L54), [11](../11-band-cell/mod/hooks/register.tsx#L28), [16](../16-own-rows/mod/hooks/register.tsx#L17), [18](../18-memory-timers/mod/hooks/register.tsx#L38), [19](../19-model-calls/mod/hooks/register.tsx#L42).  
+  Fires when a prompt is submitted, before the turn starts. `next(e)` runs the hooks beneath and the UserPromptSubmit settings hooks, then it enters. Demo: examples: [03](../03-prompt-intake/mod/hooks/register.tsx#L17), [05](../05-prompt-box/mod/hooks/register.tsx#L54), [11](../11-band-cell/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L126), [16](../16-own-rows/mod/hooks/register.tsx#L17), [18](../18-memory-timers/mod/hooks/register.tsx#L38), [19](../19-model-calls/mod/hooks/register.tsx#L42).  
   - input `e`: `PromptSubmitInput`
     - `text: string` - The prompt's text as typed, pastes already expanded: what will reach the model, or a slash command's line as `command.run` left it (`command`).
     - `command?: PromptSubmitCommand` - The slash command the submission runs (PromptSubmitCommand), set by the engine; a rewrite of `text` is then not applied, and the person is told.
@@ -3291,7 +3291,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <summary>12 events: start, receive, append, send, compact, load, attach, detach, measure, stop, state, end</summary>
 
 - `on("session.start", matcher?, hook)`  
-  Fires once per process for each loaded plugin, before the first prompt, then once per fresh load of one (never `/clear`); `next(e)` is `{ cwd }`. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L33), [06](../06-engine-words/mod/hooks/register.tsx#L18), [08](../08-custom-tools/mod/hooks/register.tsx#L34), [09](../09-commands-settings/mod/hooks/register.tsx#L21), [10](../10-panes/mod/hooks/register.tsx#L27), [14](../14-telling-the-person/mod/hooks/register.tsx#L47), [15](../15-pixels/mod/hooks/register.tsx#L105), [18](../18-memory-timers/mod/hooks/register.tsx#L33), [19](../19-model-calls/mod/hooks/register.tsx#L23), [20](../20-subagents/mod/hooks/register.tsx#L27), [21](../21-compaction/mod/hooks/register.tsx#L14), [22](../22-model-request/mod/hooks/register.tsx#L21), [23](../23-host/mod/hooks/register.tsx#L156).  
+  Fires once per process for each loaded plugin, before the first prompt, then once per fresh load of one (never `/clear`); `next(e)` is `{ cwd }`. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L33), [06](../06-engine-words/mod/hooks/register.tsx#L18), [08](../08-custom-tools/mod/hooks/register.tsx#L34), [09](../09-commands-settings/mod/hooks/register.tsx#L21), [10](../10-panes/mod/hooks/register.tsx#L27), [14](../14-telling-the-person/mod/hooks/register.tsx#L47), [15](../15-pixels/mod/hooks/register.tsx#L106), [18](../18-memory-timers/mod/hooks/register.tsx#L33), [19](../19-model-calls/mod/hooks/register.tsx#L23), [20](../20-subagents/mod/hooks/register.tsx#L27), [21](../21-compaction/mod/hooks/register.tsx#L14), [22](../22-model-request/mod/hooks/register.tsx#L21), [23](../23-host/mod/hooks/register.tsx#L156).  
   - input `e`: `SessionStartInput`
     - `cwd: string` - The directory the session runs in, absolute (`$.session.cwd()`).
     - `surface: RenderSurface | null` - Where the session draws at start (`$.session.surfaces()[0]`): `terminal` under the REPL; null for a `-p` run or the SDK, which draw nowhere yet.
@@ -3708,7 +3708,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
       - `model: string` - Which model answered, by the id the API reports.
 
 - `on("turn.complete", matcher?, hook)`  
-  Fires when a model turn has ended, at the point its duration is reported; `next(e)` resolves to `{ text }`, the answer. `e.reason` says why. Demo: examples: [05](../05-prompt-box/mod/hooks/register.tsx#L3), [08](../08-custom-tools/mod/hooks/register.tsx#L56), [11](../11-band-cell/mod/hooks/register.tsx#L59), [13](../13-chrome/mod/hooks/register.tsx#L53), [15](../15-pixels/mod/hooks/register.tsx#L124), [16](../16-own-rows/mod/hooks/register.tsx#L33), [20](../20-subagents/mod/hooks/register.tsx#L40), [22](../22-model-request/README.md#how-it-works).  
+  Fires when a model turn has ended, at the point its duration is reported; `next(e)` resolves to `{ text }`, the answer. `e.reason` says why. Demo: examples: [05](../05-prompt-box/mod/hooks/register.tsx#L3), [08](../08-custom-tools/mod/hooks/register.tsx#L56), [11](../11-band-cell/mod/hooks/register.tsx#L59), [13](../13-chrome/mod/hooks/register.tsx#L53), [15](../15-pixels/mod/hooks/register.tsx#L131), [16](../16-own-rows/mod/hooks/register.tsx#L33), [20](../20-subagents/mod/hooks/register.tsx#L40), [22](../22-model-request/README.md#how-it-works).  
   - input `e`: `TurnCompleteInput`
     - `answer: string` - The assistant's final visible text this turn ("" if none, e.g. thinking-only).
     - `durationMs: number` - Wall-clock length of the turn in milliseconds.
@@ -4417,7 +4417,7 @@ Raised on the terminal surface only.
 
 ### Render site `AbovePrompt`
 
-The band directly above the prompt input, where the surveys draw; of its own the engine draws a `[-]` beside the tree, an `n more` row under it. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L31), [04](../04-turns-from-outside/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L65), [15](../15-pixels/mod/hooks/register.tsx#L142), [18](../18-memory-timers/mod/hooks/register.tsx#L50), [19](../19-model-calls/mod/hooks/register.tsx#L53), [22](../22-model-request/mod/hooks/register.tsx#L75).
+The band directly above the prompt input, where the surveys draw; of its own the engine draws a `[-]` beside the tree, an `n more` row under it. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L31), [04](../04-turns-from-outside/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L65), [15](../15-pixels/mod/hooks/register.tsx#L150), [18](../18-memory-timers/mod/hooks/register.tsx#L50), [19](../19-model-calls/mod/hooks/register.tsx#L53), [22](../22-model-request/mod/hooks/register.tsx#L75).
 
 <details>
 <summary>7 props of `e.props`</summary>
@@ -4625,7 +4625,7 @@ The session's backdrop (`$.theme.set`), drawn behind the conversation by the des
 
 ### Render site `Underlay`
 
-A layer over the whole window that lies under the interface, takes no input, and is gone while anything asks the person. Demo: examples: [15](../15-pixels/mod/hooks/register.tsx#L130).
+A layer over the whole window that lies under the interface, takes no input, and is gone while anything asks the person. Demo: examples: [15](../15-pixels/mod/hooks/register.tsx#L138).
 
 <details>
 <summary>4 props of `e.props`</summary>
@@ -4656,7 +4656,7 @@ The tags a render hook draws with: `const { Box, Text } = $.ui.resolve(e)`. Each
 
 ### Element `<Box>`
 
-A container with layout. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L38), [04](../04-turns-from-outside/mod/hooks/register.tsx#L60), [06](../06-engine-words/mod/hooks/register.tsx#L51), [10](../10-panes/mod/hooks/register.tsx#L66), [11](../11-band-cell/mod/hooks/register.tsx#L70), [12](../12-redraw-transcript/mod/hooks/register.tsx#L36), [13](../13-chrome/mod/hooks/register.tsx#L86), [14](../14-telling-the-person/mod/hooks/register.tsx#L56), [15](../15-pixels/mod/hooks/register.tsx#L136), [16](../16-own-rows/mod/hooks/register.tsx#L52), [18](../18-memory-timers/mod/hooks/register.tsx#L56), [19](../19-model-calls/mod/hooks/register.tsx#L73), [22](../22-model-request/mod/hooks/register.tsx#L82), [23](../23-host/mod/hooks/register.tsx#L181).
+A container with layout. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L38), [04](../04-turns-from-outside/mod/hooks/register.tsx#L60), [06](../06-engine-words/mod/hooks/register.tsx#L51), [10](../10-panes/mod/hooks/register.tsx#L66), [11](../11-band-cell/mod/hooks/register.tsx#L70), [12](../12-redraw-transcript/mod/hooks/register.tsx#L36), [13](../13-chrome/mod/hooks/register.tsx#L86), [14](../14-telling-the-person/mod/hooks/register.tsx#L56), [15](../15-pixels/mod/hooks/register.tsx#L144), [16](../16-own-rows/mod/hooks/register.tsx#L52), [18](../18-memory-timers/mod/hooks/register.tsx#L56), [19](../19-model-calls/mod/hooks/register.tsx#L73), [22](../22-model-request/mod/hooks/register.tsx#L82), [23](../23-host/mod/hooks/register.tsx#L181).
 
 <details>
 <summary>`BoxProps` props</summary>
@@ -4721,7 +4721,7 @@ A container with layout. Carried by: terminal, desktop, mobile, vscode. Demo: ex
 
 ### Element `<Text>`
 
-A run of text. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L39), [04](../04-turns-from-outside/mod/hooks/register.tsx#L61), [06](../06-engine-words/mod/hooks/register.tsx#L52), [09](../09-commands-settings/mod/hooks/register.tsx#L51), [10](../10-panes/mod/hooks/register.tsx#L67), [11](../11-band-cell/mod/hooks/register.tsx#L71), [12](../12-redraw-transcript/mod/hooks/register.tsx#L37), [13](../13-chrome/mod/hooks/register.tsx#L87), [14](../14-telling-the-person/mod/hooks/register.tsx#L56), [15](../15-pixels/mod/hooks/register.tsx#L147), [16](../16-own-rows/mod/hooks/register.tsx#L53), [18](../18-memory-timers/mod/hooks/register.tsx#L57), [19](../19-model-calls/mod/hooks/register.tsx#L60), [22](../22-model-request/mod/hooks/register.tsx#L83), [23](../23-host/mod/hooks/register.tsx#L178).
+A run of text. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L39), [04](../04-turns-from-outside/mod/hooks/register.tsx#L61), [06](../06-engine-words/mod/hooks/register.tsx#L52), [09](../09-commands-settings/mod/hooks/register.tsx#L51), [10](../10-panes/mod/hooks/register.tsx#L67), [11](../11-band-cell/mod/hooks/register.tsx#L71), [12](../12-redraw-transcript/mod/hooks/register.tsx#L37), [13](../13-chrome/mod/hooks/register.tsx#L87), [14](../14-telling-the-person/mod/hooks/register.tsx#L56), [15](../15-pixels/mod/hooks/register.tsx#L155), [16](../16-own-rows/mod/hooks/register.tsx#L53), [18](../18-memory-timers/mod/hooks/register.tsx#L57), [19](../19-model-calls/mod/hooks/register.tsx#L60), [22](../22-model-request/mod/hooks/register.tsx#L83), [23](../23-host/mod/hooks/register.tsx#L178).
 
 <details>
 <summary>`TextProps` props</summary>
@@ -4922,7 +4922,7 @@ A region one of the plugin's surface modules draws (ClientModule), named by `mod
 
 ### Element `<Raster>`
 
-Cell graphics (terminal). Carried by: terminal. Demo: examples: [12](../12-redraw-transcript/mod/hooks/register.tsx#L38), [15](../15-pixels/mod/hooks/register.tsx#L137), [23](../23-host/mod/hooks/register.tsx#L184).
+Cell graphics (terminal). Carried by: terminal. Demo: examples: [12](../12-redraw-transcript/mod/hooks/register.tsx#L38), [15](../15-pixels/mod/hooks/register.tsx#L145), [23](../23-host/mod/hooks/register.tsx#L184).
 
 <details>
 <summary>`RasterProps` props</summary>
