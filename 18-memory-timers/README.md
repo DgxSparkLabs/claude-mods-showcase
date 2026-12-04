@@ -21,63 +21,36 @@ A band above the prompt counts tool calls in three places at once: `module varia
 
 ## Behind the scenes
 
-How to read this: time runs top to bottom. Each coloured column is one actor. Arrows are messages; the step numbers match the list below.
-
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px', 'noteBkgColor': '#fff7cc'}}}%%
 sequenceDiagram
-    box rgb(255, 228, 240) 👤 You
-      participant You as 👤 You
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Host as Host state
+    participant Disk as Plugin store file
+    Note over Mod: session.start
+    Mod->>CC: $.clock.every 5000
+    loop each timer tick
+        Mod->>Host: update secs
     end
-    box rgb(227, 242, 253) 🖥️ Claude Code
-      participant CC as 🖥️ Claude Code
-    end
-    box rgb(255, 236, 204) 🔌 The mod
-      participant Mod as 🔌 The mod
-    end
-    box rgb(232, 245, 233) 💾 Host memory
-      participant Host as 💾 Host memory
-    end
-    box rgb(232, 245, 233) 💾 Store file
-      participant Disk as 💾 Store file
-    end
-    CC->>Mod: 1. the session opens - session.start
-    Mod->>CC: 2. the mod asks for a timer that ticks every 5 seconds - $.clock.every
-    Mod->>Host: 3. each tick adds 5 to the seconds count - $.state
-    You->>CC: 4. you ask for a tool call
-    CC->>Mod: 5. a tool is about to run - tool.call
-    Mod->>CC: 6. the mod lets the tool run first - next
-    Mod->>Mod: 7. it adds one to a plain variable in the file
-    Mod->>Host: 8. it adds one to the session count kept by the host - $.state
-    Mod->>Disk: 9. it adds one to the all sessions count in a file - $.store.set
-    Mod->>CC: 10. it asks for a redraw - $.ui.invalidate
-    CC->>Mod: 11. Claude Code asks what to draw above the prompt - ui.render
-    Mod-->>You: 12. the band shows module variable, session, all sessions and timer
-    Note over Mod: you edit the mod file and it reloads. The plain variable and the timer are lost
-    Host-->>Mod: 13. the session count is still there - $.state
-    Disk-->>Mod: 14. the all sessions count is still there - $.store
+    You->>CC: prompt
+    CC->>Mod: prompt.submit
+    Mod->>Mod: ensureTimer
+    CC->>Mod: tool.call
+    Mod->>CC: next e runs the tool
+    Mod->>Mod: module variable plus 1
+    Mod->>Host: update calls
+    Mod->>Disk: $.store.set total
+    Mod->>CC: $.ui.invalidate
+    CC->>Mod: ui.render AbovePrompt
+    Mod-->>You: four numbers in the band
+    Note over Mod: file edited so the mod reloads
+    Mod->>Mod: module variable and timer are lost
+    Host-->>Mod: state calls and secs survive
+    Disk-->>Mod: store total survives
 ```
 
-**Step by step**
-
-1. The session opens, so the mod can set itself up. [`session.start`](../docs/DOLLAR_REFERENCE.md#event-group-session)
-2. The mod asks the host for a timer that fires every 5 seconds. A reload stops it, so the mod asks again later. [`$.clock.every`](../docs/DOLLAR_REFERENCE.md#noun-clock)
-3. Each tick adds 5 to a seconds count. The host keeps that count, so the timer shows it. [`$.state`](../docs/DOLLAR_REFERENCE.md#noun-state)
-4. You ask the model to use a tool, for example Bash. [`prompt`](../docs/DOLLAR_REFERENCE.md#event-group-prompt)
-5. Claude Code tells the mod that a tool is about to run. [`tool.call`](../docs/DOLLAR_REFERENCE.md#event-group-tool)
-6. The mod lets the tool run before it counts anything. [`next`](../docs/DOLLAR_REFERENCE.md#event-group-tool)
-7. The mod adds one to a plain variable in its file. A reload sets it back to 0. `module variable`
-8. It adds one to the count the host keeps. The host holds it through a reload, until the session ends. [`$.state`](../docs/DOLLAR_REFERENCE.md#noun-state)
-9. It adds one to a count in the plugin's own file, shared by all sessions. It survives a restart. [`$.store.set`](../docs/DOLLAR_REFERENCE.md#noun-store)
-10. It asks Claude Code to redraw the screen, because a number changed. [`$.ui.invalidate`](../docs/DOLLAR_REFERENCE.md#noun-ui)
-11. Claude Code asks the mod what to draw above the prompt box. [`ui.render`](../docs/DOLLAR_REFERENCE.md#event-group-ui)
-12. The mod draws the band with four numbers side by side. [`AbovePrompt`](../docs/DOLLAR_REFERENCE.md#render-site-aboveprompt)
-13. After the reload the host still has the session count, so the number stays. [`$.state`](../docs/DOLLAR_REFERENCE.md#noun-state)
-14. The file still has the all sessions count, even after a new session starts. [`$.store`](../docs/DOLLAR_REFERENCE.md#noun-store)
-
-The band is the one thing this mod creates. It shows four numbers with four lifetimes. `tally` is the band's name. `/exit` and the colour edit are done by helper scripts in `seed/`, not by the mod.
-
-The mod keeps one count in four places with four lifetimes. A plain variable dies at a reload. `$.state` lives in the host and survives a reload. `$.store` is a file and survives a restart too. The timer stops at a reload, so each hook asks for it again.
+The mod keeps one count in four places with four lifetimes. A module variable dies at a reload. `$.state` lives in the host and survives it. `$.store` is a file and survives a restart too. The timer is lost at a reload, so each hook asks for it again. The band shows all four side by side.
 
 ## How it works
 
