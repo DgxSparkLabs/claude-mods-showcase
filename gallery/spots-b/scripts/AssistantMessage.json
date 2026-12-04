@@ -1,0 +1,38 @@
+[
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "Say hi in four words. No tools."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 60
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "/show AssistantMessage"
+ },
+ {
+  "wait_idle": true,
+  "timeout": 30
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "Now say bye in four words. No tools."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 60
+ },
+ {
+  "sleep": 5
+ }
+]

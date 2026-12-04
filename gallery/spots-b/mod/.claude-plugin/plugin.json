@@ -1,0 +1,1 @@
+{ "name": "spots-b", "version": "0.1.0", "types": "./types/index.d.ts", "description": "Gallery: /show <Name> puts a bright frame and label on one screen spot so before and after are one session.", "author": { "name": "claude-mods-showcase" } }

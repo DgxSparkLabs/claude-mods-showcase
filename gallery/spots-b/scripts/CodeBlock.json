@@ -1,0 +1,38 @@
+[
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "Reply with one fenced sh code block holding the command `ls -la`, and nothing else. No tools."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 60
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "/show CodeBlock"
+ },
+ {
+  "wait_idle": true,
+  "timeout": 30
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "Reply with one fenced sh code block holding the command `ls -la`, and nothing else. No tools."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 60
+ },
+ {
+  "sleep": 5
+ }
+]

@@ -1,0 +1,42 @@
+[
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "Create the file made.txt containing the word hi, with the Write tool."
+ },
+ {
+  "sleep": 9
+ },
+ {
+  "keys": "Escape"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "/show Ask"
+ },
+ {
+  "wait_idle": true,
+  "timeout": 30
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "Create the file made.txt containing the word hi, with the Write tool."
+ },
+ {
+  "sleep": 9
+ },
+ {
+  "keys": "Escape"
+ },
+ {
+  "sleep": 4
+ }
+]

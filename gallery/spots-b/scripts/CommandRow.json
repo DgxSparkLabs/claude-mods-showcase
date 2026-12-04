@@ -1,0 +1,40 @@
+[
+ {
+  "sleep": 4
+ },
+ {
+  "keys": "/ s h"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "keys": "C-u"
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "/show CommandRow"
+ },
+ {
+  "wait_idle": true,
+  "timeout": 30
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "keys": "/ s h"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "keys": "C-u"
+ },
+ {
+  "sleep": 2
+ }
+]

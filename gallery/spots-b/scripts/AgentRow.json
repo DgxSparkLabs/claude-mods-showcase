@@ -1,0 +1,38 @@
+[
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "Start one background subagent: call the Agent tool with run_in_background true and a prompt that says to run `sleep 14` with Bash. Then reply 'started' and stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 60
+ },
+ {
+  "sleep": 10
+ },
+ {
+  "type": "text",
+  "text": "/show AgentRow"
+ },
+ {
+  "wait_idle": true,
+  "timeout": 30
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "Start one background subagent: call the Agent tool with run_in_background true and a prompt that says to run `sleep 14` with Bash. Then reply 'started' and stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 60
+ },
+ {
+  "sleep": 8
+ }
+]

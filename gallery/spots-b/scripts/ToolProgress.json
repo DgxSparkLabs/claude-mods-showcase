@@ -1,0 +1,38 @@
+[
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "Run `sleep 9` with the Bash tool. Then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "/show ToolProgress"
+ },
+ {
+  "wait_idle": true,
+  "timeout": 30
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "Run `sleep 9` with the Bash tool. Then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "sleep": 5
+ }
+]

@@ -1,0 +1,38 @@
+[
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "Read hello.py, util.py and notes.md with the Read tool, all three in one step. Then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "/show ToolGroup"
+ },
+ {
+  "wait_idle": true,
+  "timeout": 30
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "Read hello.py, util.py and notes.md with the Read tool, all three in one step. Then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "sleep": 5
+ }
+]
