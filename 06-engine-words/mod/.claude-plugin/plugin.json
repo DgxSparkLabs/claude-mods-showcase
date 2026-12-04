@@ -1,0 +1,1 @@
+{ "name": "xray", "version": "0.1.0", "description": "Shows the system prompt section by section, replaces one section, and adds the tools used to commit trailers.", "types": "./types/index.d.ts", "author": { "name": "claude-mods-showcase" } }

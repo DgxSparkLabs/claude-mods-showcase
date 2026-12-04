@@ -1,0 +1,67 @@
+[
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "Explain git rebase. Do not use tools."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "/xray"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "keys": "Tab Down Down Down Down Down Enter"
+ },
+ {
+  "sleep": 5
+ },
+ {
+  "keys": "r"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "keys": "Escape"
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "Explain git rebase. Do not use tools."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "Read README.md, then commit it with a commit message that follows your commit instructions. Do only that, then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 120
+ },
+ {
+  "type": "text",
+  "text": "!git log -1"
+ },
+ {
+  "sleep": 5
+ }
+]
