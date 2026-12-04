@@ -6,6 +6,26 @@ Every event, `$` call and screen spot of Claude Code 2.1.336 is on this map; the
 
 Numbers point to the demo folders.
 
+## How a mod works
+
+![How a Claude Code mod works](docs/how-mods-work.svg)
+
+A mod is a function that runs inside the Claude Code session. It talks to the engine in two directions. Claude Code calls the mod through hooks, written `on(event, matcher?, hook)`, and the mod calls Claude Code through `$`.
+
+A hook has the shape `($, e, next)`. Several mods are stacked, and the load order decides which one runs first. `next(e)` passes the event to the next mod, and at the end to the engine's own behaviour.
+
+A hook can watch (call `next` and return its result), change (call `next` with a changed `e`, or change the result), or replace (return without calling `next`).
+
+To draw, a `ui.render` hook returns a tree of building blocks such as Box, Text and Button, taken from `$.ui.resolve(e)`, for one spot on the screen.
+
+A mod has three places to keep data. Module variables are lost on reload. `$.state` survives a hot reload and lasts for the session. `$.store` survives across sessions.
+
+A mod is a plugin folder: `plugin.json`, `hooks/hooks.json` and `hooks/register.tsx`, plus `types/index.d.ts` for `$.state`. Load it with `claude --plugin-dir`; saving a file reloads it.
+
+A mod runs inside the session process and can see and rewrite your prompts, tool calls, results and the screen. Installing one is full trust.
+
+This is early access, and names change between Claude Code versions.
+
 Status: work in progress. The plan is in [PLAN.md](PLAN.md). The demos come in batches of five.
 
 ## What this is
