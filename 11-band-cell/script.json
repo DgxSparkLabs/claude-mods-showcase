@@ -1,0 +1,6 @@
+[
+  {"sleep": 3},
+  {"type": "text", "text": "Find where the config is loaded and add a default for port. Steps, each as its own tool call: 1) use the Read tool on config.py. 2) Bash: python3 check_config.py (it will fail). 3) use the Edit tool so load_config starts with a port default of 8080. 4) Bash: python3 check_config.py again. Then stop."},
+  {"wait_idle": true, "timeout": 150},
+  {"sleep": 4}
+]

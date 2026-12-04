@@ -1,0 +1,1 @@
+{ "name": "footprints", "version": "0.1.0", "description": "Shows each file the model touches as a chip in the band above the prompt, and the turn's cost in a cell beside the prompt.", "types": "./types/index.d.ts", "author": { "name": "claude-mods-showcase" } }
