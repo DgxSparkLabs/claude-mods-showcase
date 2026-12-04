@@ -69,7 +69,7 @@ Hook a mod with `on(event, matcher?, hook)`. Each hook can watch, change or repl
 
 | Name | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
-| `ui.render` | Draw any screen spot your own way. | [02](../02-permission-verdicts/mod/hooks/register.tsx#L31), [04](../04-turns-from-outside/mod/hooks/register.tsx#L55), [06](../06-engine-words/mod/hooks/register.tsx#L42), [09](../09-commands-settings/mod/hooks/register.tsx#L48), [10](../10-panes/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L20), [12](../12-redraw-transcript/mod/hooks/register.tsx#L52), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L113), [16](../16-own-rows/mod/hooks/register.tsx#L47), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L37), [22](../22-model-request/mod/hooks/register.tsx#L14), [23](../23-host/mod/hooks/register.tsx#L176) |
+| `ui.render` | Draw any screen spot your own way. | [02](../02-permission-verdicts/mod/hooks/register.tsx#L31), [04](../04-turns-from-outside/mod/hooks/register.tsx#L55), [06](../06-engine-words/mod/hooks/register.tsx#L42), [09](../09-commands-settings/mod/hooks/register.tsx#L48), [10](../10-panes/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L20), [12](../12-redraw-transcript/mod/hooks/register.tsx#L52), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L113), [16](../16-own-rows/mod/hooks/register.tsx#L47), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L37), [22](../22-model-request/mod/hooks/register.tsx#L14), [23](../23-host/mod/hooks/register.tsx#L176), [25](../25-version-control/mod/hooks/register.tsx#L87) |
 | `ui.resolve` | Pick the building blocks (Box, Text, Button) for a surface. | [10](../10-panes/mod/hooks/register.tsx#L61) |
 | `ui.press` | A button you drew was pressed. | [10](../10-panes/README.md#how-it-works) |
 | `ui.input` | An input field you drew changed or was submitted. | [10](../10-panes/README.md#how-it-works) |
@@ -111,7 +111,7 @@ Hook a mod with `on(event, matcher?, hook)`. Each hook can watch, change or repl
 
 | Name | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
-| `command.run` | A slash command is about to run. Answer in its place. | [06](../06-engine-words/mod/hooks/register.tsx#L23), [09](../09-commands-settings/mod/hooks/register.tsx#L29), [10](../10-panes/mod/hooks/register.tsx#L32), [19](../19-model-calls/mod/hooks/register.tsx#L29), [21](../21-compaction/mod/hooks/register.tsx#L19), [22](../22-model-request/mod/hooks/register.tsx#L26), [23](../23-host/mod/hooks/register.tsx#L161) |
+| `command.run` | A slash command is about to run. Answer in its place. | [06](../06-engine-words/mod/hooks/register.tsx#L23), [09](../09-commands-settings/mod/hooks/register.tsx#L29), [10](../10-panes/mod/hooks/register.tsx#L32), [19](../19-model-calls/mod/hooks/register.tsx#L29), [21](../21-compaction/mod/hooks/register.tsx#L19), [22](../22-model-request/mod/hooks/register.tsx#L26), [23](../23-host/mod/hooks/register.tsx#L161), [25](../25-version-control/mod/hooks/register.tsx#L82) |
 | `command.describe` | Change a command's description and hint in the menu. | [09](../09-commands-settings/README.md#how-it-works) |
 
 ### `config` events
@@ -144,18 +144,18 @@ Hook a mod with `on(event, matcher?, hook)`. Each hook can watch, change or repl
 
 | Name | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
-| `vcs.detect` | Say which version control system a folder uses. | 25 (planned) |
-| `vcs.diff` | Answer what changed in a working copy. | 25 (planned) |
-| `vcs.isolate` | Make an isolated working copy for an agent or a session. | 25 (planned) |
-| `vcs.list` | List the working copies of a repository. | 25 (planned) |
-| `vcs.status` | Say what changed and what removing a copy would lose. | 25 (planned) |
-| `vcs.release` | Decide whether a working copy may be removed. | 25 (planned) |
+| `vcs.detect` | Say which version control system a folder uses. | [25](../25-version-control/mod/hooks/register.tsx#L40) |
+| `vcs.diff` | Answer what changed in a working copy. | [25](../25-version-control/README.md#how-it-works) |
+| `vcs.isolate` | Make an isolated working copy for an agent or a session. | [25](../25-version-control/mod/hooks/register.tsx#L49) |
+| `vcs.list` | List the working copies of a repository. | [25](../25-version-control/mod/hooks/register.tsx#L76) |
+| `vcs.status` | Say what changed and what removing a copy would lose. | [25](../25-version-control/mod/hooks/register.tsx#L59) |
+| `vcs.release` | Decide whether a working copy may be removed. | [25](../25-version-control/mod/hooks/register.tsx#L67) |
 
 ### `session` events
 
 | Name | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
-| `session.start` | A session started, once per loaded mod. | [04](../04-turns-from-outside/mod/hooks/register.tsx#L33), [06](../06-engine-words/mod/hooks/register.tsx#L18), [08](../08-custom-tools/mod/hooks/register.tsx#L34), [09](../09-commands-settings/mod/hooks/register.tsx#L21), [10](../10-panes/mod/hooks/register.tsx#L27), [14](../14-telling-the-person/mod/hooks/register.tsx#L47), [15](../15-pixels/mod/hooks/register.tsx#L106), [18](../18-memory-timers/mod/hooks/register.tsx#L33), [19](../19-model-calls/mod/hooks/register.tsx#L23), [20](../20-subagents/mod/hooks/register.tsx#L27), [21](../21-compaction/mod/hooks/register.tsx#L14), [22](../22-model-request/mod/hooks/register.tsx#L21), [23](../23-host/mod/hooks/register.tsx#L156) |
+| `session.start` | A session started, once per loaded mod. | [04](../04-turns-from-outside/mod/hooks/register.tsx#L33), [06](../06-engine-words/mod/hooks/register.tsx#L18), [08](../08-custom-tools/mod/hooks/register.tsx#L34), [09](../09-commands-settings/mod/hooks/register.tsx#L21), [10](../10-panes/mod/hooks/register.tsx#L27), [14](../14-telling-the-person/mod/hooks/register.tsx#L47), [15](../15-pixels/mod/hooks/register.tsx#L106), [18](../18-memory-timers/mod/hooks/register.tsx#L33), [19](../19-model-calls/mod/hooks/register.tsx#L23), [20](../20-subagents/mod/hooks/register.tsx#L27), [21](../21-compaction/mod/hooks/register.tsx#L14), [22](../22-model-request/mod/hooks/register.tsx#L21), [23](../23-host/mod/hooks/register.tsx#L156), [25](../25-version-control/mod/hooks/register.tsx#L34) |
 | `session.receive` | A message arrived from outside (a peer, a relay, a remote prompt). | [04](../04-turns-from-outside/mod/hooks/register.tsx#L49) |
 | `session.append` | A row is about to be stored in the conversation. Rewrite it. | [17](../17-rewrite-stored/mod/hooks/register.tsx#L21) |
 | `session.send` | A message is about to leave for another session. | [04](../04-turns-from-outside/mod/hooks/register.tsx#L29) |
@@ -250,16 +250,16 @@ Draw, ask, notify, open panes and place rows.
 | Name | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
 | `$.ui.notice` | One line next to an open permission dialog. | [01](../01-tool-call/README.md#how-it-works) |
-| `$.ui.invalidate` | Ask the engine to redraw a hook's drawing. | [06](../06-engine-words/mod/hooks/register.tsx#L65), [08](../08-custom-tools/mod/hooks/register.tsx#L56), [10](../10-panes/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L20), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L113), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L37), [22](../22-model-request/mod/hooks/register.tsx#L14) |
+| `$.ui.invalidate` | Ask the engine to redraw a hook's drawing. | [06](../06-engine-words/mod/hooks/register.tsx#L65), [08](../08-custom-tools/mod/hooks/register.tsx#L56), [10](../10-panes/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L20), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L113), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L37), [22](../22-model-request/mod/hooks/register.tsx#L14), [25](../25-version-control/mod/hooks/register.tsx#L105) |
 | `$.ui.blit` | Paint cells into a raster. | [15](../15-pixels/mod/hooks/register.tsx#L118) |
-| `$.ui.resolve` | Get the building blocks of a surface. | [02](../02-permission-verdicts/mod/hooks/register.tsx#L32), [04](../04-turns-from-outside/mod/hooks/register.tsx#L56), [06](../06-engine-words/mod/hooks/register.tsx#L43), [09](../09-commands-settings/mod/hooks/register.tsx#L50), [10](../10-panes/mod/hooks/register.tsx#L61), [11](../11-band-cell/mod/hooks/register.tsx#L68), [12](../12-redraw-transcript/mod/hooks/register.tsx#L33), [13](../13-chrome/mod/hooks/register.tsx#L83), [14](../14-telling-the-person/mod/hooks/register.tsx#L54), [15](../15-pixels/mod/hooks/register.tsx#L140), [16](../16-own-rows/mod/hooks/register.tsx#L48), [18](../18-memory-timers/mod/hooks/register.tsx#L51), [19](../19-model-calls/mod/hooks/register.tsx#L57), [22](../22-model-request/mod/hooks/register.tsx#L79), [23](../23-host/mod/hooks/register.tsx#L177) |
+| `$.ui.resolve` | Get the building blocks of a surface. | [02](../02-permission-verdicts/mod/hooks/register.tsx#L32), [04](../04-turns-from-outside/mod/hooks/register.tsx#L56), [06](../06-engine-words/mod/hooks/register.tsx#L43), [09](../09-commands-settings/mod/hooks/register.tsx#L50), [10](../10-panes/mod/hooks/register.tsx#L61), [11](../11-band-cell/mod/hooks/register.tsx#L68), [12](../12-redraw-transcript/mod/hooks/register.tsx#L33), [13](../13-chrome/mod/hooks/register.tsx#L83), [14](../14-telling-the-person/mod/hooks/register.tsx#L54), [15](../15-pixels/mod/hooks/register.tsx#L140), [16](../16-own-rows/mod/hooks/register.tsx#L48), [18](../18-memory-timers/mod/hooks/register.tsx#L51), [19](../19-model-calls/mod/hooks/register.tsx#L57), [22](../22-model-request/mod/hooks/register.tsx#L79), [23](../23-host/mod/hooks/register.tsx#L177), [25](../25-version-control/mod/hooks/register.tsx#L88) |
 | `$.ui.log` | Write a line to the debug log. | [14](../14-telling-the-person/mod/hooks/register.tsx#L33) |
 | `$.ui.ask` | Ask the person a question with the engine's own dialog. | [03](../03-prompt-intake/mod/hooks/register.tsx#L8) |
 | `$.ui.toast` | Show a short toast. | [06](../06-engine-words/mod/hooks/register.tsx#L66), [10](../10-panes/mod/hooks/register.tsx#L83), [12](../12-redraw-transcript/mod/hooks/register.tsx#L84), [14](../14-telling-the-person/mod/hooks/register.tsx#L39), [20](../20-subagents/mod/hooks/register.tsx#L54), [21](../21-compaction/mod/hooks/register.tsx#L23) |
 | `$.ui.notify` | Send an OS notification. | [14](../14-telling-the-person/mod/hooks/register.tsx#L37) |
 | `$.ui.cancelNotify` | Withdraw an OS notification. | [14](../14-telling-the-person/mod/hooks/register.tsx#L65) |
 | `$.ui.status` | Pin a status text. | [03](../03-prompt-intake/mod/hooks/register.tsx#L12), [05](../05-prompt-box/mod/hooks/register.tsx#L56), [07](../07-mentions-reminders/mod/hooks/register.tsx#L20), [14](../14-telling-the-person/mod/hooks/register.tsx#L34), [17](../17-rewrite-stored/mod/hooks/register.tsx#L24), [20](../20-subagents/mod/hooks/register.tsx#L22) |
-| `$.ui.open` | Open a pane. | [06](../06-engine-words/mod/hooks/register.tsx#L24), [10](../10-panes/mod/hooks/register.tsx#L33), [19](../19-model-calls/mod/hooks/register.tsx#L32), [23](../23-host/mod/hooks/register.tsx#L172) |
+| `$.ui.open` | Open a pane. | [06](../06-engine-words/mod/hooks/register.tsx#L24), [10](../10-panes/mod/hooks/register.tsx#L33), [19](../19-model-calls/mod/hooks/register.tsx#L32), [23](../23-host/mod/hooks/register.tsx#L172), [25](../25-version-control/mod/hooks/register.tsx#L83) |
 | `$.ui.close` | Close a pane. | [10](../10-panes/README.md#how-it-works) |
 | `$.ui.panes` | List the open panes. | [10](../10-panes/README.md#how-it-works) |
 | `$.ui.place` | Place a named row in the transcript. | [16](../16-own-rows/README.md#how-it-works) |
@@ -377,7 +377,7 @@ List, register and run slash commands.
 |---|---|---|
 | `$.command.list` | List the slash commands. | [09](../09-commands-settings/mod/hooks/register.tsx#L13) |
 | `$.command.run` | Run a slash command from code. | [09](../09-commands-settings/mod/hooks/register.tsx#L37) |
-| `$.command.register` | Add a slash command. | [06](../06-engine-words/mod/hooks/register.tsx#L19), [09](../09-commands-settings/mod/hooks/register.tsx#L23), [10](../10-panes/mod/hooks/register.tsx#L28), [19](../19-model-calls/mod/hooks/register.tsx#L24), [21](../21-compaction/mod/hooks/register.tsx#L15), [22](../22-model-request/mod/hooks/register.tsx#L22), [23](../23-host/mod/hooks/register.tsx#L157) |
+| `$.command.register` | Add a slash command. | [06](../06-engine-words/mod/hooks/register.tsx#L19), [09](../09-commands-settings/mod/hooks/register.tsx#L23), [10](../10-panes/mod/hooks/register.tsx#L28), [19](../19-model-calls/mod/hooks/register.tsx#L24), [21](../21-compaction/mod/hooks/register.tsx#L15), [22](../22-model-request/mod/hooks/register.tsx#L22), [23](../23-host/mod/hooks/register.tsx#L157), [25](../25-version-control/mod/hooks/register.tsx#L35) |
 
 ### `$.config`
 
@@ -421,7 +421,7 @@ Read and write files.
 | `$.fs.rename` | Rename a file. | [23](../23-host/README.md#how-it-works) |
 | `$.fs.copy` | Copy a file. | [23](../23-host/README.md#how-it-works) |
 | `$.fs.list` | List a folder. | [04](../04-turns-from-outside/mod/hooks/register.tsx#L10), [23](../23-host/README.md#how-it-works) |
-| `$.fs.exists` | Check a path. | [04](../04-turns-from-outside/mod/hooks/register.tsx#L25), [23](../23-host/README.md#how-it-works) |
+| `$.fs.exists` | Check a path. | [04](../04-turns-from-outside/mod/hooks/register.tsx#L25), [25](../25-version-control/mod/hooks/register.tsx#L50), [23](../23-host/README.md#how-it-works) |
 | `$.fs.stat` | Read file facts. | [23](../23-host/README.md#how-it-works) |
 | `$.fs.ancestors` | Find a file in the parent folders. | [23](../23-host/README.md#how-it-works) |
 
@@ -471,7 +471,7 @@ Run or spawn programs.
 
 | Name | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
-| `$.process.run` | Run a program and wait. | [01](../01-tool-call/mod/hooks/register.tsx#L11), [05](../05-prompt-box/mod/hooks/register.tsx#L11), [07](../07-mentions-reminders/mod/hooks/register.tsx#L6), [08](../08-custom-tools/mod/hooks/register.tsx#L15), [09](../09-commands-settings/mod/hooks/register.tsx#L37), [13](../13-chrome/mod/hooks/register.tsx#L19), [23](../23-host/mod/hooks/register.tsx#L165) |
+| `$.process.run` | Run a program and wait. | [01](../01-tool-call/mod/hooks/register.tsx#L11), [05](../05-prompt-box/mod/hooks/register.tsx#L11), [07](../07-mentions-reminders/mod/hooks/register.tsx#L6), [08](../08-custom-tools/mod/hooks/register.tsx#L15), [09](../09-commands-settings/mod/hooks/register.tsx#L37), [13](../13-chrome/mod/hooks/register.tsx#L19), [23](../23-host/mod/hooks/register.tsx#L165), [25](../25-version-control/mod/hooks/register.tsx#L9) |
 | `$.process.spawn` | Start a program and stream its output. | [23](../23-host/README.md#how-it-works) |
 | `$.process.hookEnv` | Read the environment a hook gets. | [23](../23-host/README.md#how-it-works) |
 | `$.process.open` | Open a long-lived child process. | [23](../23-host/mod/hooks/register.tsx#L172) |
@@ -504,12 +504,12 @@ Work with any version control system.
 
 | Name | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
-| `$.vcs.detect` | Detect the version control system. | 25 (planned) |
-| `$.vcs.diff` | Diff a working copy. | 25 (planned) |
-| `$.vcs.isolate` | Make an isolated copy. | 25 (planned) |
-| `$.vcs.list` | List working copies. | 25 (planned) |
-| `$.vcs.status` | Status of a working copy. | 25 (planned) |
-| `$.vcs.release` | Release a working copy. | 25 (planned) |
+| `$.vcs.detect` | Detect the version control system. | [25](../25-version-control/README.md#how-it-works) |
+| `$.vcs.diff` | Diff a working copy. | [25](../25-version-control/README.md#how-it-works) |
+| `$.vcs.isolate` | Make an isolated copy. | [25](../25-version-control/README.md#how-it-works) |
+| `$.vcs.list` | List working copies. | [25](../25-version-control/mod/hooks/register.tsx#L90) |
+| `$.vcs.status` | Status of a working copy. | [25](../25-version-control/mod/hooks/register.tsx#L95) |
+| `$.vcs.release` | Release a working copy. | [25](../25-version-control/README.md#how-it-works) |
 
 ### `$.wasm`
 
@@ -550,7 +550,7 @@ Draw one with a hook on `ui.render` that names the component.
 | `AgentRow` | A subagent's row in the agent list. | [20](../20-subagents/README.md#how-it-works) |
 | `CommandRow` | A command's row in the slash menu. | [09](../09-commands-settings/mod/hooks/register.tsx#L48) |
 | `ContextMenu` | The right-click menu. | 24 (planned) |
-| `Pane` | A framed panel beside the chat. | [06](../06-engine-words/mod/hooks/register.tsx#L42), [10](../10-panes/mod/hooks/register.tsx#L60), [19](../19-model-calls/mod/hooks/register.tsx#L67), [23](../23-host/mod/hooks/register.tsx#L176) |
+| `Pane` | A framed panel beside the chat. | [06](../06-engine-words/mod/hooks/register.tsx#L42), [10](../10-panes/mod/hooks/register.tsx#L60), [19](../19-model-calls/mod/hooks/register.tsx#L67), [23](../23-host/mod/hooks/register.tsx#L176), [25](../25-version-control/mod/hooks/register.tsx#L87) |
 | `Placed` | A row you placed in the transcript. | [16](../16-own-rows/README.md#how-it-works) |
 | `Backdrop` | A moving picture behind the conversation. | 24 (planned) |
 | `Underlay` | A layer under the interface. | [15](../15-pixels/mod/hooks/register.tsx#L139) |
@@ -562,9 +562,9 @@ The elements a drawing is made of.
 
 | Name | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
-| `Box` | A container with layout. | [02](../02-permission-verdicts/mod/hooks/register.tsx#L38), [04](../04-turns-from-outside/mod/hooks/register.tsx#L60), [06](../06-engine-words/mod/hooks/register.tsx#L51), [10](../10-panes/mod/hooks/register.tsx#L66), [11](../11-band-cell/mod/hooks/register.tsx#L70), [12](../12-redraw-transcript/mod/hooks/register.tsx#L36), [13](../13-chrome/mod/hooks/register.tsx#L86), [14](../14-telling-the-person/mod/hooks/register.tsx#L56), [15](../15-pixels/mod/hooks/register.tsx#L145), [16](../16-own-rows/mod/hooks/register.tsx#L52), [18](../18-memory-timers/mod/hooks/register.tsx#L56), [19](../19-model-calls/mod/hooks/register.tsx#L73), [22](../22-model-request/mod/hooks/register.tsx#L82), [23](../23-host/mod/hooks/register.tsx#L181) |
-| `Text` | A run of text. | [02](../02-permission-verdicts/mod/hooks/register.tsx#L39), [04](../04-turns-from-outside/mod/hooks/register.tsx#L61), [06](../06-engine-words/mod/hooks/register.tsx#L52), [09](../09-commands-settings/mod/hooks/register.tsx#L51), [10](../10-panes/mod/hooks/register.tsx#L67), [11](../11-band-cell/mod/hooks/register.tsx#L71), [12](../12-redraw-transcript/mod/hooks/register.tsx#L37), [13](../13-chrome/mod/hooks/register.tsx#L87), [14](../14-telling-the-person/mod/hooks/register.tsx#L56), [15](../15-pixels/mod/hooks/register.tsx#L156), [16](../16-own-rows/mod/hooks/register.tsx#L53), [18](../18-memory-timers/mod/hooks/register.tsx#L57), [19](../19-model-calls/mod/hooks/register.tsx#L60), [22](../22-model-request/mod/hooks/register.tsx#L83), [23](../23-host/mod/hooks/register.tsx#L178) |
-| `Button` | A pressable button. | [06](../06-engine-words/mod/hooks/register.tsx#L57), [10](../10-panes/mod/hooks/register.tsx#L74), [12](../12-redraw-transcript/mod/hooks/register.tsx#L81) |
+| `Box` | A container with layout. | [02](../02-permission-verdicts/mod/hooks/register.tsx#L38), [04](../04-turns-from-outside/mod/hooks/register.tsx#L60), [06](../06-engine-words/mod/hooks/register.tsx#L51), [10](../10-panes/mod/hooks/register.tsx#L66), [11](../11-band-cell/mod/hooks/register.tsx#L70), [12](../12-redraw-transcript/mod/hooks/register.tsx#L36), [13](../13-chrome/mod/hooks/register.tsx#L86), [14](../14-telling-the-person/mod/hooks/register.tsx#L56), [15](../15-pixels/mod/hooks/register.tsx#L145), [16](../16-own-rows/mod/hooks/register.tsx#L52), [18](../18-memory-timers/mod/hooks/register.tsx#L56), [19](../19-model-calls/mod/hooks/register.tsx#L73), [22](../22-model-request/mod/hooks/register.tsx#L82), [23](../23-host/mod/hooks/register.tsx#L181), [25](../25-version-control/mod/hooks/register.tsx#L100) |
+| `Text` | A run of text. | [02](../02-permission-verdicts/mod/hooks/register.tsx#L39), [04](../04-turns-from-outside/mod/hooks/register.tsx#L61), [06](../06-engine-words/mod/hooks/register.tsx#L52), [09](../09-commands-settings/mod/hooks/register.tsx#L51), [10](../10-panes/mod/hooks/register.tsx#L67), [11](../11-band-cell/mod/hooks/register.tsx#L71), [12](../12-redraw-transcript/mod/hooks/register.tsx#L37), [13](../13-chrome/mod/hooks/register.tsx#L87), [14](../14-telling-the-person/mod/hooks/register.tsx#L56), [15](../15-pixels/mod/hooks/register.tsx#L156), [16](../16-own-rows/mod/hooks/register.tsx#L53), [18](../18-memory-timers/mod/hooks/register.tsx#L57), [19](../19-model-calls/mod/hooks/register.tsx#L60), [22](../22-model-request/mod/hooks/register.tsx#L83), [23](../23-host/mod/hooks/register.tsx#L178), [25](../25-version-control/mod/hooks/register.tsx#L101) |
+| `Button` | A pressable button. | [06](../06-engine-words/mod/hooks/register.tsx#L57), [10](../10-panes/mod/hooks/register.tsx#L74), [12](../12-redraw-transcript/mod/hooks/register.tsx#L81), [25](../25-version-control/mod/hooks/register.tsx#L105) |
 | `Input` | A text field. | [10](../10-panes/README.md#how-it-works) |
 | `Select` | A choice list. | [10](../10-panes/README.md#how-it-works) |
 | `Link` | A link. | [12](../12-redraw-transcript/README.md#how-it-works) |

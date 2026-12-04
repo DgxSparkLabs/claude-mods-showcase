@@ -129,7 +129,7 @@ This plugin, as loaded: its manifest name and its directory. Demo: examples: [04
 
 ### Noun `$.ui`
 
-Display: a line with an open dialog, a redraw or a repaint, a log line, panes the surface places, a window or ring, a surface's clipboard. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L32), [03](../03-prompt-intake/mod/hooks/register.tsx#L8), [04](../04-turns-from-outside/mod/hooks/register.tsx#L56), [05](../05-prompt-box/mod/hooks/register.tsx#L56), [06](../06-engine-words/mod/hooks/register.tsx#L24), [07](../07-mentions-reminders/mod/hooks/register.tsx#L20), [08](../08-custom-tools/mod/hooks/register.tsx#L56), [09](../09-commands-settings/mod/hooks/register.tsx#L50), [10](../10-panes/mod/hooks/register.tsx#L33), [11](../11-band-cell/mod/hooks/register.tsx#L20), [12](../12-redraw-transcript/mod/hooks/register.tsx#L33), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L113), [16](../16-own-rows/mod/hooks/register.tsx#L48), [17](../17-rewrite-stored/mod/hooks/register.tsx#L24), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L32), [20](../20-subagents/mod/hooks/register.tsx#L22), [21](../21-compaction/mod/hooks/register.tsx#L23), [22](../22-model-request/mod/hooks/register.tsx#L14), [23](../23-host/mod/hooks/register.tsx#L172).
+Display: a line with an open dialog, a redraw or a repaint, a log line, panes the surface places, a window or ring, a surface's clipboard. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L32), [03](../03-prompt-intake/mod/hooks/register.tsx#L8), [04](../04-turns-from-outside/mod/hooks/register.tsx#L56), [05](../05-prompt-box/mod/hooks/register.tsx#L56), [06](../06-engine-words/mod/hooks/register.tsx#L24), [07](../07-mentions-reminders/mod/hooks/register.tsx#L20), [08](../08-custom-tools/mod/hooks/register.tsx#L56), [09](../09-commands-settings/mod/hooks/register.tsx#L50), [10](../10-panes/mod/hooks/register.tsx#L33), [11](../11-band-cell/mod/hooks/register.tsx#L20), [12](../12-redraw-transcript/mod/hooks/register.tsx#L33), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L113), [16](../16-own-rows/mod/hooks/register.tsx#L48), [17](../17-rewrite-stored/mod/hooks/register.tsx#L24), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L32), [20](../20-subagents/mod/hooks/register.tsx#L22), [21](../21-compaction/mod/hooks/register.tsx#L23), [22](../22-model-request/mod/hooks/register.tsx#L14), [23](../23-host/mod/hooks/register.tsx#L172), [25](../25-version-control/mod/hooks/register.tsx#L83).
 
 <details>
 <summary>20 members of `$.ui`</summary>
@@ -143,7 +143,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   ```
 
 - `$.ui.invalidate(event: InvalidatableEventName, loop?: { agentId?: string; }): void`  
-  Re-runs an event whose results the engine caches: `ui.render` draws the instances this plugin may draw again; the others drop the cached answers. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L65), [08](../08-custom-tools/mod/hooks/register.tsx#L56), [10](../10-panes/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L20), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L113), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L37), [22](../22-model-request/mod/hooks/register.tsx#L14).  
+  Re-runs an event whose results the engine caches: `ui.render` draws the instances this plugin may draw again; the others drop the cached answers. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L65), [08](../08-custom-tools/mod/hooks/register.tsx#L56), [10](../10-panes/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L20), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L113), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L37), [22](../22-model-request/mod/hooks/register.tsx#L14), [25](../25-version-control/mod/hooks/register.tsx#L105).  
   - `event: InvalidatableEventName` - `ui.render`, or a cached-answer event: `prompt.section`, `prompt.context`, `prompt.attachment`, `tool/command/config.describe`, `tool.list`, `tool.offer`, `ui.offer`
   - `loop?: { agentId?: string; }` - with `tool.offer` alone: `agentId`, as that event carries it
     - `agentId?: string`
@@ -198,7 +198,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   ```
 
 - `$.ui.resolve<E extends ResolveInput | { surface: RenderSurface; plugin: string; component: Uncapitalize<string>; }>(e: E): Elements[E['surface']]`  
-  The elements of the surface `e` is drawn on (Elements[e.surface]): a frozen table of constructors, the JSX tags a render hook draws with. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L32), [04](../04-turns-from-outside/mod/hooks/register.tsx#L56), [06](../06-engine-words/mod/hooks/register.tsx#L43), [09](../09-commands-settings/mod/hooks/register.tsx#L50), [10](../10-panes/mod/hooks/register.tsx#L61), [11](../11-band-cell/mod/hooks/register.tsx#L68), [12](../12-redraw-transcript/mod/hooks/register.tsx#L33), [13](../13-chrome/mod/hooks/register.tsx#L83), [14](../14-telling-the-person/mod/hooks/register.tsx#L54), [15](../15-pixels/mod/hooks/register.tsx#L140), [16](../16-own-rows/mod/hooks/register.tsx#L48), [18](../18-memory-timers/mod/hooks/register.tsx#L51), [19](../19-model-calls/mod/hooks/register.tsx#L57), [22](../22-model-request/mod/hooks/register.tsx#L79), [23](../23-host/mod/hooks/register.tsx#L177).  
+  The elements of the surface `e` is drawn on (Elements[e.surface]): a frozen table of constructors, the JSX tags a render hook draws with. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L32), [04](../04-turns-from-outside/mod/hooks/register.tsx#L56), [06](../06-engine-words/mod/hooks/register.tsx#L43), [09](../09-commands-settings/mod/hooks/register.tsx#L50), [10](../10-panes/mod/hooks/register.tsx#L61), [11](../11-band-cell/mod/hooks/register.tsx#L68), [12](../12-redraw-transcript/mod/hooks/register.tsx#L33), [13](../13-chrome/mod/hooks/register.tsx#L83), [14](../14-telling-the-person/mod/hooks/register.tsx#L54), [15](../15-pixels/mod/hooks/register.tsx#L140), [16](../16-own-rows/mod/hooks/register.tsx#L48), [18](../18-memory-timers/mod/hooks/register.tsx#L51), [19](../19-model-calls/mod/hooks/register.tsx#L57), [22](../22-model-request/mod/hooks/register.tsx#L79), [23](../23-host/mod/hooks/register.tsx#L177), [25](../25-version-control/mod/hooks/register.tsx#L88).  
   - `e: E` - this hook's own `ui.render` argument (its surface and component pick the table; a plugin's own site reads `Pane`'s)
   - returns `Elements[E['surface']]` - the surface's frozen element table (`Elements[e.surface]`)
   ```ts
@@ -274,7 +274,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   ```
 
 - `$.ui.open(pane: PaneOpenArgs): Promise<UiOpenResult>`  
-  Opens a pane, a framed region the surface places and this plugin draws by hooking `ui.render` for `{ component: "Pane" }`; says if it is drawn. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L24), [10](../10-panes/mod/hooks/register.tsx#L33), [19](../19-model-calls/mod/hooks/register.tsx#L32), [23](../23-host/mod/hooks/register.tsx#L172).  
+  Opens a pane, a framed region the surface places and this plugin draws by hooking `ui.render` for `{ component: "Pane" }`; says if it is drawn. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L24), [10](../10-panes/mod/hooks/register.tsx#L33), [19](../19-model-calls/mod/hooks/register.tsx#L32), [23](../23-host/mod/hooks/register.tsx#L172), [25](../25-version-control/mod/hooks/register.tsx#L83).  
   - `pane: PaneOpenArgs` - `id` (1-64 of letters, digits, `_`, `-`), `title`, `focus`, `closeOnEscape` and `holdToasts` (a dialog), `backgroundColor` (what is painted under its body), `rows` / `columns` wanted, `placement` (the seat asked for: `"widget"`, its small form on the desktop app, or `"full"`, the whole window on the surface where the person asked); `wait`, for its close
     - `id: string` - Names the pane: 1-64 of letters, digits, `_` and `-`.
     - `title?: string` - The pane's tab while more than one pane is open (with one, no title is drawn short of the full seat), and the `title` its hook sees; the id when omitted.
@@ -1395,7 +1395,7 @@ The tools the model has in this session, and running one. Demo: examples: [08](.
 
 ### Noun `$.command`
 
-The slash commands the person can run in this session, and running one. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L19), [09](../09-commands-settings/mod/hooks/register.tsx#L23), [10](../10-panes/mod/hooks/register.tsx#L28), [19](../19-model-calls/mod/hooks/register.tsx#L24), [21](../21-compaction/mod/hooks/register.tsx#L15), [22](../22-model-request/mod/hooks/register.tsx#L22), [23](../23-host/mod/hooks/register.tsx#L157).
+The slash commands the person can run in this session, and running one. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L19), [09](../09-commands-settings/mod/hooks/register.tsx#L23), [10](../10-panes/mod/hooks/register.tsx#L28), [19](../19-model-calls/mod/hooks/register.tsx#L24), [21](../21-compaction/mod/hooks/register.tsx#L15), [22](../22-model-request/mod/hooks/register.tsx#L22), [23](../23-host/mod/hooks/register.tsx#L157), [25](../25-version-control/mod/hooks/register.tsx#L35).
 
 <details>
 <summary>3 members of `$.command`</summary>
@@ -1418,7 +1418,7 @@ The slash commands the person can run in this session, and running one. Demo: ex
   ```
 
 - `$.command.register(command: CommandSpec): Promise<{ command: string; dispose: () => Promise<void>; }>`  
-  Declares the slash command `/<name>` for this session, listed in the typeahead from the next keystroke on. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L19), [09](../09-commands-settings/mod/hooks/register.tsx#L23), [10](../10-panes/mod/hooks/register.tsx#L28), [19](../19-model-calls/mod/hooks/register.tsx#L24), [21](../21-compaction/mod/hooks/register.tsx#L15), [22](../22-model-request/mod/hooks/register.tsx#L22), [23](../23-host/mod/hooks/register.tsx#L157).  
+  Declares the slash command `/<name>` for this session, listed in the typeahead from the next keystroke on. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L19), [09](../09-commands-settings/mod/hooks/register.tsx#L23), [10](../10-panes/mod/hooks/register.tsx#L28), [19](../19-model-calls/mod/hooks/register.tsx#L24), [21](../21-compaction/mod/hooks/register.tsx#L15), [22](../22-model-request/mod/hooks/register.tsx#L22), [23](../23-host/mod/hooks/register.tsx#L157), [25](../25-version-control/mod/hooks/register.tsx#L35).  
   - `command: CommandSpec` - `name`, `description` (what the menu shows), `argumentHint` (dim after the name), `immediate` (runs mid-turn), `aliases`, `isHidden`, `isTerminalOnly`, `isWorkspaceFree`
     - `name: string` - The command's name without the slash (letters, digits, `_`, `-`; up to 64); the person runs it as `/<name>`.
     - `description: string` - The one line the typeahead and `/help` show for it.
@@ -1620,7 +1620,7 @@ Subagents. Demo: examples: [20](../20-subagents/mod/hooks/register.tsx#L17).
 
 ### Noun `$.fs`
 
-The file system as the engine's own process reaches it; a relative path is under the session's working directory, and text is UTF-8. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L10), [09](../09-commands-settings/mod/hooks/register.tsx#L7), [10](../10-panes/mod/hooks/register.tsx#L11), [23](../23-host/README.md#how-it-works).
+The file system as the engine's own process reaches it; a relative path is under the session's working directory, and text is UTF-8. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L10), [09](../09-commands-settings/mod/hooks/register.tsx#L7), [10](../10-panes/mod/hooks/register.tsx#L11), [25](../25-version-control/mod/hooks/register.tsx#L50), [23](../23-host/README.md#how-it-works).
 
 <details>
 <summary>9 members of `$.fs`</summary>
@@ -1669,7 +1669,7 @@ The file system as the engine's own process reaches it; a relative path is under
   ```
 
 - `$.fs.exists(path: string): Promise<boolean>`  
-  Whether it exists; rejects when refused, and a network location, which the implementation beneath the hooks never touches. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L25), [23](../23-host/README.md#how-it-works).  
+  Whether it exists; rejects when refused, and a network location, which the implementation beneath the hooks never touches. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L25), [25](../25-version-control/mod/hooks/register.tsx#L50), [23](../23-host/README.md#how-it-works).  
   - `path: string`
   - returns `Promise<boolean>`
 
@@ -1883,13 +1883,13 @@ The network, through the host. Demo: examples: [23](../23-host/README.md#how-it-
 
 ### Noun `$.process`
 
-Commands on the host, run as the user the session runs as. CLI only. Demo: examples: [01](../01-tool-call/mod/hooks/register.tsx#L11), [05](../05-prompt-box/mod/hooks/register.tsx#L11), [07](../07-mentions-reminders/mod/hooks/register.tsx#L6), [08](../08-custom-tools/mod/hooks/register.tsx#L15), [09](../09-commands-settings/mod/hooks/register.tsx#L37), [13](../13-chrome/mod/hooks/register.tsx#L19), [23](../23-host/mod/hooks/register.tsx#L165).
+Commands on the host, run as the user the session runs as. CLI only. Demo: examples: [01](../01-tool-call/mod/hooks/register.tsx#L11), [05](../05-prompt-box/mod/hooks/register.tsx#L11), [07](../07-mentions-reminders/mod/hooks/register.tsx#L6), [08](../08-custom-tools/mod/hooks/register.tsx#L15), [09](../09-commands-settings/mod/hooks/register.tsx#L37), [13](../13-chrome/mod/hooks/register.tsx#L19), [23](../23-host/mod/hooks/register.tsx#L165), [25](../25-version-control/mod/hooks/register.tsx#L9).
 
 <details>
 <summary>9 members of `$.process`</summary>
 
 - `$.process.run(argv: readonly string[], init?: ProcessRunInit): Promise<ProcessRunResult>`  
-  Runs a command on the host by its argument vector (no shell) and resolves `{ exitCode, stdout, stderr }` once it exits, any exit code. Demo: examples: [01](../01-tool-call/mod/hooks/register.tsx#L11), [05](../05-prompt-box/mod/hooks/register.tsx#L11), [07](../07-mentions-reminders/mod/hooks/register.tsx#L6), [08](../08-custom-tools/mod/hooks/register.tsx#L15), [09](../09-commands-settings/mod/hooks/register.tsx#L37), [13](../13-chrome/mod/hooks/register.tsx#L19), [23](../23-host/mod/hooks/register.tsx#L165).  
+  Runs a command on the host by its argument vector (no shell) and resolves `{ exitCode, stdout, stderr }` once it exits, any exit code. Demo: examples: [01](../01-tool-call/mod/hooks/register.tsx#L11), [05](../05-prompt-box/mod/hooks/register.tsx#L11), [07](../07-mentions-reminders/mod/hooks/register.tsx#L6), [08](../08-custom-tools/mod/hooks/register.tsx#L15), [09](../09-commands-settings/mod/hooks/register.tsx#L37), [13](../13-chrome/mod/hooks/register.tsx#L19), [23](../23-host/mod/hooks/register.tsx#L165), [25](../25-version-control/mod/hooks/register.tsx#L9).  
   - `argv: readonly string[]` - the command and its arguments, `argv[0]` the executable
   - `init?: ProcessRunInit` - `{ cwd, env, stdin, timeoutMs }` (cwd the session's by default; timeout 30 s by default, ten minutes at most)
     - `cwd?: string` - The child's working directory, relative to the session's or absolute; absent, the session's working directory.
@@ -1999,44 +1999,44 @@ The environment of this process, the one every Bash child, MCP server and `$.pro
 
 ### Noun `$.vcs`
 
-Version control, whichever system keeps the folder. Each call rejects in a session with no disk. Demo: examples: 25 (planned).
+Version control, whichever system keeps the folder. Each call rejects in a session with no disk. Demo: examples: [25](../25-version-control/mod/hooks/register.tsx#L90).
 
 <details>
 <summary>6 members of `$.vcs`</summary>
 
 - `$.vcs.detect: EventCalls['vcs']['detect']`  
-  Returns the working copy a folder is in, the event `vcs.detect`; null when it is in none. Demo: examples: 25 (planned).  
+  Returns the working copy a folder is in, the event `vcs.detect`; null when it is in none. Demo: examples: [25](../25-version-control/README.md#how-it-works).  
   ```ts
   const copy = await $.vcs.detect({ path: "." }); const at = copy?.revision
   ```
 
 - `$.vcs.diff: EventCalls['vcs']['diff']`  
-  Returns what changed in a working copy, the event `vcs.diff`; `unknown` where neither a hook nor core can say. Demo: examples: 25 (planned).  
+  Returns what changed in a working copy, the event `vcs.diff`; `unknown` where neither a hook nor core can say. Demo: examples: [25](../25-version-control/README.md#how-it-works).  
   ```ts
   const { files } = await $.vcs.diff({ path: ".", vcs: "acme", base: "head" })
   ```
 
 - `$.vcs.isolate: EventCalls['vcs']['isolate']`  
-  Asks the hooks to isolate a folder: the event `vcs.isolate`. Nothing moves into the copy. Demo: examples: 25 (planned).  
+  Asks the hooks to isolate a folder: the event `vcs.isolate`. Nothing moves into the copy. Demo: examples: [25](../25-version-control/README.md#how-it-works).  
   ```ts
   const { path, deny } = await $.vcs.isolate({ name: "try-1", from,
     for: "agent", base: "head" })
   ```
 
 - `$.vcs.list: EventCalls['vcs']['list']`  
-  Lists the working copies of the repository holding `path`: the event `vcs.list`. The engine answers Git's worktrees for the repository the session is in, once the person trusted it, and none for any other. Demo: examples: 25 (planned).  
+  Lists the working copies of the repository holding `path`: the event `vcs.list`. The engine answers Git's worktrees for the repository the session is in, once the person trusted it, and none for any other. Demo: examples: [25](../25-version-control/mod/hooks/register.tsx#L90).  
   ```ts
   const copies = await $.vcs.list({ path: "." })
   ```
 
 - `$.vcs.status: EventCalls['vcs']['status']`  
-  Asks what a working copy holds: the event `vcs.status`. The engine answers for the trusted workspace's Git repository, its worktrees and this mod's own copies; for any other folder, `{ unknown }`. Demo: examples: 25 (planned).  
+  Asks what a working copy holds: the event `vcs.status`. The engine answers for the trusted workspace's Git repository, its worktrees and this mod's own copies; for any other folder, `{ unknown }`. Demo: examples: [25](../25-version-control/mod/hooks/register.tsx#L95).  
   ```ts
   const { changes, unknown } = await $.vcs.status({ path, name: "try-1" })
   ```
 
 - `$.vcs.release: EventCalls['vcs']['release']`  
-  Asks the hooks to take a working copy away: the event `vcs.release`. Demo: examples: 25 (planned).  
+  Asks the hooks to take a working copy away: the event `vcs.release`. Demo: examples: [25](../25-version-control/README.md#how-it-works).  
   ```ts
   await $.vcs.release({ path, name: "try-1", vcs, isDiscard: false,
     reason: "the try is over" })
@@ -2221,7 +2221,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <summary>13 events: render, resolve, press, input, select, message, fault, pointer, scroll, focus, key, tip, offer</summary>
 
 - `on("ui.render", matcher?, hook)`  
-  Fires when the engine is about to draw a component: once per input value (props, viewport width), plugin load or `$.ui.invalidate("ui.render")`. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L31), [04](../04-turns-from-outside/mod/hooks/register.tsx#L55), [06](../06-engine-words/mod/hooks/register.tsx#L42), [09](../09-commands-settings/mod/hooks/register.tsx#L48), [10](../10-panes/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L20), [12](../12-redraw-transcript/mod/hooks/register.tsx#L52), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L113), [16](../16-own-rows/mod/hooks/register.tsx#L47), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L37), [22](../22-model-request/mod/hooks/register.tsx#L14), [23](../23-host/mod/hooks/register.tsx#L176).  
+  Fires when the engine is about to draw a component: once per input value (props, viewport width), plugin load or `$.ui.invalidate("ui.render")`. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L31), [04](../04-turns-from-outside/mod/hooks/register.tsx#L55), [06](../06-engine-words/mod/hooks/register.tsx#L42), [09](../09-commands-settings/mod/hooks/register.tsx#L48), [10](../10-panes/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L20), [12](../12-redraw-transcript/mod/hooks/register.tsx#L52), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L113), [16](../16-own-rows/mod/hooks/register.tsx#L47), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L37), [22](../22-model-request/mod/hooks/register.tsx#L14), [23](../23-host/mod/hooks/register.tsx#L176), [25](../25-version-control/mod/hooks/register.tsx#L87).  
   - input `e`: `RenderInput`
   - result, what the hook returns: `RenderElement` - The tree to draw; `{ type: "engine", ref }` is core's own drawing.
     - one of:
@@ -2968,7 +2968,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <summary>2 events: run, describe</summary>
 
 - `on("command.run", matcher?, hook)`  
-  Fires when a slash command is about to run (`/name args` typed, or a plugin's `$.command.run`); `next(e)` resolves to `{ text }`, its output. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L23), [09](../09-commands-settings/mod/hooks/register.tsx#L29), [10](../10-panes/mod/hooks/register.tsx#L32), [19](../19-model-calls/mod/hooks/register.tsx#L29), [21](../21-compaction/mod/hooks/register.tsx#L19), [22](../22-model-request/mod/hooks/register.tsx#L26), [23](../23-host/mod/hooks/register.tsx#L161).  
+  Fires when a slash command is about to run (`/name args` typed, or a plugin's `$.command.run`); `next(e)` resolves to `{ text }`, its output. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L23), [09](../09-commands-settings/mod/hooks/register.tsx#L29), [10](../10-panes/mod/hooks/register.tsx#L32), [19](../19-model-calls/mod/hooks/register.tsx#L29), [21](../21-compaction/mod/hooks/register.tsx#L19), [22](../22-model-request/mod/hooks/register.tsx#L26), [23](../23-host/mod/hooks/register.tsx#L161), [25](../25-version-control/mod/hooks/register.tsx#L82).  
   - input `e`: `CommandRunInput`
     - `command: string` - Names the command without its slash (`compact`, `hello`), aliases and folds resolved; the key a matcher narrows on.
     - `args: string` - Everything after the name, as typed (`""` when nothing was); a hook rewrites it with `next({ ...e, args })`.
@@ -3195,7 +3195,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <summary>6 events: detect, diff, isolate, list, status, release</summary>
 
 - `on("vcs.detect", matcher?, hook)`  
-  Fires when the engine asks which version control system a folder uses; `next(e)` resolves to the working copy (VcsWorkingCopy) or null. Demo: examples: 25 (planned).  
+  Fires when the engine asks which version control system a folder uses; `next(e)` resolves to the working copy (VcsWorkingCopy) or null. Demo: examples: [25](../25-version-control/mod/hooks/register.tsx#L40).  
   - input `e`: `VcsDetectInput`
     - `path: string` - The folder, absolute; pinned, so no hook passes another down.
   - result, what the hook returns: `VcsDetectResult` - The working copy the folder is in, or null.
@@ -3208,7 +3208,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
     - `remote: string | null` - Where the repository is served from, a URL or not (`ssl:host:1666`), or null.
 
 - `on("vcs.diff", matcher?, hook)`  
-  Fires when a mod asks what changed in a working copy, as `/diff` does where `vcs.detect` names a system other than Git; match it on `vcs`. Demo: examples: 25 (planned).  
+  Fires when a mod asks what changed in a working copy, as `/diff` does where `vcs.detect` names a system other than Git; match it on `vcs`. Demo: examples: [25](../25-version-control/README.md#how-it-works).  
   - input `e`: `VcsDiffInput`
     - `path: string` - A folder of the working copy, absolute.
     - `vcs: string` - The system `vcs.detect` names there.
@@ -3224,7 +3224,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
         - `unknown: string | null`
 
 - `on("vcs.isolate", matcher?, hook)`  
-  Fires when a working copy is needed, before anything is made: for a subagent run with `isolation: "worktree"` (the Agent tool, a workflow's `agent()`), or for a session: by EnterWorktree, the `--worktree` flag, a Remote Control spawn in a worktree, or an app that is about to open one. A review reference (`--worktree ... Demo: examples: 25 (planned).  
+  Fires when a working copy is needed, before anything is made: for a subagent run with `isolation: "worktree"` (the Agent tool, a workflow's `agent()`), or for a session: by EnterWorktree, the `--worktree` flag, a Remote Control spawn in a worktree, or an app that is about to open one. A review reference (`--worktree ... Demo: examples: [25](../25-version-control/mod/hooks/register.tsx#L49).  
   - input `e`: `VcsIsolateInput`
     - `name: string` - What the copy is known by, here and at `vcs.status` and `vcs.release`: letters, digits, `.`, `_` and `-`, in parts joined by `/`.
     - `from: string` - The folder the copy is made from, absolute: the asking loop's current folder, a shell `cd` included (a subagent's shell keeps none).
@@ -3243,13 +3243,13 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
         - `deny: string`
 
 - `on("vcs.list", matcher?, hook)`  
-  Fires when the working copies of the repository holding `path` are asked for: EnterWorktree is to enter one by its path, a mod calls `$.vcs.list`, or a session recorded in a mod's copy is resumed after a restart. Demo: examples: 25 (planned).  
+  Fires when the working copies of the repository holding `path` are asked for: EnterWorktree is to enter one by its path, a mod calls `$.vcs.list`, or a session recorded in a mod's copy is resumed after a restart. Demo: examples: [25](../25-version-control/mod/hooks/register.tsx#L76).  
   - input `e`: `VcsListInput`
     - `path: string` - The folder, absolute; pinned, so no hook passes another down.
   - result, what the hook returns: `VcsListResult` - A list of `{ path, vcs, branch? }`, possibly empty.
 
 - `on("vcs.status", matcher?, hook)`  
-  Fires when the engine asks what changed in a working copy and what removing it would lose: the subagent or the Remote Control session that worked there ended, ExitWorktree is to remove the session's, or the session is exiting inside it. Demo: examples: 25 (planned).  
+  Fires when the engine asks what changed in a working copy and what removing it would lose: the subagent or the Remote Control session that worked there ended, ExitWorktree is to remove the session's, or the session is exiting inside it. Demo: examples: [25](../25-version-control/mod/hooks/register.tsx#L59).  
   - input `e`: `VcsStatusInput`
     - `path: string` - The copy's folder, absolute.
     - `name?: string` - The name it was isolated under; absent, the whole working copy at `path`.
@@ -3266,7 +3266,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
         - `unknown: string`
 
 - `on("vcs.release", matcher?, hook)`  
-  Fires when the engine would take a working copy away: it read clean with nothing unpublished, or what it holds is to be discarded (`isDiscard`). Raised at the end of a subagent or a Remote Control session, by ExitWorktree and by the exit dialog. Demo: examples: 25 (planned).  
+  Fires when the engine would take a working copy away: it read clean with nothing unpublished, or what it holds is to be discarded (`isDiscard`). Raised at the end of a subagent or a Remote Control session, by ExitWorktree and by the exit dialog. Demo: examples: [25](../25-version-control/mod/hooks/register.tsx#L67).  
   - input `e`: `VcsReleaseInput`
     - `path: string` - The copy's folder, absolute.
     - `name: string` - The name it was isolated under.
@@ -3291,7 +3291,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <summary>12 events: start, receive, append, send, compact, load, attach, detach, measure, stop, state, end</summary>
 
 - `on("session.start", matcher?, hook)`  
-  Fires once per process for each loaded plugin, before the first prompt, then once per fresh load of one (never `/clear`); `next(e)` is `{ cwd }`. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L33), [06](../06-engine-words/mod/hooks/register.tsx#L18), [08](../08-custom-tools/mod/hooks/register.tsx#L34), [09](../09-commands-settings/mod/hooks/register.tsx#L21), [10](../10-panes/mod/hooks/register.tsx#L27), [14](../14-telling-the-person/mod/hooks/register.tsx#L47), [15](../15-pixels/mod/hooks/register.tsx#L106), [18](../18-memory-timers/mod/hooks/register.tsx#L33), [19](../19-model-calls/mod/hooks/register.tsx#L23), [20](../20-subagents/mod/hooks/register.tsx#L27), [21](../21-compaction/mod/hooks/register.tsx#L14), [22](../22-model-request/mod/hooks/register.tsx#L21), [23](../23-host/mod/hooks/register.tsx#L156).  
+  Fires once per process for each loaded plugin, before the first prompt, then once per fresh load of one (never `/clear`); `next(e)` is `{ cwd }`. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L33), [06](../06-engine-words/mod/hooks/register.tsx#L18), [08](../08-custom-tools/mod/hooks/register.tsx#L34), [09](../09-commands-settings/mod/hooks/register.tsx#L21), [10](../10-panes/mod/hooks/register.tsx#L27), [14](../14-telling-the-person/mod/hooks/register.tsx#L47), [15](../15-pixels/mod/hooks/register.tsx#L106), [18](../18-memory-timers/mod/hooks/register.tsx#L33), [19](../19-model-calls/mod/hooks/register.tsx#L23), [20](../20-subagents/mod/hooks/register.tsx#L27), [21](../21-compaction/mod/hooks/register.tsx#L14), [22](../22-model-request/mod/hooks/register.tsx#L21), [23](../23-host/mod/hooks/register.tsx#L156), [25](../25-version-control/mod/hooks/register.tsx#L34).  
   - input `e`: `SessionStartInput`
     - `cwd: string` - The directory the session runs in, absolute (`$.session.cwd()`).
     - `surface: RenderSurface | null` - Where the session draws at start (`$.session.surfaces()[0]`): `terminal` under the REPL; null for a `-p` run or the SDK, which draw nowhere yet.
@@ -4573,7 +4573,7 @@ The menu the person opens on something in the transcript (a right-click in the d
 
 ### Render site `Pane`
 
-The framed region a plugin opened with `$.ui.open({ id })`: one instance per id (`requestId`), its body the hook's tree, one shown, the rest tabs. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L42), [10](../10-panes/mod/hooks/register.tsx#L60), [19](../19-model-calls/mod/hooks/register.tsx#L67), [23](../23-host/mod/hooks/register.tsx#L176).
+The framed region a plugin opened with `$.ui.open({ id })`: one instance per id (`requestId`), its body the hook's tree, one shown, the rest tabs. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L42), [10](../10-panes/mod/hooks/register.tsx#L60), [19](../19-model-calls/mod/hooks/register.tsx#L67), [23](../23-host/mod/hooks/register.tsx#L176), [25](../25-version-control/mod/hooks/register.tsx#L87).
 
 <details>
 <summary>8 props of `e.props`</summary>
@@ -4656,7 +4656,7 @@ The tags a render hook draws with: `const { Box, Text } = $.ui.resolve(e)`. Each
 
 ### Element `<Box>`
 
-A container with layout. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L38), [04](../04-turns-from-outside/mod/hooks/register.tsx#L60), [06](../06-engine-words/mod/hooks/register.tsx#L51), [10](../10-panes/mod/hooks/register.tsx#L66), [11](../11-band-cell/mod/hooks/register.tsx#L70), [12](../12-redraw-transcript/mod/hooks/register.tsx#L36), [13](../13-chrome/mod/hooks/register.tsx#L86), [14](../14-telling-the-person/mod/hooks/register.tsx#L56), [15](../15-pixels/mod/hooks/register.tsx#L145), [16](../16-own-rows/mod/hooks/register.tsx#L52), [18](../18-memory-timers/mod/hooks/register.tsx#L56), [19](../19-model-calls/mod/hooks/register.tsx#L73), [22](../22-model-request/mod/hooks/register.tsx#L82), [23](../23-host/mod/hooks/register.tsx#L181).
+A container with layout. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L38), [04](../04-turns-from-outside/mod/hooks/register.tsx#L60), [06](../06-engine-words/mod/hooks/register.tsx#L51), [10](../10-panes/mod/hooks/register.tsx#L66), [11](../11-band-cell/mod/hooks/register.tsx#L70), [12](../12-redraw-transcript/mod/hooks/register.tsx#L36), [13](../13-chrome/mod/hooks/register.tsx#L86), [14](../14-telling-the-person/mod/hooks/register.tsx#L56), [15](../15-pixels/mod/hooks/register.tsx#L145), [16](../16-own-rows/mod/hooks/register.tsx#L52), [18](../18-memory-timers/mod/hooks/register.tsx#L56), [19](../19-model-calls/mod/hooks/register.tsx#L73), [22](../22-model-request/mod/hooks/register.tsx#L82), [23](../23-host/mod/hooks/register.tsx#L181), [25](../25-version-control/mod/hooks/register.tsx#L100).
 
 <details>
 <summary>`BoxProps` props</summary>
@@ -4721,7 +4721,7 @@ A container with layout. Carried by: terminal, desktop, mobile, vscode. Demo: ex
 
 ### Element `<Text>`
 
-A run of text. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L39), [04](../04-turns-from-outside/mod/hooks/register.tsx#L61), [06](../06-engine-words/mod/hooks/register.tsx#L52), [09](../09-commands-settings/mod/hooks/register.tsx#L51), [10](../10-panes/mod/hooks/register.tsx#L67), [11](../11-band-cell/mod/hooks/register.tsx#L71), [12](../12-redraw-transcript/mod/hooks/register.tsx#L37), [13](../13-chrome/mod/hooks/register.tsx#L87), [14](../14-telling-the-person/mod/hooks/register.tsx#L56), [15](../15-pixels/mod/hooks/register.tsx#L156), [16](../16-own-rows/mod/hooks/register.tsx#L53), [18](../18-memory-timers/mod/hooks/register.tsx#L57), [19](../19-model-calls/mod/hooks/register.tsx#L60), [22](../22-model-request/mod/hooks/register.tsx#L83), [23](../23-host/mod/hooks/register.tsx#L178).
+A run of text. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L39), [04](../04-turns-from-outside/mod/hooks/register.tsx#L61), [06](../06-engine-words/mod/hooks/register.tsx#L52), [09](../09-commands-settings/mod/hooks/register.tsx#L51), [10](../10-panes/mod/hooks/register.tsx#L67), [11](../11-band-cell/mod/hooks/register.tsx#L71), [12](../12-redraw-transcript/mod/hooks/register.tsx#L37), [13](../13-chrome/mod/hooks/register.tsx#L87), [14](../14-telling-the-person/mod/hooks/register.tsx#L56), [15](../15-pixels/mod/hooks/register.tsx#L156), [16](../16-own-rows/mod/hooks/register.tsx#L53), [18](../18-memory-timers/mod/hooks/register.tsx#L57), [19](../19-model-calls/mod/hooks/register.tsx#L60), [22](../22-model-request/mod/hooks/register.tsx#L83), [23](../23-host/mod/hooks/register.tsx#L178), [25](../25-version-control/mod/hooks/register.tsx#L101).
 
 <details>
 <summary>`TextProps` props</summary>
@@ -4756,7 +4756,7 @@ A run of text. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [0
 
 ### Element `<Button>`
 
-A pressable button. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L57), [10](../10-panes/mod/hooks/register.tsx#L74), [12](../12-redraw-transcript/mod/hooks/register.tsx#L81).
+A pressable button. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L57), [10](../10-panes/mod/hooks/register.tsx#L74), [12](../12-redraw-transcript/mod/hooks/register.tsx#L81), [25](../25-version-control/mod/hooks/register.tsx#L105).
 
 <details>
 <summary>`ButtonProps` props</summary>

@@ -86,7 +86,7 @@ Mods are an early-access API and change between releases. Each folder README nam
 | [22](22-model-request/) | <a href="22-model-request/"><img src="22-model-request/recording.svg" width="260" alt="Recording of demo 22"></a> | **[The model request itself](22-model-request/)**<br>Record once, replay free | See and answer each request of a turn; start, step, end, abort. |
 | [23](23-host/) | <a href="23-host/"><img src="23-host/recording.svg" width="260" alt="Recording of demo 23"></a> | **[The host](23-host/)**<br>A QR code, computed in WebAssembly | Files, processes, network and WebAssembly, with no model and no tokens. |
 | 24 | planned | **Look and sound** | A color theme, a moving backdrop, a shader, ambient sound (desktop, mobile). |
-| 25 | planned | **Version control, any system** | Isolated working copies for agents outside Git; custom diff and status. |
+| [25](25-version-control/) | <a href="25-version-control/"><img src="25-version-control/recording.svg" width="260" alt="Recording of demo 25"></a> | **[Version control, any system](25-version-control/)**<br>Isolation without Git | Isolated working copies for agents outside Git; custom diff and status. |
 | A1 | built, published separately | **Self-compaction with a note to self** | The agent compacts its own context and wakes itself with a note. |
 
 ## License
