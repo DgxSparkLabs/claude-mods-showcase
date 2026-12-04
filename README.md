@@ -75,7 +75,7 @@ Mods are an early-access API and change between releases. Each folder README nam
 | [13](13-chrome/) | <a href="13-chrome/"><img src="13-chrome/recording.svg" width="260" alt="Recording of demo 13"></a> | **[The chrome](13-chrome/)**<br>Chrome that tells the truth | Spinner words, turn duration, welcome header, placeholder, tips. |
 | [14](14-telling-the-person/) | <a href="14-telling-the-person/"><img src="14-telling-the-person/recording.svg" width="260" alt="Recording of demo 14"></a> | **[Telling the person](14-telling-the-person/)**<br>It tells you when it waits | Status line, toasts, OS notifications and dialog notices. |
 | 15 | planned | **Pixels in a terminal** | Cell graphics, pictures and a layer under the interface. |
-| 16 | planned | **Rows of your own** | Named transcript rows that the model can read and that survive resume. |
+| [16](16-own-rows/) | <a href="16-own-rows/"><img src="16-own-rows/recording.svg" width="260" alt="Recording of demo 16"></a> | **[Rows of your own](16-own-rows/)**<br>Cards that survive a resume | Named transcript rows that the model can read and that survive resume. |
 | 17 | planned | **Rewrite what is stored** | Every stored row passes your hook before it is saved and sent. |
 | 18 | planned | **Memory and timers** | State that survives reload, a store that survives sessions, clocks. |
 | 19 | planned | **The model, called by the mod** | One-off completions, streams, session forks and classifiers. |
