@@ -1,4 +1,8 @@
-# 18 Memory: "Survives a reload, survives a restart"
+# 18 Memory and timers: "Reload forgets, state remembers"
+
+[← 17 Rewrite what is stored](../17-rewrite-stored/) · [All demos](../README.md#demos) · [19 The model, called by the mod →](../19-model-calls/)
+
+State that survives reload, a store that survives sessions, clocks.
 
 ## What you will see
 
@@ -16,7 +20,7 @@ A band above the prompt counts tool calls in three places at once: `module varia
 ## Plain Claude Code vs with this mod
 
 - Plain: a hook is a shell command that starts and ends on each event. It keeps nothing unless it writes a file itself, and it has no timer and no way to redraw the screen.
-- With the mod: the host holds named values for you ([`$.state`](../docs/DOLLAR_REFERENCE.md#noun-state), kept until the session ends, even across edits of your code), a small store file shared by all sessions ([`$.store`](../docs/DOLLAR_REFERENCE.md#noun-store)), and timers ([`$.clock`](../docs/DOLLAR_REFERENCE.md#noun-clock)). Editing the mod while you work does not lose your numbers, and a new session can still read the old ones.
+- With the mod: the host holds named values for you ([`$.state`](../docs/DOLLAR_REFERENCE.md#noun-state)). They are kept until the session ends, even across edits of your code. It also keeps a small store file shared by all sessions ([`$.store`](../docs/DOLLAR_REFERENCE.md#noun-store)), and timers ([`$.clock`](../docs/DOLLAR_REFERENCE.md#noun-clock)). Editing the mod while you work does not lose your numbers, and a new session can still read the old ones.
 - The part new mod authors get wrong: a normal variable in the file is lost at each reload. Keep anything you draw in [`$.state`](../docs/DOLLAR_REFERENCE.md#noun-state), and anything you need next week in [`$.store`](../docs/DOLLAR_REFERENCE.md#noun-store).
 
 ## Behind the scenes
@@ -57,7 +61,8 @@ sequenceDiagram
     Disk-->>Mod: 14. the all sessions count is still there - $.store
 ```
 
-**Step by step**
+<details>
+<summary>Step by step</summary>
 
 1. The session opens, so the mod can set itself up. [`session.start`](../docs/DOLLAR_REFERENCE.md#event-group-session)
 2. The mod asks the host for a timer that fires every 5 seconds. A reload stops it, so the mod asks again later. [`$.clock.every`](../docs/DOLLAR_REFERENCE.md#noun-clock)
@@ -73,6 +78,8 @@ sequenceDiagram
 12. The mod draws the band with four numbers side by side. [`AbovePrompt`](../docs/DOLLAR_REFERENCE.md#render-site-aboveprompt)
 13. After the reload the host still has the session count, so the number stays. [`$.state`](../docs/DOLLAR_REFERENCE.md#noun-state)
 14. The file still has the all sessions count, even after a new session starts. [`$.store`](../docs/DOLLAR_REFERENCE.md#noun-store)
+
+</details>
 
 The band is the one thing this mod creates. It shows four numbers with four lifetimes. `tally` is the band's name. `/exit` and the colour edit are done by helper scripts in `seed/`, not by the mod.
 
@@ -100,14 +107,7 @@ async function count($: any): Promise<void> {
 }
 ```
 
-`count` and `ensureTimer` are top-level functions, because functions that take `$` must be.
-
-Notes on the recording:
-
-- The timer ticks every 5 seconds, not every second. The recording tool waits for a quiet screen before it types, and a one-second tick never let it be quiet.
-- The edit and the restart come from two small helper scripts in `seed/` that run in a hidden tmux window (`recolor.sh` edits the source file with `sed`; `restart.sh` starts a new `claude` in the same window after `/exit`). They stand in for an editor and a new terminal tab.
-- The `all sessions` number shows one call behind for a moment, because the store is written after the state.
-- The store file lives in your Claude Code config folder, so a second recording starts at the count the first one left.
+`count` and `ensureTimer` take `$`. The API needs such helpers at the top level of the module, outside the hooks.
 
 ## Try it
 
@@ -117,9 +117,16 @@ claude --plugin-dir ./18-memory-timers/mod
 
 Ask for a tool call such as "Use the Bash tool to run ls". Then change `COLOR` in `18-memory-timers/mod/hooks/register.tsx` and save. Watch the band: one number goes back to 0. Quit and start again to see the last one remain.
 
+## Limits
+
+- The timer ticks every 5 seconds, not every second. The recording tool waits for a quiet screen before it types, and a one-second tick never let it be quiet.
+- The edit and the restart come from two small helper scripts in `seed/`. They run in a hidden tmux window. `recolor.sh` edits the source file with `sed`. `restart.sh` starts a new `claude` in the same window after `/exit`. They stand in for an editor and a new terminal tab.
+- The `all sessions` number shows one call behind for a moment, because the store is written after the state.
+- The store file lives in your Claude Code config folder, so a second recording starts at the count the first one left.
+
 ## Recorded on
 
-Claude Code 2.1.336, model haiku, 110x36 terminal, by `python3 runner/record.py 18-memory-timers --rows 36`.
+Claude Code 2.1.336, model Haiku, terminal 110x36. To record again: `python3 runner/record.py 18-memory-timers --rows 36`.
 
 ## Interfaces used
 
@@ -137,3 +144,5 @@ Generated by `python3 tools/crosslink.py`. Each item: its full entry in the `$` 
 - [`AbovePrompt`](../docs/DOLLAR_REFERENCE.md#ref-aboveprompt) · [`mod/hooks/register.tsx` line 50](mod/hooks/register.tsx#L50)
 - [`Box`](../docs/DOLLAR_REFERENCE.md#ref-box) · [`mod/hooks/register.tsx` line 56](mod/hooks/register.tsx#L56)
 - [`Text`](../docs/DOLLAR_REFERENCE.md#ref-text) · [`mod/hooks/register.tsx` line 57](mod/hooks/register.tsx#L57)
+
+[← 17 Rewrite what is stored](../17-rewrite-stored/) · [All demos](../README.md#demos) · [19 The model, called by the mod →](../19-model-calls/)

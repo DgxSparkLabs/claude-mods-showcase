@@ -1,8 +1,12 @@
 # 25 Version control, any system: "Isolation without Git"
 
+[← 23 The host](../23-host/) · [All demos](../README.md#demos)
+
+Isolated working copies for agents outside Git; custom diff and status.
+
 ## What you will see
 
-The demo folder is not a Git project. It only has a small marker file, `.snap`, and two text files. You ask the model to start two subagents, each in its own isolated copy. One subagent adds the line `SPRING FAIR 2027` at the top of `a.txt`. The other only reads `b.txt`. Both finish. The model reports that the edit sits in a copy under `/tmp/snap-copies/`, and that your own `a.txt` did not change. Then you type `/copies`. A pane lists the one copy that is left, `modified a.txt`, and a short log of what the mod did: it made two copies, checked them, and removed the clean one.
+The demo folder holds a small marker file, `.snap`, and two text files. The mod claims the folder by that marker, before Git is asked. The recorder also runs `git init` in the folder it records in, but the mod's answer does not depend on it. You ask the model to start two subagents, each in its own isolated copy. One subagent adds the line `SPRING FAIR 2027` at the top of `a.txt`. The other only reads `b.txt`. Both finish. The model reports that the edit sits in a copy under `/tmp/snap-copies/`, and that your own `a.txt` did not change. Then you type `/copies`. A pane lists the one copy that is left, `modified a.txt`, and a short log of what the mod did: it made two copies, checked them, and removed the clean one.
 
 ![recording](recording.svg)
 
@@ -59,7 +63,8 @@ sequenceDiagram
     M->>P: 15. open a pane with the copies and the log - $.ui.open
 ```
 
-**Step by step**
+<details>
+<summary>Step by step</summary>
 
 1. You ask the model to start two subagents, both isolated. The model uses the Agent tool with `isolation: "worktree"`.
 2. Before the first copy, Claude Code asks which version control system keeps the folder. [`vcs.detect`](../docs/DOLLAR_REFERENCE.md#event-group-vcs)
@@ -77,6 +82,8 @@ sequenceDiagram
 14. Claude Code runs the command. [`command.run`](../docs/DOLLAR_REFERENCE.md#event-group-command)
 15. The mod opens a pane and draws, for each copy, its status and the last log lines. It asks [`$.vcs.list`](../docs/DOLLAR_REFERENCE.md#ref-dollar-vcs-list) and [`$.vcs.status`](../docs/DOLLAR_REFERENCE.md#ref-dollar-vcs-status) for that. [`$.ui.open`](../docs/DOLLAR_REFERENCE.md#noun-ui)
 
+</details>
+
 The engine never copies or deletes anything for a copy the mod made. It asks four questions and trusts the answers. The mod can therefore use any tool to copy and compare: here `tar` and `cksum`, for another system its own command line. The engine still protects the work: a copy with a change is kept.
 
 ## How it works
@@ -86,7 +93,7 @@ The engine never copies or deletes anything for a copy the mod made. It asks fou
 - Event [`vcs.status`](../docs/DOLLAR_REFERENCE.md#ref-vcs-status) with matcher `{ vcs: 'snap' }`: compares a fresh checksum list with `.snap-base`, answers `{ changes, unpublished: 0 }`.
 - Event [`vcs.release`](../docs/DOLLAR_REFERENCE.md#ref-vcs-release) with matcher `{ vcs: 'snap' }`: removes a clean copy and answers `{ isReleased: true }`, or `{ kept }` when it finds a change.
 - Event [`vcs.list`](../docs/DOLLAR_REFERENCE.md#ref-vcs-list) and call [`$.vcs.list`](../docs/DOLLAR_REFERENCE.md#ref-dollar-vcs-list): add the mod's copies to what the engine lists.
-- Command `/copies` ([`$.command.register`](../docs/DOLLAR_REFERENCE.md#ref-dollar-command-register), [`command.run`](../docs/DOLLAR_REFERENCE.md#ref-command-run), [`$.ui.open`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-open)) and event [`ui.render`](../docs/DOLLAR_REFERENCE.md#ref-ui-render) for the pane. The pane calls [`$.vcs.list`](../docs/DOLLAR_REFERENCE.md#ref-dollar-vcs-list) and [`$.vcs.status`](../docs/DOLLAR_REFERENCE.md#ref-dollar-vcs-status), and reads a small `log.txt` that the hooks append to, because these hooks run when no session is bound (state atoms are not available there).
+- Command `/copies` ([`$.command.register`](../docs/DOLLAR_REFERENCE.md#ref-dollar-command-register), [`command.run`](../docs/DOLLAR_REFERENCE.md#ref-command-run), [`$.ui.open`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-open)) and event [`ui.render`](../docs/DOLLAR_REFERENCE.md#ref-ui-render) for the pane. The pane calls [`$.vcs.list`](../docs/DOLLAR_REFERENCE.md#ref-dollar-vcs-list) and [`$.vcs.status`](../docs/DOLLAR_REFERENCE.md#ref-dollar-vcs-status), and reads a small `log.txt` that the hooks append to. State atoms are not available there, because these hooks run when no session is bound.
 
 Key lines in `mod/hooks/register.tsx`:
 
@@ -99,12 +106,6 @@ on('vcs.isolate', async ($, e, next) => {
 })
 ```
 
-Notes on what differs from a plain plan:
-
-- The recorder makes the demo folder a Git repository (`git init`), so the demo does not run in a non-Git folder. The mod claims the folder by its `.snap` marker, which is nearer than nothing and answers before Git does. The behaviour for a folder with no Git at all is the same code path.
-- A copy that holds a change is kept by the engine without calling [`vcs.release`](../docs/DOLLAR_REFERENCE.md#ref-vcs-release), so the log has no "kept" line. The pane shows the kept copy instead.
-- JSX note: a local variable named `h` breaks the pane render (`h is not a function`), because the JSX call uses that name.
-
 ## Try it
 
 ```
@@ -113,9 +114,14 @@ claude --plugin-dir ./25-version-control/mod
 
 In a folder with a `.snap` file, ask for subagents with `isolation: "worktree"`, then type `/copies`. Copies live in `/tmp/snap-copies/`.
 
+## Limits
+
+- A copy that holds a change is kept by the engine without calling [`vcs.release`](../docs/DOLLAR_REFERENCE.md#ref-vcs-release), so the log has no "kept" line. The pane shows the kept copy instead.
+- A local variable named `h` breaks the pane render (`h is not a function`), because the JSX call uses that name.
+
 ## Recorded on
 
-Claude Code 2.1.336, model haiku, 110x44 terminal, by `python3 runner/record.py 25-version-control --rows 44`.
+Claude Code 2.1.336, model Haiku, terminal 110x44. To record again: `python3 runner/record.py 25-version-control --rows 44`.
 
 ## Interfaces used
 
@@ -141,3 +147,5 @@ Generated by `python3 tools/crosslink.py`. Each item: its full entry in the `$` 
 - [`Box`](../docs/DOLLAR_REFERENCE.md#ref-box) · [`mod/hooks/register.tsx` line 100](mod/hooks/register.tsx#L100)
 - [`Text`](../docs/DOLLAR_REFERENCE.md#ref-text) · [`mod/hooks/register.tsx` line 101](mod/hooks/register.tsx#L101)
 - [`Button`](../docs/DOLLAR_REFERENCE.md#ref-button) · [`mod/hooks/register.tsx` line 105](mod/hooks/register.tsx#L105)
+
+[← 23 The host](../23-host/) · [All demos](../README.md#demos)
