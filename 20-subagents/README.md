@@ -8,7 +8,7 @@ You ask the model to add retry logic to `fetch.py`. It edits the file and answer
 
 ## What to look at
 
-- The status line right after the first answer: `eyes: review agent running on haiku`. Nobody asked for an agent.
+- The status line right after the first answer: `eyes: review agent running on claude-haiku-5-5`. Nobody asked for an agent.
 - The agent row `eyes:review` ("Review the edit") in the agent list under the prompt box.
 - The toast and status line `[eyes: N ISSUE(S)]`, written by the mod before the report reached the main thread.
 - The last answer: the model quotes the report, and the badge stands in front of the agent's own `VERDICT:` line.
@@ -71,7 +71,7 @@ on('agent.spawn', async ($, e, next) => next({ ...e, model: CHEAP }))
 
 `startReview` is a top-level function, because functions that take `$` must be.
 
-Note: the session already runs on Haiku, so the forced model shows the same name as the main model. The line `running on haiku` is the model the spawn answered with. With a larger main model the agent would still run on Haiku.
+Note: the session already runs on Haiku, so the forced model shows the same name as the main model. The line `running on claude-haiku-5-5` is the model the spawn answered with. With a larger main model the agent would still run on Haiku.
 
 ## Try it
 
