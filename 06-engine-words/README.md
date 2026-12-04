@@ -21,30 +21,65 @@ You ask "Explain git rebase." The answer is a long list. Then you type `/xray`. 
 
 ## Behind the scenes
 
+How to read this: time runs top to bottom. Each coloured column is one actor. Arrows are messages; the step numbers match the list below.
+
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px', 'noteBkgColor': '#fff7cc'}}}%%
 sequenceDiagram
-    actor You
-    participant CC as Claude Code
-    participant Mod as The mod hooks
-    participant Engine as Prompt composer
-    participant Model
-    You->>CC: type slash xray
-    CC->>Mod: command.run
-    Mod->>CC: $.ui.open pane xray
-    CC->>Mod: ui.render for the Pane
-    Mod->>Engine: $.prompt.compose
-    Engine-->>Mod: the sections with id and text
-    Mod-->>CC: draws rows with size bars
-    You->>Mod: press r on the pane
-    Mod->>CC: $.ui.invalidate prompt.section
-    CC->>Mod: prompt.section for session_guidance
-    Mod-->>CC: short rule text with breakPromptCache
-    CC->>Mod: attribution.text for a commit
-    Mod-->>CC: engine text plus a trailer line
-    CC->>Model: next turn with the changed prompt
+    box rgb(255, 228, 240) You
+        participant U as 👤 You
+    end
+    box rgb(227, 242, 253) Claude Code
+        participant CC as 🖥️ Claude Code
+    end
+    box rgb(255, 236, 204) The mod
+        participant M as 🔌 The mod
+    end
+    box rgb(232, 245, 233) Prompt builder
+        participant E as ⚙️ Prompt builder
+    end
+    box rgb(224, 247, 250) Pane xray
+        participant P as 🖼️ Pane xray
+    end
+    box rgb(237, 231, 246) Model
+        participant Mo as 🧠 Model
+    end
+    U->>CC: 1. you type slash xray
+    CC->>M: 2. Claude Code runs the command - command.run
+    M->>P: 3. the mod opens a pane called xray - $.ui.open
+    CC->>M: 4. Claude Code asks what to draw in the pane - ui.render
+    M->>E: 5. the mod asks for the prompt as the engine builds it - $.prompt.compose
+    E-->>M: 6. a list of sections, each with an id and text
+    M-->>P: 7. the mod draws a row and a size bar for each
+    U->>P: 8. you press r on the pane
+    M->>CC: 9. the mod says prompt sections are out of date - $.ui.invalidate
+    CC->>M: 10. Claude Code asks for the section session_guidance again - prompt.section
+    M-->>CC: 11. the mod gives a short rule and breaks the cache - text
+    CC->>M: 12. Claude Code asks for the commit text - attribution.text
+    M-->>CC: 13. the engine text plus one trailer line
+    CC->>Mo: 14. the next turn uses the changed prompt
 ```
 
-The system prompt is built from named sections, and the mod stands at two points where the engine builds its own text. It reads the sections to draw the pane, and replaces one section on request. It also adds a line to the commit instructions. The model gets the new words, and the mod never calls it.
+**Step by step**
+
+1. You type `/xray`.
+2. Claude Code runs the command. The mod added it when the session started. [`command.run`](../docs/DOLLAR_REFERENCE.md#event-group-command)
+3. The mod opens a side pane titled "System prompt X-ray". [`$.ui.open`](../docs/DOLLAR_REFERENCE.md#noun-ui)
+4. Claude Code asks the mod what to draw in the pane. [`ui.render`](../docs/DOLLAR_REFERENCE.md#event-group-ui)
+5. The mod asks the engine for the system prompt, split in its named sections. [`$.prompt.compose`](../docs/DOLLAR_REFERENCE.md#noun-prompt)
+6. The engine answers with the list: for each section, its id and its text.
+7. The mod draws one row per section with its size in characters and a bar. You can click a row to read it.
+8. You press `r`. The rewrite is on.
+9. The mod tells Claude Code to ask again for the prompt sections. [`$.ui.invalidate`](../docs/DOLLAR_REFERENCE.md#noun-ui)
+10. Claude Code asks for the section `session_guidance`. [`prompt.section`](../docs/DOLLAR_REFERENCE.md#event-group-prompt)
+11. The mod replaces it with a short rule, "answer in at most 2 sentences". It also forces the next turn to send it, as a cache break.
+12. When Claude Code builds the commit instructions, it asks the mod for the text. [`attribution.text`](../docs/DOLLAR_REFERENCE.md#event-group-attribution)
+13. The mod keeps the engine text and adds one line: end the commit with a `Prompt-Edited-By` trailer.
+14. The next turn goes to the model with the changed words.
+
+`/xray` is a command the mod adds. It opens the pane, which lists every section of the system prompt with its size. The button `r` turns the rewrite of one section on and off.
+
+The system prompt is built from named sections. The mod stands at two points where the engine builds its own text. It reads the sections to draw the pane and replaces one section when you ask. It also adds a line to the commit instructions. The model gets the new words, and the mod never calls it.
 
 ## How it works
 

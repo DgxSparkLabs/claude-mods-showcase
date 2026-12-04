@@ -23,31 +23,61 @@ Three prompts, each with an `@` mention.
 
 ## Behind the scenes
 
+How to read this: time runs top to bottom. Each coloured column is one actor. Arrows are messages; the step numbers match the list below.
+
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px', 'noteBkgColor': '#fff7cc'}}}%%
 sequenceDiagram
-    actor You
-    participant CC as Claude Code
-    participant Mod as The mod hooks
-    participant Tool as sqlite3 and python3
-    participant Model
-    You->>CC: prompt with an at mention
-    CC->>Mod: prompt.mention with the path
-    alt path ends in .env
-        Mod-->>CC: deny with a reason
-    else path ends in .sqlite
-        Mod->>Tool: $.process.run sqlite3 schema to a temp file
-        Mod-->>CC: next with path of the schema text
-    else path ends in .png
-        Mod->>CC: next to read the picture as usual
-        Mod->>Tool: $.process.run reads the PNG header
-        Mod-->>CC: result plus one line of facts in context
+    box rgb(255, 228, 240) You
+        participant U as 👤 You
     end
-    CC->>Mod: prompt.attachment type todo_reminder
-    Mod-->>CC: next with a one line reminder
-    CC->>Model: prompt with the mention content
+    box rgb(227, 242, 253) Claude Code
+        participant CC as 🖥️ Claude Code
+    end
+    box rgb(255, 236, 204) The mod
+        participant M as 🔌 The mod
+    end
+    box rgb(232, 245, 233) sqlite3 and python3
+        participant T as 🛠️ sqlite3 and python3
+    end
+    box rgb(237, 231, 246) Model
+        participant Mo as 🧠 Model
+    end
+    U->>CC: 1. you write a prompt with an at mention
+    CC->>M: 2. Claude Code asks the mod about each mention - prompt.mention
+    alt the file ends in .env
+        M-->>CC: 3. the mod refuses and gives a reason - deny
+    else the file ends in .sqlite
+        M->>T: 4. the mod writes the database layout to a temp file - $.process.run
+        M-->>CC: 5. the mod points the mention at that text file - next
+    else the file ends in .png
+        M->>CC: 6. the mod lets the picture be read as usual - next
+        M->>T: 7. the mod reads the picture size from its header - $.process.run
+        M-->>CC: 8. the picture plus one line of facts
+    end
+    CC->>M: 9. Claude Code adds a todo reminder - prompt.attachment
+    M-->>CC: 10. the mod cuts it to one short line
+    CC->>Mo: 11. the model gets the prompt with what the mentions became
+    Note over M: the mod only changes what an at sign points to
 ```
 
-The mod sits where Claude Code resolves an at mention into content. It changes what an `@` points at, or what is added beside it, before the model reads anything. It never calls the model.
+**Step by step**
+
+1. You write a prompt that has an `@` mention, such as `@config.env`, `@data.sqlite` or `@logo.png`.
+2. For each mention Claude Code asks the mod what to do with it. [`prompt.mention`](../docs/DOLLAR_REFERENCE.md#event-group-prompt)
+3. A `.env` file holds keys and passwords. The mod refuses it and tells the model why.
+4. A `.sqlite` file is binary and the model cannot read it. The mod uses `sqlite3` to write its layout (the schema) to a temp file. [`$.process.run`](../docs/DOLLAR_REFERENCE.md#noun-process)
+5. The mod points the mention at the schema text, so the model reads text. [`next`](../docs/DOLLAR_REFERENCE.md#how-to-read-this)
+6. A `.png` is still read as a picture, as normal. [`next`](../docs/DOLLAR_REFERENCE.md#how-to-read-this)
+7. The mod also runs a small `python3` program that reads the width, height and size from the PNG header. [`$.process.run`](../docs/DOLLAR_REFERENCE.md#noun-process)
+8. The picture goes to the model with one extra line, such as `Facts about @logo.png: 640x480 px`.
+9. Claude Code adds its long todo reminder to the prompt. The mod is asked about it. [`prompt.attachment`](../docs/DOLLAR_REFERENCE.md#event-group-prompt)
+10. The mod swaps it for one line: keep the todo list current.
+11. The model gets the prompt with each mention turned into its final content.
+
+The temp file `/tmp/schema-NAME.sql` is the database layout the mod writes for the model. The line of picture facts is an extra note, not a file.
+
+The mod sits where Claude Code turns an `@` mention into content. It changes what an `@` points at, or what is added beside it, before the model reads anything. It never calls the model.
 
 ## How it works
 
