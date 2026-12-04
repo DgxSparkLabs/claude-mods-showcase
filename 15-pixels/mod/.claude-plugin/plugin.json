@@ -1,0 +1,1 @@
+{ "name": "commit-life", "version": "0.1.0", "description": "Draws Conway's Life behind the transcript, seeded from the commit history, and a commits-per-day strip above the prompt.", "author": { "name": "claude-mods-showcase" } }

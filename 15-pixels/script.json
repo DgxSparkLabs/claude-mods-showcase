@@ -1,0 +1,37 @@
+[
+ {
+  "pane2": "sh make_history.sh"
+ },
+ {
+  "sleep": 8
+ },
+ {
+  "type": "text",
+  "text": "Write a numbered list of the 12 months of the year, one per line, with one fact about each. Do not use tools."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "!git commit --allow-empty -qm today"
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "Write a numbered list of the 9 planets, one per line, with one fact about each. Do not use tools."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "sleep": 6
+ }
+]
