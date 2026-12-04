@@ -69,16 +69,16 @@ Hook a mod with `on(event, matcher?, hook)`. Each hook can watch, change or repl
 
 | Name (click: its full entry in the `$` reference) | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
-| <a id="ui-render"></a>[`ui.render`](DOLLAR_REFERENCE.md#ref-ui-render) | Draw any screen spot your own way. | [02](../02-permission-verdicts/mod/hooks/register.tsx#L31), [04](../04-turns-from-outside/mod/hooks/register.tsx#L55), [06](../06-engine-words/mod/hooks/register.tsx#L42), [09](../09-commands-settings/mod/hooks/register.tsx#L48), [10](../10-panes/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L20), [12](../12-redraw-transcript/mod/hooks/register.tsx#L52), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L113), [16](../16-own-rows/mod/hooks/register.tsx#L47), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L37), [22](../22-model-request/mod/hooks/register.tsx#L14), [23](../23-host/mod/hooks/register.tsx#L176), [25](../25-version-control/mod/hooks/register.tsx#L87) |
-| <a id="ui-resolve"></a>[`ui.resolve`](DOLLAR_REFERENCE.md#ref-ui-resolve) | Pick the building blocks (Box, Text, Button) for a surface. | [10](../10-panes/mod/hooks/register.tsx#L61) |
+| <a id="ui-render"></a>[`ui.render`](DOLLAR_REFERENCE.md#ref-ui-render)<br><a href="./gallery/ui.render/"><img src="./gallery/ui.render/after.svg" width="200" alt="ui.render after"></a> | Draw any screen spot your own way. | [02](../02-permission-verdicts/mod/hooks/register.tsx#L31), [04](../04-turns-from-outside/mod/hooks/register.tsx#L55), [06](../06-engine-words/mod/hooks/register.tsx#L42), [09](../09-commands-settings/mod/hooks/register.tsx#L48), [10](../10-panes/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L20), [12](../12-redraw-transcript/mod/hooks/register.tsx#L52), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L113), [16](../16-own-rows/mod/hooks/register.tsx#L47), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L37), [22](../22-model-request/mod/hooks/register.tsx#L14), [23](../23-host/mod/hooks/register.tsx#L176), [25](../25-version-control/mod/hooks/register.tsx#L87), [26](../26-classic-hooks/mod/hooks/register.tsx#L20), [27](../27-session-facts/mod/hooks/register.tsx#L38) |
+| <a id="ui-resolve"></a>[`ui.resolve`](DOLLAR_REFERENCE.md#ref-ui-resolve)<br><a href="./gallery/ui.resolve/"><img src="./gallery/ui.resolve/after.svg" width="200" alt="ui.resolve after"></a> | Pick the building blocks (Box, Text, Button) for a surface. | [10](../10-panes/mod/hooks/register.tsx#L61) |
 | <a id="ui-press"></a>[`ui.press`](DOLLAR_REFERENCE.md#ref-ui-press) | A button you drew was pressed. | [10](../10-panes/README.md#how-it-works) |
 | <a id="ui-input"></a>[`ui.input`](DOLLAR_REFERENCE.md#ref-ui-input) | An input field you drew changed or was submitted. | [10](../10-panes/README.md#how-it-works) |
 | <a id="ui-select"></a>[`ui.select`](DOLLAR_REFERENCE.md#ref-ui-select) | A choice you drew was picked. | [10](../10-panes/README.md#how-it-works) |
 | <a id="ui-message"></a>[`ui.message`](DOLLAR_REFERENCE.md#ref-ui-message) | A client module you drew posts a message back to your mod. | [15](../15-pixels/README.md#how-it-works) |
 | <a id="ui-fault"></a>[`ui.fault`](DOLLAR_REFERENCE.md#ref-ui-fault) | A client module you drew failed to load or draw. | [15](../15-pixels/README.md#how-it-works) |
 | <a id="ui-pointer"></a>[`ui.pointer`](DOLLAR_REFERENCE.md#ref-ui-pointer) | The person clicked the backdrop where no part of the app covers it. | 24 (planned) |
-| <a id="ui-scroll"></a>[`ui.scroll`](DOLLAR_REFERENCE.md#ref-ui-scroll) | A pane or band is about to scroll. Allow or refuse. | [10](../10-panes/README.md#how-it-works) |
-| <a id="ui-focus"></a>[`ui.focus`](DOLLAR_REFERENCE.md#ref-ui-focus) | The focus ring is about to move. Allow or refuse. | [10](../10-panes/README.md#how-it-works) |
+| <a id="ui-scroll"></a>[`ui.scroll`](DOLLAR_REFERENCE.md#ref-ui-scroll)<br><a href="./gallery/ui.scroll/"><img src="./gallery/ui.scroll/after.svg" width="200" alt="ui.scroll after"></a> | A pane or band is about to scroll. Allow or refuse. | [10](../10-panes/README.md#how-it-works) |
+| <a id="ui-focus"></a>[`ui.focus`](DOLLAR_REFERENCE.md#ref-ui-focus)<br><a href="./gallery/ui.focus/"><img src="./gallery/ui.focus/after.svg" width="200" alt="ui.focus after"></a> | The focus ring is about to move. Allow or refuse. | [10](../10-panes/README.md#how-it-works) |
 | <a id="ui-key"></a>[`ui.key`](DOLLAR_REFERENCE.md#ref-ui-key) | A key is pressed at the prompt, in a pane or in the band. Take it or let it go. | [10](../10-panes/README.md#how-it-works) |
 | <a id="ui-tip"></a>[`ui.tip`](DOLLAR_REFERENCE.md#ref-ui-tip) | Pick or write the next tip under the spinner. | [13](../13-chrome/mod/hooks/register.tsx#L96) |
 | <a id="ui-offer"></a>[`ui.offer`](DOLLAR_REFERENCE.md#ref-ui-offer) | Decline one of Claude Code's own upsell or hint toasts. | [13](../13-chrome/mod/hooks/register.tsx#L99) |
@@ -96,8 +96,8 @@ Hook a mod with `on(event, matcher?, hook)`. Each hook can watch, change or repl
 | Name (click: its full entry in the `$` reference) | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
 | <a id="prompt-submit"></a>[`prompt.submit`](DOLLAR_REFERENCE.md#ref-prompt-submit) | Hold, rewrite or drop a prompt before the turn starts. | [03](../03-prompt-intake/mod/hooks/register.tsx#L17), [05](../05-prompt-box/mod/hooks/register.tsx#L54), [11](../11-band-cell/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L127), [16](../16-own-rows/mod/hooks/register.tsx#L17), [18](../18-memory-timers/mod/hooks/register.tsx#L38), [19](../19-model-calls/mod/hooks/register.tsx#L42) |
-| <a id="prompt-fill"></a>[`prompt.fill`](DOLLAR_REFERENCE.md#ref-prompt-fill) | Text is about to be put in the prompt box as a draft. | [05](../05-prompt-box/README.md#how-it-works) |
-| <a id="prompt-suggest"></a>[`prompt.suggest`](DOLLAR_REFERENCE.md#ref-prompt-suggest) | A dim next-prompt suggestion is about to show. | [05](../05-prompt-box/mod/hooks/register.tsx#L61) |
+| <a id="prompt-fill"></a>[`prompt.fill`](DOLLAR_REFERENCE.md#ref-prompt-fill)<br><a href="./gallery/prompt.fill/"><img src="./gallery/prompt.fill/after.svg" width="200" alt="prompt.fill after"></a> | Text is about to be put in the prompt box as a draft. | [05](../05-prompt-box/README.md#how-it-works) |
+| <a id="prompt-suggest"></a>[`prompt.suggest`](DOLLAR_REFERENCE.md#ref-prompt-suggest)<br><a href="./gallery/prompt.suggest/"><img src="./gallery/prompt.suggest/after.svg" width="200" alt="prompt.suggest after"></a> | A dim next-prompt suggestion is about to show. | [05](../05-prompt-box/mod/hooks/register.tsx#L61) |
 | <a id="prompt-edit"></a>[`prompt.edit`](DOLLAR_REFERENCE.md#ref-prompt-edit) | The person edits the prompt box. Change what the box shows. | [05](../05-prompt-box/mod/hooks/register.tsx#L34) |
 | <a id="prompt-change"></a>[`prompt.change`](DOLLAR_REFERENCE.md#ref-prompt-change) | The prompt text changed (history, clear, fill). Observe it. | [05](../05-prompt-box/README.md#how-it-works) |
 | <a id="prompt-autocomplete"></a>[`prompt.autocomplete`](DOLLAR_REFERENCE.md#ref-prompt-autocomplete) | Add typeahead rows for the token at the cursor. | [05](../05-prompt-box/mod/hooks/register.tsx#L42) |
@@ -111,7 +111,7 @@ Hook a mod with `on(event, matcher?, hook)`. Each hook can watch, change or repl
 
 | Name (click: its full entry in the `$` reference) | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
-| <a id="command-run"></a>[`command.run`](DOLLAR_REFERENCE.md#ref-command-run) | A slash command is about to run. Answer in its place. | [06](../06-engine-words/mod/hooks/register.tsx#L23), [09](../09-commands-settings/mod/hooks/register.tsx#L29), [10](../10-panes/mod/hooks/register.tsx#L32), [19](../19-model-calls/mod/hooks/register.tsx#L29), [21](../21-compaction/mod/hooks/register.tsx#L19), [22](../22-model-request/mod/hooks/register.tsx#L26), [23](../23-host/mod/hooks/register.tsx#L161), [25](../25-version-control/mod/hooks/register.tsx#L82) |
+| <a id="command-run"></a>[`command.run`](DOLLAR_REFERENCE.md#ref-command-run) | A slash command is about to run. Answer in its place. | [06](../06-engine-words/mod/hooks/register.tsx#L23), [09](../09-commands-settings/mod/hooks/register.tsx#L29), [10](../10-panes/mod/hooks/register.tsx#L32), [19](../19-model-calls/mod/hooks/register.tsx#L29), [21](../21-compaction/mod/hooks/register.tsx#L19), [22](../22-model-request/mod/hooks/register.tsx#L26), [23](../23-host/mod/hooks/register.tsx#L161), [25](../25-version-control/mod/hooks/register.tsx#L82), [27](../27-session-facts/mod/hooks/register.tsx#L133) |
 | <a id="command-describe"></a>[`command.describe`](DOLLAR_REFERENCE.md#ref-command-describe) | Change a command's description and hint in the menu. | [09](../09-commands-settings/README.md#how-it-works) |
 
 ### `config` events
@@ -125,7 +125,7 @@ Hook a mod with `on(event, matcher?, hook)`. Each hook can watch, change or repl
 
 | Name (click: its full entry in the `$` reference) | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
-| <a id="telemetry-log"></a>[`telemetry.log`](DOLLAR_REFERENCE.md#ref-telemetry-log) | A record is about to be logged. Rewrite or drop it. | no example yet |
+| <a id="telemetry-log"></a>[`telemetry.log`](DOLLAR_REFERENCE.md#ref-telemetry-log) | A record is about to be logged. Rewrite or drop it. | [27](../27-session-facts/mod/hooks/register.tsx#L141) |
 | <a id="telemetry-mark"></a>[`telemetry.mark`](DOLLAR_REFERENCE.md#ref-telemetry-mark) | One use of a feature is marked. Observe or drop it. | no example yet |
 
 ### `skill` events
@@ -155,24 +155,24 @@ Hook a mod with `on(event, matcher?, hook)`. Each hook can watch, change or repl
 
 | Name (click: its full entry in the `$` reference) | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
-| <a id="session-start"></a>[`session.start`](DOLLAR_REFERENCE.md#ref-session-start) | A session started, once per loaded mod. | [04](../04-turns-from-outside/mod/hooks/register.tsx#L33), [06](../06-engine-words/mod/hooks/register.tsx#L18), [08](../08-custom-tools/mod/hooks/register.tsx#L34), [09](../09-commands-settings/mod/hooks/register.tsx#L21), [10](../10-panes/mod/hooks/register.tsx#L27), [14](../14-telling-the-person/mod/hooks/register.tsx#L47), [15](../15-pixels/mod/hooks/register.tsx#L106), [18](../18-memory-timers/mod/hooks/register.tsx#L33), [19](../19-model-calls/mod/hooks/register.tsx#L23), [20](../20-subagents/mod/hooks/register.tsx#L27), [21](../21-compaction/mod/hooks/register.tsx#L14), [22](../22-model-request/mod/hooks/register.tsx#L21), [23](../23-host/mod/hooks/register.tsx#L156), [25](../25-version-control/mod/hooks/register.tsx#L34) |
+| <a id="session-start"></a>[`session.start`](DOLLAR_REFERENCE.md#ref-session-start) | A session started, once per loaded mod. | [04](../04-turns-from-outside/mod/hooks/register.tsx#L33), [06](../06-engine-words/mod/hooks/register.tsx#L18), [08](../08-custom-tools/mod/hooks/register.tsx#L34), [09](../09-commands-settings/mod/hooks/register.tsx#L21), [10](../10-panes/mod/hooks/register.tsx#L27), [14](../14-telling-the-person/mod/hooks/register.tsx#L47), [15](../15-pixels/mod/hooks/register.tsx#L106), [18](../18-memory-timers/mod/hooks/register.tsx#L33), [19](../19-model-calls/mod/hooks/register.tsx#L23), [20](../20-subagents/mod/hooks/register.tsx#L27), [21](../21-compaction/mod/hooks/register.tsx#L14), [22](../22-model-request/mod/hooks/register.tsx#L21), [23](../23-host/mod/hooks/register.tsx#L156), [25](../25-version-control/mod/hooks/register.tsx#L34), [27](../27-session-facts/mod/hooks/register.tsx#L128) |
 | <a id="session-receive"></a>[`session.receive`](DOLLAR_REFERENCE.md#ref-session-receive) | A message arrived from outside (a peer, a relay, a remote prompt). | [04](../04-turns-from-outside/mod/hooks/register.tsx#L49) |
-| <a id="session-append"></a>[`session.append`](DOLLAR_REFERENCE.md#ref-session-append) | A row is about to be stored in the conversation. Rewrite it. | [17](../17-rewrite-stored/mod/hooks/register.tsx#L21) |
+| <a id="session-append"></a>[`session.append`](DOLLAR_REFERENCE.md#ref-session-append)<br><a href="./gallery/session.append/"><img src="./gallery/session.append/after.svg" width="200" alt="session.append after"></a> | A row is about to be stored in the conversation. Rewrite it. | [17](../17-rewrite-stored/mod/hooks/register.tsx#L21) |
 | <a id="session-send"></a>[`session.send`](DOLLAR_REFERENCE.md#ref-session-send) | A message is about to leave for another session. | [04](../04-turns-from-outside/mod/hooks/register.tsx#L29) |
 | <a id="session-compact"></a>[`session.compact`](DOLLAR_REFERENCE.md#ref-session-compact) | A compaction is about to run. Change what it keeps. | [21](../21-compaction/mod/hooks/register.tsx#L28) |
 | <a id="session-load"></a>[`session.load`](DOLLAR_REFERENCE.md#ref-session-load) | The conversation is about to be swapped (resume, clear, branch, rewind). | [21](../21-compaction/README.md#how-it-works) |
-| <a id="session-attach"></a>[`session.attach`](DOLLAR_REFERENCE.md#ref-session-attach) | A remote client joined the session. | no example yet |
-| <a id="session-detach"></a>[`session.detach`](DOLLAR_REFERENCE.md#ref-session-detach) | A remote client left the session. | no example yet |
+| <a id="session-attach"></a>[`session.attach`](DOLLAR_REFERENCE.md#ref-session-attach) | A remote client joined the session. | [27](../27-session-facts/mod/hooks/register.tsx#L147) |
+| <a id="session-detach"></a>[`session.detach`](DOLLAR_REFERENCE.md#ref-session-detach) | A remote client left the session. | [27](../27-session-facts/mod/hooks/register.tsx#L151) |
 | <a id="session-measure"></a>[`session.measure`](DOLLAR_REFERENCE.md#ref-session-measure) | The session's numbers moved (turn done, rate limit). | [14](../14-telling-the-person/mod/hooks/register.tsx#L76) |
 | <a id="session-stop"></a>[`session.stop`](DOLLAR_REFERENCE.md#ref-session-stop) | The person pressed Stop. | [22](../22-model-request/README.md#how-it-works) |
 | <a id="session-state"></a>[`session.state`](DOLLAR_REFERENCE.md#ref-session-state) | The session is busy, waiting on the person, or idle. | [14](../14-telling-the-person/mod/hooks/register.tsx#L59) |
-| <a id="session-end"></a>[`session.end`](DOLLAR_REFERENCE.md#ref-session-end) | The session ended (exit, clear, resume, logout). | no example yet |
+| <a id="session-end"></a>[`session.end`](DOLLAR_REFERENCE.md#ref-session-end) | The session ended (exit, clear, resume, logout). | [27](../27-session-facts/mod/hooks/register.tsx#L155) |
 
 ### `plugin` events
 
 | Name (click: its full entry in the `$` reference) | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
-| <a id="plugin-register"></a>[`plugin.register`](DOLLAR_REFERENCE.md#ref-plugin-register) | Another mod is about to join. Allow or refuse it. | no example yet |
+| <a id="plugin-register"></a>[`plugin.register`](DOLLAR_REFERENCE.md#ref-plugin-register) | Another mod is about to join. Allow or refuse it. | [27](../27-session-facts/mod/hooks/register.tsx#L123) |
 
 ### `turn` events
 
@@ -186,7 +186,7 @@ Hook a mod with `on(event, matcher?, hook)`. Each hook can watch, change or repl
 
 | Name (click: its full entry in the `$` reference) | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
-| <a id="engine-create"></a>[`engine.create`](DOLLAR_REFERENCE.md#ref-engine-create) | While `$` is built: add or withhold nouns for other mods. | no example yet |
+| <a id="engine-create"></a>[`engine.create`](DOLLAR_REFERENCE.md#ref-engine-create) | While `$` is built: add or withhold nouns for other mods. | [27](../27-session-facts/mod/hooks/register.tsx#L119) |
 
 ### Classic hook events
 
@@ -194,41 +194,41 @@ The settings hooks are events too, under `classic.`: for example `classic.PreToo
 
 | Name (click: its full entry in the `$` reference) | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
-| <a id="classic-pretooluse"></a>[`classic.PreToolUse`](DOLLAR_REFERENCE.md#ref-classic-pretooluse) | Before a tool runs. | no example yet |
-| <a id="classic-posttooluse"></a>[`classic.PostToolUse`](DOLLAR_REFERENCE.md#ref-classic-posttooluse) | After a tool ran. | no example yet |
-| <a id="classic-posttoolusefailure"></a>[`classic.PostToolUseFailure`](DOLLAR_REFERENCE.md#ref-classic-posttoolusefailure) | After a tool failed. | no example yet |
-| <a id="classic-posttoolbatch"></a>[`classic.PostToolBatch`](DOLLAR_REFERENCE.md#ref-classic-posttoolbatch) | After a batch of tool calls. | no example yet |
-| <a id="classic-permissiondenied"></a>[`classic.PermissionDenied`](DOLLAR_REFERENCE.md#ref-classic-permissiondenied) | A permission was denied. | no example yet |
-| <a id="classic-notification"></a>[`classic.Notification`](DOLLAR_REFERENCE.md#ref-classic-notification) | The engine sends a notification. | no example yet |
-| <a id="classic-userpromptsubmit"></a>[`classic.UserPromptSubmit`](DOLLAR_REFERENCE.md#ref-classic-userpromptsubmit) | A prompt is submitted. | no example yet |
-| <a id="classic-userpromptexpansion"></a>[`classic.UserPromptExpansion`](DOLLAR_REFERENCE.md#ref-classic-userpromptexpansion) | A prompt's slash command or skill is expanded. | no example yet |
-| <a id="classic-sessionstart"></a>[`classic.SessionStart`](DOLLAR_REFERENCE.md#ref-classic-sessionstart) | A session starts. | no example yet |
-| <a id="classic-sessionend"></a>[`classic.SessionEnd`](DOLLAR_REFERENCE.md#ref-classic-sessionend) | A session ends. | no example yet |
-| <a id="classic-stop"></a>[`classic.Stop`](DOLLAR_REFERENCE.md#ref-classic-stop) | The model finishes a turn. | no example yet |
-| <a id="classic-stopfailure"></a>[`classic.StopFailure`](DOLLAR_REFERENCE.md#ref-classic-stopfailure) | A turn ends in an error. | no example yet |
-| <a id="classic-interrupt"></a>[`classic.Interrupt`](DOLLAR_REFERENCE.md#ref-classic-interrupt) | The person interrupts. | no example yet |
-| <a id="classic-subagentstart"></a>[`classic.SubagentStart`](DOLLAR_REFERENCE.md#ref-classic-subagentstart) | A subagent starts. | no example yet |
-| <a id="classic-subagentstop"></a>[`classic.SubagentStop`](DOLLAR_REFERENCE.md#ref-classic-subagentstop) | A subagent stops. | no example yet |
-| <a id="classic-precompact"></a>[`classic.PreCompact`](DOLLAR_REFERENCE.md#ref-classic-precompact) | Before a compaction. | no example yet |
-| <a id="classic-postcompact"></a>[`classic.PostCompact`](DOLLAR_REFERENCE.md#ref-classic-postcompact) | After a compaction. | no example yet |
-| <a id="classic-premodelswitch"></a>[`classic.PreModelSwitch`](DOLLAR_REFERENCE.md#ref-classic-premodelswitch) | Before the model changes. | no example yet |
-| <a id="classic-postmodelswitch"></a>[`classic.PostModelSwitch`](DOLLAR_REFERENCE.md#ref-classic-postmodelswitch) | After the model changed. | no example yet |
-| <a id="classic-permissionrequest"></a>[`classic.PermissionRequest`](DOLLAR_REFERENCE.md#ref-classic-permissionrequest) | A permission is asked. | no example yet |
-| <a id="classic-setup"></a>[`classic.Setup`](DOLLAR_REFERENCE.md#ref-classic-setup) | First-run setup. | no example yet |
-| <a id="classic-teammateidle"></a>[`classic.TeammateIdle`](DOLLAR_REFERENCE.md#ref-classic-teammateidle) | A teammate agent is idle. | no example yet |
-| <a id="classic-taskcreated"></a>[`classic.TaskCreated`](DOLLAR_REFERENCE.md#ref-classic-taskcreated) | A task was created. | no example yet |
-| <a id="classic-taskcompleted"></a>[`classic.TaskCompleted`](DOLLAR_REFERENCE.md#ref-classic-taskcompleted) | A task was completed. | no example yet |
-| <a id="classic-elicitation"></a>[`classic.Elicitation`](DOLLAR_REFERENCE.md#ref-classic-elicitation) | An MCP server asks the person for input. | no example yet |
-| <a id="classic-elicitationresult"></a>[`classic.ElicitationResult`](DOLLAR_REFERENCE.md#ref-classic-elicitationresult) | The person answered an MCP request. | no example yet |
-| <a id="classic-configchange"></a>[`classic.ConfigChange`](DOLLAR_REFERENCE.md#ref-classic-configchange) | A setting changed. | no example yet |
-| <a id="classic-instructionsloaded"></a>[`classic.InstructionsLoaded`](DOLLAR_REFERENCE.md#ref-classic-instructionsloaded) | Instruction files were loaded. | no example yet |
-| <a id="classic-worktreecreate"></a>[`classic.WorktreeCreate`](DOLLAR_REFERENCE.md#ref-classic-worktreecreate) | A worktree is created. | no example yet |
-| <a id="classic-worktreeremove"></a>[`classic.WorktreeRemove`](DOLLAR_REFERENCE.md#ref-classic-worktreeremove) | A worktree is removed. | no example yet |
-| <a id="classic-cwdchanged"></a>[`classic.CwdChanged`](DOLLAR_REFERENCE.md#ref-classic-cwdchanged) | The working folder changed. | no example yet |
-| <a id="classic-filechanged"></a>[`classic.FileChanged`](DOLLAR_REFERENCE.md#ref-classic-filechanged) | A watched file changed. | no example yet |
-| <a id="classic-directoryadded"></a>[`classic.DirectoryAdded`](DOLLAR_REFERENCE.md#ref-classic-directoryadded) | A folder was added to the session. | no example yet |
-| <a id="classic-messagedisplay"></a>[`classic.MessageDisplay`](DOLLAR_REFERENCE.md#ref-classic-messagedisplay) | A message is about to be shown. | no example yet |
-| <a id="classic-preskillshellcommand"></a>[`classic.PreSkillShellCommand`](DOLLAR_REFERENCE.md#ref-classic-preskillshellcommand) | Before a skill runs a shell command. | no example yet |
+| <a id="classic-pretooluse"></a>[`classic.PreToolUse`](DOLLAR_REFERENCE.md#ref-classic-pretooluse) | Before a tool runs. | [26](../26-classic-hooks/mod/hooks/register.tsx#L24) |
+| <a id="classic-posttooluse"></a>[`classic.PostToolUse`](DOLLAR_REFERENCE.md#ref-classic-posttooluse) | After a tool ran. | [26](../26-classic-hooks/mod/hooks/register.tsx#L25) |
+| <a id="classic-posttoolusefailure"></a>[`classic.PostToolUseFailure`](DOLLAR_REFERENCE.md#ref-classic-posttoolusefailure) | After a tool failed. | [26](../26-classic-hooks/mod/hooks/register.tsx#L26) |
+| <a id="classic-posttoolbatch"></a>[`classic.PostToolBatch`](DOLLAR_REFERENCE.md#ref-classic-posttoolbatch) | After a batch of tool calls. | [26](../26-classic-hooks/mod/hooks/register.tsx#L27) |
+| <a id="classic-permissiondenied"></a>[`classic.PermissionDenied`](DOLLAR_REFERENCE.md#ref-classic-permissiondenied) | A permission was denied. | [26](../26-classic-hooks/mod/hooks/register.tsx#L28) |
+| <a id="classic-notification"></a>[`classic.Notification`](DOLLAR_REFERENCE.md#ref-classic-notification) | The engine sends a notification. | [26](../26-classic-hooks/mod/hooks/register.tsx#L29) |
+| <a id="classic-userpromptsubmit"></a>[`classic.UserPromptSubmit`](DOLLAR_REFERENCE.md#ref-classic-userpromptsubmit) | A prompt is submitted. | [26](../26-classic-hooks/mod/hooks/register.tsx#L30) |
+| <a id="classic-userpromptexpansion"></a>[`classic.UserPromptExpansion`](DOLLAR_REFERENCE.md#ref-classic-userpromptexpansion) | A prompt's slash command or skill is expanded. | [26](../26-classic-hooks/mod/hooks/register.tsx#L31) |
+| <a id="classic-sessionstart"></a>[`classic.SessionStart`](DOLLAR_REFERENCE.md#ref-classic-sessionstart) | A session starts. | [26](../26-classic-hooks/mod/hooks/register.tsx#L32) |
+| <a id="classic-sessionend"></a>[`classic.SessionEnd`](DOLLAR_REFERENCE.md#ref-classic-sessionend) | A session ends. | [26](../26-classic-hooks/mod/hooks/register.tsx#L33) |
+| <a id="classic-stop"></a>[`classic.Stop`](DOLLAR_REFERENCE.md#ref-classic-stop) | The model finishes a turn. | [26](../26-classic-hooks/mod/hooks/register.tsx#L34) |
+| <a id="classic-stopfailure"></a>[`classic.StopFailure`](DOLLAR_REFERENCE.md#ref-classic-stopfailure) | A turn ends in an error. | [26](../26-classic-hooks/mod/hooks/register.tsx#L35) |
+| <a id="classic-interrupt"></a>[`classic.Interrupt`](DOLLAR_REFERENCE.md#ref-classic-interrupt) | The person interrupts. | [26](../26-classic-hooks/mod/hooks/register.tsx#L36) |
+| <a id="classic-subagentstart"></a>[`classic.SubagentStart`](DOLLAR_REFERENCE.md#ref-classic-subagentstart) | A subagent starts. | [26](../26-classic-hooks/mod/hooks/register.tsx#L37) |
+| <a id="classic-subagentstop"></a>[`classic.SubagentStop`](DOLLAR_REFERENCE.md#ref-classic-subagentstop) | A subagent stops. | [26](../26-classic-hooks/mod/hooks/register.tsx#L38) |
+| <a id="classic-precompact"></a>[`classic.PreCompact`](DOLLAR_REFERENCE.md#ref-classic-precompact) | Before a compaction. | [26](../26-classic-hooks/mod/hooks/register.tsx#L39) |
+| <a id="classic-postcompact"></a>[`classic.PostCompact`](DOLLAR_REFERENCE.md#ref-classic-postcompact) | After a compaction. | [26](../26-classic-hooks/mod/hooks/register.tsx#L40) |
+| <a id="classic-premodelswitch"></a>[`classic.PreModelSwitch`](DOLLAR_REFERENCE.md#ref-classic-premodelswitch) | Before the model changes. | [26](../26-classic-hooks/mod/hooks/register.tsx#L41) |
+| <a id="classic-postmodelswitch"></a>[`classic.PostModelSwitch`](DOLLAR_REFERENCE.md#ref-classic-postmodelswitch) | After the model changed. | [26](../26-classic-hooks/mod/hooks/register.tsx#L42) |
+| <a id="classic-permissionrequest"></a>[`classic.PermissionRequest`](DOLLAR_REFERENCE.md#ref-classic-permissionrequest) | A permission is asked. | [26](../26-classic-hooks/mod/hooks/register.tsx#L43) |
+| <a id="classic-setup"></a>[`classic.Setup`](DOLLAR_REFERENCE.md#ref-classic-setup) | First-run setup. | [26](../26-classic-hooks/mod/hooks/register.tsx#L44) |
+| <a id="classic-teammateidle"></a>[`classic.TeammateIdle`](DOLLAR_REFERENCE.md#ref-classic-teammateidle) | A teammate agent is idle. | [26](../26-classic-hooks/mod/hooks/register.tsx#L45) |
+| <a id="classic-taskcreated"></a>[`classic.TaskCreated`](DOLLAR_REFERENCE.md#ref-classic-taskcreated) | A task was created. | [26](../26-classic-hooks/mod/hooks/register.tsx#L46) |
+| <a id="classic-taskcompleted"></a>[`classic.TaskCompleted`](DOLLAR_REFERENCE.md#ref-classic-taskcompleted) | A task was completed. | [26](../26-classic-hooks/mod/hooks/register.tsx#L47) |
+| <a id="classic-elicitation"></a>[`classic.Elicitation`](DOLLAR_REFERENCE.md#ref-classic-elicitation) | An MCP server asks the person for input. | [26](../26-classic-hooks/mod/hooks/register.tsx#L48) |
+| <a id="classic-elicitationresult"></a>[`classic.ElicitationResult`](DOLLAR_REFERENCE.md#ref-classic-elicitationresult) | The person answered an MCP request. | [26](../26-classic-hooks/mod/hooks/register.tsx#L49) |
+| <a id="classic-configchange"></a>[`classic.ConfigChange`](DOLLAR_REFERENCE.md#ref-classic-configchange) | A setting changed. | [26](../26-classic-hooks/mod/hooks/register.tsx#L50) |
+| <a id="classic-instructionsloaded"></a>[`classic.InstructionsLoaded`](DOLLAR_REFERENCE.md#ref-classic-instructionsloaded) | Instruction files were loaded. | [26](../26-classic-hooks/mod/hooks/register.tsx#L51) |
+| <a id="classic-worktreecreate"></a>[`classic.WorktreeCreate`](DOLLAR_REFERENCE.md#ref-classic-worktreecreate) | A worktree is created. | [26](../26-classic-hooks/mod/hooks/register.tsx#L52) |
+| <a id="classic-worktreeremove"></a>[`classic.WorktreeRemove`](DOLLAR_REFERENCE.md#ref-classic-worktreeremove) | A worktree is removed. | [26](../26-classic-hooks/mod/hooks/register.tsx#L53) |
+| <a id="classic-cwdchanged"></a>[`classic.CwdChanged`](DOLLAR_REFERENCE.md#ref-classic-cwdchanged) | The working folder changed. | [26](../26-classic-hooks/mod/hooks/register.tsx#L54) |
+| <a id="classic-filechanged"></a>[`classic.FileChanged`](DOLLAR_REFERENCE.md#ref-classic-filechanged) | A watched file changed. | [26](../26-classic-hooks/mod/hooks/register.tsx#L55) |
+| <a id="classic-directoryadded"></a>[`classic.DirectoryAdded`](DOLLAR_REFERENCE.md#ref-classic-directoryadded) | A folder was added to the session. | [26](../26-classic-hooks/mod/hooks/register.tsx#L56) |
+| <a id="classic-messagedisplay"></a>[`classic.MessageDisplay`](DOLLAR_REFERENCE.md#ref-classic-messagedisplay) | A message is about to be shown. | [26](../26-classic-hooks/mod/hooks/register.tsx#L57) |
+| <a id="classic-preskillshellcommand"></a>[`classic.PreSkillShellCommand`](DOLLAR_REFERENCE.md#ref-classic-preskillshellcommand) | Before a skill runs a shell command. | [26](../26-classic-hooks/mod/hooks/register.tsx#L58) |
 
 ## The `$` engine interface
 
@@ -240,7 +240,7 @@ Your own plugin's name and folder.
 
 | Name (click: its full entry in the `$` reference) | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
-| <a id="dollar-plugin-name"></a>[`$.plugin.name`](DOLLAR_REFERENCE.md#ref-dollar-plugin-name) | Your plugin's manifest name. | no example yet |
+| <a id="dollar-plugin-name"></a>[`$.plugin.name`](DOLLAR_REFERENCE.md#ref-dollar-plugin-name) | Your plugin's manifest name. | [27](../27-session-facts/mod/hooks/register.tsx#L65) |
 | <a id="dollar-plugin-root"></a>[`$.plugin.root`](DOLLAR_REFERENCE.md#ref-dollar-plugin-root) | Your plugin's folder. | [04](../04-turns-from-outside/mod/hooks/register.tsx#L40) |
 
 ### `$.ui`
@@ -249,25 +249,25 @@ Draw, ask, notify, open panes and place rows.
 
 | Name (click: its full entry in the `$` reference) | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
-| <a id="dollar-ui-notice"></a>[`$.ui.notice`](DOLLAR_REFERENCE.md#ref-dollar-ui-notice) | One line next to an open permission dialog. | [01](../01-tool-call/README.md#how-it-works) |
-| <a id="dollar-ui-invalidate"></a>[`$.ui.invalidate`](DOLLAR_REFERENCE.md#ref-dollar-ui-invalidate) | Ask the engine to redraw a hook's drawing. | [06](../06-engine-words/mod/hooks/register.tsx#L65), [08](../08-custom-tools/mod/hooks/register.tsx#L56), [10](../10-panes/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L20), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L113), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L37), [22](../22-model-request/mod/hooks/register.tsx#L14), [25](../25-version-control/mod/hooks/register.tsx#L105) |
+| <a id="dollar-ui-notice"></a>[`$.ui.notice`](DOLLAR_REFERENCE.md#ref-dollar-ui-notice)<br><a href="./gallery/ui.notice/"><img src="./gallery/ui.notice/after.svg" width="200" alt="ui.notice after"></a> | One line next to an open permission dialog. | [01](../01-tool-call/README.md#how-it-works) |
+| <a id="dollar-ui-invalidate"></a>[`$.ui.invalidate`](DOLLAR_REFERENCE.md#ref-dollar-ui-invalidate)<br><a href="./gallery/ui.invalidate/"><img src="./gallery/ui.invalidate/after.svg" width="200" alt="ui.invalidate after"></a> | Ask the engine to redraw a hook's drawing. | [06](../06-engine-words/mod/hooks/register.tsx#L65), [08](../08-custom-tools/mod/hooks/register.tsx#L56), [10](../10-panes/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L20), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L113), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L37), [22](../22-model-request/mod/hooks/register.tsx#L14), [25](../25-version-control/mod/hooks/register.tsx#L105), [26](../26-classic-hooks/mod/hooks/register.tsx#L20), [27](../27-session-facts/mod/hooks/register.tsx#L38) |
 | <a id="dollar-ui-blit"></a>[`$.ui.blit`](DOLLAR_REFERENCE.md#ref-dollar-ui-blit)<br><a href="./gallery/ui.blit/"><img src="./gallery/ui.blit/after.svg" width="200" alt="ui.blit after"></a> | Paint cells into a raster. | [15](../15-pixels/mod/hooks/register.tsx#L118) |
-| <a id="dollar-ui-resolve"></a>[`$.ui.resolve`](DOLLAR_REFERENCE.md#ref-dollar-ui-resolve) | Get the building blocks of a surface. | [02](../02-permission-verdicts/mod/hooks/register.tsx#L32), [04](../04-turns-from-outside/mod/hooks/register.tsx#L56), [06](../06-engine-words/mod/hooks/register.tsx#L43), [09](../09-commands-settings/mod/hooks/register.tsx#L50), [10](../10-panes/mod/hooks/register.tsx#L61), [11](../11-band-cell/mod/hooks/register.tsx#L68), [12](../12-redraw-transcript/mod/hooks/register.tsx#L33), [13](../13-chrome/mod/hooks/register.tsx#L83), [14](../14-telling-the-person/mod/hooks/register.tsx#L54), [15](../15-pixels/mod/hooks/register.tsx#L140), [16](../16-own-rows/mod/hooks/register.tsx#L48), [18](../18-memory-timers/mod/hooks/register.tsx#L51), [19](../19-model-calls/mod/hooks/register.tsx#L57), [22](../22-model-request/mod/hooks/register.tsx#L79), [23](../23-host/mod/hooks/register.tsx#L177), [25](../25-version-control/mod/hooks/register.tsx#L88) |
+| <a id="dollar-ui-resolve"></a>[`$.ui.resolve`](DOLLAR_REFERENCE.md#ref-dollar-ui-resolve)<br><a href="./gallery/ui.resolve/"><img src="./gallery/ui.resolve/after.svg" width="200" alt="ui.resolve after"></a> | Get the building blocks of a surface. | [02](../02-permission-verdicts/mod/hooks/register.tsx#L32), [04](../04-turns-from-outside/mod/hooks/register.tsx#L56), [06](../06-engine-words/mod/hooks/register.tsx#L43), [09](../09-commands-settings/mod/hooks/register.tsx#L50), [10](../10-panes/mod/hooks/register.tsx#L61), [11](../11-band-cell/mod/hooks/register.tsx#L68), [12](../12-redraw-transcript/mod/hooks/register.tsx#L33), [13](../13-chrome/mod/hooks/register.tsx#L83), [14](../14-telling-the-person/mod/hooks/register.tsx#L54), [15](../15-pixels/mod/hooks/register.tsx#L140), [16](../16-own-rows/mod/hooks/register.tsx#L48), [18](../18-memory-timers/mod/hooks/register.tsx#L51), [19](../19-model-calls/mod/hooks/register.tsx#L57), [22](../22-model-request/mod/hooks/register.tsx#L79), [23](../23-host/mod/hooks/register.tsx#L177), [25](../25-version-control/mod/hooks/register.tsx#L88), [26](../26-classic-hooks/mod/hooks/register.tsx#L64), [27](../27-session-facts/mod/hooks/register.tsx#L162) |
 | <a id="dollar-ui-log"></a>[`$.ui.log`](DOLLAR_REFERENCE.md#ref-dollar-ui-log)<br><a href="./gallery/ui.log/"><img src="./gallery/ui.log/after.svg" width="200" alt="ui.log after"></a> | Write a line to the debug log. | [14](../14-telling-the-person/mod/hooks/register.tsx#L33) |
-| <a id="dollar-ui-ask"></a>[`$.ui.ask`](DOLLAR_REFERENCE.md#ref-dollar-ui-ask) | Ask the person a question with the engine's own dialog. | [03](../03-prompt-intake/mod/hooks/register.tsx#L8) |
+| <a id="dollar-ui-ask"></a>[`$.ui.ask`](DOLLAR_REFERENCE.md#ref-dollar-ui-ask)<br><a href="./gallery/ui.ask/"><img src="./gallery/ui.ask/after.svg" width="200" alt="ui.ask after"></a> | Ask the person a question with the engine's own dialog. | [03](../03-prompt-intake/mod/hooks/register.tsx#L8) |
 | <a id="dollar-ui-toast"></a>[`$.ui.toast`](DOLLAR_REFERENCE.md#ref-dollar-ui-toast)<br><a href="./gallery/ui.toast/"><img src="./gallery/ui.toast/after.svg" width="200" alt="ui.toast after"></a> | Show a short toast. | [06](../06-engine-words/mod/hooks/register.tsx#L66), [10](../10-panes/mod/hooks/register.tsx#L83), [12](../12-redraw-transcript/mod/hooks/register.tsx#L84), [14](../14-telling-the-person/mod/hooks/register.tsx#L39), [20](../20-subagents/mod/hooks/register.tsx#L54), [21](../21-compaction/mod/hooks/register.tsx#L23) |
 | <a id="dollar-ui-notify"></a>[`$.ui.notify`](DOLLAR_REFERENCE.md#ref-dollar-ui-notify) | Send an OS notification. | [14](../14-telling-the-person/mod/hooks/register.tsx#L37) |
-| <a id="dollar-ui-cancelnotify"></a>[`$.ui.cancelNotify`](DOLLAR_REFERENCE.md#ref-dollar-ui-cancelnotify) | Withdraw an OS notification. | [14](../14-telling-the-person/mod/hooks/register.tsx#L65) |
+| <a id="dollar-ui-cancelnotify"></a>[`$.ui.cancelNotify`](DOLLAR_REFERENCE.md#ref-dollar-ui-cancelnotify)<br><a href="./gallery/ui.cancelNotify/"><img src="./gallery/ui.cancelNotify/after.svg" width="200" alt="ui.cancelNotify after"></a> | Withdraw an OS notification. | [14](../14-telling-the-person/mod/hooks/register.tsx#L65) |
 | <a id="dollar-ui-status"></a>[`$.ui.status`](DOLLAR_REFERENCE.md#ref-dollar-ui-status)<br><a href="./gallery/ui.status/"><img src="./gallery/ui.status/after.svg" width="200" alt="ui.status after"></a> | Pin a status text. | [03](../03-prompt-intake/mod/hooks/register.tsx#L12), [05](../05-prompt-box/mod/hooks/register.tsx#L56), [07](../07-mentions-reminders/mod/hooks/register.tsx#L20), [14](../14-telling-the-person/mod/hooks/register.tsx#L34), [17](../17-rewrite-stored/mod/hooks/register.tsx#L24), [20](../20-subagents/mod/hooks/register.tsx#L22) |
-| <a id="dollar-ui-open"></a>[`$.ui.open`](DOLLAR_REFERENCE.md#ref-dollar-ui-open)<br><a href="./gallery/ui.open/"><img src="./gallery/ui.open/after.svg" width="200" alt="ui.open after"></a> | Open a pane. | [06](../06-engine-words/mod/hooks/register.tsx#L24), [10](../10-panes/mod/hooks/register.tsx#L33), [19](../19-model-calls/mod/hooks/register.tsx#L32), [23](../23-host/mod/hooks/register.tsx#L172), [25](../25-version-control/mod/hooks/register.tsx#L83) |
-| <a id="dollar-ui-close"></a>[`$.ui.close`](DOLLAR_REFERENCE.md#ref-dollar-ui-close) | Close a pane. | [10](../10-panes/README.md#how-it-works) |
-| <a id="dollar-ui-panes"></a>[`$.ui.panes`](DOLLAR_REFERENCE.md#ref-dollar-ui-panes) | List the open panes. | [10](../10-panes/README.md#how-it-works) |
+| <a id="dollar-ui-open"></a>[`$.ui.open`](DOLLAR_REFERENCE.md#ref-dollar-ui-open)<br><a href="./gallery/ui.open/"><img src="./gallery/ui.open/after.svg" width="200" alt="ui.open after"></a> | Open a pane. | [06](../06-engine-words/mod/hooks/register.tsx#L24), [10](../10-panes/mod/hooks/register.tsx#L33), [19](../19-model-calls/mod/hooks/register.tsx#L32), [23](../23-host/mod/hooks/register.tsx#L172), [25](../25-version-control/mod/hooks/register.tsx#L83), [27](../27-session-facts/mod/hooks/register.tsx#L136) |
+| <a id="dollar-ui-close"></a>[`$.ui.close`](DOLLAR_REFERENCE.md#ref-dollar-ui-close)<br><a href="./gallery/ui.close/"><img src="./gallery/ui.close/after.svg" width="200" alt="ui.close after"></a> | Close a pane. | [10](../10-panes/README.md#how-it-works) |
+| <a id="dollar-ui-panes"></a>[`$.ui.panes`](DOLLAR_REFERENCE.md#ref-dollar-ui-panes)<br><a href="./gallery/ui.panes/"><img src="./gallery/ui.panes/after.svg" width="200" alt="ui.panes after"></a> | List the open panes. | [10](../10-panes/README.md#how-it-works) |
 | <a id="dollar-ui-place"></a>[`$.ui.place`](DOLLAR_REFERENCE.md#ref-dollar-ui-place)<br><a href="./gallery/ui.place/"><img src="./gallery/ui.place/after.svg" width="200" alt="ui.place after"></a> | Place a named row in the transcript. | [16](../16-own-rows/README.md#how-it-works) |
-| <a id="dollar-ui-render"></a>[`$.ui.render`](DOLLAR_REFERENCE.md#ref-dollar-ui-render) | Render a component to a tree you can inspect. | [12](../12-redraw-transcript/README.md#how-it-works) |
-| <a id="dollar-ui-scroll"></a>[`$.ui.scroll`](DOLLAR_REFERENCE.md#ref-dollar-ui-scroll) | Scroll a pane or band. | [10](../10-panes/README.md#how-it-works) |
-| <a id="dollar-ui-focus"></a>[`$.ui.focus`](DOLLAR_REFERENCE.md#ref-dollar-ui-focus) | Move the focus ring. | [10](../10-panes/README.md#how-it-works) |
-| <a id="dollar-ui-copy"></a>[`$.ui.copy`](DOLLAR_REFERENCE.md#ref-dollar-ui-copy) | Put text on the person's clipboard. | no example yet |
-| <a id="dollar-ui-selection"></a>[`$.ui.selection`](DOLLAR_REFERENCE.md#ref-dollar-ui-selection) | Read what the person has selected. | no example yet |
+| <a id="dollar-ui-render"></a>[`$.ui.render`](DOLLAR_REFERENCE.md#ref-dollar-ui-render)<br><a href="./gallery/ui.render/"><img src="./gallery/ui.render/after.svg" width="200" alt="ui.render after"></a> | Render a component to a tree you can inspect. | [12](../12-redraw-transcript/README.md#how-it-works) |
+| <a id="dollar-ui-scroll"></a>[`$.ui.scroll`](DOLLAR_REFERENCE.md#ref-dollar-ui-scroll)<br><a href="./gallery/ui.scroll/"><img src="./gallery/ui.scroll/after.svg" width="200" alt="ui.scroll after"></a> | Scroll a pane or band. | [10](../10-panes/README.md#how-it-works) |
+| <a id="dollar-ui-focus"></a>[`$.ui.focus`](DOLLAR_REFERENCE.md#ref-dollar-ui-focus)<br><a href="./gallery/ui.focus/"><img src="./gallery/ui.focus/after.svg" width="200" alt="ui.focus after"></a> | Move the focus ring. | [10](../10-panes/README.md#how-it-works) |
+| <a id="dollar-ui-copy"></a>[`$.ui.copy`](DOLLAR_REFERENCE.md#ref-dollar-ui-copy)<br><a href="./gallery/ui.copy/"><img src="./gallery/ui.copy/after.svg" width="200" alt="ui.copy after"></a> | Put text on the person's clipboard. | [27](../27-session-facts/mod/hooks/register.tsx#L110) |
+| <a id="dollar-ui-selection"></a>[`$.ui.selection`](DOLLAR_REFERENCE.md#ref-dollar-ui-selection) | Read what the person has selected. | [27](../27-session-facts/mod/hooks/register.tsx#L112) |
 | <a id="dollar-ui-view"></a>[`$.ui.view`](DOLLAR_REFERENCE.md#ref-dollar-ui-view) | Open a view of an agent or a site. | [20](../20-subagents/README.md#how-it-works) |
 
 ### `$.theme`
@@ -315,26 +315,26 @@ Read facts about the session and change its conversation.
 | Name (click: its full entry in the `$` reference) | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
 | <a id="dollar-session-messages"></a>[`$.session.messages`](DOLLAR_REFERENCE.md#ref-dollar-session-messages) | Read the conversation's messages. | [16](../16-own-rows/mod/hooks/register.tsx#L36), [21](../21-compaction/mod/hooks/register.tsx#L8) |
-| <a id="dollar-session-cwd"></a>[`$.session.cwd`](DOLLAR_REFERENCE.md#ref-dollar-session-cwd) | The working folder. | no example yet |
-| <a id="dollar-session-root"></a>[`$.session.root`](DOLLAR_REFERENCE.md#ref-dollar-session-root) | The session's root folder. | no example yet |
-| <a id="dollar-session-model"></a>[`$.session.model`](DOLLAR_REFERENCE.md#ref-dollar-session-model) | The model in use. | no example yet |
-| <a id="dollar-session-turns"></a>[`$.session.turns`](DOLLAR_REFERENCE.md#ref-dollar-session-turns) | How many turns so far. | no example yet |
+| <a id="dollar-session-cwd"></a>[`$.session.cwd`](DOLLAR_REFERENCE.md#ref-dollar-session-cwd) | The working folder. | [27](../27-session-facts/mod/hooks/register.tsx#L66) |
+| <a id="dollar-session-root"></a>[`$.session.root`](DOLLAR_REFERENCE.md#ref-dollar-session-root) | The session's root folder. | [27](../27-session-facts/mod/hooks/register.tsx#L67) |
+| <a id="dollar-session-model"></a>[`$.session.model`](DOLLAR_REFERENCE.md#ref-dollar-session-model) | The model in use. | [27](../27-session-facts/mod/hooks/register.tsx#L68) |
+| <a id="dollar-session-turns"></a>[`$.session.turns`](DOLLAR_REFERENCE.md#ref-dollar-session-turns) | How many turns so far. | [27](../27-session-facts/mod/hooks/register.tsx#L69) |
 | <a id="dollar-session-id"></a>[`$.session.id`](DOLLAR_REFERENCE.md#ref-dollar-session-id) | The session id. | [04](../04-turns-from-outside/mod/hooks/register.tsx#L39) |
-| <a id="dollar-session-repo"></a>[`$.session.repo`](DOLLAR_REFERENCE.md#ref-dollar-session-repo) | The repository the session is in. | no example yet |
-| <a id="dollar-session-surfaces"></a>[`$.session.surfaces`](DOLLAR_REFERENCE.md#ref-dollar-session-surfaces) | The surfaces attached to the session. | no example yet |
-| <a id="dollar-session-surface"></a>[`$.session.surface`](DOLLAR_REFERENCE.md#ref-dollar-session-surface) | The surface this mod runs on. | no example yet |
+| <a id="dollar-session-repo"></a>[`$.session.repo`](DOLLAR_REFERENCE.md#ref-dollar-session-repo) | The repository the session is in. | [27](../27-session-facts/mod/hooks/register.tsx#L70) |
+| <a id="dollar-session-surfaces"></a>[`$.session.surfaces`](DOLLAR_REFERENCE.md#ref-dollar-session-surfaces) | The surfaces attached to the session. | [27](../27-session-facts/mod/hooks/register.tsx#L72) |
+| <a id="dollar-session-surface"></a>[`$.session.surface`](DOLLAR_REFERENCE.md#ref-dollar-session-surface) | The surface this mod runs on. | [27](../27-session-facts/mod/hooks/register.tsx#L73) |
 | <a id="dollar-session-usage"></a>[`$.session.usage`](DOLLAR_REFERENCE.md#ref-dollar-session-usage) | Tokens and cost so far. | [08](../08-custom-tools/mod/hooks/register.tsx#L10), [11](../11-band-cell/mod/hooks/register.tsx#L18), [14](../14-telling-the-person/README.md#how-it-works) |
-| <a id="dollar-session-version"></a>[`$.session.version`](DOLLAR_REFERENCE.md#ref-dollar-session-version) | The Claude Code version. | no example yet |
-| <a id="dollar-session-info"></a>[`$.session.info`](DOLLAR_REFERENCE.md#ref-dollar-session-info) | A summary of the session. | no example yet |
-| <a id="dollar-session-machine"></a>[`$.session.machine`](DOLLAR_REFERENCE.md#ref-dollar-session-machine) | Facts about the machine. | no example yet |
-| <a id="dollar-session-redact"></a>[`$.session.redact`](DOLLAR_REFERENCE.md#ref-dollar-session-redact) | Mask secrets in a text. | no example yet |
-| <a id="dollar-session-waituntil"></a>[`$.session.waitUntil`](DOLLAR_REFERENCE.md#ref-dollar-session-waituntil) | Keep the session alive until your work finishes. | no example yet |
+| <a id="dollar-session-version"></a>[`$.session.version`](DOLLAR_REFERENCE.md#ref-dollar-session-version) | The Claude Code version. | [27](../27-session-facts/mod/hooks/register.tsx#L74) |
+| <a id="dollar-session-info"></a>[`$.session.info`](DOLLAR_REFERENCE.md#ref-dollar-session-info) | A summary of the session. | [27](../27-session-facts/mod/hooks/register.tsx#L76) |
+| <a id="dollar-session-machine"></a>[`$.session.machine`](DOLLAR_REFERENCE.md#ref-dollar-session-machine) | Facts about the machine. | [27](../27-session-facts/mod/hooks/register.tsx#L79) |
+| <a id="dollar-session-redact"></a>[`$.session.redact`](DOLLAR_REFERENCE.md#ref-dollar-session-redact) | Mask secrets in a text. | [27](../27-session-facts/mod/hooks/register.tsx#L103) |
+| <a id="dollar-session-waituntil"></a>[`$.session.waitUntil`](DOLLAR_REFERENCE.md#ref-dollar-session-waituntil) | Keep the session alive until your work finishes. | [27](../27-session-facts/mod/hooks/register.tsx#L106) |
 | <a id="dollar-session-compact"></a>[`$.session.compact`](DOLLAR_REFERENCE.md#ref-dollar-session-compact) | Compact the conversation from code. | [21](../21-compaction/README.md#how-it-works) |
 | <a id="dollar-session-load"></a>[`$.session.load`](DOLLAR_REFERENCE.md#ref-dollar-session-load) | Resume, clear, branch or rewind from code. | [21](../21-compaction/README.md#how-it-works) |
 | <a id="dollar-session-send"></a>[`$.session.send`](DOLLAR_REFERENCE.md#ref-dollar-session-send) | Send a message to another session. | [04](../04-turns-from-outside/mod/hooks/register.tsx#L29) |
-| <a id="dollar-session-append"></a>[`$.session.append`](DOLLAR_REFERENCE.md#ref-dollar-session-append) | Add a row to the conversation, with a name and data. | [16](../16-own-rows/mod/hooks/register.tsx#L38), [17](../17-rewrite-stored/README.md#how-it-works) |
-| <a id="dollar-session-authorize"></a>[`$.session.authorize`](DOLLAR_REFERENCE.md#ref-dollar-session-authorize) | Ask for the person's authorization. | no example yet |
-| <a id="dollar-session-identity"></a>[`$.session.identity`](DOLLAR_REFERENCE.md#ref-dollar-session-identity) | Read who the person is. | no example yet |
+| <a id="dollar-session-append"></a>[`$.session.append`](DOLLAR_REFERENCE.md#ref-dollar-session-append)<br><a href="./gallery/session.append/"><img src="./gallery/session.append/after.svg" width="200" alt="session.append after"></a> | Add a row to the conversation, with a name and data. | [16](../16-own-rows/mod/hooks/register.tsx#L38), [17](../17-rewrite-stored/README.md#how-it-works) |
+| <a id="dollar-session-authorize"></a>[`$.session.authorize`](DOLLAR_REFERENCE.md#ref-dollar-session-authorize) | Ask for the person's authorization. | [27](../27-session-facts/mod/hooks/register.tsx#L108) |
+| <a id="dollar-session-identity"></a>[`$.session.identity`](DOLLAR_REFERENCE.md#ref-dollar-session-identity) | Read who the person is. | [27](../27-session-facts/mod/hooks/register.tsx#L82) |
 
 ### `$.turn`
 
@@ -353,9 +353,9 @@ Read, fill, paint, suggest and compose prompts.
 | <a id="dollar-prompt-submit"></a>[`$.prompt.submit`](DOLLAR_REFERENCE.md#ref-dollar-prompt-submit) | Submit a prompt from code. | [04](../04-turns-from-outside/mod/hooks/register.tsx#L18) |
 | <a id="dollar-prompt-read"></a>[`$.prompt.read`](DOLLAR_REFERENCE.md#ref-dollar-prompt-read) | Read the prompt box. | [05](../05-prompt-box/README.md#how-it-works) |
 | <a id="dollar-prompt-media"></a>[`$.prompt.media`](DOLLAR_REFERENCE.md#ref-dollar-prompt-media) | Read pictures and files in the prompt. | [03](../03-prompt-intake/README.md#how-it-works) |
-| <a id="dollar-prompt-fill"></a>[`$.prompt.fill`](DOLLAR_REFERENCE.md#ref-dollar-prompt-fill) | Put a draft in the prompt box. | [05](../05-prompt-box/README.md#how-it-works) |
-| <a id="dollar-prompt-paint"></a>[`$.prompt.paint`](DOLLAR_REFERENCE.md#ref-dollar-prompt-paint) | Paint ranges of the draft. | [05](../05-prompt-box/mod/hooks/register.tsx#L37) |
-| <a id="dollar-prompt-suggest"></a>[`$.prompt.suggest`](DOLLAR_REFERENCE.md#ref-dollar-prompt-suggest) | Offer a dim next-prompt suggestion. | [05](../05-prompt-box/README.md#how-it-works) |
+| <a id="dollar-prompt-fill"></a>[`$.prompt.fill`](DOLLAR_REFERENCE.md#ref-dollar-prompt-fill)<br><a href="./gallery/prompt.fill/"><img src="./gallery/prompt.fill/after.svg" width="200" alt="prompt.fill after"></a> | Put a draft in the prompt box. | [05](../05-prompt-box/README.md#how-it-works) |
+| <a id="dollar-prompt-paint"></a>[`$.prompt.paint`](DOLLAR_REFERENCE.md#ref-dollar-prompt-paint)<br><a href="./gallery/prompt.paint/"><img src="./gallery/prompt.paint/after.svg" width="200" alt="prompt.paint after"></a> | Paint ranges of the draft. | [05](../05-prompt-box/mod/hooks/register.tsx#L37) |
+| <a id="dollar-prompt-suggest"></a>[`$.prompt.suggest`](DOLLAR_REFERENCE.md#ref-dollar-prompt-suggest)<br><a href="./gallery/prompt.suggest/"><img src="./gallery/prompt.suggest/after.svg" width="200" alt="prompt.suggest after"></a> | Offer a dim next-prompt suggestion. | [05](../05-prompt-box/README.md#how-it-works) |
 | <a id="dollar-prompt-compose"></a>[`$.prompt.compose`](DOLLAR_REFERENCE.md#ref-dollar-prompt-compose) | Render the system prompt. | [06](../06-engine-words/mod/hooks/register.tsx#L13) |
 
 ### `$.tool`
@@ -377,7 +377,7 @@ List, register and run slash commands.
 |---|---|---|
 | <a id="dollar-command-list"></a>[`$.command.list`](DOLLAR_REFERENCE.md#ref-dollar-command-list) | List the slash commands. | [09](../09-commands-settings/mod/hooks/register.tsx#L13) |
 | <a id="dollar-command-run"></a>[`$.command.run`](DOLLAR_REFERENCE.md#ref-dollar-command-run) | Run a slash command from code. | [09](../09-commands-settings/mod/hooks/register.tsx#L37) |
-| <a id="dollar-command-register"></a>[`$.command.register`](DOLLAR_REFERENCE.md#ref-dollar-command-register) | Add a slash command. | [06](../06-engine-words/mod/hooks/register.tsx#L19), [09](../09-commands-settings/mod/hooks/register.tsx#L23), [10](../10-panes/mod/hooks/register.tsx#L28), [19](../19-model-calls/mod/hooks/register.tsx#L24), [21](../21-compaction/mod/hooks/register.tsx#L15), [22](../22-model-request/mod/hooks/register.tsx#L22), [23](../23-host/mod/hooks/register.tsx#L157), [25](../25-version-control/mod/hooks/register.tsx#L35) |
+| <a id="dollar-command-register"></a>[`$.command.register`](DOLLAR_REFERENCE.md#ref-dollar-command-register)<br><a href="./gallery/command.register/"><img src="./gallery/command.register/after.svg" width="200" alt="command.register after"></a> | Add a slash command. | [06](../06-engine-words/mod/hooks/register.tsx#L19), [09](../09-commands-settings/mod/hooks/register.tsx#L23), [10](../10-panes/mod/hooks/register.tsx#L28), [19](../19-model-calls/mod/hooks/register.tsx#L24), [21](../21-compaction/mod/hooks/register.tsx#L15), [22](../22-model-request/mod/hooks/register.tsx#L22), [23](../23-host/mod/hooks/register.tsx#L157), [25](../25-version-control/mod/hooks/register.tsx#L35), [27](../27-session-facts/mod/hooks/register.tsx#L129) |
 
 ### `$.config`
 
@@ -394,8 +394,8 @@ Log or mark a record to a destination.
 
 | Name (click: its full entry in the `$` reference) | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
-| <a id="dollar-telemetry-log"></a>[`$.telemetry.log`](DOLLAR_REFERENCE.md#ref-dollar-telemetry-log) | Log a record. | no example yet |
-| <a id="dollar-telemetry-mark"></a>[`$.telemetry.mark`](DOLLAR_REFERENCE.md#ref-dollar-telemetry-mark) | Mark one use of a feature. | no example yet |
+| <a id="dollar-telemetry-log"></a>[`$.telemetry.log`](DOLLAR_REFERENCE.md#ref-dollar-telemetry-log) | Log a record. | [27](../27-session-facts/mod/hooks/register.tsx#L94) |
+| <a id="dollar-telemetry-mark"></a>[`$.telemetry.mark`](DOLLAR_REFERENCE.md#ref-dollar-telemetry-mark) | Mark one use of a feature. | [27](../27-session-facts/mod/hooks/register.tsx#L97) |
 
 ### `$.agent`
 
@@ -452,7 +452,7 @@ Time, sleep and timers.
 | Name (click: its full entry in the `$` reference) | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
 | <a id="dollar-clock-now"></a>[`$.clock.now`](DOLLAR_REFERENCE.md#ref-dollar-clock-now) | The time now. | [09](../09-commands-settings/mod/hooks/register.tsx#L36), [18](../18-memory-timers/README.md#how-it-works) |
-| <a id="dollar-clock-sleep"></a>[`$.clock.sleep`](DOLLAR_REFERENCE.md#ref-dollar-clock-sleep) | Wait. | [04](../04-turns-from-outside/mod/hooks/register.tsx#L26), [18](../18-memory-timers/README.md#how-it-works) |
+| <a id="dollar-clock-sleep"></a>[`$.clock.sleep`](DOLLAR_REFERENCE.md#ref-dollar-clock-sleep) | Wait. | [04](../04-turns-from-outside/mod/hooks/register.tsx#L26), [27](../27-session-facts/mod/hooks/register.tsx#L106), [18](../18-memory-timers/README.md#how-it-works) |
 | <a id="dollar-clock-after"></a>[`$.clock.after`](DOLLAR_REFERENCE.md#ref-dollar-clock-after) | Run something once, later. | [18](../18-memory-timers/README.md#how-it-works) |
 | <a id="dollar-clock-every"></a>[`$.clock.every`](DOLLAR_REFERENCE.md#ref-dollar-clock-every) | Run something on a timer. | [04](../04-turns-from-outside/mod/hooks/register.tsx#L44), [14](../14-telling-the-person/mod/hooks/register.tsx#L48), [15](../15-pixels/mod/hooks/register.tsx#L109), [18](../18-memory-timers/mod/hooks/register.tsx#L19) |
 
@@ -471,7 +471,7 @@ Run or spawn programs.
 
 | Name (click: its full entry in the `$` reference) | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
-| <a id="dollar-process-run"></a>[`$.process.run`](DOLLAR_REFERENCE.md#ref-dollar-process-run) | Run a program and wait. | [01](../01-tool-call/mod/hooks/register.tsx#L11), [05](../05-prompt-box/mod/hooks/register.tsx#L11), [07](../07-mentions-reminders/mod/hooks/register.tsx#L6), [08](../08-custom-tools/mod/hooks/register.tsx#L15), [09](../09-commands-settings/mod/hooks/register.tsx#L37), [13](../13-chrome/mod/hooks/register.tsx#L19), [23](../23-host/mod/hooks/register.tsx#L165), [25](../25-version-control/mod/hooks/register.tsx#L9) |
+| <a id="dollar-process-run"></a>[`$.process.run`](DOLLAR_REFERENCE.md#ref-dollar-process-run) | Run a program and wait. | [01](../01-tool-call/mod/hooks/register.tsx#L11), [05](../05-prompt-box/mod/hooks/register.tsx#L11), [07](../07-mentions-reminders/mod/hooks/register.tsx#L6), [08](../08-custom-tools/mod/hooks/register.tsx#L15), [09](../09-commands-settings/mod/hooks/register.tsx#L37), [13](../13-chrome/mod/hooks/register.tsx#L19), [23](../23-host/mod/hooks/register.tsx#L165), [25](../25-version-control/mod/hooks/register.tsx#L9), [27](../27-session-facts/mod/hooks/register.tsx#L22) |
 | <a id="dollar-process-spawn"></a>[`$.process.spawn`](DOLLAR_REFERENCE.md#ref-dollar-process-spawn) | Start a program and stream its output. | [23](../23-host/README.md#how-it-works) |
 | <a id="dollar-process-hookenv"></a>[`$.process.hookEnv`](DOLLAR_REFERENCE.md#ref-dollar-process-hookenv) | Read the environment a hook gets. | [23](../23-host/README.md#how-it-works) |
 | <a id="dollar-process-open"></a>[`$.process.open`](DOLLAR_REFERENCE.md#ref-dollar-process-open) | Open a long-lived child process. | [23](../23-host/mod/hooks/register.tsx#L172) |
@@ -495,8 +495,8 @@ Read or set environment variables.
 
 | Name (click: its full entry in the `$` reference) | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
-| <a id="dollar-env-get"></a>[`$.env.get`](DOLLAR_REFERENCE.md#ref-dollar-env-get) | Read an environment variable. | [04](../04-turns-from-outside/mod/hooks/register.tsx#L34) |
-| <a id="dollar-env-set"></a>[`$.env.set`](DOLLAR_REFERENCE.md#ref-dollar-env-set) | Set an environment variable. | no example yet |
+| <a id="dollar-env-get"></a>[`$.env.get`](DOLLAR_REFERENCE.md#ref-dollar-env-get) | Read an environment variable. | [04](../04-turns-from-outside/mod/hooks/register.tsx#L34), [27](../27-session-facts/mod/hooks/register.tsx#L19) |
+| <a id="dollar-env-set"></a>[`$.env.set`](DOLLAR_REFERENCE.md#ref-dollar-env-set) | Set an environment variable. | [27](../27-session-facts/mod/hooks/register.tsx#L92) |
 
 ### `$.vcs`
 
@@ -543,14 +543,14 @@ Draw one with a hook on `ui.render` that names the component.
 | <a id="prompthint"></a>[`PromptHint`](DOLLAR_REFERENCE.md#ref-prompthint)<br><a href="./gallery/PromptHint/"><img src="./gallery/PromptHint/after.svg" width="200" alt="PromptHint after"></a> | The hint line under the prompt. | [13](../13-chrome/mod/hooks/register.tsx#L104) |
 | <a id="statusline"></a>[`StatusLine`](DOLLAR_REFERENCE.md#ref-statusline)<br><a href="./gallery/StatusLine/"><img src="./gallery/StatusLine/after.svg" width="200" alt="StatusLine after"></a> | The status line under the prompt. | [14](../14-telling-the-person/mod/hooks/register.tsx#L53) |
 | <a id="placeholder"></a>[`Placeholder`](DOLLAR_REFERENCE.md#ref-placeholder)<br><a href="./gallery/Placeholder/"><img src="./gallery/Placeholder/after.svg" width="200" alt="Placeholder after"></a> | The example in an empty prompt box. | [13](../13-chrome/mod/hooks/register.tsx#L75) |
-| <a id="aboveprompt"></a>[`AbovePrompt`](DOLLAR_REFERENCE.md#ref-aboveprompt)<br><a href="./gallery/AbovePrompt/"><img src="./gallery/AbovePrompt/after.svg" width="200" alt="AbovePrompt after"></a> | The band above the prompt. | [02](../02-permission-verdicts/mod/hooks/register.tsx#L31), [04](../04-turns-from-outside/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L65), [15](../15-pixels/mod/hooks/register.tsx#L151), [18](../18-memory-timers/mod/hooks/register.tsx#L50), [19](../19-model-calls/mod/hooks/register.tsx#L53), [22](../22-model-request/mod/hooks/register.tsx#L75) |
+| <a id="aboveprompt"></a>[`AbovePrompt`](DOLLAR_REFERENCE.md#ref-aboveprompt)<br><a href="./gallery/AbovePrompt/"><img src="./gallery/AbovePrompt/after.svg" width="200" alt="AbovePrompt after"></a> | The band above the prompt. | [02](../02-permission-verdicts/mod/hooks/register.tsx#L31), [04](../04-turns-from-outside/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L65), [15](../15-pixels/mod/hooks/register.tsx#L151), [18](../18-memory-timers/mod/hooks/register.tsx#L50), [19](../19-model-calls/mod/hooks/register.tsx#L53), [22](../22-model-request/mod/hooks/register.tsx#L75), [26](../26-classic-hooks/mod/hooks/register.tsx#L61) |
 | <a id="abovepromptlist"></a>[`AbovePromptList`](DOLLAR_REFERENCE.md#ref-abovepromptlist)<br><a href="./gallery/AbovePromptList/"><img src="./gallery/AbovePromptList/after.svg" width="200" alt="AbovePromptList after"></a> | The order of the band's rows. | [11](../11-band-cell/README.md#how-it-works) |
 | <a id="besideprompt"></a>[`BesidePrompt`](DOLLAR_REFERENCE.md#ref-besideprompt)<br><a href="./gallery/BesidePrompt/"><img src="./gallery/BesidePrompt/after.svg" width="200" alt="BesidePrompt after"></a> | The cell beside the prompt. | [11](../11-band-cell/mod/hooks/register.tsx#L80) |
 | <a id="besidepromptlist"></a>[`BesidePromptList`](DOLLAR_REFERENCE.md#ref-besidepromptlist)<br><a href="./gallery/BesidePromptList/"><img src="./gallery/BesidePromptList/after.svg" width="200" alt="BesidePromptList after"></a> | The order of the cells beside the prompt. | [11](../11-band-cell/README.md#how-it-works) |
 | <a id="agentrow"></a>[`AgentRow`](DOLLAR_REFERENCE.md#ref-agentrow)<br><a href="./gallery/AgentRow/"><img src="./gallery/AgentRow/after.svg" width="200" alt="AgentRow after"></a> | A subagent's row in the agent list. | [20](../20-subagents/README.md#how-it-works) |
 | <a id="commandrow"></a>[`CommandRow`](DOLLAR_REFERENCE.md#ref-commandrow)<br><a href="./gallery/CommandRow/"><img src="./gallery/CommandRow/after.svg" width="200" alt="CommandRow after"></a> | A command's row in the slash menu. | [09](../09-commands-settings/mod/hooks/register.tsx#L48) |
 | <a id="contextmenu"></a>[`ContextMenu`](DOLLAR_REFERENCE.md#ref-contextmenu) | The right-click menu. | 24 (planned) |
-| <a id="pane"></a>[`Pane`](DOLLAR_REFERENCE.md#ref-pane)<br><a href="./gallery/Pane/"><img src="./gallery/Pane/after.svg" width="200" alt="Pane after"></a> | A framed panel beside the chat. | [06](../06-engine-words/mod/hooks/register.tsx#L42), [10](../10-panes/mod/hooks/register.tsx#L60), [19](../19-model-calls/mod/hooks/register.tsx#L67), [23](../23-host/mod/hooks/register.tsx#L176), [25](../25-version-control/mod/hooks/register.tsx#L87) |
+| <a id="pane"></a>[`Pane`](DOLLAR_REFERENCE.md#ref-pane)<br><a href="./gallery/Pane/"><img src="./gallery/Pane/after.svg" width="200" alt="Pane after"></a> | A framed panel beside the chat. | [06](../06-engine-words/mod/hooks/register.tsx#L42), [10](../10-panes/mod/hooks/register.tsx#L60), [19](../19-model-calls/mod/hooks/register.tsx#L67), [23](../23-host/mod/hooks/register.tsx#L176), [25](../25-version-control/mod/hooks/register.tsx#L87), [27](../27-session-facts/mod/hooks/register.tsx#L161) |
 | <a id="placed"></a>[`Placed`](DOLLAR_REFERENCE.md#ref-placed)<br><a href="./gallery/Placed/"><img src="./gallery/Placed/after.svg" width="200" alt="Placed after"></a> | A row you placed in the transcript. | [16](../16-own-rows/README.md#how-it-works) |
 | <a id="backdrop"></a>[`Backdrop`](DOLLAR_REFERENCE.md#ref-backdrop) | A moving picture behind the conversation. | 24 (planned) |
 | <a id="underlay"></a>[`Underlay`](DOLLAR_REFERENCE.md#ref-underlay)<br><a href="./gallery/Underlay/"><img src="./gallery/Underlay/after.svg" width="200" alt="Underlay after"></a> | A layer under the interface. | [15](../15-pixels/mod/hooks/register.tsx#L139) |
@@ -562,9 +562,9 @@ The elements a drawing is made of.
 
 | Name (click: its full entry in the `$` reference) | What it does | Examples (click: the line of code that uses it) |
 |---|---|---|
-| <a id="box"></a>[`Box`](DOLLAR_REFERENCE.md#ref-box)<br><a href="./gallery/Box/"><img src="./gallery/Box/after.svg" width="200" alt="Box after"></a> | A container with layout. | [02](../02-permission-verdicts/mod/hooks/register.tsx#L38), [04](../04-turns-from-outside/mod/hooks/register.tsx#L60), [06](../06-engine-words/mod/hooks/register.tsx#L51), [10](../10-panes/mod/hooks/register.tsx#L66), [11](../11-band-cell/mod/hooks/register.tsx#L70), [12](../12-redraw-transcript/mod/hooks/register.tsx#L36), [13](../13-chrome/mod/hooks/register.tsx#L86), [14](../14-telling-the-person/mod/hooks/register.tsx#L56), [15](../15-pixels/mod/hooks/register.tsx#L145), [16](../16-own-rows/mod/hooks/register.tsx#L52), [18](../18-memory-timers/mod/hooks/register.tsx#L56), [19](../19-model-calls/mod/hooks/register.tsx#L73), [22](../22-model-request/mod/hooks/register.tsx#L82), [23](../23-host/mod/hooks/register.tsx#L181), [25](../25-version-control/mod/hooks/register.tsx#L100) |
-| <a id="text"></a>[`Text`](DOLLAR_REFERENCE.md#ref-text)<br><a href="./gallery/Text/"><img src="./gallery/Text/after.svg" width="200" alt="Text after"></a> | A run of text. | [02](../02-permission-verdicts/mod/hooks/register.tsx#L39), [04](../04-turns-from-outside/mod/hooks/register.tsx#L61), [06](../06-engine-words/mod/hooks/register.tsx#L52), [09](../09-commands-settings/mod/hooks/register.tsx#L51), [10](../10-panes/mod/hooks/register.tsx#L67), [11](../11-band-cell/mod/hooks/register.tsx#L71), [12](../12-redraw-transcript/mod/hooks/register.tsx#L37), [13](../13-chrome/mod/hooks/register.tsx#L87), [14](../14-telling-the-person/mod/hooks/register.tsx#L56), [15](../15-pixels/mod/hooks/register.tsx#L156), [16](../16-own-rows/mod/hooks/register.tsx#L53), [18](../18-memory-timers/mod/hooks/register.tsx#L57), [19](../19-model-calls/mod/hooks/register.tsx#L60), [22](../22-model-request/mod/hooks/register.tsx#L83), [23](../23-host/mod/hooks/register.tsx#L178), [25](../25-version-control/mod/hooks/register.tsx#L101) |
-| <a id="button"></a>[`Button`](DOLLAR_REFERENCE.md#ref-button)<br><a href="./gallery/Button/"><img src="./gallery/Button/after.svg" width="200" alt="Button after"></a> | A pressable button. | [06](../06-engine-words/mod/hooks/register.tsx#L57), [10](../10-panes/mod/hooks/register.tsx#L74), [12](../12-redraw-transcript/mod/hooks/register.tsx#L81), [25](../25-version-control/mod/hooks/register.tsx#L105) |
+| <a id="box"></a>[`Box`](DOLLAR_REFERENCE.md#ref-box)<br><a href="./gallery/Box/"><img src="./gallery/Box/after.svg" width="200" alt="Box after"></a> | A container with layout. | [02](../02-permission-verdicts/mod/hooks/register.tsx#L38), [04](../04-turns-from-outside/mod/hooks/register.tsx#L60), [06](../06-engine-words/mod/hooks/register.tsx#L51), [10](../10-panes/mod/hooks/register.tsx#L66), [11](../11-band-cell/mod/hooks/register.tsx#L70), [12](../12-redraw-transcript/mod/hooks/register.tsx#L36), [13](../13-chrome/mod/hooks/register.tsx#L86), [14](../14-telling-the-person/mod/hooks/register.tsx#L56), [15](../15-pixels/mod/hooks/register.tsx#L145), [16](../16-own-rows/mod/hooks/register.tsx#L52), [18](../18-memory-timers/mod/hooks/register.tsx#L56), [19](../19-model-calls/mod/hooks/register.tsx#L73), [22](../22-model-request/mod/hooks/register.tsx#L82), [23](../23-host/mod/hooks/register.tsx#L181), [25](../25-version-control/mod/hooks/register.tsx#L100), [26](../26-classic-hooks/mod/hooks/register.tsx#L66), [27](../27-session-facts/mod/hooks/register.tsx#L175) |
+| <a id="text"></a>[`Text`](DOLLAR_REFERENCE.md#ref-text)<br><a href="./gallery/Text/"><img src="./gallery/Text/after.svg" width="200" alt="Text after"></a> | A run of text. | [02](../02-permission-verdicts/mod/hooks/register.tsx#L39), [04](../04-turns-from-outside/mod/hooks/register.tsx#L61), [06](../06-engine-words/mod/hooks/register.tsx#L52), [09](../09-commands-settings/mod/hooks/register.tsx#L51), [10](../10-panes/mod/hooks/register.tsx#L67), [11](../11-band-cell/mod/hooks/register.tsx#L71), [12](../12-redraw-transcript/mod/hooks/register.tsx#L37), [13](../13-chrome/mod/hooks/register.tsx#L87), [14](../14-telling-the-person/mod/hooks/register.tsx#L56), [15](../15-pixels/mod/hooks/register.tsx#L156), [16](../16-own-rows/mod/hooks/register.tsx#L53), [18](../18-memory-timers/mod/hooks/register.tsx#L57), [19](../19-model-calls/mod/hooks/register.tsx#L60), [22](../22-model-request/mod/hooks/register.tsx#L83), [23](../23-host/mod/hooks/register.tsx#L178), [25](../25-version-control/mod/hooks/register.tsx#L101), [26](../26-classic-hooks/mod/hooks/register.tsx#L67), [27](../27-session-facts/mod/hooks/register.tsx#L177) |
+| <a id="button"></a>[`Button`](DOLLAR_REFERENCE.md#ref-button)<br><a href="./gallery/Button/"><img src="./gallery/Button/after.svg" width="200" alt="Button after"></a> | A pressable button. | [06](../06-engine-words/mod/hooks/register.tsx#L57), [10](../10-panes/mod/hooks/register.tsx#L74), [12](../12-redraw-transcript/mod/hooks/register.tsx#L81), [25](../25-version-control/mod/hooks/register.tsx#L105), [27](../27-session-facts/mod/hooks/register.tsx#L166) |
 | <a id="input"></a>[`Input`](DOLLAR_REFERENCE.md#ref-input)<br><a href="./gallery/Input/"><img src="./gallery/Input/after.svg" width="200" alt="Input after"></a> | A text field. | [10](../10-panes/README.md#how-it-works) |
 | <a id="select"></a>[`Select`](DOLLAR_REFERENCE.md#ref-select)<br><a href="./gallery/Select/"><img src="./gallery/Select/after.svg" width="200" alt="Select after"></a> | A choice list. | [10](../10-panes/README.md#how-it-works) |
 | <a id="link"></a>[`Link`](DOLLAR_REFERENCE.md#ref-link)<br><a href="./gallery/Link/"><img src="./gallery/Link/after.svg" width="200" alt="Link after"></a> | A link. | [12](../12-redraw-transcript/README.md#how-it-works) |

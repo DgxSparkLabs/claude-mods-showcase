@@ -1,0 +1,88 @@
+[
+ {
+  "pane2": "git add -A && git -c user.name=demo -c user.email=demo@invalid commit -qm seed"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "Use the Read tool on a.txt. Then use Bash to run: cat missing.txt (it fails, that is fine). Then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "type": "text",
+  "text": "/hello"
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "type": "text",
+  "text": "Use the Agent tool to start one subagent with isolation set to worktree. It only reads b.txt with Read and reports what it holds. Then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 120
+ },
+ {
+  "type": "text",
+  "text": "Use Bash to run: cd sub && pwd. Then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 60
+ },
+ {
+  "pane2": "python3 -c \"import json;p='.claude/settings.json';d=json.load(open(p));d['cleanupPeriodDays']=30;json.dump(d,open(p,'w'))\"; echo changed >> watched.txt"
+ },
+ {
+  "sleep": 5
+ },
+ {
+  "type": "text",
+  "text": "Write a very long story, 2000 words, in your reply. Use no tools."
+ },
+ {
+  "sleep": 5
+ },
+ {
+  "keys": "Escape"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "Use the EnterWorktree tool to enter a new worktree named demo. Then use the ExitWorktree tool with action remove. Then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 120
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/compact"
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "/clear"
+ },
+ {
+  "sleep": 6
+ }
+]

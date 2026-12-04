@@ -1,6 +1,6 @@
 # Claude Code mods showcase: plan
 
-Status: 24 of 25 demos are built, each with a mod, a recording and a README. Demo 24 (desktop look and sound) is described only. A1 is published in its own repository, claude-selfcompact. The sections below are the original plan. Section 4 shows the real layout.
+Status: 25 of 26 demos are built, each with a mod, a recording and a README. Demo 24 (desktop look and sound) is described only. A1 is published in its own repository, claude-selfcompact. The sections below are the original plan. Section 4 shows the real layout.
 Source of truth for the API: the plugin-authoring skill that ships with Claude Code (reference.md, look.md, examples/) and the type file `claude-code.d.ts` beside it. Checked against Claude Code 2.1.333 (skill) and 2.1.336 (installed CLI). The API is early access and changes between releases, so every README names the version it was recorded on.
 
 ## Goal

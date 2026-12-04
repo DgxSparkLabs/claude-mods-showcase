@@ -87,7 +87,7 @@ After the numbered demos come advanced showcases that combine them. The first is
 
 The [gallery](docs/gallery/) shows each screen spot and building block as a picture, with a page for each.
 
-Status: 24 of 25 demos are built. Demo 24 (look and sound) is described only, with no recording and no folder: it needs the desktop app.
+Status: 25 of 26 demos are built. Demo 24 (look and sound) is described only, with no recording and no folder: it needs the desktop app.
 
 ## Who it is for
 
@@ -125,6 +125,7 @@ Mods are an early-access API and change between releases. Each folder README nam
 | [23](23-host/) | <a href="23-host/"><img src="23-host/recording.svg" width="260" alt="Recording of demo 23"></a> | **[The host](23-host/)**<br>A QR code, computed in WebAssembly | Files, processes, network and WebAssembly, with no model and no tokens. |
 | 24 | described only, no recording: needs the desktop app | **Look and sound** | A color theme, a moving backdrop, a shader, ambient sound (desktop, mobile). |
 | [25](25-version-control/) | <a href="25-version-control/"><img src="25-version-control/recording.svg" width="260" alt="Recording of demo 25"></a> | **[Version control, any system](25-version-control/)**<br>Isolation without Git | Isolated working copies for agents outside Git; custom diff and status. |
+| [26](26-classic-hooks/) | <a href="26-classic-hooks/"><img src="26-classic-hooks/recording.svg" width="260" alt="Recording of demo 26"></a> | **[Classic hooks](26-classic-hooks/)**<br>Every settings hook, live | All 35 settings hook events as mod events, listed live as they fire. |
 | [27](27-session-facts/) | <a href="27-session-facts/"><img src="27-session-facts/recording.svg" width="260" alt="Recording of demo 27"></a> | **[Session facts](27-session-facts/)**<br>What the session knows about itself | Facts, its own name, an env var, telemetry, masking and life-cycle events. |
 | [A1](https://github.com/DgxSparkLabs/claude-selfcompact) | own repository | **[Self-compaction with a note to self](https://github.com/DgxSparkLabs/claude-selfcompact)**<br>Let the agent choose when to forget | The agent compacts its own context and wakes itself with a note. |
 

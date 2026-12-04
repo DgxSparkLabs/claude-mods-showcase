@@ -1,0 +1,1 @@
+{ "name": "hooktimeline", "version": "0.1.0", "description": "Hooks every classic settings hook as a mod event and lists each one in a band above the prompt as it fires, with the time and one or two fields.", "types": "./types/index.d.ts", "author": { "name": "claude-mods-showcase" } }
