@@ -14,7 +14,7 @@ Hook a mod with `on(event, matcher?, hook)`. Each hook can watch, change or repl
 | `tool.check` | Decide allow, ask or deny for a tool call. | [02](../02-permission-verdicts/) |
 | `tool.judge` | Take part when auto mode asks its classifier about a call. | [02](../02-permission-verdicts/) |
 | `tool.run` | Runs after a call is allowed. See or change the real result. | [01](../01-tool-call/) |
-| `ui.render` | Draw any screen spot your own way. | [10](../10-panes/), [11](../11-band-cell/), [12](../12-redraw-transcript/), 13 (planned) |
+| `ui.render` | Draw any screen spot your own way. | [10](../10-panes/), [11](../11-band-cell/), [12](../12-redraw-transcript/), [13](../13-chrome/) |
 | `ui.resolve` | Pick the building blocks (Box, Text, Button) for a surface. | [10](../10-panes/) |
 | `ui.press` | A button you drew was pressed. | [10](../10-panes/) |
 | `ui.input` | An input field you drew changed or was submitted. | [10](../10-panes/) |
@@ -25,8 +25,8 @@ Hook a mod with `on(event, matcher?, hook)`. Each hook can watch, change or repl
 | `ui.scroll` | A pane or band is about to scroll. Allow or refuse. | [10](../10-panes/) |
 | `ui.focus` | The focus ring is about to move. Allow or refuse. | [10](../10-panes/) |
 | `ui.key` | A key is pressed at the prompt, in a pane or in the band. Take it or let it go. | [10](../10-panes/) |
-| `ui.tip` | Pick or write the next tip under the spinner. | 13 (planned) |
-| `ui.offer` | Decline one of Claude Code's own upsell or hint toasts. | 13 (planned) |
+| `ui.tip` | Pick or write the next tip under the spinner. | [13](../13-chrome/) |
+| `ui.offer` | Decline one of Claude Code's own upsell or hint toasts. | [13](../13-chrome/) |
 | `agent.offer` | Hide an agent type from the model. | 20 (planned) |
 | `agent.spawn` | An agent is about to start. Choose its model or refuse it. | 20 (planned) |
 | `agent.report` | An agent's report is about to reach its parent. Review or change it. | 20 (planned) |
@@ -65,9 +65,9 @@ Hook a mod with `on(event, matcher?, hook)`. Each hook can watch, change or repl
 | `session.load` | The conversation is about to be swapped (resume, clear, branch, rewind). | 21 (planned) |
 | `session.attach` | A remote client joined the session. | not in a demo |
 | `session.detach` | A remote client left the session. | not in a demo |
-| `session.measure` | The session's numbers moved (turn done, rate limit). | 14 (planned) |
+| `session.measure` | The session's numbers moved (turn done, rate limit). | [14](../14-telling-the-person/) |
 | `session.stop` | The person pressed Stop. | 22 (planned) |
-| `session.state` | The session is busy, waiting on the person, or idle. | 14 (planned) |
+| `session.state` | The session is busy, waiting on the person, or idle. | [14](../14-telling-the-person/) |
 | `session.end` | The session ended (exit, clear, resume, logout). | not in a demo |
 | `plugin.register` | Another mod is about to join. Allow or refuse it. | not in a demo |
 | `turn.start` | A model turn begins. | 22 (planned) |
@@ -140,12 +140,12 @@ Draw, ask, notify, open panes and place rows.
 | `$.ui.invalidate` | Ask the engine to redraw a hook's drawing. | [11](../11-band-cell/) |
 | `$.ui.blit` | Paint cells into a raster. | 15 (planned) |
 | `$.ui.resolve` | Get the building blocks of a surface. | [10](../10-panes/) |
-| `$.ui.log` | Write a line to the debug log. | 14 (planned) |
+| `$.ui.log` | Write a line to the debug log. | [14](../14-telling-the-person/) |
 | `$.ui.ask` | Ask the person a question with the engine's own dialog. | [03](../03-prompt-intake/) |
-| `$.ui.toast` | Show a short toast. | 14 (planned) |
-| `$.ui.notify` | Send an OS notification. | 14 (planned) |
-| `$.ui.cancelNotify` | Withdraw an OS notification. | 14 (planned) |
-| `$.ui.status` | Pin a status text. | 14 (planned) |
+| `$.ui.toast` | Show a short toast. | [14](../14-telling-the-person/) |
+| `$.ui.notify` | Send an OS notification. | [14](../14-telling-the-person/) |
+| `$.ui.cancelNotify` | Withdraw an OS notification. | [14](../14-telling-the-person/) |
+| `$.ui.status` | Pin a status text. | [14](../14-telling-the-person/) |
 | `$.ui.open` | Open a pane. | [10](../10-panes/) |
 | `$.ui.close` | Close a pane. | [10](../10-panes/) |
 | `$.ui.panes` | List the open panes. | [10](../10-panes/) |
@@ -210,7 +210,7 @@ Read facts about the session and change its conversation.
 | `$.session.repo` | The repository the session is in. | not in a demo |
 | `$.session.surfaces` | The surfaces attached to the session. | not in a demo |
 | `$.session.surface` | The surface this mod runs on. | not in a demo |
-| `$.session.usage` | Tokens and cost so far. | 14 (planned) |
+| `$.session.usage` | Tokens and cost so far. | [14](../14-telling-the-person/) |
 | `$.session.version` | The Claude Code version. | not in a demo |
 | `$.session.info` | A summary of the session. | not in a demo |
 | `$.session.machine` | Facts about the machine. | not in a demo |
@@ -422,14 +422,14 @@ Draw one with a hook on `ui.render` that names the component.
 | `ToolGroup` | A folded run of tool calls. | [12](../12-redraw-transcript/) |
 | `ToolProgress` | A live progress row under a running tool. | [12](../12-redraw-transcript/) |
 | `CommandOutput` | What a slash command printed. | [09](../09-commands-settings/) |
-| `Spinner` | The animated line while a turn runs. | 13 (planned) |
-| `TurnDuration` | The line that closes a turn. | 13 (planned) |
-| `InfoNotice` | A dim status line under the logo. | 13 (planned) |
-| `Welcome` | The welcome header. | 13 (planned) |
-| `SessionMode` | The mode labels at the right of the prompt footer. | 13 (planned) |
-| `PromptHint` | The hint line under the prompt. | 13 (planned) |
-| `StatusLine` | The status line under the prompt. | 14 (planned) |
-| `Placeholder` | The example in an empty prompt box. | 13 (planned) |
+| `Spinner` | The animated line while a turn runs. | [13](../13-chrome/) |
+| `TurnDuration` | The line that closes a turn. | [13](../13-chrome/) |
+| `InfoNotice` | A dim status line under the logo. | [13](../13-chrome/) |
+| `Welcome` | The welcome header. | [13](../13-chrome/) |
+| `SessionMode` | The mode labels at the right of the prompt footer. | [13](../13-chrome/) |
+| `PromptHint` | The hint line under the prompt. | [13](../13-chrome/) |
+| `StatusLine` | The status line under the prompt. | [14](../14-telling-the-person/) |
+| `Placeholder` | The example in an empty prompt box. | [13](../13-chrome/) |
 | `AbovePrompt` | The band above the prompt. | [11](../11-band-cell/) |
 | `AbovePromptList` | The order of the band's rows. | [11](../11-band-cell/) |
 | `BesidePrompt` | The cell beside the prompt. | [11](../11-band-cell/) |

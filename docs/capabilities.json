@@ -1,6 +1,6 @@
 {
  "claude_code_version": "2.1.336",
- "classic_map": "Classic hook events",
+ "classic_map": "Classic hook events: settings hooks, all hookable",
  "element_map": "Building blocks",
  "events": {
   "tool.call": {
@@ -73,21 +73,21 @@
    "demos": [
     "15"
    ],
-   "map": "Under it all",
+   "map": "Pixels and layers",
    "line": "A client module you drew posts a message back to your mod."
   },
   "ui.fault": {
    "demos": [
     "15"
    ],
-   "map": "Under it all",
+   "map": "Pixels and layers",
    "line": "A client module you drew failed to load or draw."
   },
   "ui.pointer": {
    "demos": [
     "24"
    ],
-   "map": "Colors, sound",
+   "map": "Backdrop behind it all",
    "line": "The person clicked the backdrop where no part of the app covers it."
   },
   "ui.scroll": {
@@ -267,12 +267,12 @@
   },
   "telemetry.log": {
    "demos": [],
-   "map": "Count and log",
+   "map": "$.telemetry",
    "line": "A record is about to be logged. Rewrite or drop it."
   },
   "telemetry.mark": {
    "demos": [],
-   "map": "Count and log",
+   "map": "$.telemetry",
    "line": "One use of a feature is marked. Observe or drop it."
   },
   "skill.prompt": {
@@ -333,7 +333,7 @@
   },
   "session.start": {
    "demos": [],
-   "map": "Start and end of a session",
+   "map": "Session start",
    "line": "A session started, once per loaded mod."
   },
   "session.receive": {
@@ -373,12 +373,12 @@
   },
   "session.attach": {
    "demos": [],
-   "map": "Remote surfaces and identity",
+   "map": "Attach or detach",
    "line": "A remote client joined the session."
   },
   "session.detach": {
    "demos": [],
-   "map": "Remote surfaces and identity",
+   "map": "Attach or detach",
    "line": "A remote client left the session."
   },
   "session.measure": {
@@ -404,12 +404,12 @@
   },
   "session.end": {
    "demos": [],
-   "map": "Start and end of a session",
+   "map": "Session end",
    "line": "The session ended (exit, clear, resume, logout)."
   },
   "plugin.register": {
    "demos": [],
-   "map": "Mods that extend $",
+   "map": "Plugin register",
    "line": "Another mod is about to join. Allow or refuse it."
   },
   "turn.start": {
@@ -435,7 +435,7 @@
   },
   "engine.create": {
    "demos": [],
-   "map": "Mods that extend $",
+   "map": "Engine create",
    "line": "While `$` is built: add or withhold nouns for other mods."
   }
  },
@@ -782,7 +782,7 @@
     "15"
    ],
    "line": "Paint cells into a raster.",
-   "map": "Under it all"
+   "map": "Pixels and layers"
   },
   "ui.resolve": {
    "demos": [
@@ -885,12 +885,12 @@
   "ui.copy": {
    "demos": [],
    "line": "Put text on the person's clipboard.",
-   "map": "Clipboard and selection"
+   "map": "$.ui"
   },
   "ui.selection": {
    "demos": [],
    "line": "Read what the person has selected.",
-   "map": "Clipboard and selection"
+   "map": "$.ui"
   },
   "ui.view": {
    "demos": [
@@ -974,79 +974,79 @@
     "21"
    ],
    "line": "Read the conversation's messages.",
-   "map": "Facts about the session"
+   "map": "$.session  facts"
   },
   "session.cwd": {
    "demos": [],
    "line": "The working folder.",
-   "map": "Facts about the session"
+   "map": "$.session  facts"
   },
   "session.root": {
    "demos": [],
    "line": "The session's root folder.",
-   "map": "Facts about the session"
+   "map": "$.session  facts"
   },
   "session.model": {
    "demos": [],
    "line": "The model in use.",
-   "map": "Facts about the session"
+   "map": "$.session  facts"
   },
   "session.turns": {
    "demos": [],
    "line": "How many turns so far.",
-   "map": "Facts about the session"
+   "map": "$.session  facts"
   },
   "session.id": {
    "demos": [],
    "line": "The session id.",
-   "map": "Facts about the session"
+   "map": "$.session  facts"
   },
   "session.repo": {
    "demos": [],
    "line": "The repository the session is in.",
-   "map": "Facts about the session"
+   "map": "$.session  facts"
   },
   "session.surfaces": {
    "demos": [],
    "line": "The surfaces attached to the session.",
-   "map": "Remote surfaces and identity"
+   "map": "$.session  surfaces, identity"
   },
   "session.surface": {
    "demos": [],
    "line": "The surface this mod runs on.",
-   "map": "Remote surfaces and identity"
+   "map": "$.session  surfaces, identity"
   },
   "session.usage": {
    "demos": [
     "14"
    ],
    "line": "Tokens and cost so far.",
-   "map": "Facts about the session"
+   "map": "$.session  facts"
   },
   "session.version": {
    "demos": [],
    "line": "The Claude Code version.",
-   "map": "Facts about the session"
+   "map": "$.session  facts"
   },
   "session.info": {
    "demos": [],
    "line": "A summary of the session.",
-   "map": "Facts about the session"
+   "map": "$.session  facts"
   },
   "session.machine": {
    "demos": [],
    "line": "Facts about the machine.",
-   "map": "Facts about the session"
+   "map": "$.session  facts"
   },
   "session.redact": {
    "demos": [],
    "line": "Mask secrets in a text.",
-   "map": "Facts about the session"
+   "map": "$.session  facts"
   },
   "session.waitUntil": {
    "demos": [],
    "line": "Keep the session alive until your work finishes.",
-   "map": "Facts about the session"
+   "map": "$.session  facts"
   },
   "session.compact": {
    "demos": [
@@ -1080,12 +1080,12 @@
   "session.authorize": {
    "demos": [],
    "line": "Ask for the person's authorization.",
-   "map": "Remote surfaces and identity"
+   "map": "$.session  surfaces, identity"
   },
   "session.identity": {
    "demos": [],
    "line": "Read who the person is.",
-   "map": "Remote surfaces and identity"
+   "map": "$.session  surfaces, identity"
   },
   "turn.abort": {
    "demos": [
@@ -1209,12 +1209,12 @@
   "telemetry.log": {
    "demos": [],
    "line": "Log a record.",
-   "map": "Count and log"
+   "map": "$.telemetry"
   },
   "telemetry.mark": {
    "demos": [],
    "line": "Mark one use of a feature.",
-   "map": "Count and log"
+   "map": "$.telemetry"
   },
   "agent.spawn": {
    "demos": [
@@ -1584,21 +1584,21 @@
     "12"
    ],
    "line": "A folded run of tool calls.",
-   "map": "Tool row and result: rewrite, wrap, answer"
+   "map": "Folded tool runs"
   },
   "ToolProgress": {
    "demos": [
     "12"
    ],
    "line": "A live progress row under a running tool.",
-   "map": "Tool row and result: rewrite, wrap, answer"
+   "map": "Live tool progress"
   },
   "CommandOutput": {
    "demos": [
     "09"
    ],
    "line": "What a slash command printed.",
-   "map": "Slash commands and /config rows"
+   "map": "Command output"
   },
   "Spinner": {
    "demos": [
@@ -1619,7 +1619,7 @@
     "13"
    ],
    "line": "A dim status line under the logo.",
-   "map": "Toasts, notices, OS pings"
+   "map": "Info line under the logo"
   },
   "Welcome": {
    "demos": [
@@ -1633,7 +1633,7 @@
     "13"
    ],
    "line": "The mode labels at the right of the prompt footer.",
-   "map": "Hint and tips"
+   "map": "Mode labels"
   },
   "PromptHint": {
    "demos": [
@@ -1689,7 +1689,7 @@
     "20"
    ],
    "line": "A subagent's row in the agent list.",
-   "map": "Subagents"
+   "map": "Agent list row"
   },
   "CommandRow": {
    "demos": [
@@ -1703,7 +1703,7 @@
     "24"
    ],
    "line": "The right-click menu.",
-   "map": "Colors, sound"
+   "map": "Right-click menu"
   },
   "Pane": {
    "demos": [
@@ -1724,21 +1724,21 @@
     "24"
    ],
    "line": "A moving picture behind the conversation.",
-   "map": "Colors, sound"
+   "map": "Backdrop behind it all"
   },
   "Underlay": {
    "demos": [
     "15"
    ],
    "line": "A layer under the interface.",
-   "map": "Under it all"
+   "map": "Pixels and layers"
   },
   "UnderlayList": {
    "demos": [
     "15"
    ],
    "line": "The order of the underlay's layers.",
-   "map": "Under it all"
+   "map": "Pixels and layers"
   }
  },
  "elements": {
