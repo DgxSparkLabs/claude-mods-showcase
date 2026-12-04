@@ -1,0 +1,6 @@
+[
+ {"sleep": 5},
+ {"type": "text", "text": "Read parse.py with the Read tool. Then run exactly python3 test_parse.py with the Bash tool, with nothing added to the command. Then end your reply by asking me one question: should I fix the TODOs? Do nothing else."},
+ {"wait_idle": true, "timeout": 90},
+ {"sleep": 6}
+]
