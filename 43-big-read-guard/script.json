@@ -1,0 +1,10 @@
+[
+ {"pane2": "python3 -c \"import sys\nfor i in range(30000): sys.stdout.write('%05d INFO request ok user=%d path=/api/v1/items latency=%dms\\n' % (i, i % 97, i % 313))\" > big.log"},
+ {"sleep": 4},
+ {"type": "text", "text": "Read the file big.log with the Read tool, no offset and no limit. Then say in one line what you got, and stop."},
+ {"wait_idle": true, "timeout": 90},
+ {"keys": "C-o"}, {"sleep": 5}, {"keys": "C-o"}, {"sleep": 1},
+ {"type": "text", "text": "Now read big.log again with the Read tool, offset 15000 and limit 5. Say what lines you got, and stop."},
+ {"wait_idle": true, "timeout": 90},
+ {"keys": "C-o"}, {"sleep": 5}, {"keys": "C-o"}, {"sleep": 2}
+]

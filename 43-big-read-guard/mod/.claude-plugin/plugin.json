@@ -1,0 +1,1 @@
+{ "name": "read-guard", "version": "0.1.0", "description": "Sizes a Read against the room left in the context window. A read that is too big returns its head and tail and a hint to ask for a range.", "types": "./types/index.d.ts", "author": { "name": "claude-mods-showcase" } }
