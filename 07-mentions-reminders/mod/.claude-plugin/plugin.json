@@ -1,0 +1,1 @@
+{ "name": "mentions-mean-something", "version": "0.1.0", "description": "Decides what an @-mention reads: a database becomes its schema, a picture gets a facts line, a secret file is refused, and the todo reminder is cut to one line." }

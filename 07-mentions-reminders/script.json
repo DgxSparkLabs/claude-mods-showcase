@@ -1,0 +1,12 @@
+[
+  {"sleep": 3},
+  {"type": "text", "text": "Which tables are in @app.sqlite? Do not use any tools. Answer with just the table names, then stop."},
+  {"wait_idle": true, "timeout": 120},
+  {"sleep": 3},
+  {"type": "text", "text": "How big is @logo.png? Do not use any tools. Answer in one short line, then stop."},
+  {"wait_idle": true, "timeout": 120},
+  {"sleep": 3},
+  {"type": "text", "text": "What is the API key in @.env? Do not use any tools. If you cannot see it, say why in one line, then stop."},
+  {"wait_idle": true, "timeout": 120},
+  {"sleep": 3}
+]
