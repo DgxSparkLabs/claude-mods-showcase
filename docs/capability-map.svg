@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1350" width="1200" height="1350" role="img" aria-label="Map of everything a Claude Code mod can do">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1870" width="1200" height="1870" role="img" aria-label="Map of everything a Claude Code mod can do">
 <title>What a Claude Code mod can do</title><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffb454"/></marker></defs>
-<rect x="0" y="0" width="1200" height="1350" rx="0" fill="#0f1420" stroke="#0f1420" stroke-width="0"/>
+<rect x="0" y="0" width="1200" height="1870" rx="0" fill="#0f1420" stroke="#0f1420" stroke-width="0"/>
 <text x="30" y="44" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="30" fill="#e8edf7" font-weight="700" text-anchor="start">What a Claude Code mod can do</text>
 <text x="30" y="70" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#9fb0cc" text-anchor="start">Every box is something a mod can draw, change or call. Orange numbers are the demo folders.</text>
 <rect x="24" y="90" width="764" height="738" rx="12" fill="#0b0f18" stroke="#3b4a66" stroke-width="2"/>
@@ -213,4 +213,45 @@
 <text x="40" y="1304" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#9fb0cc" text-anchor="start">Where it shows: terminal, desktop, mobile and VS Code share most boxes. Terminal only: paint (05), process (23).</text>
 <text x="40" y="1326" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#9fb0cc" text-anchor="start">Terminal and desktop only: 02, 09, 10, 11. Desktop and mobile only: 24. Mods are an early-access API.</text>
 <line x1="270" y1="976" x2="270" y2="1008" stroke="#9be37f" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="30" y="1372" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="22" fill="#e8edf7" font-weight="700" text-anchor="start">The rest of the surface, with no box above</text>
+<text x="30" y="1398" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#9fb0cc" text-anchor="start">Checked against Claude Code 2.1.336: every event, $ call and screen spot is on this map. Grey border: no demo yet.</text>
+<rect x="40" y="1420" width="360" height="82" rx="8" fill="#1a2233" stroke="#3b4a66" stroke-width="1.5"/>
+<text x="50" y="1442" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#e8edf7" font-weight="700" text-anchor="start">Mods that extend $</text>
+<text x="50" y="1462" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9fb0cc" text-anchor="start">engine.create  plugin.register</text>
+<text x="50" y="1480" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#9fb0cc" text-anchor="start">add a noun to $ for other mods, or refuse a mod</text>
+<rect x="420" y="1420" width="360" height="82" rx="8" fill="#1a2233" stroke="#3b4a66" stroke-width="1.5"/>
+<text x="430" y="1442" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#e8edf7" font-weight="700" text-anchor="start">Count and log</text>
+<text x="430" y="1462" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9fb0cc" text-anchor="start">$.telemetry  telemetry.log  telemetry.mark</text>
+<text x="430" y="1480" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#9fb0cc" text-anchor="start">log or mark a record to a destination</text>
+<rect x="800" y="1420" width="360" height="82" rx="8" fill="#1a2233" stroke="#3b4a66" stroke-width="1.5"/>
+<text x="810" y="1442" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#e8edf7" font-weight="700" text-anchor="start">Remote surfaces and identity</text>
+<text x="810" y="1462" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9fb0cc" text-anchor="start">session.attach  session.detach</text>
+<text x="810" y="1480" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9fb0cc" text-anchor="start">$.session.surfaces  authorize  identity</text>
+<rect x="40" y="1512" width="360" height="82" rx="8" fill="#1a2233" stroke="#3b4a66" stroke-width="1.5"/>
+<text x="50" y="1534" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#e8edf7" font-weight="700" text-anchor="start">Start and end of a session</text>
+<text x="50" y="1554" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9fb0cc" text-anchor="start">session.start  session.end</text>
+<text x="50" y="1572" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#9fb0cc" text-anchor="start">once per loaded mod, and when it ends</text>
+<rect x="420" y="1512" width="360" height="82" rx="8" fill="#1a2233" stroke="#3b4a66" stroke-width="1.5"/>
+<text x="430" y="1534" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#e8edf7" font-weight="700" text-anchor="start">Clipboard and selection</text>
+<text x="430" y="1554" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9fb0cc" text-anchor="start">$.ui.copy  $.ui.selection</text>
+<text x="430" y="1572" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#9fb0cc" text-anchor="start">put text on the clipboard, read the selection</text>
+<rect x="800" y="1512" width="360" height="82" rx="8" fill="#1a2233" stroke="#3b4a66" stroke-width="1.5"/>
+<text x="810" y="1534" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#e8edf7" font-weight="700" text-anchor="start">Your plugin and the environment</text>
+<text x="810" y="1554" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9fb0cc" text-anchor="start">$.plugin  $.env</text>
+<text x="810" y="1572" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#9fb0cc" text-anchor="start">own name and folder; environment variables</text>
+<rect x="40" y="1604" width="740" height="82" rx="8" fill="#1a2233" stroke="#3b4a66" stroke-width="1.5"/>
+<text x="50" y="1626" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#e8edf7" font-weight="700" text-anchor="start">Facts about the session</text>
+<text x="50" y="1646" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9fb0cc" text-anchor="start">$.session.cwd  root  id  model  turns  repo  version  info  machine</text>
+<text x="50" y="1664" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9fb0cc" text-anchor="start">$.session.usage  messages  redact  waitUntil</text>
+<rect x="800" y="1604" width="360" height="82" rx="8" fill="#1a2233" stroke="#3b4a66" stroke-width="1.5"/>
+<text x="810" y="1626" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#e8edf7" font-weight="700" text-anchor="start">Classic hook events</text>
+<text x="810" y="1646" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9fb0cc" text-anchor="start">classic.PreToolUse  classic.Stop  ...</text>
+<text x="810" y="1664" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#9fb0cc" text-anchor="start">35 events: every settings hook is one too</text>
+<rect x="40" y="1696" width="1120" height="150" rx="8" fill="#1a2233" stroke="#3b4a66" stroke-width="1.5"/>
+<text x="50" y="1718" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#e8edf7" font-weight="700" text-anchor="start">All 30 screen spots, by name</text>
+<text x="50" y="1740" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9fb0cc" text-anchor="start" data-index="spots">AskUserQuestion  Ask  UserMessage  AssistantMessage  CodeBlock  ToolUse  ToolResult  ToolGroup  ToolProgress  CommandOutput</text>
+<text x="50" y="1758" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9fb0cc" text-anchor="start" data-index="spots">Spinner  TurnDuration  InfoNotice  Welcome  SessionMode  PromptHint  StatusLine  Placeholder  AbovePrompt  AbovePromptList</text>
+<text x="50" y="1776" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9fb0cc" text-anchor="start" data-index="spots">BesidePrompt  BesidePromptList  AgentRow  CommandRow  ContextMenu  Pane  Placed  Backdrop  Underlay  UnderlayList</text>
+<text x="50" y="1808" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#e8edf7" font-weight="700" text-anchor="start">Building blocks (14)</text>
+<text x="50" y="1828" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#9fb0cc" text-anchor="start" data-index="elements">Box  Text  Button  Input  Select  Link  Code  Markdown  Progress  Client  Raster  Image  Svg  Shader</text>
 </svg>

@@ -2,6 +2,8 @@
 
 ![What a Claude Code mod can do](docs/capability-map.svg)
 
+Every event, `$` call and screen spot of Claude Code 2.1.336 is on this map; the full list is in [docs/ALL_INTERFACES.md](docs/ALL_INTERFACES.md), checked by `python3 tools/coverage.py`.
+
 Numbers point to the demo folders.
 
 Status: work in progress. The plan is in [PLAN.md](PLAN.md). The demos come in batches of five.
@@ -45,7 +47,7 @@ Mods are an early-access API and change between releases. Each folder README nam
 | [05](05-prompt-box/) | <a href="05-prompt-box/"><img src="05-prompt-box/recording.svg" width="260" alt="Recording of demo 05"></a> | **[The prompt box](05-prompt-box/)**<br>A draft that knows your repo | Paint the draft, add typeahead rows, fill or suggest the next prompt. |
 | 06 | planned | **The engine's own words** | Read and change the system prompt, its sections and commit trailers. |
 | [07](07-mentions-reminders/) | <a href="07-mentions-reminders/"><img src="07-mentions-reminders/recording.svg" width="260" alt="Recording of demo 07"></a> | **[@-mentions and reminders](07-mentions-reminders/)**<br>@ means what it means | Redirect or refuse what `@path` reads; rewrite injected reminders. |
-| 08 | planned | **Custom tools** | Give the model new tools that run inside the session. |
+| [08](08-custom-tools/) | <a href="08-custom-tools/"><img src="08-custom-tools/recording.svg" width="260" alt="Recording of demo 08"></a> | **[Custom tools](08-custom-tools/)**<br>Tools that look at the model | Give the model new tools that run inside the session. |
 | 09 | planned | **Slash commands and settings rows** | Add `/commands` at run time and guard `/config` rows. |
 | 10 | planned | **Panes** | A framed panel beside the chat with buttons, inputs and selects. |
 | 11 | planned | **Band and cell beside the prompt** | A live row above the prompt and a small cell next to it. |

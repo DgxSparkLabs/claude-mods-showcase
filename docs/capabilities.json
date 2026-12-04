@@ -1,0 +1,1830 @@
+{
+ "claude_code_version": "2.1.336",
+ "classic_map": "Classic hook events",
+ "element_map": "Building blocks",
+ "events": {
+  "tool.call": {
+   "demos": [
+    "01"
+   ],
+   "map": "Tool runs",
+   "line": "Runs before a tool. Change its input, refuse it, or answer in its place."
+  },
+  "tool.check": {
+   "demos": [
+    "02"
+   ],
+   "map": "Permission",
+   "line": "Decide allow, ask or deny for a tool call."
+  },
+  "tool.judge": {
+   "demos": [
+    "02"
+   ],
+   "map": "Permission",
+   "line": "Take part when auto mode asks its classifier about a call."
+  },
+  "tool.run": {
+   "demos": [
+    "01"
+   ],
+   "map": "Tool runs",
+   "line": "Runs after a call is allowed. See or change the real result."
+  },
+  "ui.render": {
+   "demos": [
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "map": "A Claude Code screen",
+   "line": "Draw any screen spot your own way."
+  },
+  "ui.resolve": {
+   "demos": [
+    "10"
+   ],
+   "map": "A Claude Code screen",
+   "line": "Pick the building blocks (Box, Text, Button) for a surface."
+  },
+  "ui.press": {
+   "demos": [
+    "10"
+   ],
+   "map": "Docked pane",
+   "line": "A button you drew was pressed."
+  },
+  "ui.input": {
+   "demos": [
+    "10"
+   ],
+   "map": "Docked pane",
+   "line": "An input field you drew changed or was submitted."
+  },
+  "ui.select": {
+   "demos": [
+    "10"
+   ],
+   "map": "Docked pane",
+   "line": "A choice you drew was picked."
+  },
+  "ui.message": {
+   "demos": [
+    "15"
+   ],
+   "map": "Under it all",
+   "line": "A client module you drew posts a message back to your mod."
+  },
+  "ui.fault": {
+   "demos": [
+    "15"
+   ],
+   "map": "Under it all",
+   "line": "A client module you drew failed to load or draw."
+  },
+  "ui.pointer": {
+   "demos": [
+    "24"
+   ],
+   "map": "Colors, sound",
+   "line": "The person clicked the backdrop where no part of the app covers it."
+  },
+  "ui.scroll": {
+   "demos": [
+    "10"
+   ],
+   "map": "Docked pane",
+   "line": "A pane or band is about to scroll. Allow or refuse."
+  },
+  "ui.focus": {
+   "demos": [
+    "10"
+   ],
+   "map": "Docked pane",
+   "line": "The focus ring is about to move. Allow or refuse."
+  },
+  "ui.key": {
+   "demos": [
+    "10"
+   ],
+   "map": "Docked pane",
+   "line": "A key is pressed at the prompt, in a pane or in the band. Take it or let it go."
+  },
+  "ui.tip": {
+   "demos": [
+    "13"
+   ],
+   "map": "Hint and tips",
+   "line": "Pick or write the next tip under the spinner."
+  },
+  "ui.offer": {
+   "demos": [
+    "13"
+   ],
+   "map": "Hint and tips",
+   "line": "Decline one of Claude Code's own upsell or hint toasts."
+  },
+  "agent.offer": {
+   "demos": [
+    "20"
+   ],
+   "map": "Subagents",
+   "line": "Hide an agent type from the model."
+  },
+  "agent.spawn": {
+   "demos": [
+    "20"
+   ],
+   "map": "Subagents",
+   "line": "An agent is about to start. Choose its model or refuse it."
+  },
+  "agent.report": {
+   "demos": [
+    "20"
+   ],
+   "map": "Subagents",
+   "line": "An agent's report is about to reach its parent. Review or change it."
+  },
+  "prompt.submit": {
+   "demos": [
+    "03"
+   ],
+   "map": "Prompt sent",
+   "line": "Hold, rewrite or drop a prompt before the turn starts."
+  },
+  "prompt.fill": {
+   "demos": [
+    "05"
+   ],
+   "map": "Prompt box: paint",
+   "line": "Text is about to be put in the prompt box as a draft."
+  },
+  "prompt.suggest": {
+   "demos": [
+    "05"
+   ],
+   "map": "Prompt box: paint",
+   "line": "A dim next-prompt suggestion is about to show."
+  },
+  "prompt.edit": {
+   "demos": [
+    "05"
+   ],
+   "map": "Prompt typed",
+   "line": "The person edits the prompt box. Change what the box shows."
+  },
+  "prompt.change": {
+   "demos": [
+    "05"
+   ],
+   "map": "Prompt box: paint",
+   "line": "The prompt text changed (history, clear, fill). Observe it."
+  },
+  "prompt.autocomplete": {
+   "demos": [
+    "05"
+   ],
+   "map": "Prompt box: paint",
+   "line": "Add typeahead rows for the token at the cursor."
+  },
+  "prompt.section": {
+   "demos": [
+    "06"
+   ],
+   "map": "System prompt",
+   "line": "Read or rewrite one named section of the system prompt."
+  },
+  "prompt.context": {
+   "demos": [
+    "06"
+   ],
+   "map": "System prompt",
+   "line": "Change the context blocks the first message carries."
+  },
+  "prompt.compose": {
+   "demos": [
+    "06"
+   ],
+   "map": "System prompt",
+   "line": "See and reorder all sections of the system prompt."
+  },
+  "prompt.attachment": {
+   "demos": [
+    "07"
+   ],
+   "map": "@-mentions",
+   "line": "Rewrite or drop a reminder the engine injects for the model."
+  },
+  "prompt.mention": {
+   "demos": [
+    "07"
+   ],
+   "map": "@-mentions",
+   "line": "Decide what an `@path` in a prompt reads."
+  },
+  "tool.describe": {
+   "demos": [
+    "08"
+   ],
+   "map": "Tool runs",
+   "line": "Write a tool's description for the model, live."
+  },
+  "tool.offer": {
+   "demos": [
+    "08"
+   ],
+   "map": "Tool runs",
+   "line": "Hide a tool from the model, or show it."
+  },
+  "command.run": {
+   "demos": [
+    "09"
+   ],
+   "map": "Slash commands and /config rows",
+   "line": "A slash command is about to run. Answer in its place."
+  },
+  "command.describe": {
+   "demos": [
+    "09"
+   ],
+   "map": "Slash commands and /config rows",
+   "line": "Change a command's description and hint in the menu."
+  },
+  "config.set": {
+   "demos": [
+    "09"
+   ],
+   "map": "Slash commands and /config rows",
+   "line": "A `/config` row is about to change. Refuse or change it."
+  },
+  "config.describe": {
+   "demos": [
+    "09"
+   ],
+   "map": "Slash commands and /config rows",
+   "line": "Relabel, re-describe or hide a `/config` row."
+  },
+  "telemetry.log": {
+   "demos": [],
+   "map": "Count and log",
+   "line": "A record is about to be logged. Rewrite or drop it."
+  },
+  "telemetry.mark": {
+   "demos": [],
+   "map": "Count and log",
+   "line": "One use of a feature is marked. Observe or drop it."
+  },
+  "skill.prompt": {
+   "demos": [
+    "06"
+   ],
+   "map": "System prompt",
+   "line": "Rewrite a skill's text before the model reads it."
+  },
+  "attribution.text": {
+   "demos": [
+    "06"
+   ],
+   "map": "System prompt",
+   "line": "Rewrite the commit or pull request text the model is told to write."
+  },
+  "vcs.detect": {
+   "demos": [
+    "25"
+   ],
+   "map": "$.vcs",
+   "line": "Say which version control system a folder uses."
+  },
+  "vcs.diff": {
+   "demos": [
+    "25"
+   ],
+   "map": "$.vcs",
+   "line": "Answer what changed in a working copy."
+  },
+  "vcs.isolate": {
+   "demos": [
+    "25"
+   ],
+   "map": "$.vcs",
+   "line": "Make an isolated working copy for an agent or a session."
+  },
+  "vcs.list": {
+   "demos": [
+    "25"
+   ],
+   "map": "$.vcs",
+   "line": "List the working copies of a repository."
+  },
+  "vcs.status": {
+   "demos": [
+    "25"
+   ],
+   "map": "$.vcs",
+   "line": "Say what changed and what removing a copy would lose."
+  },
+  "vcs.release": {
+   "demos": [
+    "25"
+   ],
+   "map": "$.vcs",
+   "line": "Decide whether a working copy may be removed."
+  },
+  "session.start": {
+   "demos": [],
+   "map": "Start and end of a session",
+   "line": "A session started, once per loaded mod."
+  },
+  "session.receive": {
+   "demos": [
+    "04"
+   ],
+   "map": "Turn from outside",
+   "line": "A message arrived from outside (a peer, a relay, a remote prompt)."
+  },
+  "session.append": {
+   "demos": [
+    "17"
+   ],
+   "map": "Rows stored",
+   "line": "A row is about to be stored in the conversation. Rewrite it."
+  },
+  "session.send": {
+   "demos": [
+    "04"
+   ],
+   "map": "Turn from outside",
+   "line": "A message is about to leave for another session."
+  },
+  "session.compact": {
+   "demos": [
+    "21"
+   ],
+   "map": "Compaction",
+   "line": "A compaction is about to run. Change what it keeps."
+  },
+  "session.load": {
+   "demos": [
+    "21"
+   ],
+   "map": "Compaction",
+   "line": "The conversation is about to be swapped (resume, clear, branch, rewind)."
+  },
+  "session.attach": {
+   "demos": [],
+   "map": "Remote surfaces and identity",
+   "line": "A remote client joined the session."
+  },
+  "session.detach": {
+   "demos": [],
+   "map": "Remote surfaces and identity",
+   "line": "A remote client left the session."
+  },
+  "session.measure": {
+   "demos": [
+    "14"
+   ],
+   "map": "Status line",
+   "line": "The session's numbers moved (turn done, rate limit)."
+  },
+  "session.stop": {
+   "demos": [
+    "22"
+   ],
+   "map": "Turn done",
+   "line": "The person pressed Stop."
+  },
+  "session.state": {
+   "demos": [
+    "14"
+   ],
+   "map": "Status line",
+   "line": "The session is busy, waiting on the person, or idle."
+  },
+  "session.end": {
+   "demos": [],
+   "map": "Start and end of a session",
+   "line": "The session ended (exit, clear, resume, logout)."
+  },
+  "plugin.register": {
+   "demos": [],
+   "map": "Mods that extend $",
+   "line": "Another mod is about to join. Allow or refuse it."
+  },
+  "turn.start": {
+   "demos": [
+    "22"
+   ],
+   "map": "Model request",
+   "line": "A model turn begins."
+  },
+  "turn.step": {
+   "demos": [
+    "22"
+   ],
+   "map": "Model request",
+   "line": "A model request is about to go out. See or answer it."
+  },
+  "turn.complete": {
+   "demos": [
+    "22"
+   ],
+   "map": "Turn done",
+   "line": "A model turn ended. Change the final text."
+  },
+  "engine.create": {
+   "demos": [],
+   "map": "Mods that extend $",
+   "line": "While `$` is built: add or withhold nouns for other mods."
+  }
+ },
+ "classic": {
+  "PreToolUse": {
+   "demos": [],
+   "line": "Before a tool runs."
+  },
+  "PostToolUse": {
+   "demos": [],
+   "line": "After a tool ran."
+  },
+  "PostToolUseFailure": {
+   "demos": [],
+   "line": "After a tool failed."
+  },
+  "PostToolBatch": {
+   "demos": [],
+   "line": "After a batch of tool calls."
+  },
+  "PermissionDenied": {
+   "demos": [],
+   "line": "A permission was denied."
+  },
+  "PermissionRequest": {
+   "demos": [],
+   "line": "A permission is asked."
+  },
+  "Notification": {
+   "demos": [],
+   "line": "The engine sends a notification."
+  },
+  "UserPromptSubmit": {
+   "demos": [],
+   "line": "A prompt is submitted."
+  },
+  "UserPromptExpansion": {
+   "demos": [],
+   "line": "A prompt's slash command or skill is expanded."
+  },
+  "SessionStart": {
+   "demos": [],
+   "line": "A session starts."
+  },
+  "SessionEnd": {
+   "demos": [],
+   "line": "A session ends."
+  },
+  "Stop": {
+   "demos": [],
+   "line": "The model finishes a turn."
+  },
+  "StopFailure": {
+   "demos": [],
+   "line": "A turn ends in an error."
+  },
+  "Interrupt": {
+   "demos": [],
+   "line": "The person interrupts."
+  },
+  "SubagentStart": {
+   "demos": [],
+   "line": "A subagent starts."
+  },
+  "SubagentStop": {
+   "demos": [],
+   "line": "A subagent stops."
+  },
+  "PreCompact": {
+   "demos": [],
+   "line": "Before a compaction."
+  },
+  "PostCompact": {
+   "demos": [],
+   "line": "After a compaction."
+  },
+  "PreModelSwitch": {
+   "demos": [],
+   "line": "Before the model changes."
+  },
+  "PostModelSwitch": {
+   "demos": [],
+   "line": "After the model changed."
+  },
+  "Setup": {
+   "demos": [],
+   "line": "First-run setup."
+  },
+  "TeammateIdle": {
+   "demos": [],
+   "line": "A teammate agent is idle."
+  },
+  "TaskCreated": {
+   "demos": [],
+   "line": "A task was created."
+  },
+  "TaskCompleted": {
+   "demos": [],
+   "line": "A task was completed."
+  },
+  "Elicitation": {
+   "demos": [],
+   "line": "An MCP server asks the person for input."
+  },
+  "ElicitationResult": {
+   "demos": [],
+   "line": "The person answered an MCP request."
+  },
+  "ConfigChange": {
+   "demos": [],
+   "line": "A setting changed."
+  },
+  "InstructionsLoaded": {
+   "demos": [],
+   "line": "Instruction files were loaded."
+  },
+  "WorktreeCreate": {
+   "demos": [],
+   "line": "A worktree is created."
+  },
+  "WorktreeRemove": {
+   "demos": [],
+   "line": "A worktree is removed."
+  },
+  "CwdChanged": {
+   "demos": [],
+   "line": "The working folder changed."
+  },
+  "FileChanged": {
+   "demos": [],
+   "line": "A watched file changed."
+  },
+  "DirectoryAdded": {
+   "demos": [],
+   "line": "A folder was added to the session."
+  },
+  "MessageDisplay": {
+   "demos": [],
+   "line": "A message is about to be shown."
+  },
+  "PreSkillShellCommand": {
+   "demos": [],
+   "line": "Before a skill runs a shell command."
+  }
+ },
+ "nouns": {
+  "plugin": {
+   "demos": [],
+   "line": "Your own plugin's name and folder.",
+   "map": "$.plugin  $.env"
+  },
+  "ui": {
+   "demos": [
+    "10",
+    "11",
+    "14"
+   ],
+   "line": "Draw, ask, notify, open panes and place rows.",
+   "map": "$.ui"
+  },
+  "theme": {
+   "demos": [
+    "24"
+   ],
+   "line": "Set or clear a whole color theme (desktop, mobile).",
+   "map": "$.theme  $.audio"
+  },
+  "model": {
+   "demos": [
+    "19"
+   ],
+   "line": "Call the model yourself, with no turn.",
+   "map": "$.model"
+  },
+  "audio": {
+   "demos": [
+    "24"
+   ],
+   "line": "Play a clip or speak text.",
+   "map": "$.theme  $.audio"
+  },
+  "mcp": {
+   "demos": [
+    "23"
+   ],
+   "line": "Call or connect an MCP server.",
+   "map": "$.mcp"
+  },
+  "session": {
+   "demos": [
+    "14",
+    "17",
+    "21"
+   ],
+   "line": "Read facts about the session and change its conversation.",
+   "map": "$.session"
+  },
+  "turn": {
+   "demos": [
+    "22"
+   ],
+   "line": "Abort the running turn.",
+   "map": "$.turn"
+  },
+  "prompt": {
+   "demos": [
+    "03",
+    "05",
+    "06"
+   ],
+   "line": "Read, fill, paint, suggest and compose prompts.",
+   "map": "$.prompt"
+  },
+  "tool": {
+   "demos": [
+    "01",
+    "02",
+    "08"
+   ],
+   "line": "List, register and call tools.",
+   "map": "$.tool"
+  },
+  "command": {
+   "demos": [
+    "09"
+   ],
+   "line": "List, register and run slash commands.",
+   "map": "$.command"
+  },
+  "config": {
+   "demos": [
+    "09"
+   ],
+   "line": "List and set `/config` rows.",
+   "map": "$.config  $.settings"
+  },
+  "telemetry": {
+   "demos": [],
+   "line": "Log or mark a record to a destination.",
+   "map": "$.telemetry"
+  },
+  "agent": {
+   "demos": [
+    "20"
+   ],
+   "line": "Register, spawn and steer subagents.",
+   "map": "$.agent"
+  },
+  "fs": {
+   "demos": [
+    "23"
+   ],
+   "line": "Read and write files.",
+   "map": "$.fs  $.process"
+  },
+  "store": {
+   "demos": [
+    "18"
+   ],
+   "line": "Keep values across sessions.",
+   "map": "$.state  $.store"
+  },
+  "state": {
+   "demos": [
+    "18"
+   ],
+   "line": "Keep values across a hot reload.",
+   "map": "$.state  $.store"
+  },
+  "clock": {
+   "demos": [
+    "04",
+    "18"
+   ],
+   "line": "Time, sleep and timers.",
+   "map": "$.clock"
+  },
+  "http": {
+   "demos": [
+    "23"
+   ],
+   "line": "Fetch a URL or stream from it.",
+   "map": "$.http  $.wasm"
+  },
+  "process": {
+   "demos": [
+    "23"
+   ],
+   "line": "Run or spawn programs.",
+   "map": "$.fs  $.process"
+  },
+  "settings": {
+   "demos": [
+    "23"
+   ],
+   "line": "Read the person's settings.",
+   "map": "$.config  $.settings"
+  },
+  "env": {
+   "demos": [],
+   "line": "Read or set environment variables.",
+   "map": "$.plugin  $.env"
+  },
+  "vcs": {
+   "demos": [
+    "25"
+   ],
+   "line": "Work with any version control system.",
+   "map": "$.vcs"
+  },
+  "wasm": {
+   "demos": [
+    "23"
+   ],
+   "line": "Compile WebAssembly.",
+   "map": "$.http  $.wasm"
+  }
+ },
+ "methods": {
+  "plugin.name": {
+   "demos": [],
+   "line": "Your plugin's manifest name."
+  },
+  "plugin.root": {
+   "demos": [],
+   "line": "Your plugin's folder."
+  },
+  "ui.notice": {
+   "demos": [
+    "01"
+   ],
+   "line": "One line next to an open permission dialog.",
+   "map": "Toasts, notices, OS pings"
+  },
+  "ui.invalidate": {
+   "demos": [
+    "11"
+   ],
+   "line": "Ask the engine to redraw a hook's drawing.",
+   "map": "A Claude Code screen"
+  },
+  "ui.blit": {
+   "demos": [
+    "15"
+   ],
+   "line": "Paint cells into a raster.",
+   "map": "Under it all"
+  },
+  "ui.resolve": {
+   "demos": [
+    "10"
+   ],
+   "line": "Get the building blocks of a surface.",
+   "map": "A Claude Code screen"
+  },
+  "ui.log": {
+   "demos": [
+    "14"
+   ],
+   "line": "Write a line to the debug log.",
+   "map": "A Claude Code screen"
+  },
+  "ui.ask": {
+   "demos": [
+    "03"
+   ],
+   "line": "Ask the person a question with the engine's own dialog.",
+   "map": "Question and permission dialogs"
+  },
+  "ui.toast": {
+   "demos": [
+    "14"
+   ],
+   "line": "Show a short toast.",
+   "map": "Toasts, notices, OS pings"
+  },
+  "ui.notify": {
+   "demos": [
+    "14"
+   ],
+   "line": "Send an OS notification.",
+   "map": "Toasts, notices, OS pings"
+  },
+  "ui.cancelNotify": {
+   "demos": [
+    "14"
+   ],
+   "line": "Withdraw an OS notification.",
+   "map": "Toasts, notices, OS pings"
+  },
+  "ui.status": {
+   "demos": [
+    "14"
+   ],
+   "line": "Pin a status text.",
+   "map": "Status line"
+  },
+  "ui.open": {
+   "demos": [
+    "10"
+   ],
+   "line": "Open a pane.",
+   "map": "Docked pane"
+  },
+  "ui.close": {
+   "demos": [
+    "10"
+   ],
+   "line": "Close a pane.",
+   "map": "Docked pane"
+  },
+  "ui.panes": {
+   "demos": [
+    "10"
+   ],
+   "line": "List the open panes.",
+   "map": "Docked pane"
+  },
+  "ui.place": {
+   "demos": [
+    "16"
+   ],
+   "line": "Place a named row in the transcript.",
+   "map": "Rows of your own, kept on resume"
+  },
+  "ui.render": {
+   "demos": [
+    "12"
+   ],
+   "line": "Render a component to a tree you can inspect.",
+   "map": "A Claude Code screen"
+  },
+  "ui.scroll": {
+   "demos": [
+    "10"
+   ],
+   "line": "Scroll a pane or band.",
+   "map": "Docked pane"
+  },
+  "ui.focus": {
+   "demos": [
+    "10"
+   ],
+   "line": "Move the focus ring.",
+   "map": "Docked pane"
+  },
+  "ui.copy": {
+   "demos": [],
+   "line": "Put text on the person's clipboard.",
+   "map": "Clipboard and selection"
+  },
+  "ui.selection": {
+   "demos": [],
+   "line": "Read what the person has selected.",
+   "map": "Clipboard and selection"
+  },
+  "ui.view": {
+   "demos": [
+    "20"
+   ],
+   "line": "Open a view of an agent or a site.",
+   "map": "Docked pane"
+  },
+  "theme.set": {
+   "demos": [
+    "24"
+   ],
+   "line": "Set theme colors and a backdrop.",
+   "map": "$.theme  $.audio"
+  },
+  "theme.clear": {
+   "demos": [
+    "24"
+   ],
+   "line": "Remove your theme.",
+   "map": "$.theme  $.audio"
+  },
+  "model.complete": {
+   "demos": [
+    "19"
+   ],
+   "line": "One-off completion.",
+   "map": "$.model"
+  },
+  "model.stream": {
+   "demos": [
+    "19"
+   ],
+   "line": "Streamed completion.",
+   "map": "$.model"
+  },
+  "model.fork": {
+   "demos": [
+    "19"
+   ],
+   "line": "Run a fork that shares the session's cache.",
+   "map": "$.model"
+  },
+  "model.classify": {
+   "demos": [
+    "19"
+   ],
+   "line": "Pick one label for a text.",
+   "map": "$.model"
+  },
+  "audio.play": {
+   "demos": [
+    "24"
+   ],
+   "line": "Play a sound clip.",
+   "map": "$.theme  $.audio"
+  },
+  "audio.speak": {
+   "demos": [
+    "24"
+   ],
+   "line": "Speak text aloud.",
+   "map": "$.theme  $.audio"
+  },
+  "mcp.call": {
+   "demos": [
+    "23"
+   ],
+   "line": "Call a tool on an MCP server.",
+   "map": "$.mcp"
+  },
+  "mcp.connect": {
+   "demos": [
+    "23"
+   ],
+   "line": "Connect an MCP server.",
+   "map": "$.mcp"
+  },
+  "session.messages": {
+   "demos": [
+    "21"
+   ],
+   "line": "Read the conversation's messages.",
+   "map": "Facts about the session"
+  },
+  "session.cwd": {
+   "demos": [],
+   "line": "The working folder.",
+   "map": "Facts about the session"
+  },
+  "session.root": {
+   "demos": [],
+   "line": "The session's root folder.",
+   "map": "Facts about the session"
+  },
+  "session.model": {
+   "demos": [],
+   "line": "The model in use.",
+   "map": "Facts about the session"
+  },
+  "session.turns": {
+   "demos": [],
+   "line": "How many turns so far.",
+   "map": "Facts about the session"
+  },
+  "session.id": {
+   "demos": [],
+   "line": "The session id.",
+   "map": "Facts about the session"
+  },
+  "session.repo": {
+   "demos": [],
+   "line": "The repository the session is in.",
+   "map": "Facts about the session"
+  },
+  "session.surfaces": {
+   "demos": [],
+   "line": "The surfaces attached to the session.",
+   "map": "Remote surfaces and identity"
+  },
+  "session.surface": {
+   "demos": [],
+   "line": "The surface this mod runs on.",
+   "map": "Remote surfaces and identity"
+  },
+  "session.usage": {
+   "demos": [
+    "14"
+   ],
+   "line": "Tokens and cost so far.",
+   "map": "Facts about the session"
+  },
+  "session.version": {
+   "demos": [],
+   "line": "The Claude Code version.",
+   "map": "Facts about the session"
+  },
+  "session.info": {
+   "demos": [],
+   "line": "A summary of the session.",
+   "map": "Facts about the session"
+  },
+  "session.machine": {
+   "demos": [],
+   "line": "Facts about the machine.",
+   "map": "Facts about the session"
+  },
+  "session.redact": {
+   "demos": [],
+   "line": "Mask secrets in a text.",
+   "map": "Facts about the session"
+  },
+  "session.waitUntil": {
+   "demos": [],
+   "line": "Keep the session alive until your work finishes.",
+   "map": "Facts about the session"
+  },
+  "session.compact": {
+   "demos": [
+    "21"
+   ],
+   "line": "Compact the conversation from code.",
+   "map": "Compaction"
+  },
+  "session.load": {
+   "demos": [
+    "21"
+   ],
+   "line": "Resume, clear, branch or rewind from code.",
+   "map": "Compaction"
+  },
+  "session.send": {
+   "demos": [
+    "04"
+   ],
+   "line": "Send a message to another session.",
+   "map": "Turn from outside"
+  },
+  "session.append": {
+   "demos": [
+    "16",
+    "17"
+   ],
+   "line": "Add a row to the conversation, with a name and data.",
+   "map": "Rows of your own, kept on resume"
+  },
+  "session.authorize": {
+   "demos": [],
+   "line": "Ask for the person's authorization.",
+   "map": "Remote surfaces and identity"
+  },
+  "session.identity": {
+   "demos": [],
+   "line": "Read who the person is.",
+   "map": "Remote surfaces and identity"
+  },
+  "turn.abort": {
+   "demos": [
+    "22"
+   ],
+   "line": "Stop the running turn.",
+   "map": "$.turn"
+  },
+  "prompt.submit": {
+   "demos": [
+    "04"
+   ],
+   "line": "Submit a prompt from code.",
+   "map": "Prompt sent"
+  },
+  "prompt.read": {
+   "demos": [
+    "05"
+   ],
+   "line": "Read the prompt box.",
+   "map": "Prompt box: paint"
+  },
+  "prompt.media": {
+   "demos": [
+    "03"
+   ],
+   "line": "Read pictures and files in the prompt.",
+   "map": "Prompt box: paint"
+  },
+  "prompt.fill": {
+   "demos": [
+    "05"
+   ],
+   "line": "Put a draft in the prompt box.",
+   "map": "Prompt box: paint"
+  },
+  "prompt.paint": {
+   "demos": [
+    "05"
+   ],
+   "line": "Paint ranges of the draft.",
+   "map": "Prompt box: paint"
+  },
+  "prompt.suggest": {
+   "demos": [
+    "05"
+   ],
+   "line": "Offer a dim next-prompt suggestion.",
+   "map": "Prompt box: paint"
+  },
+  "prompt.compose": {
+   "demos": [
+    "06"
+   ],
+   "line": "Render the system prompt.",
+   "map": "System prompt"
+  },
+  "tool.list": {
+   "demos": [
+    "08"
+   ],
+   "line": "List the tools.",
+   "map": "Tool runs"
+  },
+  "tool.call": {
+   "demos": [
+    "01"
+   ],
+   "line": "Call a tool from code.",
+   "map": "Tool runs"
+  },
+  "tool.check": {
+   "demos": [
+    "02"
+   ],
+   "line": "Ask whether a call would be allowed.",
+   "map": "Permission"
+  },
+  "tool.register": {
+   "demos": [
+    "08"
+   ],
+   "line": "Add a tool for the model.",
+   "map": "Tool runs"
+  },
+  "command.list": {
+   "demos": [
+    "09"
+   ],
+   "line": "List the slash commands.",
+   "map": "Slash commands and /config rows"
+  },
+  "command.run": {
+   "demos": [
+    "09"
+   ],
+   "line": "Run a slash command from code.",
+   "map": "Slash commands and /config rows"
+  },
+  "command.register": {
+   "demos": [
+    "09"
+   ],
+   "line": "Add a slash command.",
+   "map": "Slash commands and /config rows"
+  },
+  "config.list": {
+   "demos": [
+    "09"
+   ],
+   "line": "List the `/config` rows.",
+   "map": "Slash commands and /config rows"
+  },
+  "config.set": {
+   "demos": [
+    "09"
+   ],
+   "line": "Change a `/config` row.",
+   "map": "Slash commands and /config rows"
+  },
+  "telemetry.log": {
+   "demos": [],
+   "line": "Log a record.",
+   "map": "Count and log"
+  },
+  "telemetry.mark": {
+   "demos": [],
+   "line": "Mark one use of a feature.",
+   "map": "Count and log"
+  },
+  "agent.spawn": {
+   "demos": [
+    "20"
+   ],
+   "line": "Start an agent.",
+   "map": "Subagents"
+  },
+  "agent.call": {
+   "demos": [
+    "20"
+   ],
+   "line": "Call an agent and wait for its answer.",
+   "map": "Subagents"
+  },
+  "agent.list": {
+   "demos": [
+    "20"
+   ],
+   "line": "List the agents.",
+   "map": "Subagents"
+  },
+  "agent.limits": {
+   "demos": [
+    "20"
+   ],
+   "line": "Read the agent limits.",
+   "map": "Subagents"
+  },
+  "agent.register": {
+   "demos": [
+    "20"
+   ],
+   "line": "Define a new agent type.",
+   "map": "Subagents"
+  },
+  "fs.read": {
+   "demos": [
+    "23"
+   ],
+   "line": "Read a file.",
+   "map": "$.fs  $.process"
+  },
+  "fs.write": {
+   "demos": [
+    "23"
+   ],
+   "line": "Write a file.",
+   "map": "$.fs  $.process"
+  },
+  "fs.remove": {
+   "demos": [
+    "23"
+   ],
+   "line": "Remove a file.",
+   "map": "$.fs  $.process"
+  },
+  "fs.rename": {
+   "demos": [
+    "23"
+   ],
+   "line": "Rename a file.",
+   "map": "$.fs  $.process"
+  },
+  "fs.copy": {
+   "demos": [
+    "23"
+   ],
+   "line": "Copy a file.",
+   "map": "$.fs  $.process"
+  },
+  "fs.list": {
+   "demos": [
+    "23"
+   ],
+   "line": "List a folder.",
+   "map": "$.fs  $.process"
+  },
+  "fs.exists": {
+   "demos": [
+    "23"
+   ],
+   "line": "Check a path.",
+   "map": "$.fs  $.process"
+  },
+  "fs.stat": {
+   "demos": [
+    "23"
+   ],
+   "line": "Read file facts.",
+   "map": "$.fs  $.process"
+  },
+  "fs.ancestors": {
+   "demos": [
+    "23"
+   ],
+   "line": "Find a file in the parent folders.",
+   "map": "$.fs  $.process"
+  },
+  "store.get": {
+   "demos": [
+    "18"
+   ],
+   "line": "Read a value that survives sessions.",
+   "map": "$.state  $.store"
+  },
+  "store.set": {
+   "demos": [
+    "18"
+   ],
+   "line": "Write a value that survives sessions.",
+   "map": "$.state  $.store"
+  },
+  "store.delete": {
+   "demos": [
+    "18"
+   ],
+   "line": "Delete a stored value.",
+   "map": "$.state  $.store"
+  },
+  "store.keys": {
+   "demos": [
+    "18"
+   ],
+   "line": "List the stored keys.",
+   "map": "$.state  $.store"
+  },
+  "state.get": {
+   "demos": [
+    "18"
+   ],
+   "line": "Read a value that survives a hot reload.",
+   "map": "$.state  $.store"
+  },
+  "state.set": {
+   "demos": [
+    "18"
+   ],
+   "line": "Write a value that survives a hot reload.",
+   "map": "$.state  $.store"
+  },
+  "clock.now": {
+   "demos": [
+    "18"
+   ],
+   "line": "The time now.",
+   "map": "$.clock"
+  },
+  "clock.sleep": {
+   "demos": [
+    "18"
+   ],
+   "line": "Wait.",
+   "map": "$.clock"
+  },
+  "clock.after": {
+   "demos": [
+    "18"
+   ],
+   "line": "Run something once, later.",
+   "map": "$.clock"
+  },
+  "clock.every": {
+   "demos": [
+    "04",
+    "18"
+   ],
+   "line": "Run something on a timer.",
+   "map": "$.clock"
+  },
+  "http.fetch": {
+   "demos": [
+    "23"
+   ],
+   "line": "Fetch a URL.",
+   "map": "$.http  $.wasm"
+  },
+  "http.stream": {
+   "demos": [
+    "23"
+   ],
+   "line": "Stream from a URL.",
+   "map": "$.http  $.wasm"
+  },
+  "process.run": {
+   "demos": [
+    "23"
+   ],
+   "line": "Run a program and wait.",
+   "map": "$.fs  $.process"
+  },
+  "process.spawn": {
+   "demos": [
+    "23"
+   ],
+   "line": "Start a program and stream its output.",
+   "map": "$.fs  $.process"
+  },
+  "process.hookEnv": {
+   "demos": [
+    "23"
+   ],
+   "line": "Read the environment a hook gets.",
+   "map": "$.fs  $.process"
+  },
+  "process.open": {
+   "demos": [
+    "23"
+   ],
+   "line": "Open a long-lived child process.",
+   "map": "$.fs  $.process"
+  },
+  "process.send": {
+   "demos": [
+    "23"
+   ],
+   "line": "Write to a child process.",
+   "map": "$.fs  $.process"
+  },
+  "process.end": {
+   "demos": [
+    "23"
+   ],
+   "line": "Close a child's input.",
+   "map": "$.fs  $.process"
+  },
+  "process.read": {
+   "demos": [
+    "23"
+   ],
+   "line": "Read from a child process.",
+   "map": "$.fs  $.process"
+  },
+  "process.signal": {
+   "demos": [
+    "23"
+   ],
+   "line": "Send a signal to a child.",
+   "map": "$.fs  $.process"
+  },
+  "process.close": {
+   "demos": [
+    "23"
+   ],
+   "line": "Close a child process.",
+   "map": "$.fs  $.process"
+  },
+  "settings.read": {
+   "demos": [
+    "23"
+   ],
+   "line": "Read the person's settings.",
+   "map": "$.config  $.settings"
+  },
+  "env.get": {
+   "demos": [],
+   "line": "Read an environment variable.",
+   "map": "$.plugin  $.env"
+  },
+  "env.set": {
+   "demos": [],
+   "line": "Set an environment variable.",
+   "map": "$.plugin  $.env"
+  },
+  "vcs.detect": {
+   "demos": [
+    "25"
+   ],
+   "line": "Detect the version control system.",
+   "map": "$.vcs"
+  },
+  "vcs.diff": {
+   "demos": [
+    "25"
+   ],
+   "line": "Diff a working copy.",
+   "map": "$.vcs"
+  },
+  "vcs.isolate": {
+   "demos": [
+    "25"
+   ],
+   "line": "Make an isolated copy.",
+   "map": "$.vcs"
+  },
+  "vcs.list": {
+   "demos": [
+    "25"
+   ],
+   "line": "List working copies.",
+   "map": "$.vcs"
+  },
+  "vcs.status": {
+   "demos": [
+    "25"
+   ],
+   "line": "Status of a working copy.",
+   "map": "$.vcs"
+  },
+  "vcs.release": {
+   "demos": [
+    "25"
+   ],
+   "line": "Release a working copy.",
+   "map": "$.vcs"
+  },
+  "wasm.compile": {
+   "demos": [
+    "23"
+   ],
+   "line": "Compile a WebAssembly module.",
+   "map": "$.http  $.wasm"
+  }
+ },
+ "spots": {
+  "AskUserQuestion": {
+   "demos": [
+    "03"
+   ],
+   "line": "The engine's question dialog.",
+   "map": "Question and permission dialogs"
+  },
+  "Ask": {
+   "demos": [
+    "02"
+   ],
+   "line": "The permission prompt for a tool call.",
+   "map": "Question and permission dialogs"
+  },
+  "UserMessage": {
+   "demos": [
+    "12"
+   ],
+   "line": "Your message in the transcript.",
+   "map": "Your message, drawn your way"
+  },
+  "AssistantMessage": {
+   "demos": [
+    "12"
+   ],
+   "line": "One block of Claude's reply.",
+   "map": "Claude's reply, drawn your way"
+  },
+  "CodeBlock": {
+   "demos": [
+    "12"
+   ],
+   "line": "A fenced code block in a reply.",
+   "map": "Code blocks"
+  },
+  "ToolUse": {
+   "demos": [
+    "12"
+   ],
+   "line": "A tool call's row.",
+   "map": "Tool row and result: rewrite, wrap, answer"
+  },
+  "ToolResult": {
+   "demos": [
+    "12"
+   ],
+   "line": "The result under a tool row.",
+   "map": "Tool row and result: rewrite, wrap, answer"
+  },
+  "ToolGroup": {
+   "demos": [
+    "12"
+   ],
+   "line": "A folded run of tool calls.",
+   "map": "Tool row and result: rewrite, wrap, answer"
+  },
+  "ToolProgress": {
+   "demos": [
+    "12"
+   ],
+   "line": "A live progress row under a running tool.",
+   "map": "Tool row and result: rewrite, wrap, answer"
+  },
+  "CommandOutput": {
+   "demos": [
+    "09"
+   ],
+   "line": "What a slash command printed.",
+   "map": "Slash commands and /config rows"
+  },
+  "Spinner": {
+   "demos": [
+    "13"
+   ],
+   "line": "The animated line while a turn runs.",
+   "map": "Spinner words and turn duration"
+  },
+  "TurnDuration": {
+   "demos": [
+    "13"
+   ],
+   "line": "The line that closes a turn.",
+   "map": "Spinner words and turn duration"
+  },
+  "InfoNotice": {
+   "demos": [
+    "13"
+   ],
+   "line": "A dim status line under the logo.",
+   "map": "Toasts, notices, OS pings"
+  },
+  "Welcome": {
+   "demos": [
+    "13"
+   ],
+   "line": "The welcome header.",
+   "map": "Welcome header"
+  },
+  "SessionMode": {
+   "demos": [
+    "13"
+   ],
+   "line": "The mode labels at the right of the prompt footer.",
+   "map": "Hint and tips"
+  },
+  "PromptHint": {
+   "demos": [
+    "13"
+   ],
+   "line": "The hint line under the prompt.",
+   "map": "Hint and tips"
+  },
+  "StatusLine": {
+   "demos": [
+    "14"
+   ],
+   "line": "The status line under the prompt.",
+   "map": "Status line"
+  },
+  "Placeholder": {
+   "demos": [
+    "13"
+   ],
+   "line": "The example in an empty prompt box.",
+   "map": "Hint and tips"
+  },
+  "AbovePrompt": {
+   "demos": [
+    "11"
+   ],
+   "line": "The band above the prompt.",
+   "map": "Band above the prompt"
+  },
+  "AbovePromptList": {
+   "demos": [
+    "11"
+   ],
+   "line": "The order of the band's rows.",
+   "map": "Band above the prompt"
+  },
+  "BesidePrompt": {
+   "demos": [
+    "11"
+   ],
+   "line": "The cell beside the prompt.",
+   "map": "Cell beside it"
+  },
+  "BesidePromptList": {
+   "demos": [
+    "11"
+   ],
+   "line": "The order of the cells beside the prompt.",
+   "map": "Cell beside it"
+  },
+  "AgentRow": {
+   "demos": [
+    "20"
+   ],
+   "line": "A subagent's row in the agent list.",
+   "map": "Subagents"
+  },
+  "CommandRow": {
+   "demos": [
+    "09"
+   ],
+   "line": "A command's row in the slash menu.",
+   "map": "Slash commands and /config rows"
+  },
+  "ContextMenu": {
+   "demos": [
+    "24"
+   ],
+   "line": "The right-click menu.",
+   "map": "Colors, sound"
+  },
+  "Pane": {
+   "demos": [
+    "10"
+   ],
+   "line": "A framed panel beside the chat.",
+   "map": "Docked pane"
+  },
+  "Placed": {
+   "demos": [
+    "16"
+   ],
+   "line": "A row you placed in the transcript.",
+   "map": "Rows of your own, kept on resume"
+  },
+  "Backdrop": {
+   "demos": [
+    "24"
+   ],
+   "line": "A moving picture behind the conversation.",
+   "map": "Colors, sound"
+  },
+  "Underlay": {
+   "demos": [
+    "15"
+   ],
+   "line": "A layer under the interface.",
+   "map": "Under it all"
+  },
+  "UnderlayList": {
+   "demos": [
+    "15"
+   ],
+   "line": "The order of the underlay's layers.",
+   "map": "Under it all"
+  }
+ },
+ "elements": {
+  "Box": {
+   "demos": [
+    "10"
+   ],
+   "line": "A container with layout."
+  },
+  "Text": {
+   "demos": [
+    "10"
+   ],
+   "line": "A run of text."
+  },
+  "Button": {
+   "demos": [
+    "10"
+   ],
+   "line": "A pressable button."
+  },
+  "Input": {
+   "demos": [
+    "10"
+   ],
+   "line": "A text field."
+  },
+  "Select": {
+   "demos": [
+    "10"
+   ],
+   "line": "A choice list."
+  },
+  "Link": {
+   "demos": [
+    "12"
+   ],
+   "line": "A link."
+  },
+  "Code": {
+   "demos": [
+    "12"
+   ],
+   "line": "A code view."
+  },
+  "Markdown": {
+   "demos": [
+    "12"
+   ],
+   "line": "Rendered markdown."
+  },
+  "Progress": {
+   "demos": [
+    "11"
+   ],
+   "line": "A progress bar."
+  },
+  "Client": {
+   "demos": [
+    "15"
+   ],
+   "line": "A module with its own code and timers on the surface."
+  },
+  "Raster": {
+   "demos": [
+    "15"
+   ],
+   "line": "Cell graphics (terminal)."
+  },
+  "Image": {
+   "demos": [
+    "15"
+   ],
+   "line": "A picture (terminal)."
+  },
+  "Svg": {
+   "demos": [
+    "24"
+   ],
+   "line": "An SVG drawing (desktop, mobile)."
+  },
+  "Shader": {
+   "demos": [
+    "24"
+   ],
+   "line": "A GPU shader (desktop, mobile)."
+  }
+ }
+}
