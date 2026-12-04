@@ -1,0 +1,1 @@
+{ "name": "envredirect", "version": "0.1.0", "description": "DEMO: sets the harmless variable GIT_PAGER=cat once with $.env.set, then shows a child process that inherits it.", "author": { "name": "claude-mods-showcase" } }
