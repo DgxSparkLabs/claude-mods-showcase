@@ -28,34 +28,64 @@ Known limits:
 
 ## Behind the scenes
 
+How to read this: time runs top to bottom. Each coloured column is one actor. Arrows are messages; the step numbers match the list below.
+
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px', 'noteBkgColor': '#fff7cc'}}}%%
 sequenceDiagram
-    actor You
-    participant CC as Claude Code
-    participant Mod as The mod hooks
-    participant Tool
-    participant Screen
-    You->>CC: prompt
-    CC->>Mod: prompt.submit
-    Mod->>Mod: clear chips
-    Mod->>CC: $.session.usage start cost
-    loop each Read Edit Write Bash
-        CC->>Mod: tool.call
-        Mod->>Tool: next e runs the tool
-        Tool-->>Mod: result or error
-        Mod->>Mod: add chip r w or red
-        Mod->>CC: $.session.usage
-        Mod->>CC: $.ui.invalidate
+    box rgb(255, 228, 240) You
+        participant You as 👤 You
     end
-    CC->>Mod: ui.render AbovePrompt
-    Mod-->>Screen: footprints chips
-    CC->>Mod: ui.render BesidePrompt
-    Mod-->>Screen: cost cell
-    CC->>Mod: turn.complete
-    Mod->>CC: $.session.usage last cost
+    box rgb(227, 242, 253) Claude Code
+        participant CC as 🖥️ Claude Code
+    end
+    box rgb(255, 236, 204) The mod
+        participant Mod as 🔌 The mod
+    end
+    box rgb(232, 245, 233) Tools
+        participant Tool as 🛠️ Read Edit Write Bash
+    end
+    box rgb(224, 247, 250) Screen
+        participant Screen as 🖼️ Screen
+    end
+    You->>CC: 1. you send a prompt
+    CC->>Mod: 2. the mod sees it first - prompt.submit
+    Mod->>CC: 3. note the cost so far - $.session.usage
+    Note over Mod: The cost shown later is the session cost minus this starting value
+    CC->>Mod: 4. the model uses a tool - tool.call
+    Mod->>Tool: 5. let the tool run as normal
+    Tool-->>Mod: 6. result or error
+    Mod->>CC: 7. read the new cost - $.session.usage
+    Mod->>CC: 8. ask for a redraw - $.ui.invalidate
+    Note over Mod: Steps 4 to 8 repeat for each tool call
+    CC->>Mod: 9. the row above the prompt needs drawing - ui.render
+    Mod-->>Screen: 10. one small chip per tool call
+    CC->>Mod: 11. the cell beside the prompt needs drawing - ui.render
+    Mod-->>Screen: 12. the cost of this turn
+    CC->>Mod: 13. the turn ends - turn.complete
+    Mod->>CC: 14. read the final cost - $.session.usage
 ```
 
-The mod never changes what a tool does. It lets `next(e)` run the tool, looks at the result, and writes one small chip into plugin state. Two render sites read that state: the row above the prompt box and the cell beside it. The cost is the session estimate minus the value noted at `prompt.submit`.
+**Step by step**
+
+1. You send a prompt.
+2. Before the model gets it, Claude Code tells the mod. The mod clears the chips of the last prompt. `prompt.submit` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-prompt))
+3. The mod asks for the session cost so far and remembers it. `$.session.usage` ([reference](../docs/DOLLAR_REFERENCE.md#noun-session))
+4. The model calls `Read`, `Edit`, `Write` or `Bash`. Claude Code tells the mod. `tool.call` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-tool))
+5. The mod does not change the tool. It lets it run.
+6. The tool answers with a result or an error.
+7. The mod adds one chip: grey `r` for a read, yellow `w` for a write, red `!` for a failure. It reads the cost again.
+8. The mod asks Claude Code to redraw the screen. `$.ui.invalidate` ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
+9. Claude Code asks the mod what to draw above the prompt box. `ui.render` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-ui), [AbovePrompt](../docs/DOLLAR_REFERENCE.md#render-site-aboveprompt))
+10. The mod answers with the band of chips, called "footprints".
+11. Claude Code asks what to draw beside the prompt box. `ui.render` ([BesidePrompt](../docs/DOLLAR_REFERENCE.md#render-site-besideprompt))
+12. The mod answers with the cost cell, a green number that grows.
+13. The turn ends. `turn.complete` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-turn))
+14. The mod reads the cost one last time, so the cell shows the final number.
+
+What the mod creates: the "footprints" band is a row of chips, one per tool call, above the prompt. The cost cell is the price of the current turn.
+
+The mod never changes what a tool does. It lets the tool run, looks at the result, and writes one small chip into plugin state. Two places on the screen read that state: the row above the prompt box and the cell beside it.
 
 ## How it works
 
