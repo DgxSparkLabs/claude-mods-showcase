@@ -1,0 +1,5 @@
+[
+ {"sleep": 6},
+ {"type": "text", "text": "/show Welcome"},
+ {"sleep": 5}
+]

@@ -1,0 +1,4 @@
+[
+ {"pane2": "sh -c 'sleep 9; echo Placeholder > .gallery-show'"},
+ {"sleep": 16}
+]

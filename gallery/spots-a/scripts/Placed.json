@@ -1,0 +1,7 @@
+[
+ {"sleep": 4},
+ {"type": "text", "text": "/show before"},
+ {"sleep": 4},
+ {"type": "text", "text": "/show Placed"},
+ {"sleep": 7}
+]

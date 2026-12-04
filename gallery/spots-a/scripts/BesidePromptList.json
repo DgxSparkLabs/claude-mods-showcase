@@ -1,0 +1,9 @@
+[
+ {"sleep": 4},
+ {"type": "text", "text": "/show before"},
+ {"sleep": 3},
+ {"type": "text", "text": "/show BesidePromptList"},
+ {"sleep": 5},
+ {"type": "text", "text": "/show BesidePromptList hide"},
+ {"sleep": 6}
+]

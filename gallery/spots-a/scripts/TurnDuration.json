@@ -1,0 +1,13 @@
+[
+ {"sleep": 4},
+ {"type": "text", "text": "/show before"},
+ {"sleep": 2},
+ {"type": "text", "text": "Name the 12 months, one per line, with one short fact each. Do not use tools."},
+ {"wait_idle": true, "timeout": 90},
+ {"sleep": 2},
+ {"type": "text", "text": "/show TurnDuration"},
+ {"sleep": 2},
+ {"type": "text", "text": "Name the 12 months, one per line, with one short fact each. Do not use tools."},
+ {"wait_idle": true, "timeout": 90},
+ {"sleep": 5}
+]
