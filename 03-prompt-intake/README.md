@@ -22,20 +22,11 @@ You type a vague prompt: `make parse.py better`. Before the model sees it, a que
 ## Behind the scenes
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px', 'actorBorder': '#555', 'signalColor': '#444', 'noteBkgColor': '#fff7cc', 'activationBkgColor': '#ffe0b2'}}}%%
 sequenceDiagram
-    box rgba(255, 105, 180, 0.18)
-      actor You as 👤 You
-    end
-    box rgba(66, 135, 245, 0.18)
-      participant CC as 🖥️ Claude Code
-    end
-    box rgba(255, 152, 0, 0.22)
-      participant Mod as 🔌 The mod hooks
-    end
-    box rgba(156, 39, 176, 0.16)
-      participant Model as 🧠 Model
-    end
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Model
     You->>CC: type a prompt and press Enter
     CC->>Mod: prompt.submit with the text
     alt text matches the vague pattern
