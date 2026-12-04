@@ -79,7 +79,7 @@ Mods are an early-access API and change between releases. Each folder README nam
 | 15 | planned | **Pixels in a terminal** | Cell graphics, pictures and a layer under the interface. |
 | [16](16-own-rows/) | <a href="16-own-rows/"><img src="16-own-rows/recording.svg" width="260" alt="Recording of demo 16"></a> | **[Rows of your own](16-own-rows/)**<br>Cards that survive a resume | Named transcript rows that the model can read and that survive resume. |
 | [17](17-rewrite-stored/) | <a href="17-rewrite-stored/"><img src="17-rewrite-stored/recording.svg" width="260" alt="Recording of demo 17"></a> | **[Rewrite what is stored](17-rewrite-stored/)**<br>The key never lands | Every stored row passes your hook before it is saved and sent. |
-| 18 | planned | **Memory and timers** | State that survives reload, a store that survives sessions, clocks. |
+| [18](18-memory-timers/) | <a href="18-memory-timers/"><img src="18-memory-timers/recording.svg" width="260" alt="Recording of demo 18"></a> | **[Memory and timers](18-memory-timers/)**<br>Reload forgets, state remembers | State that survives reload, a store that survives sessions, clocks. |
 | 19 | planned | **The model, called by the mod** | One-off completions, streams, session forks and classifiers. |
 | 20 | planned | **Subagents** | Define agent types, spawn agents and review their reports. |
 | 21 | planned | **Compaction and the conversation** | Decide what a compaction keeps; compact, resume or branch from code. |
