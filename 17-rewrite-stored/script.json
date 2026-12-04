@@ -1,0 +1,50 @@
+[
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "Use the Read tool on .env and show me its contents. Do only that, then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 120
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "Run this exact Bash command, with no description, show only its output, then stop: grep -c 'DEMO-KE[Y]-not' ~/.claude/projects/$(pwd | tr / -)/*.jsonl"
+ },
+ {
+  "wait_idle": true,
+  "timeout": 120
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "Run this exact Bash command, with no description, show only its output, then stop: grep -c 'MASKED-SECR[E]T' ~/.claude/projects/$(pwd | tr / -)/*.jsonl"
+ },
+ {
+  "wait_idle": true,
+  "timeout": 120
+ },
+ {
+  "sleep": 3
+ }
+]

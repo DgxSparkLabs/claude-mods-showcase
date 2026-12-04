@@ -1,0 +1,1 @@
+{ "name": "secret-never-lands", "version": "0.1.0", "description": "Masks every token-like string in each row at session.append, before the row is stored or sent to the model." }
