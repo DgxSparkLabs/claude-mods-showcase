@@ -239,10 +239,16 @@ def esc(s):
     return s.replace("|", "\\|")
 
 
+def ref_id(name):
+    """Anchor of an item in DOLLAR_REFERENCE.md and ALL_INTERFACES.md: 'tool.call' -> 'tool-call', '$.tool.call' -> 'dollar-tool-call'."""
+    pre = "dollar-" if name.startswith("$.") else ""
+    return pre + "".join(c if c.isalnum() else "-" for c in name.lower().lstrip("$.<").rstrip(">")).strip("-")
+
+
 def table(rows):
-    out = ["| Name | What it does | Examples (click: the line of code that uses it) |", "|---|---|---|"]
+    out = ["| Name (click: its full entry in the `$` reference) | What it does | Examples (click: the line of code that uses it) |", "|---|---|---|"]
     for name, line, demos in rows:
-        out.append("| `%s` | %s | %s |" % (name, esc(line), demo_links(demos, name)))
+        out.append('| <a id="%s"></a>[`%s`](DOLLAR_REFERENCE.md#ref-%s) | %s | %s |' % (ref_id(name), name, ref_id(name), esc(line), demo_links(demos, name)))
     return out
 
 

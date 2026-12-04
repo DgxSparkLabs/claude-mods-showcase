@@ -114,6 +114,12 @@ def render_entries(entries, ind, pdocs=None, rdoc=""):
     return out
 
 
+def anchor(name):
+    """Link target for one item, plus a link back to its row on the interfaces page."""
+    i = cov.ref_id(name)
+    return '<a id="ref-%s"></a>[↩](ALL_INTERFACES.md#%s) ' % (i, i)
+
+
 def details(summary, body):
     return ["<details>", "<summary>%s</summary>" % summary, ""] + body + ["", "</details>", ""]
 
@@ -148,7 +154,7 @@ def main():
             fallback = R.caps.get("methods", {}).get("%s.%s" % (noun, m["name"]), {}).get("line", "")
             desc = api.sentences(dd["text"]) or fallback
             demo = R.demos("methods", "%s.%s" % (noun, m["name"]))
-            body.append("- %s  " % code(sig))
+            body.append("- %s%s  " % (anchor("$.%s.%s" % (noun, m["name"])), code(sig)))
             if ent["calls"] > 1:
                 desc += " (%d call forms; the first is shown.)" % ent["calls"]
             body.append("  %sDemo: %s.  " % (desc + " " if desc else "", demo))
@@ -178,7 +184,7 @@ def main():
             ty = api.unwrap(m["type"])
             dd = api.clean_doc(m.get("doc"))
             desc = api.sentences(dd["text"]) or R.caps["events"][name]["line"]
-            body.append("- %s  " % code('on("%s", matcher?, hook)' % name))
+            body.append("- %s%s  " % (anchor(name), code('on("%s", matcher?, hook)' % name)))
             body.append("  %s Demo: %s.  " % (desc, R.demos("events", name)))
             body.append("  - input %s: %s" % (code("e"), one_line(ty, 70)))
             body += render_entries(sh.type_children(ty, frozenset(), 1), 4)
@@ -201,7 +207,7 @@ def main():
     for name in f["classic"]:
         decl = d.get(name + "HookInput")
         ty = api.unwrap(decl["type"]) if decl else None
-        body.append("- %s  " % code('on("classic.%s", matcher?, hook)' % name))
+        body.append("- %s%s  " % (anchor("classic." + name), code('on("classic.%s", matcher?, hook)' % name)))
         body.append("  %s Demo: %s.  " % (R.caps["classic"].get(name, {}).get("line", ""), R.demos("classic", name)))
         ms = [m for m in (sh.members_of(ty, frozenset(), 1) or []) if m["name"] not in R.base_names]
         body += render_entries(sh.entries(ms, frozenset(), 1), 2)
@@ -218,7 +224,7 @@ def main():
         desc = api.sentences(api.clean_doc(m.get("doc"))["text"], 2, 300) or R.caps["spots"][spot]["line"]
         body = render_entries(sh.type_children(ty, frozenset(), 1), 0)
         body += example_block(m.get("doc"), 0)
-        sites_md += ["### Render site %s" % code(spot), "", "%s Demo: %s." % (desc, R.demos("spots", spot)), ""]
+        sites_md += ["### Render site %s" % code(spot), "", anchor(spot).strip(), "%s Demo: %s." % (desc, R.demos("spots", spot)), ""]
         sites_md += details("%d props of %s" % (len(sh.members_of(ty, frozenset(), 1) or []), code("e.props")), body or ["No props."])
 
     # ---------------- part 4: elements
@@ -235,7 +241,7 @@ def main():
         props = ty["args"][0] if ty["k"] == "ref" and ty["args"] else None
         desc = api.sentences(api.clean_doc(first[name].get("doc"))["text"], 1, 240) or R.caps["elements"][name]["line"]
         body = render_entries(sh.type_children(props, frozenset(), 1), 0) if props else []
-        elements_md += ["### Element %s" % code("<%s>" % name), "",
+        elements_md += ["### Element %s" % code("<%s>" % name), "", anchor(name).strip(),
                         "%s Carried by: %s. Demo: %s." % (desc, ", ".join(carried[name]), R.demos("elements", name)), ""]
         elements_md += details("%s props" % code(api.show(props, 40) if props else "-"), body or ["No props."])
 

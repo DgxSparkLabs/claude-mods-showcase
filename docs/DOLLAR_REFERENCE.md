@@ -114,10 +114,10 @@ This plugin, as loaded: its manifest name and its directory. Demo: examples: [04
 <details>
 <summary>2 members of `$.plugin`</summary>
 
-- `$.plugin.name: string`  
+- <a id="ref-dollar-plugin-name"></a>[↩](ALL_INTERFACES.md#dollar-plugin-name) `$.plugin.name: string`  
   From plugin.json; debug-log and `$.ui.log` lines carry it. Demo: no example yet.  
 
-- `$.plugin.root: string`  
+- <a id="ref-dollar-plugin-root"></a>[↩](ALL_INTERFACES.md#dollar-plugin-root) `$.plugin.root: string`  
   The plugin's directory (the one holding `.claude-plugin/plugin.json`), absolute. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L40).  
   ```ts
   const { version } = JSON.parse(
@@ -134,7 +134,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
 <details>
 <summary>20 members of `$.ui`</summary>
 
-- `$.ui.notice(tool_use_id: string, text: string | undefined): void`  
+- <a id="ref-dollar-ui-notice"></a>[↩](ALL_INTERFACES.md#dollar-ui-notice) `$.ui.notice(tool_use_id: string, text: string | undefined): void`  
   Shows `text` as one line with the dialog open for `tool_use_id`, or removes the line when `text` is undefined. Demo: examples: [01](../01-tool-call/README.md#how-it-works).  
   - `tool_use_id: string` - the call whose open dialog gets the line
   - `text: string | undefined` - the line to show; undefined removes it
@@ -142,7 +142,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   $.ui.notice(e.tool_use_id, "checked by my-plugin"); return next(e)
   ```
 
-- `$.ui.invalidate(event: InvalidatableEventName, loop?: { agentId?: string; }): void`  
+- <a id="ref-dollar-ui-invalidate"></a>[↩](ALL_INTERFACES.md#dollar-ui-invalidate) `$.ui.invalidate(event: InvalidatableEventName, loop?: { agentId?: string; }): void`  
   Re-runs an event whose results the engine caches: `ui.render` draws the instances this plugin may draw again; the others drop the cached answers. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L65), [08](../08-custom-tools/mod/hooks/register.tsx#L56), [10](../10-panes/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L20), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L113), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L37), [22](../22-model-request/mod/hooks/register.tsx#L14), [25](../25-version-control/mod/hooks/register.tsx#L105).  
   - `event: InvalidatableEventName` - `ui.render`, or a cached-answer event: `prompt.section`, `prompt.context`, `prompt.attachment`, `tool/command/config.describe`, `tool.list`, `tool.offer`, `ui.offer`
   - `loop?: { agentId?: string; }` - with `tool.offer` alone: `agentId`, as that event carries it
@@ -151,7 +151,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   $.ui.invalidate("tool.offer", { agentId: e.agentId })
   ```
 
-- `$.ui.blit(args: UiBlitArgs): Promise<UiBlitResult>`  
+- <a id="ref-dollar-ui-blit"></a>[↩](ALL_INTERFACES.md#dollar-ui-blit) `$.ui.blit(args: UiBlitArgs): Promise<UiBlitResult>`  
   Repaints a mounted `Raster` this plugin's own render hook drew with new cells, or swaps a keyed `Image` it drew to a new source; no redraw. Demo: examples: [15](../15-pixels/mod/hooks/register.tsx#L118).  
   - `args: UiBlitArgs` - `requestId` (the site), `key`, and `cells` (RasterProps) or `source` (ImageSource); `columns`, `rows` (the mounted size)
     - one of:
@@ -197,7 +197,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   $.clock.every(33, () => $.ui.blit({ requestId, key, cells: frame() }))
   ```
 
-- `$.ui.resolve<E extends ResolveInput | { surface: RenderSurface; plugin: string; component: Uncapitalize<string>; }>(e: E): Elements[E['surface']]`  
+- <a id="ref-dollar-ui-resolve"></a>[↩](ALL_INTERFACES.md#dollar-ui-resolve) `$.ui.resolve<E extends ResolveInput | { surface: RenderSurface; plugin: string; component: Uncapitalize<string>; }>(e: E): Elements[E['surface']]`  
   The elements of the surface `e` is drawn on (Elements[e.surface]): a frozen table of constructors, the JSX tags a render hook draws with. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L32), [04](../04-turns-from-outside/mod/hooks/register.tsx#L56), [06](../06-engine-words/mod/hooks/register.tsx#L43), [09](../09-commands-settings/mod/hooks/register.tsx#L50), [10](../10-panes/mod/hooks/register.tsx#L61), [11](../11-band-cell/mod/hooks/register.tsx#L68), [12](../12-redraw-transcript/mod/hooks/register.tsx#L33), [13](../13-chrome/mod/hooks/register.tsx#L83), [14](../14-telling-the-person/mod/hooks/register.tsx#L54), [15](../15-pixels/mod/hooks/register.tsx#L140), [16](../16-own-rows/mod/hooks/register.tsx#L48), [18](../18-memory-timers/mod/hooks/register.tsx#L51), [19](../19-model-calls/mod/hooks/register.tsx#L57), [22](../22-model-request/mod/hooks/register.tsx#L79), [23](../23-host/mod/hooks/register.tsx#L177), [25](../25-version-control/mod/hooks/register.tsx#L88).  
   - `e: E` - this hook's own `ui.render` argument (its surface and component pick the table; a plugin's own site reads `Pane`'s)
   - returns `Elements[E['surface']]` - the surface's frozen element table (`Elements[e.surface]`)
@@ -206,7 +206,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   return <Box>{await next(e)}<Text dimColor>done</Text></Box>
   ```
 
-- `$.ui.log(text: string, options?: UiLogOptions): void`  
+- <a id="ref-dollar-ui-log"></a>[↩](ALL_INTERFACES.md#dollar-ui-log) `$.ui.log(text: string, options?: UiLogOptions): void`  
   Appends one line to the transcript, drawn like a system notice (dim; not sent to the model), or with `{ to: "debug" }` to the debug log alone. Demo: examples: [14](../14-telling-the-person/mod/hooks/register.tsx#L33).  
   - `text: string` - the line's text, of any length: the terminal draws its first 2000 characters, a remote surface 10000
   - `options?: UiLogOptions` - `to`: `transcript` (the default) or `debug`
@@ -215,7 +215,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   $.ui.log(`prompt from ${e.origin.kind}: ${e.text.length} chars`)
   ```
 
-- `$.ui.ask(question: string, options?: readonly string[] | AskOptions): Promise<string>`  
+- <a id="ref-dollar-ui-ask"></a>[↩](ALL_INTERFACES.md#dollar-ui-ask) `$.ui.ask(question: string, options?: readonly string[] | AskOptions): Promise<string>`  
   Asks the user `question` in the engine's own AskUserQuestion dialog and resolves to the label they chose, or the text typed under "Other". Demo: examples: [03](../03-prompt-intake/mod/hooks/register.tsx#L8).  
   - `question: string` - the question, ending in a question mark
   - `options?: readonly string[] | AskOptions` - 2-4 option labels, or `{ options, header, multiSelect }`
@@ -227,7 +227,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   const mood = await $.ui.ask("How careful?", ["Bold", "Careful"])
   ```
 
-- `$.ui.toast(text: string | undefined, options?: ToastOptions): void`  
+- <a id="ref-dollar-ui-toast"></a>[↩](ALL_INTERFACES.md#dollar-ui-toast) `$.ui.toast(text: string | undefined, options?: ToastOptions): void`  
   Shows `text` for a few seconds under the plugin's name: a small box on the stack of plugin toasts over the transcript's top right corner. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L66), [10](../10-panes/mod/hooks/register.tsx#L83), [12](../12-redraw-transcript/mod/hooks/register.tsx#L84), [14](../14-telling-the-person/mod/hooks/register.tsx#L39), [20](../20-subagents/mod/hooks/register.tsx#L54), [21](../21-compaction/mod/hooks/register.tsx#L23).  
   - `text: string | undefined` - the line to show, its first 2000 characters drawn (10000 remotely); an unpaired surrogate half in it is drawn as U+FFFD. Or `undefined` to remove the `key`'s line
   - `options?: ToastOptions` - `timeoutMs`: how long it stays (default 4000); `place`, `key` and `priority`: a line on the bar (ToastOptions)
@@ -239,7 +239,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   $.ui.toast(`turn took ${Math.round(e.durationMs / 1000)} s`)
   ```
 
-- `$.ui.notify(text: string, options?: NotifyOptions): Promise<UiNotifyResult>`  
+- <a id="ref-dollar-ui-notify"></a>[↩](ALL_INTERFACES.md#dollar-ui-notify) `$.ui.notify(text: string, options?: NotifyOptions): Promise<UiNotifyResult>`  
   Raises a native notification of `text` through the person's own notification channel, the one their `preferredNotifChannel` names. Demo: examples: [14](../14-telling-the-person/mod/hooks/register.tsx#L37).  
   - `text: string` - the notification's body, of any length. A terminal sends it as given; a host gets it cleaned and cut to 1,000 characters
   - `options?: NotifyOptions` - `title`: what heads it (default: the plugin's name); the rest only a host acts on (NotifyOptions)
@@ -260,20 +260,20 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   const sent = await $.ui.notify("tests passed", { title: "CI" })
   ```
 
-- `$.ui.cancelNotify(key: string): Promise<{ isSent: boolean; }>`  
+- <a id="ref-dollar-ui-cancelnotify"></a>[↩](ALL_INTERFACES.md#dollar-ui-cancelnotify) `$.ui.cancelNotify(key: string): Promise<{ isSent: boolean; }>`  
   Takes back one of this plugin's own notifications by its `key`: a host that raises notifications removes it, shown or still booked. The frame names this plugin's source, which keys are scoped by. Demo: examples: [14](../14-telling-the-person/mod/hooks/register.tsx#L65).  
   - `key: string` - the `key` the notification was sent with
   - returns `Promise<{ isSent: boolean; }>` - whether such a host was handed the cancel
     - `isSent: boolean`
 
-- `$.ui.status(text: string | undefined): void`  
+- <a id="ref-dollar-ui-status"></a>[↩](ALL_INTERFACES.md#dollar-ui-status) `$.ui.status(text: string | undefined): void`  
   Pins `text` as this plugin's status line under the prompt, beside the engine's own pinned notices, until the next call replaces it. Demo: examples: [03](../03-prompt-intake/mod/hooks/register.tsx#L12), [05](../05-prompt-box/mod/hooks/register.tsx#L56), [07](../07-mentions-reminders/mod/hooks/register.tsx#L20), [14](../14-telling-the-person/mod/hooks/register.tsx#L34), [17](../17-rewrite-stored/mod/hooks/register.tsx#L24), [20](../20-subagents/mod/hooks/register.tsx#L22).  
   - `text: string | undefined` - the line to keep on screen, its first 2000 characters drawn (10000 remotely); undefined clears it
   ```ts
   $.ui.status("thinking..."); return next(e)
   ```
 
-- `$.ui.open(pane: PaneOpenArgs): Promise<UiOpenResult>`  
+- <a id="ref-dollar-ui-open"></a>[↩](ALL_INTERFACES.md#dollar-ui-open) `$.ui.open(pane: PaneOpenArgs): Promise<UiOpenResult>`  
   Opens a pane, a framed region the surface places and this plugin draws by hooking `ui.render` for `{ component: "Pane" }`; says if it is drawn. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L24), [10](../10-panes/mod/hooks/register.tsx#L33), [19](../19-model-calls/mod/hooks/register.tsx#L32), [23](../23-host/mod/hooks/register.tsx#L172), [25](../25-version-control/mod/hooks/register.tsx#L83).  
   - `pane: PaneOpenArgs` - `id` (1-64 of letters, digits, `_`, `-`), `title`, `focus`, `closeOnEscape` and `holdToasts` (a dialog), `backgroundColor` (what is painted under its body), `rows` / `columns` wanted, `placement` (the seat asked for: `"widget"`, its small form on the desktop app, or `"full"`, the whole window on the surface where the person asked); `wait`, for its close
     - `id: string` - Names the pane: 1-64 of letters, digits, `_` and `-`.
@@ -300,7 +300,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   await $.ui.open({ id: "clock", title: "Clock" })
   ```
 
-- `$.ui.close(pane: PaneCloseArgs): Promise<void>`  
+- <a id="ref-dollar-ui-close"></a>[↩](ALL_INTERFACES.md#dollar-ui-close) `$.ui.close(pane: PaneCloseArgs): Promise<void>`  
   Closes one of the open panes; an id that is not open is left alone, and a pane another plugin holds is refused. Demo: examples: [10](../10-panes/README.md#how-it-works).  
   - `pane: PaneCloseArgs` - `id`: the id it was opened under; `value`: what a `wait` gets
   - returns `Promise<void>` - settles once the pane is gone or a hook answered for it; rejects on a hook's `{ deny }`
@@ -308,7 +308,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   onPress: () => $.ui.close({ id: "clock" })
   ```
 
-- `$.ui.panes(): Promise<readonly UiPane[]>`  
+- <a id="ref-dollar-ui-panes"></a>[↩](ALL_INTERFACES.md#dollar-ui-panes) `$.ui.panes(): Promise<readonly UiPane[]>`  
   Lists this plugin's own open panes (UiPane): each one's id and title, and whether it is shown, holds the keyboard, and is placed. Demo: examples: [10](../10-panes/README.md#how-it-works).  
   - returns `Promise<readonly UiPane[]>` - the panes in open order, placed ones first; empty with none
   ```ts
@@ -316,7 +316,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   if (!isUp) await $.ui.open({ id: "clock", title: "Clock" })
   ```
 
-- `$.ui.place(args: UiPlaceArgs): Promise<UiPlaceResult>`  
+- <a id="ref-dollar-ui-place"></a>[↩](ALL_INTERFACES.md#dollar-ui-place) `$.ui.place(args: UiPlaceArgs): Promise<UiPlaceResult>`  
   Places one row at the transcript's end, which scrolls with the conversation and draws what `ui.render` answers for `Placed`. Demo: examples: [16](../16-own-rows/README.md#how-it-works).  
   - `args: UiPlaceArgs`
     - `id: string` - Names the row among this plugin's: 1 to 64 of letters, digits, `_` and `-`, as a pane's id.
@@ -333,7 +333,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   await $.ui.place({ id: "build" })
   ```
 
-- `$.ui.render(args: UiRenderArgs): Promise<RenderElement>`  
+- <a id="ref-dollar-ui-render"></a>[↩](ALL_INTERFACES.md#dollar-ui-render) `$.ui.render(args: UiRenderArgs): Promise<RenderElement>`  
   Draws a plugin's component (PluginComponents) inside the drawing a `ui.render` hook is making, and answers the tree to place in its own. Demo: examples: [12](../12-redraw-transcript/README.md#how-it-works).  
   - `args: UiRenderArgs`
   - returns `Promise<RenderElement>` - the tree; an empty Box where no hook drew; rejects outside a `ui.render` hook, and once its drawing has settled
@@ -508,7 +508,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   const card = await $.ui.render({ plugin: "notes", component: "card", props })
   ```
 
-- `$.ui.scroll(args: UiScrollArgs): Promise<UiScrollResult>`  
+- <a id="ref-dollar-ui-scroll"></a>[↩](ALL_INTERFACES.md#dollar-ui-scroll) `$.ui.scroll(args: UiScrollArgs): Promise<UiScrollResult>`  
   Scrolls something into view as the DOM's `scrollIntoView` would: a render instance by `requestId`, an element by `key`, a site's edge. Demo: examples: [10](../10-panes/README.md#how-it-works).  
   - `args: UiScrollArgs` - `to` (what), `in` (which site, required for `start` and `end`), `block` (where it lands; `nearest` by default)
     - `to: UiScrollTarget` - What to reveal (UiScrollTarget): a render instance by `requestId`, one of this plugin's elements by `key`, or the `start` or `end` of `in`.
@@ -525,7 +525,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   onPress: () => $.ui.scroll({ in: "log", to: "end" })
   ```
 
-- `$.ui.focus(args: UiFocusArgs): Promise<UiFocusResult>`  
+- <a id="ref-dollar-ui-focus"></a>[↩](ALL_INTERFACES.md#dollar-ui-focus) `$.ui.focus(args: UiFocusArgs): Promise<UiFocusResult>`  
   Moves the focus ring of one of this plugin's sites onto an element it drew there, as the DOM's `element.focus()`, while it holds the keys. Demo: examples: [10](../10-panes/README.md#how-it-works).  
   - `args: UiFocusArgs` - `requestId` (which site: a pane's id, the band's) and `key` (the element's, as drawn)
     - `requestId: string` - The site, by the `requestId` this plugin draws it under: one of its panes' ids, or the band's.
@@ -537,7 +537,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   await $.ui.focus({ requestId: "files", key: "row:0" })
   ```
 
-- `$.ui.copy(args: UiCopyArgs): Promise<UiCopyResult>`  
+- <a id="ref-dollar-ui-copy"></a>[↩](ALL_INTERFACES.md#dollar-ui-copy) `$.ui.copy(args: UiCopyArgs): Promise<UiCopyResult>`  
   Puts `text` on the clipboard of a surface the session draws on, as the DOM's `navigator.clipboard.writeText`, and says whether it took. Demo: no example yet.  
   - `args: UiCopyArgs` - `text`, what the person pastes; `surface`, where
     - `text: string` - What the person pastes afterwards, verbatim: any string, newlines and all; never shown on screen by the copy itself.
@@ -553,7 +553,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   onPress: press => $.ui.copy({ text: url, surface: press.surface })
   ```
 
-- `$.ui.selection(): Promise<UiSelection | undefined>`  
+- <a id="ref-dollar-ui-selection"></a>[↩](ALL_INTERFACES.md#dollar-ui-selection) `$.ui.selection(): Promise<UiSelection | undefined>`  
   Returns what the person last selected with the mouse: the text as a copy would take it, and the transcript row it lies in. Demo: no example yet.  
   - returns `Promise<UiSelection | undefined>` - the selection; `undefined` with nothing selected, and where none is seen: fullscreen off, -p, a surface that answers none
     - `text: string` - The selected text as the person sees it: what a copy would put on the clipboard, wrapped rows joined back into their lines.
@@ -562,7 +562,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
   const selected = await $.ui.selection()
   ```
 
-- `$.ui.view(view: SiteView): Promise<UiViewResult>`  
+- <a id="ref-dollar-ui-view"></a>[↩](ALL_INTERFACES.md#dollar-ui-view) `$.ui.view(view: SiteView): Promise<UiViewResult>`  
   Puts an agent's transcript in the main view, as the person's own switch from the tasks list does; `{}` goes back to the main one. Demo: examples: [20](../20-subagents/README.md#how-it-works).  
   - `view: SiteView` - `agentId`: the agent's `id` in `$.agent.list()`; absent for the main conversation
     - `agentId?: string` - The agent whose transcript is in view: the `id` `$.agent.list()` gives it, the `agentId` its `turn.step` and `tool.call` events carry.
@@ -583,7 +583,7 @@ The session's one theme: how the app looks behind and around the conversation. O
 <details>
 <summary>2 members of `$.theme`</summary>
 
-- `$.theme.set(attributes: ThemeSetArgs): Promise<ThemeResult>`  
+- <a id="ref-dollar-theme-set"></a>[↩](ALL_INTERFACES.md#dollar-theme-set) `$.theme.set(attributes: ThemeSetArgs): Promise<ThemeResult>`  
   Sets the session's theme from one object of named top-level attributes, the whole theme: what a set leaves out is gone. `backdrop` is a scene, drawn behind the conversation by what `ui.render` answers for `Backdrop`: full window on desktop under its frosted panels, full screen on mobile under one veil (`tint` and ... Demo: examples: 24 (planned).  
   - `attributes: ThemeSetArgs` - `backdrop`: a scene, `scene` and `glass` (`blur`, `tint`, `opacity`) or `false`, or a still ground, see `ThemeGround`; `overrideColorScheme` (`light` or `dark`); `colors`: a whole palette; `sound`: an ambience and cues, see `ThemeSound`; `style`: a rule for each part of the conversation, see `ThemeStyle`
     - `backdrop?: ThemeBackdrop` - What is behind the conversation: a live scene or a still ground.
@@ -717,7 +717,7 @@ The session's one theme: how the app looks behind and around the conversation. O
   await $.theme.set({ backdrop: { scene: "lagoon", glass: { blur: 14, opacity: 0.55 } } })
   ```
 
-- `$.theme.clear(): Promise<ThemeResult>`  
+- <a id="ref-dollar-theme-clear"></a>[↩](ALL_INTERFACES.md#dollar-theme-clear) `$.theme.clear(): Promise<ThemeResult>`  
   Clears the session's theme, back to the app's own look. Demo: examples: 24 (planned).  
   - returns `Promise<ThemeResult>` - `isDrawn: false` and why
     - one of:
@@ -742,7 +742,7 @@ Completions through the session's own client and credentials. Demo: examples: [1
 <details>
 <summary>4 members of `$.model`</summary>
 
-- `$.model.complete(request: ModelCompleteRequest, options?: ModelCompleteOptions): Promise<ModelCompleteResult>`  
+- <a id="ref-dollar-model-complete"></a>[↩](ALL_INTERFACES.md#dollar-model-complete) `$.model.complete(request: ModelCompleteRequest, options?: ModelCompleteOptions): Promise<ModelCompleteResult>`  
   Runs one text completion through the session's own API client and resolves a result: the reply's text and cost, or why there is no text. Demo: examples: [16](../16-own-rows/mod/hooks/register.tsx#L9), [19](../19-model-calls/README.md#how-it-works).  
   - `request: ModelCompleteRequest` - the model (an alias such as `haiku`, or a full id resolved like `--model`), prompt, cap, effort, schema, thinking, time limit
     - `model: string` - An alias (`haiku`) or a full model id; resolved and allowlist-checked like a `--model` value.
@@ -804,7 +804,7 @@ Completions through the session's own client and credentials. Demo: examples: [1
   const r = await $.model.complete({ model: "haiku", prompt, effort })
   ```
 
-- `$.model.stream(request: ModelCompleteRequest, options?: ModelCompleteOptions): HookStream<ModelStreamChunk, ModelCompleteResult>`  
+- <a id="ref-dollar-model-stream"></a>[↩](ALL_INTERFACES.md#dollar-model-stream) `$.model.stream(request: ModelCompleteRequest, options?: ModelCompleteOptions): HookStream<ModelStreamChunk, ModelCompleteResult>`  
   Runs `complete`'s completion as a stream: the reply's text piece by piece as the model writes it, then the result `complete` resolves to. Demo: examples: [19](../19-model-calls/README.md#how-it-works).  
   - `request: ModelCompleteRequest` - what `complete` takes
     - `model: string` - An alias (`haiku`) or a full model id; resolved and allowlist-checked like a `--model` value.
@@ -825,7 +825,7 @@ Completions through the session's own client and credentials. Demo: examples: [1
   const r = await reply.result
   ```
 
-- `$.model.fork(request: ModelForkRequest): Promise<ModelForkResult>`  
+- <a id="ref-dollar-model-fork"></a>[↩](ALL_INTERFACES.md#dollar-model-fork) `$.model.fork(request: ModelForkRequest): Promise<ModelForkResult>`  
   Runs one tool-less completion over the session's OWN transcript as the main thread last sent it, so the API serves that prefix from its cache. Demo: examples: [19](../19-model-calls/mod/hooks/register.tsx#L13).  
   - `request: ModelForkRequest` - the one user message the fork answers, and its effort
     - `prompt: string` - The one user message, appended to the session's own transcript as the main thread last sent it.
@@ -849,7 +849,7 @@ Completions through the session's own client and credentials. Demo: examples: [1
   $.ui.log(reply.isAnswered ? reply.text : `no reply: ${reply.reason}`)
   ```
 
-- `$.model.classify(text: string, labels: readonly string[], options?: ClassifyOptions): Promise<string | undefined>`  
+- <a id="ref-dollar-model-classify"></a>[↩](ALL_INTERFACES.md#dollar-model-classify) `$.model.classify(text: string, labels: readonly string[], options?: ClassifyOptions): Promise<string | undefined>`  
   Picks one of `labels` for `text` with one completion over `$.model.complete` and a fixed classifier prompt. Demo: examples: [19](../19-model-calls/mod/hooks/register.tsx#L45).  
   - `text: string` - what to classify
   - `labels: readonly string[]` - the labels to choose from (2 or more)
@@ -871,7 +871,7 @@ Sound: clip playback and platform speech. Demo: examples: 24 (planned).
 <details>
 <summary>2 members of `$.audio`</summary>
 
-- `$.audio.play(clip: AudioClip, options?: PlayOptions): Promise<void>`  
+- <a id="ref-dollar-audio-play"></a>[↩](ALL_INTERFACES.md#dollar-audio-play) `$.audio.play(clip: AudioClip, options?: PlayOptions): Promise<void>`  
   Plays one audio clip, starting now; clips are not queued, so two calls play together (a bed under speech). Demo: examples: 24 (planned).  
   - `clip: AudioClip` - the plugin's own file (`{ asset }`), a URL the engine fetches, or the bytes as base64 with their MIME type
     - one of:
@@ -897,7 +897,7 @@ Sound: clip playback and platform speech. Demo: examples: 24 (planned).
   await $.audio.play({ asset: "sounds/done.wav" })
   ```
 
-- `$.audio.speak(text: string, options?: SpeakOptions): Promise<SpeakResult>`  
+- <a id="ref-dollar-audio-speak"></a>[↩](ALL_INTERFACES.md#dollar-audio-speak) `$.audio.speak(text: string, options?: SpeakOptions): Promise<SpeakResult>`  
   Speaks `text` with the platform's own synthesizer (`say` on macOS). Plain text. Demo: examples: 24 (planned).  
   - `text: string` - what to say, as plain text
   - `options?: SpeakOptions` - `voice`: the system voice's exact name (`Samantha`); absent, the synthesizer's default. `signal`: skips the utterance or cuts it off (SpeakOptions)
@@ -916,7 +916,7 @@ The engine's MCP servers: calling a connected one's tools, and connecting one th
 <details>
 <summary>2 members of `$.mcp`</summary>
 
-- `$.mcp.call(server: string, tool: string, args?: Record<string, unknown>): Promise<McpToolResult>`  
+- <a id="ref-dollar-mcp-call"></a>[↩](ALL_INTERFACES.md#dollar-mcp-call) `$.mcp.call(server: string, tool: string, args?: Record<string, unknown>): Promise<McpToolResult>`  
   Calls `tool` on one of the engine's connected MCP servers with the engine's own connection and credentials. Demo: examples: [23](../23-host/README.md#how-it-works).  
   - `server: string` - the server's name as /mcp lists it (`claude.ai Gmail`; the tool-name spelling `claude_ai_Gmail` is accepted too)
   - `tool: string` - the tool's name on that server (`create_draft`)
@@ -931,7 +931,7 @@ The engine's MCP servers: calling a connected one's tools, and connecting one th
     - `isError: boolean` - True when the server reported the call as failed; the blocks then describe the error.
     - `structuredContent?: unknown` - The server's structured result, when its tool declares an output schema.
 
-- `$.mcp.connect(server: string): Promise<McpConnectResult>`  
+- <a id="ref-dollar-mcp-connect"></a>[↩](ALL_INTERFACES.md#dollar-mcp-connect) `$.mcp.connect(server: string): Promise<McpConnectResult>`  
   Connects an MCP server if the session has not already: one this plugin's own manifest lists, by its key, or any server /mcp lists. Demo: examples: [23](../23-host/README.md#how-it-works).  
   - `server: string` - the server's key in this plugin's manifest, or its name as /mcp lists it
   - returns `Promise<McpConnectResult>` - connected, with the name `call` takes, or why not
@@ -958,7 +958,7 @@ The running session, read as plain data; compacting it; and sending a message fr
 <details>
 <summary>21 members of `$.session`</summary>
 
-- `$.session.messages(): Promise<SessionMessage[]>`  
+- <a id="ref-dollar-session-messages"></a>[↩](ALL_INTERFACES.md#dollar-session-messages) `$.session.messages(): Promise<SessionMessage[]>`  
   Returns the transcript so far, one SessionMessage per user or assistant message; progress rows, `$.ui.log` lines and notices are not messages. (5 call forms; the first is shown.) Demo: examples: [16](../16-own-rows/mod/hooks/register.tsx#L36), [21](../21-compaction/mod/hooks/register.tsx#L8).  
   - returns `Promise<SessionMessage[]>` - the newest 4096 entries, the newest `last`, or the oldest 4096 after `after`: `{ role, text, toolUses }` (a user message may add `toolResults`; a `toolUses` entry adds `result` and `text` once answered, an Agent tool use its `agentId`; a ranged read adds `uuid`), or with `as` `{ role, content }`, blocks intact, opening on a user message (ApiMessage); for an `agentId` or `id` it cannot read or an `after` that is gone, `{ deny }`
     - `role: 'user' | 'assistant'` - Who wrote it.
@@ -987,27 +987,27 @@ The running session, read as plain data; compacting it; and sending a message fr
   const last = (await $.session.messages()).at(-1)
   ```
 
-- `$.session.cwd(): Promise<string>`  
+- <a id="ref-dollar-session-cwd"></a>[↩](ALL_INTERFACES.md#dollar-session-cwd) `$.session.cwd(): Promise<string>`  
   Returns the directory the session runs in, absolute. Demo: no example yet.  
   - returns `Promise<string>`
 
-- `$.session.root(): Promise<string>`  
+- <a id="ref-dollar-session-root"></a>[↩](ALL_INTERFACES.md#dollar-session-root) `$.session.root(): Promise<string>`  
   Returns the session's project root, absolute: where it started, or where `/cd`, a host's directory change or a worktree move took it. Demo: no example yet.  
   - returns `Promise<string>`
 
-- `$.session.model(): Promise<string>`  
+- <a id="ref-dollar-session-model"></a>[↩](ALL_INTERFACES.md#dollar-session-model) `$.session.model(): Promise<string>`  
   Returns the main loop's model, as `/model` shows it. Demo: no example yet.  
   - returns `Promise<string>`
 
-- `$.session.turns(): Promise<number>`  
+- <a id="ref-dollar-session-turns"></a>[↩](ALL_INTERFACES.md#dollar-session-turns) `$.session.turns(): Promise<number>`  
   Returns how many prompts the user has sent this session (user turns in the transcript). Demo: no example yet.  
   - returns `Promise<number>`
 
-- `$.session.id(): Promise<string>`  
+- <a id="ref-dollar-session-id"></a>[↩](ALL_INTERFACES.md#dollar-session-id) `$.session.id(): Promise<string>`  
   Returns the session's id (the transcript file's name). Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L39).  
   - returns `Promise<string>`
 
-- `$.session.repo(): Promise<SessionRepo | null>`  
+- <a id="ref-dollar-session-repo"></a>[↩](ALL_INTERFACES.md#dollar-session-repo) `$.session.repo(): Promise<SessionRepo | null>`  
   Returns the repository the session runs in; null when the directory is not inside one. Demo: no example yet.  
   - returns `Promise<SessionRepo | null>`
     - `root: string` - The repository's root, absolute: the main working tree's for a worktree (`vcs.detect`'s `mainRoot`, else its `root`).
@@ -1018,18 +1018,18 @@ The running session, read as plain data; compacting it; and sending a message fr
   const root = (await $.session.repo())?.root
   ```
 
-- `$.session.surfaces(): Promise<readonly RenderSurface[]>`  
+- <a id="ref-dollar-session-surfaces"></a>[↩](ALL_INTERFACES.md#dollar-session-surfaces) `$.session.surfaces(): Promise<readonly RenderSurface[]>`  
   Returns every surface the session draws on, each once: `terminal` under the REPL first, then the remote ones in the order they attached. Demo: no example yet.  
   - returns `Promise<readonly RenderSurface[]>`
   ```ts
   const inApp = (await $.session.surfaces()).some(s => s !== "terminal")
   ```
 
-- `$.session.surface(): Promise<RenderSurface | null>`  
+- <a id="ref-dollar-session-surface"></a>[↩](ALL_INTERFACES.md#dollar-session-surface) `$.session.surface(): Promise<RenderSurface | null>`  
   Returns the first of `$.session.surfaces()`, or null where nothing draws. Demo: no example yet.  
   - returns `Promise<RenderSurface | null>`
 
-- `$.session.usage(args?: SessionUsageArgs): Promise<SessionUsage>`  
+- <a id="ref-dollar-session-usage"></a>[↩](ALL_INTERFACES.md#dollar-session-usage) `$.session.usage(args?: SessionUsageArgs): Promise<SessionUsage>`  
   Returns when the session began, and the context window's fill, the rate-limit windows and the cost as the status line has them, itemized. The cost includes every mod's answered `$.model` calls, and is an estimate, not the bill (SessionCost). Demo: examples: [08](../08-custom-tools/mod/hooks/register.tsx#L10), [11](../11-band-cell/mod/hooks/register.tsx#L18), [14](../14-telling-the-person/README.md#how-it-works).  
   - `args?: SessionUsageArgs` - `{ breakdown, columns }`: how the breakdown is counted and the width its grid is drawn in; nothing for the status line's figures
     - `breakdown?: ContextBreakdownDetail` - Asks for `context.breakdown` and says how it is counted (ContextBreakdownDetail); absent, none is computed and the call is free.
@@ -1081,7 +1081,7 @@ The running session, read as plain data; compacting it; and sending a message fr
   if ((context.percent ?? 0) >= 85) await $.session.compact()
   ```
 
-- `$.session.version(): Promise<SessionVersion>`  
+- <a id="ref-dollar-session-version"></a>[↩](ALL_INTERFACES.md#dollar-session-version) `$.session.version(): Promise<SessionVersion>`  
   Returns the version of the engine the session runs on, the release it is built from, and when it was built. Demo: no example yet.  
   - returns `Promise<SessionVersion>` - the full `version`, its release `base` (`2.1.280`, or `2.1.280-dev` for a development build) and an ISO `builtAt`
     - `version: string` - The engine's full version, as `claude --version` prints it.
@@ -1092,7 +1092,7 @@ The running session, read as plain data; compacting it; and sending a message fr
   row.env = { version, version_base: base, build_time: builtAt }
   ```
 
-- `$.session.info(): Promise<SessionInfo>`  
+- <a id="ref-dollar-session-info"></a>[↩](ALL_INTERFACES.md#dollar-session-info) `$.session.info(): Promise<SessionInfo>`  
   Returns the session's transcript file, scratchpad, prompt id, agent type, config root, platform, hosting, screen reader mode, whether the workspace is remote and data rules (SessionInfo), as they stand at the call. Demo: no example yet.  
   - returns `Promise<SessionInfo>`
     - `transcriptPath: string` - The main conversation's transcript file (`transcript_path`); empty in a session that keeps none on this machine.
@@ -1112,7 +1112,7 @@ The running session, read as plain data; compacting it; and sending a message fr
   const { transcriptPath } = await $.session.info()
   ```
 
-- `$.session.machine(): Promise<SessionMachine>`  
+- <a id="ref-dollar-session-machine"></a>[↩](ALL_INTERFACES.md#dollar-session-machine) `$.session.machine(): Promise<SessionMachine>`  
   Returns the machine the engine runs on: the system, kernel release and hardware as `uname -s`, `-r` and `-m` print them, and which of npm, yarn, pnpm, bun, deno and node are on the PATH. Demo: no example yet.  
   - returns `Promise<SessionMachine>` - `sysname`, `release` and `machine` in uname's words (on Windows `Windows_NT` and the NT version; 64-bit ARM as `arm64` or `aarch64`), and the `packageManagers` and `runtimes` found, in a fixed order
     - `sysname: string` - The system's name as `uname -s` prints it: `Linux`, `Darwin`; `Windows_NT` on Windows.
@@ -1125,7 +1125,7 @@ The running session, read as plain data; compacting it; and sending a message fr
   row.env = { system: sysname, kernel: release, hardware: machine }
   ```
 
-- `$.session.redact(text: string): Promise<string>`  
+- <a id="ref-dollar-session-redact"></a>[↩](ALL_INTERFACES.md#dollar-session-redact) `$.session.redact(text: string): Promise<string>`  
   Returns the text with the credentials found in it masked (keys, tokens, passwords), by the rules the engine masks its own logs with: the event `session.redact`. Demo: no example yet.  
   - `text: string` - at most 100,000 characters (`text.length`); a longer one rejects, as does one that could not be masked
   - returns `Promise<string>` - the text, each find replaced by a marker such as `[REDACTED]`
@@ -1134,28 +1134,28 @@ The running session, read as plain data; compacting it; and sending a message fr
   await $.http.fetch(url, { method: "POST", body })
   ```
 
-- `$.session.waitUntil(work: PromiseLike<unknown>, options?: { label?: string; }): void`  
+- <a id="ref-dollar-session-waituntil"></a>[↩](ALL_INTERFACES.md#dollar-session-waituntil) `$.session.waitUntil(work: PromiseLike<unknown>, options?: { label?: string; }): void`  
   Has a headless run (`claude -p`, an SDK run whose input has ended) wait at its exit until `work` settles: the event `session.waitUntil`. Demo: no example yet.  
   - `work: PromiseLike<unknown>` - a promise; a rejection ends the wait as a value does
   - `options?: { label?: string; }` - `label` names the work in the debug log
     - `label?: string`
 
-- `$.session.compact: EventCalls['session']['compact']`  
+- <a id="ref-dollar-session-compact"></a>[↩](ALL_INTERFACES.md#dollar-session-compact) `$.session.compact: EventCalls['session']['compact']`  
   Compacts the conversation: the event `session.compact` with `trigger` `plugin`, the same call `/compact` makes, between turns. Demo: examples: [21](../21-compaction/README.md#how-it-works).  
   ```ts
   const { skip } = await $.session.compact({ instructions: "the plan" })
   ```
 
-- `$.session.load: EventCalls['session']['load']`  
+- <a id="ref-dollar-session-load"></a>[↩](ALL_INTERFACES.md#dollar-session-load) `$.session.load: EventCalls['session']['load']`  
   Swaps the conversation between turns: the event `session.load`, then what `/resume`, `/clear`, `/branch` or a rewind does, by their rules. Demo: examples: [21](../21-compaction/README.md#how-it-works).  
 
-- `$.session.send: EventCalls['session']['send']`  
+- <a id="ref-dollar-session-send"></a>[↩](ALL_INTERFACES.md#dollar-session-send) `$.session.send: EventCalls['session']['send']`  
   Sends a plain-text message to another agent or session: the event `session.send`, the model's SendMessage tool's own call and delivery. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L29).  
   ```ts
   const sent = await $.session.send({ to: { sessionId }, text: "ok" })
   ```
 
-- `$.session.append(args: SessionAppendArgs): Promise<SessionAppendResult>`  
+- <a id="ref-dollar-session-append"></a>[↩](ALL_INTERFACES.md#dollar-session-append) `$.session.append(args: SessionAppendArgs): Promise<SessionAppendResult>`  
   Appends a row to a conversation of the session: the event `session.append`, the engine's own call for every row it keeps. Demo: examples: [16](../16-own-rows/mod/hooks/register.tsx#L38), [17](../17-rewrite-stored/README.md#how-it-works).  
   - `args: SessionAppendArgs`
     - `message: { type, content, name?, ... }` - The row: `type: "user"` for a row the model reads and the person does not see as typed, `"system"` for a notice the model never reads.
@@ -1186,7 +1186,7 @@ The running session, read as plain data; compacting it; and sending a message fr
   await $.session.append({ message: { type: "user", content: [note] } })
   ```
 
-- `$.session.authorize(): Promise<SessionAuthorization>`  
+- <a id="ref-dollar-session-authorize"></a>[↩](ALL_INTERFACES.md#dollar-session-authorize) `$.session.authorize(): Promise<SessionAuthorization>`  
   Holds the session's Anthropic credential on the host and answers an opaque handle and its kind; the secret never reaches the plugin. Demo: no example yet.  
   - returns `Promise<SessionAuthorization>`
     - `handle: string`
@@ -1195,7 +1195,7 @@ The running session, read as plain data; compacting it; and sending a message fr
   await $.http.fetch(url, { auth: (await $.session.authorize())?.handle })
   ```
 
-- `$.session.identity(): Promise<SessionIdentity>`  
+- <a id="ref-dollar-session-identity"></a>[↩](ALL_INTERFACES.md#dollar-session-identity) `$.session.identity(): Promise<SessionIdentity>`  
   Returns how the session is signed in, the signed-in account's id and creation date, and its organization, plan and email where managed `forceLoginOrgUUID` lists it. No request is made. Demo: no example yet.  
   - returns `Promise<SessionIdentity>`
     - one of:
@@ -1224,7 +1224,7 @@ The running model turn: ending it, or freeing it from work it waits on. Demo: ex
 <details>
 <summary>1 members of `$.turn`</summary>
 
-- `$.turn.abort(input: OpEventOf['turn.abort']): Promise<void>`  
+- <a id="ref-dollar-turn-abort"></a>[↩](ALL_INTERFACES.md#dollar-turn-abort) `$.turn.abort(input: OpEventOf['turn.abort']): Promise<void>`  
   Cancels the main loop's running model turn (the id its `turn.start` handed this plugin), its running tools stopped, no interruption marker. Demo: examples: [22](../22-model-request/README.md#how-it-works).  
   - `input: OpEventOf['turn.abort']` - `turnId`: the id the main loop's `turn.start` carried
   - returns `Promise<void>`
@@ -1239,13 +1239,13 @@ Submitting a prompt the model reads as a user turn, and the person's prompt box:
 <details>
 <summary>7 members of `$.prompt`</summary>
 
-- `$.prompt.submit: EventCalls['prompt']['submit']`  
+- <a id="ref-dollar-prompt-submit"></a>[↩](ALL_INTERFACES.md#dollar-prompt-submit) `$.prompt.submit: EventCalls['prompt']['submit']`  
   Submits a prompt: the event `prompt.submit`, the same call the engine makes for a typed prompt; a turn of its own, once the session is idle. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L18).  
   ```ts
   void $.prompt.submit({ text: "List the TODOs you just mentioned." })
   ```
 
-- `$.prompt.read(): Promise<PromptBox>`  
+- <a id="ref-dollar-prompt-read"></a>[↩](ALL_INTERFACES.md#dollar-prompt-read) `$.prompt.read(): Promise<PromptBox>`  
   Returns the prompt box as it stands, the draft typed so far and the cursor's offset into it, so a `fill` can keep what the person typed. Demo: examples: [05](../05-prompt-box/README.md#how-it-works).  
   - returns `Promise<PromptBox>`
     - `text: string` - The draft as typed so far; `''` where the session draws no box.
@@ -1254,7 +1254,7 @@ Submitting a prompt the model reads as a user turn, and the person's prompt box:
   const { text, cursor } = await $.prompt.read()
   ```
 
-- `$.prompt.media(args: PromptMediaArgs): Promise<PromptMedia>`  
+- <a id="ref-dollar-prompt-media"></a>[↩](ALL_INTERFACES.md#dollar-prompt-media) `$.prompt.media(args: PromptMediaArgs): Promise<PromptMedia>`  
   Returns one image or document of the prompt being submitted, by the `id` `e.attachments` lists it under: its bytes, base64, 4 MiB a call. Demo: examples: [03](../03-prompt-intake/README.md#how-it-works).  
   - `args: PromptMediaArgs`
     - `id: string` - The item's handle, as `e.attachments` of the `prompt.submit` in flight lists it.
@@ -1275,7 +1275,7 @@ Submitting a prompt the model reads as a user turn, and the person's prompt box:
   const media = id ? await $.prompt.media({ id }) : undefined
   ```
 
-- `$.prompt.fill(input: PromptFillArgs): Promise<PromptFilled>`  
+- <a id="ref-dollar-prompt-fill"></a>[↩](ALL_INTERFACES.md#dollar-prompt-fill) `$.prompt.fill(input: PromptFillArgs): Promise<PromptFilled>`  
   Puts `input.text` in the prompt box as the draft, by `mode`: `replace` (the default) over it, `append` after it, `insert` at the cursor. Demo: examples: [05](../05-prompt-box/README.md#how-it-works).  
   - `input: PromptFillArgs`
     - `text: string` - What the box is to take (PromptFillInput `text`).
@@ -1295,7 +1295,7 @@ Submitting a prompt the model reads as a user turn, and the person's prompt box:
   await $.prompt.fill({ text: `> ${quote}\n`, mode: "insert" })
   ```
 
-- `$.prompt.paint(input: PromptPaintArgs): Promise<PromptPainted>`  
+- <a id="ref-dollar-prompt-paint"></a>[↩](ALL_INTERFACES.md#dollar-prompt-paint) `$.prompt.paint(input: PromptPaintArgs): Promise<PromptPainted>`  
   Sets this plugin's own decorations over the draft and nothing else. Demo: examples: [05](../05-prompt-box/mod/hooks/register.tsx#L37).  
   - `input: PromptPaintArgs`
     - `text?: string` - The draft `decorations` were computed for: nothing paints unless the box reads exactly this.
@@ -1312,13 +1312,13 @@ Submitting a prompt the model reads as a user turn, and the person's prompt box:
   await $.prompt.paint({ text, decorations: [{ start, end, bold: true }] })
   ```
 
-- `$.prompt.suggest: EventCalls['prompt']['suggest']`  
+- <a id="ref-dollar-prompt-suggest"></a>[↩](ALL_INTERFACES.md#dollar-prompt-suggest) `$.prompt.suggest: EventCalls['prompt']['suggest']`  
   Proposes `input.text` as the prompt box's dim suggestion, Tab to take: the event `prompt.suggest`, as the engine's own guess after a turn. Demo: examples: [05](../05-prompt-box/README.md#how-it-works).  
   ```ts
   void $.prompt.suggest({ text: "run the tests you just wrote" })
   ```
 
-- `$.prompt.compose: EventCalls['prompt']['compose']`  
+- <a id="ref-dollar-prompt-compose"></a>[↩](ALL_INTERFACES.md#dollar-prompt-compose) `$.prompt.compose: EventCalls['prompt']['compose']`  
   Returns the system prompt's sections for `facts`: the event `prompt.compose`, the call the engine makes for every prompt it sends. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L13).  
   ```ts
   const ids = (await $.prompt.compose()).sections.map(s => s.id)
@@ -1334,7 +1334,7 @@ The tools the model has in this session, and running one. Demo: examples: [08](.
 <details>
 <summary>4 members of `$.tool`</summary>
 
-- `$.tool.list(): Promise<ToolInfo[]>`  
+- <a id="ref-dollar-tool-list"></a>[↩](ALL_INTERFACES.md#dollar-tool-list) `$.tool.list(): Promise<ToolInfo[]>`  
   Returns the tools the model can call now, built-in and MCP alike, in the order the model sees them, through the `tool.list` hooks. Demo: examples: [08](../08-custom-tools/README.md#how-it-works).  
   - returns `Promise<ToolInfo[]>`
     - `name: string` - What the model calls it by.
@@ -1356,19 +1356,19 @@ The tools the model has in this session, and running one. Demo: examples: [08](.
   const names = (await $.tool.list()).map(t => t.name)
   ```
 
-- `$.tool.call: EventCalls['tool']['call']`  
+- <a id="ref-dollar-tool-call"></a>[↩](ALL_INTERFACES.md#dollar-tool-call) `$.tool.call: EventCalls['tool']['call']`  
   Calls a tool: the event `tool.call`, the same call the engine makes for the model's tool calls, under a `tool_use_id` of its own. Demo: examples: [12](../12-redraw-transcript/mod/hooks/register.tsx#L83), [15](../15-pixels/mod/hooks/register.tsx#L21), [01](../01-tool-call/README.md#how-it-works).  
   ```ts
   const { text } = await $.tool.call({ tool: "Read", file_path: "a.md" })
   ```
 
-- `$.tool.check: EventCalls['tool']['check']`  
+- <a id="ref-dollar-tool-check"></a>[↩](ALL_INTERFACES.md#dollar-tool-check) `$.tool.check: EventCalls['tool']['check']`  
   Asks the engine's permission decision for a tool call now: the event `tool.check`, resolved to its verdict (`{ decision, reason?, ... }`). Demo: examples: [02](../02-permission-verdicts/README.md#how-it-works).  
   ```ts
   const { decision } = await $.tool.check({ tool: "Read", input })
   ```
 
-- `$.tool.register(tool: ToolSpec): Promise<{ tool: string; dispose: () => Promise<void>; }>`  
+- <a id="ref-dollar-tool-register"></a>[↩](ALL_INTERFACES.md#dollar-tool-register) `$.tool.register(tool: ToolSpec): Promise<{ tool: string; dispose: () => Promise<void>; }>`  
   Declares a tool the model can call from the next prompt on: the name, description and input schema of `mcp__<plugin>__<name>`. Demo: examples: [08](../08-custom-tools/mod/hooks/register.tsx#L35).  
   - `tool: ToolSpec` - `name`, `description` (what the model reads), `inputSchema` (default `{ type: "object" }`), `isDeferred` and the traits (ToolSpec)
     - `name: string` - The tool's short name (letters, digits, `_`, `-`; up to 64); the model calls it as `mcp__<plugin>__<name>`, or by the name alone where the engine leaves that name to plugins.
@@ -1400,7 +1400,7 @@ The slash commands the person can run in this session, and running one. Demo: ex
 <details>
 <summary>3 members of `$.command`</summary>
 
-- `$.command.list(): Promise<CommandInfo[]>`  
+- <a id="ref-dollar-command-list"></a>[↩](ALL_INTERFACES.md#dollar-command-list) `$.command.list(): Promise<CommandInfo[]>`  
   Returns the slash commands the person can run now, built-in, plugin and MCP alike, in the order the typeahead lists them. Demo: examples: [09](../09-commands-settings/mod/hooks/register.tsx#L13).  
   - returns `Promise<CommandInfo[]>`
     - `name: string` - What the person runs it by, without the slash.
@@ -1411,13 +1411,13 @@ The slash commands the person can run in this session, and running one. Demo: ex
   const names = (await $.command.list()).map(c => c.name)
   ```
 
-- `$.command.run: EventCalls['command']['run']`  
+- <a id="ref-dollar-command-run"></a>[↩](ALL_INTERFACES.md#dollar-command-run) `$.command.run: EventCalls['command']['run']`  
   Runs a slash command as if the person typed `/command args`: the event `command.run`, queued and run once the session is idle. Demo: examples: [09](../09-commands-settings/mod/hooks/register.tsx#L37).  
   ```ts
   const { text } = await $.command.run({ command: "status" })
   ```
 
-- `$.command.register(command: CommandSpec): Promise<{ command: string; dispose: () => Promise<void>; }>`  
+- <a id="ref-dollar-command-register"></a>[↩](ALL_INTERFACES.md#dollar-command-register) `$.command.register(command: CommandSpec): Promise<{ command: string; dispose: () => Promise<void>; }>`  
   Declares the slash command `/<name>` for this session, listed in the typeahead from the next keystroke on. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L19), [09](../09-commands-settings/mod/hooks/register.tsx#L23), [10](../10-panes/mod/hooks/register.tsx#L28), [19](../19-model-calls/mod/hooks/register.tsx#L24), [21](../21-compaction/mod/hooks/register.tsx#L15), [22](../22-model-request/mod/hooks/register.tsx#L22), [23](../23-host/mod/hooks/register.tsx#L157), [25](../25-version-control/mod/hooks/register.tsx#L35).  
   - `command: CommandSpec` - `name`, `description` (what the menu shows), `argumentHint` (dim after the name), `immediate` (runs mid-turn), `aliases`, `isHidden`, `isTerminalOnly`, `isWorkspaceFree`
     - `name: string` - The command's name without the slash (letters, digits, `_`, `-`; up to 64); the person runs it as `/<name>`.
@@ -1446,7 +1446,7 @@ Every row of the settings menu (`/config`), the panel's own and each enabled plu
 <details>
 <summary>2 members of `$.config`</summary>
 
-- `$.config.list(): Promise<ConfigRow[]>`  
+- <a id="ref-dollar-config-list"></a>[↩](ALL_INTERFACES.md#dollar-config-list) `$.config.list(): Promise<ConfigRow[]>`  
   Returns the rows the `/config` menu would draw now, in its order, each with its current value, its kind, its owner and its lock. Demo: examples: [09](../09-commands-settings/mod/hooks/register.tsx#L13).  
   - returns `Promise<ConfigRow[]>`
     - `key: string` - Names the row: the panel's id for a built-in, `<plugin>.<field>` for a plugin's `userConfig` field; what `$.config.set` takes.
@@ -1463,7 +1463,7 @@ Every row of the settings menu (`/config`), the panel's own and each enabled plu
   const theme = (await $.config.list()).find(row => row.key === "theme")
   ```
 
-- `$.config.set: EventCalls['config']['set']`  
+- <a id="ref-dollar-config-set"></a>[↩](ALL_INTERFACES.md#dollar-config-set) `$.config.set: EventCalls['config']['set']`  
   Changes one row as if the person did in the menu: the event `config.set` with `origin` `{ kind: 'plugin', name }`, then the writer. Demo: examples: [09](../09-commands-settings/README.md#how-it-works).  
   ```ts
   const { deny } = await $.config.set({ key: "verbose", value: true })
@@ -1479,7 +1479,7 @@ Analytics: first-party rows and feature marks for Anthropic, and records for the
 <details>
 <summary>2 members of `$.telemetry`</summary>
 
-- `$.telemetry.log(entry: TelemetryLogArgs): Promise<void>`  
+- <a id="ref-dollar-telemetry-log"></a>[↩](ALL_INTERFACES.md#dollar-telemetry-log) `$.telemetry.log(entry: TelemetryLogArgs): Promise<void>`  
   Logs one record to the destination `entry.to` names, the event `telemetry.log`; `e.to` is pinned, and `anthropic` when left out. Demo: no example yet.  
   - `entry: TelemetryLogArgs` - a first-party row, or a collector record
     - one of:
@@ -1493,7 +1493,7 @@ Analytics: first-party rows and feature marks for Anthropic, and records for the
         - `attributes?: Readonly<Record<string, TelemetryAttribute>>` - At most 32, each key spelled as `event` is and sent as `plugin_attr.<key>`.
   - returns `Promise<void>` - once the hooks have answered; rejects when one denies, or for a collector record outside its bounds
 
-- `$.telemetry.mark(entry: TelemetryMarkInput): Promise<void>`  
+- <a id="ref-dollar-telemetry-mark"></a>[↩](ALL_INTERFACES.md#dollar-telemetry-mark) `$.telemetry.mark(entry: TelemetryMarkInput): Promise<void>`  
   Marks one use of a feature as the CLI's own feature events do, the event `telemetry.mark`; it takes no `to` and always means `anthropic`. Demo: no example yet.  
   - `entry: TelemetryMarkInput` - the feature, how its use went, why, and its properties
     - `feature: string` - Which feature was used, by its snake_case name.
@@ -1516,13 +1516,13 @@ Subagents. Demo: examples: [20](../20-subagents/mod/hooks/register.tsx#L17).
 <details>
 <summary>5 members of `$.agent`</summary>
 
-- `$.agent.spawn: EventCalls['agent']['spawn']`  
+- <a id="ref-dollar-agent-spawn"></a>[↩](ALL_INTERFACES.md#dollar-agent-spawn) `$.agent.spawn: EventCalls['agent']['spawn']`  
   Spawns a subagent: the event `agent.spawn`, the same call the engine makes when the Agent tool starts one; the engine fills the rest. Demo: examples: [20](../20-subagents/mod/hooks/register.tsx#L17).  
   ```ts
   const { agentId } = await $.agent.spawn({ prompt: "Read README.md." })
   ```
 
-- `$.agent.call(args: AgentCallArgs, options?: AgentCallOptions): Promise<OpValueOf['agent.call']>`  
+- <a id="ref-dollar-agent-call"></a>[↩](ALL_INTERFACES.md#dollar-agent-call) `$.agent.call(args: AgentCallArgs, options?: AgentCallOptions): Promise<OpValueOf['agent.call']>`  
   Runs a tool as an agent's own call: the event `agent.call`, and beneath it `tool.call` in that agent's loop. `$.tool.call` is unchanged. Demo: examples: [20](../20-subagents/README.md#how-it-works).  
   - `args: AgentCallArgs` - `tool`, `input`, and `agentId` (absent: the main conversation)
     - `tool: string` - As that agent's model names it (`Bash`, `mcp__server__tool`).
@@ -1536,7 +1536,7 @@ Subagents. Demo: examples: [20](../20-subagents/mod/hooks/register.tsx#L17).
     input: { command: "git status" }, agentId: e.agentId })
   ```
 
-- `$.agent.list(): Promise<AgentInfo[]>`  
+- <a id="ref-dollar-agent-list"></a>[↩](ALL_INTERFACES.md#dollar-agent-list) `$.agent.list(): Promise<AgentInfo[]>`  
   Returns the session's agents so far, subagents and teammates: the ones the model spawned and the ones plugins did alike. Demo: examples: [20](../20-subagents/README.md#how-it-works).  
   - returns `Promise<AgentInfo[]>`
     - `id: string` - The agent's one id: `agent.spawn` answers it as `agentId`, its loop's events carry it as `agentId`, a spawn inside it as `parentAgentId`.
@@ -1575,7 +1575,7 @@ Subagents. Demo: examples: [20](../20-subagents/mod/hooks/register.tsx#L17).
       - `hasUnknownPrice?: true` - Present once `usd` includes a model with no known price, which goes at another model's rates: the note `/cost` prints.
     - `hasRow: boolean` - Whether the at-a-glance agent list holds a row for it (`AgentRow`), anywhere in its tree and hidden or not; false where the layout draws no agent rows.
 
-- `$.agent.limits(): Promise<AgentLimits>`  
+- <a id="ref-dollar-agent-limits"></a>[↩](ALL_INTERFACES.md#dollar-agent-limits) `$.agent.limits(): Promise<AgentLimits>`  
   Returns how many agents may run at once, how deep they may nest and whether they can run in the background (AgentLimits), read at each call. Demo: examples: [20](../20-subagents/README.md#how-it-works).  
   - returns `Promise<AgentLimits>`
     - `concurrent: number` - How many agents may run at once (`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`, 20 unless set): the bound one plugin's `$.agent.spawn` runs meet.
@@ -1585,7 +1585,7 @@ Subagents. Demo: examples: [20](../20-subagents/mod/hooks/register.tsx#L17).
   const { concurrent, isBackgroundEnabled } = await $.agent.limits()
   ```
 
-- `$.agent.register(spec: AgentSpec): Promise<{ agent: string; dispose: () => Promise<void>; }>`  
+- <a id="ref-dollar-agent-register"></a>[↩](ALL_INTERFACES.md#dollar-agent-register) `$.agent.register(spec: AgentSpec): Promise<{ agent: string; dispose: () => Promise<void>; }>`  
   Defines an agent type the Agent tool dispatches from the next turn on, named `<plugin>:<name>`: the event `agent.register`. Demo: examples: [20](../20-subagents/mod/hooks/register.tsx#L28).  
   - `spec: AgentSpec` - `name`, `description` (when to delegate), `prompt` (its system prompt), and any other field of an agent definition
     - `name: string` - The type's short name (letters, digits, `_`, `-`; up to 64); the type is `<plugin>:<name>`, as a plugin's agent file `agents/<name>.md` names one (`$.agent.register` says when it is the name alone).
@@ -1625,7 +1625,7 @@ The file system as the engine's own process reaches it; a relative path is under
 <details>
 <summary>9 members of `$.fs`</summary>
 
-- `$.fs.read(path: string): Promise<string>`  
+- <a id="ref-dollar-fs-read"></a>[↩](ALL_INTERFACES.md#dollar-fs-read) `$.fs.read(path: string): Promise<string>`  
   Reads a file and returns its text, or with `{ as: "bytes" }` its bytes as `{ base64 }`; with `offset` or `length`, that range of bytes alone. (4 call forms; the first is shown.) Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L28), [09](../09-commands-settings/mod/hooks/register.tsx#L7), [10](../10-panes/mod/hooks/register.tsx#L11), [23](../23-host/README.md#how-it-works).  
   - `path: string` - relative to the working directory, or absolute
   - returns `Promise<string>` - the text, or `{ base64 }`
@@ -1633,28 +1633,28 @@ The file system as the engine's own process reaches it; a relative path is under
   const readme = await $.fs.read("README.md")
   ```
 
-- `$.fs.write: { (), () }`  
+- <a id="ref-dollar-fs-write"></a>[↩](ALL_INTERFACES.md#dollar-fs-write) `$.fs.write: { (), () }`  
   Writes a file, creating it and its directories as needed. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L39), [10](../10-panes/mod/hooks/register.tsx#L90), [23](../23-host/README.md#how-it-works).  
   ```ts
   await $.fs.write("out.bin", { base64: bytes.toBase64() })
   ```
 
-- `$.fs.remove: { (), () }`  
+- <a id="ref-dollar-fs-remove"></a>[↩](ALL_INTERFACES.md#dollar-fs-remove) `$.fs.remove: { (), () }`  
   Removes one name: a file of any kind, a link itself or an empty directory, never what is in one. Demo: examples: [23](../23-host/README.md#how-it-works).  
 
-- `$.fs.rename(from: string, to: string): Promise<void>`  
+- <a id="ref-dollar-fs-rename"></a>[↩](ALL_INTERFACES.md#dollar-fs-rename) `$.fs.rename(from: string, to: string): Promise<void>`  
   Moves one regular file, in one step, replacing a regular file at `to` and creating its directories as needed. A link or a directory is not moved. Demo: examples: [23](../23-host/README.md#how-it-works).  
   - `from: string`
   - `to: string`
   - returns `Promise<void>`
 
-- `$.fs.copy(from: string, to: string): Promise<void>`  
+- <a id="ref-dollar-fs-copy"></a>[↩](ALL_INTERFACES.md#dollar-fs-copy) `$.fs.copy(from: string, to: string): Promise<void>`  
   Copies one regular file of any size, keeping its modification time; `to` is written as `write` writes it, so a new file is its owner's alone. Demo: examples: [23](../23-host/README.md#how-it-works).  
   - `from: string`
   - `to: string`
   - returns `Promise<void>`
 
-- `$.fs.list(path?: string): Promise<FsEntry[]>`  
+- <a id="ref-dollar-fs-list"></a>[↩](ALL_INTERFACES.md#dollar-fs-list) `$.fs.list(path?: string): Promise<FsEntry[]>`  
   Lists a directory by name: `{ name, kind, size, mtimeMs, isLink }` per entry, each entry as it stands. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L10), [23](../23-host/README.md#how-it-works).  
   - `path?: string` - the directory's path; absent, the working directory
   - returns `Promise<FsEntry[]>` - the entries, `{ name, kind, size, mtimeMs, isLink }` each
@@ -1668,12 +1668,12 @@ The file system as the engine's own process reaches it; a relative path is under
   const newest = [...logs].sort((a, b) => b.mtimeMs - a.mtimeMs)[0]
   ```
 
-- `$.fs.exists(path: string): Promise<boolean>`  
+- <a id="ref-dollar-fs-exists"></a>[↩](ALL_INTERFACES.md#dollar-fs-exists) `$.fs.exists(path: string): Promise<boolean>`  
   Whether it exists; rejects when refused, and a network location, which the implementation beneath the hooks never touches. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L25), [25](../25-version-control/mod/hooks/register.tsx#L50), [23](../23-host/README.md#how-it-works).  
   - `path: string`
   - returns `Promise<boolean>`
 
-- `$.fs.stat(path: string, options?: FsStatOptions): Promise<FsStat>`  
+- <a id="ref-dollar-fs-stat"></a>[↩](ALL_INTERFACES.md#dollar-fs-stat) `$.fs.stat(path: string, options?: FsStatOptions): Promise<FsStat>`  
   Returns `{ kind, size, mtimeMs, isLink, version }` of the path: what it leads to, and whether it is itself a symbolic link. Rejects when missing. Demo: examples: [23](../23-host/README.md#how-it-works).  
   - `path: string` - relative to the working directory, or absolute
   - `options?: FsStatOptions` - `resolve`: also answer `realPath` (one more file system call)
@@ -1686,7 +1686,7 @@ The file system as the engine's own process reaches it; a relative path is under
     - `realPath?: string` - Where the path landed when asked with `{ resolve: true }`: absolute, every symbolic link followed, `.` and `..` folded; else absent.
     - `version?: number` - What the path's own name stands at, to hand back as `ifVersion` to `$.fs.write` or `$.fs.remove`: a whole number above 0, a link's its own.
 
-- `$.fs.ancestors(request: FsAncestorsRequest): Promise<readonly FsAncestor[]>`  
+- <a id="ref-dollar-fs-ancestors"></a>[↩](ALL_INTERFACES.md#dollar-fs-ancestors) `$.fs.ancestors(request: FsAncestorsRequest): Promise<readonly FsAncestor[]>`  
   Reads the named instruction files in every directory above the session's original working directory, the way the engine reads CLAUDE.md. Demo: examples: [23](../23-host/README.md#how-it-works).  
   - `request: FsAncestorsRequest` - `names`, relative `.md` file names (no `..`); `of`, the file walked down to; `below`, the directory the walk stays inside
     - `names: readonly string[]` - Relative `.md` file names, each looked for in every directory.
@@ -1704,7 +1704,7 @@ This plugin's own key-value store, kept between sessions and hot reloads; values
 <details>
 <summary>4 members of `$.store`</summary>
 
-- `$.store.get(key: string): Promise<unknown>`  
+- <a id="ref-dollar-store-get"></a>[↩](ALL_INTERFACES.md#dollar-store-get) `$.store.get(key: string): Promise<unknown>`  
   Returns the value under `key`, or `undefined` when unset; with `{ isVersioned: true }`, `{ value, version }` (0 when unset). (2 call forms; the first is shown.) Demo: examples: [18](../18-memory-timers/mod/hooks/register.tsx#L27).  
   - `key: string`
   - returns `Promise<unknown>`
@@ -1713,7 +1713,7 @@ This plugin's own key-value store, kept between sessions and hot reloads; values
   const held = await $.store.get("count", { isVersioned: true })
   ```
 
-- `$.store.set(key: string, value: unknown): Promise<void>`  
+- <a id="ref-dollar-store-set"></a>[↩](ALL_INTERFACES.md#dollar-store-set) `$.store.set(key: string, value: unknown): Promise<void>`  
   Sets `key` to `value`, which must be JSON data. (2 call forms; the first is shown.) Demo: examples: [18](../18-memory-timers/mod/hooks/register.tsx#L28).  
   - `key: string`
   - `value: unknown`
@@ -1723,7 +1723,7 @@ This plugin's own key-value store, kept between sessions and hot reloads; values
   await $.store.set("count", count + 1, { ifVersion: held.version })
   ```
 
-- `$.store.delete(key: string): Promise<void>`  
+- <a id="ref-dollar-store-delete"></a>[↩](ALL_INTERFACES.md#dollar-store-delete) `$.store.delete(key: string): Promise<void>`  
   Removes `key` from the store; with `{ ifVersion }`, only while it stands at that version, answering `{ isDeleted, version }`. (2 call forms; the first is shown.) Demo: examples: [18](../18-memory-timers/README.md#how-it-works).  
   - `key: string`
   - returns `Promise<void>`
@@ -1731,7 +1731,7 @@ This plugin's own key-value store, kept between sessions and hot reloads; values
   await $.store.delete("owner", { ifVersion: claim.version })
   ```
 
-- `$.store.keys(): Promise<string[]>`  
+- <a id="ref-dollar-store-keys"></a>[↩](ALL_INTERFACES.md#dollar-store-keys) `$.store.keys(): Promise<string[]>`  
   Returns every key set, in insertion order. Demo: examples: [18](../18-memory-timers/README.md#how-it-works).  
   - returns `Promise<string[]>`
 
@@ -1745,7 +1745,7 @@ Named values held by the host for the session, each with a version: plain data t
 <details>
 <summary>2 members of `$.state`</summary>
 
-- `$.state.get<P extends keyof PluginState & string, K extends keyof PluginState[P] & string>(ref: StateRef<P, K>): Promise<StateRead<StateValue<P, K>>>`  
+- <a id="ref-dollar-state-get"></a>[↩](ALL_INTERFACES.md#dollar-state-get) `$.state.get<P extends keyof PluginState & string, K extends keyof PluginState[P] & string>(ref: StateRef<P, K>): Promise<StateRead<StateValue<P, K>>>`  
   Resolves the value under `ref` and the version it stands at; a value never written is `undefined` at version 0. Demo: examples: [18](../18-memory-timers/mod/hooks/register.tsx#L27).  
   - `ref: StateRef<P, K>` - `{ plugin, key }` as the owner's contract declares it in PluginState, with `id` for a StateFamily key
     - `plugin: P`
@@ -1758,7 +1758,7 @@ Named values held by the host for the session, each with a version: plain data t
   const { value = [] } = await $.state.get(workers)
   ```
 
-- `$.state.set<P extends Exclude<keyof PluginState, 'engine'> & string, K extends keyof PluginState[P] & string>(ref: StateRef<P, K>, value: StateValue<P, K>, options?: StateSetOptions): Promise<StateSetResult>`  
+- <a id="ref-dollar-state-set"></a>[↩](ALL_INTERFACES.md#dollar-state-set) `$.state.set<P extends Exclude<keyof PluginState, 'engine'> & string, K extends keyof PluginState[P] & string>(ref: StateRef<P, K>, value: StateValue<P, K>, options?: StateSetOptions): Promise<StateSetResult>`  
   Writes `value` under `ref`, which must be this plugin's own; the sites that read it while drawing are drawn again, at the redraw rate. Demo: examples: [18](../18-memory-timers/mod/hooks/register.tsx#L28).  
   - `ref: StateRef<P, K>` - `{ plugin, key }`, with `id` for a StateFamily key
     - `plugin: P`
@@ -1790,14 +1790,14 @@ The time and timers, each an event through the host: `clock.now` reads the time;
 <details>
 <summary>4 members of `$.clock`</summary>
 
-- `$.clock.now(): Promise<number>`  
+- <a id="ref-dollar-clock-now"></a>[↩](ALL_INTERFACES.md#dollar-clock-now) `$.clock.now(): Promise<number>`  
   Resolves milliseconds since the epoch, now. Demo: examples: [09](../09-commands-settings/mod/hooks/register.tsx#L36), [18](../18-memory-timers/README.md#how-it-works).  
   - returns `Promise<number>`
   ```ts
   const startedAt = await $.clock.now()
   ```
 
-- `$.clock.sleep(ms: number, options?: SleepOptions): Promise<void>`  
+- <a id="ref-dollar-clock-sleep"></a>[↩](ALL_INTERFACES.md#dollar-clock-sleep) `$.clock.sleep(ms: number, options?: SleepOptions): Promise<void>`  
   Resolves after `ms` milliseconds; rejects at once when `signal` aborts. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L26), [18](../18-memory-timers/README.md#how-it-works).  
   - `ms: number` - how long, in milliseconds
   - `options?: SleepOptions` - `signal`: ends the wait early with a rejection (pass `next.signal` so a hook's wait ends with its dispatch)
@@ -1807,10 +1807,10 @@ The time and timers, each an event through the host: `clock.now` reads the time;
   await $.clock.sleep(500, { signal: next.signal })
   ```
 
-- `$.clock.after: TimerCall`  
+- <a id="ref-dollar-clock-after"></a>[↩](ALL_INTERFACES.md#dollar-clock-after) `$.clock.after: TimerCall`  
   Calls `fn` once after `ms` milliseconds; `cancel()` before then stops it. Demo: examples: [18](../18-memory-timers/README.md#how-it-works).  
 
-- `$.clock.every: TimerCall`  
+- <a id="ref-dollar-clock-every"></a>[↩](ALL_INTERFACES.md#dollar-clock-every) `$.clock.every: TimerCall`  
   Calls `fn` every `ms` milliseconds (at least 1) until `cancel()`. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L44), [14](../14-telling-the-person/mod/hooks/register.tsx#L48), [15](../15-pixels/mod/hooks/register.tsx#L109), [18](../18-memory-timers/mod/hooks/register.tsx#L19).  
   ```ts
   const tick = $.clock.every(1000, () => $.ui.status("polling"))
@@ -1826,7 +1826,7 @@ The network, through the host. Demo: examples: [23](../23-host/README.md#how-it-
 <details>
 <summary>2 members of `$.http`</summary>
 
-- `$.http.fetch(url: string, init?: HttpInit): Promise<HttpResponse>`  
+- <a id="ref-dollar-http-fetch"></a>[↩](ALL_INTERFACES.md#dollar-http-fetch) `$.http.fetch(url: string, init?: HttpInit): Promise<HttpResponse>`  
   Fetches `url` through the host (never the plugin's own network) and resolves `{ status, ok, headers, text }` once the body is read. Demo: examples: [23](../23-host/README.md#how-it-works).  
   - `url: string` - the URL (http or https)
   - `init?: HttpInit` - `{ method, headers, body, auth, socketPath, timeoutMs, redirect }` (body a string, or `{ base64 }` for bytes; socketPath a Unix socket to go over instead of TCP; timeout 30 s by default, ten minutes at most; redirects followed unless `manual`)
@@ -1852,7 +1852,7 @@ The network, through the host. Demo: examples: [23](../23-host/README.md#how-it-
   const { ok, text } = await $.http.fetch("https://example.com/status")
   ```
 
-- `$.http.stream(url: string, init?: HttpInit, options?: HttpStreamOptions): HookStream<HttpStreamChunk, HttpResponse>`  
+- <a id="ref-dollar-http-stream"></a>[↩](ALL_INTERFACES.md#dollar-http-stream) `$.http.stream(url: string, init?: HttpInit, options?: HttpStreamOptions): HookStream<HttpStreamChunk, HttpResponse>`  
   Runs `fetch`'s request as a stream: the final response's body piece by piece, whatever its status, then `{ status, ok, headers }`, `text` empty. Demo: examples: [23](../23-host/README.md#how-it-works).  
   - `url: string` - the URL (http or https)
   - `init?: HttpInit` - what `fetch` takes
@@ -1888,7 +1888,7 @@ Commands on the host, run as the user the session runs as. CLI only. Demo: examp
 <details>
 <summary>9 members of `$.process`</summary>
 
-- `$.process.run(argv: readonly string[], init?: ProcessRunInit): Promise<ProcessRunResult>`  
+- <a id="ref-dollar-process-run"></a>[↩](ALL_INTERFACES.md#dollar-process-run) `$.process.run(argv: readonly string[], init?: ProcessRunInit): Promise<ProcessRunResult>`  
   Runs a command on the host by its argument vector (no shell) and resolves `{ exitCode, stdout, stderr }` once it exits, any exit code. Demo: examples: [01](../01-tool-call/mod/hooks/register.tsx#L11), [05](../05-prompt-box/mod/hooks/register.tsx#L11), [07](../07-mentions-reminders/mod/hooks/register.tsx#L6), [08](../08-custom-tools/mod/hooks/register.tsx#L15), [09](../09-commands-settings/mod/hooks/register.tsx#L37), [13](../13-chrome/mod/hooks/register.tsx#L19), [23](../23-host/mod/hooks/register.tsx#L165), [25](../25-version-control/mod/hooks/register.tsx#L9).  
   - `argv: readonly string[]` - the command and its arguments, `argv[0]` the executable
   - `init?: ProcessRunInit` - `{ cwd, env, stdin, timeoutMs }` (cwd the session's by default; timeout 30 s by default, ten minutes at most)
@@ -1908,7 +1908,7 @@ Commands on the host, run as the user the session runs as. CLI only. Demo: examp
   const { exitCode, stdout } = await $.process.run(["git", "status"])
   ```
 
-- `$.process.spawn(request: ProcessSpawnRequest): HookStream<ProcessSpawnChunk, ProcessSpawnResult>`  
+- <a id="ref-dollar-process-spawn"></a>[↩](ALL_INTERFACES.md#dollar-process-spawn) `$.process.spawn(request: ProcessSpawnRequest): HookStream<ProcessSpawnChunk, ProcessSpawnResult>`  
   Starts a command on the host by its argument vector (no shell) and streams what it writes, piece by piece, then how it ended. Demo: examples: [23](../23-host/README.md#how-it-works).  
   - `request: ProcessSpawnRequest` - `{ argv, cwd, env, input }`, `$.process.run`'s rules; `e` for a hook on `process.spawn` (a generator, its budget per piece)
     - `argv: readonly string[]` - The command and its arguments, `argv[0]` the executable.
@@ -1919,29 +1919,29 @@ Commands on the host, run as the user the session runs as. CLI only. Demo: examp
   - returns `HookStream<ProcessSpawnChunk, ProcessSpawnResult>` - the pieces `{ stream, text }` (text as it came, not lines), then `{ code, signal }`; rejects its first pull if it cannot start
     - `result: Promise<R>` - Settles with what beneath returned once the stream has been read to its end; rejects if the stream is closed before that.
 
-- `$.process.hookEnv(): Promise<Record<string, string>>`  
+- <a id="ref-dollar-process-hookenv"></a>[↩](ALL_INTERFACES.md#dollar-process-hookenv) `$.process.hookEnv(): Promise<Record<string, string>>`  
   Returns the variables that name the session and this plugin, as its command hook gets them, to pass as a child's `env`; `run` and `spawn` set none of them. Demo: examples: [23](../23-host/README.md#how-it-works).  
   - returns `Promise<Record<string, string>>`
   ```ts
   await $.process.run(["./rows.sh"], { env: await $.process.hookEnv() })
   ```
 
-- `$.process.open: ProcessChildren['open']`  
+- <a id="ref-dollar-process-open"></a>[↩](ALL_INTERFACES.md#dollar-process-open) `$.process.open: ProcessChildren['open']`  
   Starts a child as `$.process.spawn` does and holds it open on both its pipes, under the hooks on `process.open` and, for its whole life, those on `process.spawn`. An unload, a reload, a lost worker and the session's exit end it. Demo: examples: [23](../23-host/mod/hooks/register.tsx#L172).  
 
-- `$.process.send: ProcessChildren['send']`  
+- <a id="ref-dollar-process-send"></a>[↩](ALL_INTERFACES.md#dollar-process-send) `$.process.send: ProcessChildren['send']`  
   Writes up to 4 MiB to a held child's input and resolves once the pipe took them. Calls go in the order made, and reject past 256 or 16 MiB waiting. Demo: examples: [23](../23-host/README.md#how-it-works).  
 
-- `$.process.end: ProcessChildren['end']`  
+- <a id="ref-dollar-process-end"></a>[↩](ALL_INTERFACES.md#dollar-process-end) `$.process.end: ProcessChildren['end']`  
   Closes a held child's input, behind what was sent before. Demo: examples: [23](../23-host/README.md#how-it-works).  
 
-- `$.process.read: ProcessChildren['read']`  
+- <a id="ref-dollar-process-read"></a>[↩](ALL_INTERFACES.md#dollar-process-read) `$.process.read: ProcessChildren['read']`  
   The next piece of a held child's output, as the hooks on `process.spawn` left it, in the order asked. The exit, or a failure of the stream, ends the token. Demo: examples: [23](../23-host/README.md#how-it-works).  
 
-- `$.process.signal: ProcessChildren['signal']`  
+- <a id="ref-dollar-process-signal"></a>[↩](ALL_INTERFACES.md#dollar-process-signal) `$.process.signal: ProcessChildren['signal']`  
   Signals a held child, or the group it leads, which its exit ends; rejects after. `SIGTERM` or `SIGKILL` alone in the sandbox, where it reaches the whole tree, and on Windows, where there is no group. Demo: examples: [23](../23-host/README.md#how-it-works).  
 
-- `$.process.close: ProcessChildren['close']`  
+- <a id="ref-dollar-process-close"></a>[↩](ALL_INTERFACES.md#dollar-process-close) `$.process.close: ProcessChildren['close']`  
   Ends the token, and the child's tree with it. Demo: examples: [23](../23-host/README.md#how-it-works).  
 
 
@@ -1954,7 +1954,7 @@ What the settings files, `--settings` and managed policy hold, as the engine run
 <details>
 <summary>1 members of `$.settings`</summary>
 
-- `$.settings.read(args: SettingsKeyRead): Promise<unknown>`  
+- <a id="ref-dollar-settings-read"></a>[↩](ALL_INTERFACES.md#dollar-settings-read) `$.settings.read(args: SettingsKeyRead): Promise<unknown>`  
   Resolves with the settings merged over every source, with one source's settings as loaded (`{ source }`), or with the value of one top-level key (`{ key }`), undefined when the settings hold none. (2 call forms; the first is shown.) Demo: examples: [23](../23-host/README.md#how-it-works).  
   - `args: SettingsKeyRead` - `{ source }` for one source, `{ key }` for one key's value, nothing for the merge
     - `key: string`
@@ -1976,7 +1976,7 @@ The environment of this process, the one every Bash child, MCP server and `$.pro
 <details>
 <summary>2 members of `$.env`</summary>
 
-- `$.env.get(name: string): Promise<string | undefined>`  
+- <a id="ref-dollar-env-get"></a>[↩](ALL_INTERFACES.md#dollar-env-get) `$.env.get(name: string): Promise<string | undefined>`  
   Resolves with the variable's value, or `undefined` when it is unset. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L34).  
   - `name: string`
   - returns `Promise<string | undefined>`
@@ -1984,7 +1984,7 @@ The environment of this process, the one every Bash child, MCP server and `$.pro
   const home = await $.env.get("HOME")
   ```
 
-- `$.env.set(name: string, value: string | undefined): Promise<EnvSetResult>`  
+- <a id="ref-dollar-env-set"></a>[↩](ALL_INTERFACES.md#dollar-env-set) `$.env.set(name: string, value: string | undefined): Promise<EnvSetResult>`  
   Sets the variable for this process and everything it starts after, or unsets it when `value` is `undefined`. Demo: no example yet.  
   - `name: string`
   - `value: string | undefined`
@@ -2004,38 +2004,38 @@ Version control, whichever system keeps the folder. Each call rejects in a sessi
 <details>
 <summary>6 members of `$.vcs`</summary>
 
-- `$.vcs.detect: EventCalls['vcs']['detect']`  
+- <a id="ref-dollar-vcs-detect"></a>[↩](ALL_INTERFACES.md#dollar-vcs-detect) `$.vcs.detect: EventCalls['vcs']['detect']`  
   Returns the working copy a folder is in, the event `vcs.detect`; null when it is in none. Demo: examples: [25](../25-version-control/README.md#how-it-works).  
   ```ts
   const copy = await $.vcs.detect({ path: "." }); const at = copy?.revision
   ```
 
-- `$.vcs.diff: EventCalls['vcs']['diff']`  
+- <a id="ref-dollar-vcs-diff"></a>[↩](ALL_INTERFACES.md#dollar-vcs-diff) `$.vcs.diff: EventCalls['vcs']['diff']`  
   Returns what changed in a working copy, the event `vcs.diff`; `unknown` where neither a hook nor core can say. Demo: examples: [25](../25-version-control/README.md#how-it-works).  
   ```ts
   const { files } = await $.vcs.diff({ path: ".", vcs: "acme", base: "head" })
   ```
 
-- `$.vcs.isolate: EventCalls['vcs']['isolate']`  
+- <a id="ref-dollar-vcs-isolate"></a>[↩](ALL_INTERFACES.md#dollar-vcs-isolate) `$.vcs.isolate: EventCalls['vcs']['isolate']`  
   Asks the hooks to isolate a folder: the event `vcs.isolate`. Nothing moves into the copy. Demo: examples: [25](../25-version-control/README.md#how-it-works).  
   ```ts
   const { path, deny } = await $.vcs.isolate({ name: "try-1", from,
     for: "agent", base: "head" })
   ```
 
-- `$.vcs.list: EventCalls['vcs']['list']`  
+- <a id="ref-dollar-vcs-list"></a>[↩](ALL_INTERFACES.md#dollar-vcs-list) `$.vcs.list: EventCalls['vcs']['list']`  
   Lists the working copies of the repository holding `path`: the event `vcs.list`. The engine answers Git's worktrees for the repository the session is in, once the person trusted it, and none for any other. Demo: examples: [25](../25-version-control/mod/hooks/register.tsx#L90).  
   ```ts
   const copies = await $.vcs.list({ path: "." })
   ```
 
-- `$.vcs.status: EventCalls['vcs']['status']`  
+- <a id="ref-dollar-vcs-status"></a>[↩](ALL_INTERFACES.md#dollar-vcs-status) `$.vcs.status: EventCalls['vcs']['status']`  
   Asks what a working copy holds: the event `vcs.status`. The engine answers for the trusted workspace's Git repository, its worktrees and this mod's own copies; for any other folder, `{ unknown }`. Demo: examples: [25](../25-version-control/mod/hooks/register.tsx#L95).  
   ```ts
   const { changes, unknown } = await $.vcs.status({ path, name: "try-1" })
   ```
 
-- `$.vcs.release: EventCalls['vcs']['release']`  
+- <a id="ref-dollar-vcs-release"></a>[↩](ALL_INTERFACES.md#dollar-vcs-release) `$.vcs.release: EventCalls['vcs']['release']`  
   Asks the hooks to take a working copy away: the event `vcs.release`. Demo: examples: [25](../25-version-control/README.md#how-it-works).  
   ```ts
   await $.vcs.release({ path, name: "try-1", vcs, isDiscard: false,
@@ -2052,7 +2052,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <details>
 <summary>1 members of `$.wasm`</summary>
 
-- `$.wasm.compile(source: string | ArrayBuffer | ArrayBufferView): Promise<WebAssembly.Module>`  
+- <a id="ref-dollar-wasm-compile"></a>[↩](ALL_INTERFACES.md#dollar-wasm-compile) `$.wasm.compile(source: string | ArrayBuffer | ArrayBufferView): Promise<WebAssembly.Module>`  
   Compiles a WebAssembly binary and resolves with its `WebAssembly.Module`, to instantiate with the standard API or hand to emscripten's or wasm-bindgen's glue. Demo: examples: [23](../23-host/mod/hooks/register.tsx#L17).  
   - `source: string | ArrayBuffer | ArrayBufferView` - a literal path, or the binary's bytes
   - returns `Promise<WebAssembly.Module>` - the compiled module
@@ -2069,7 +2069,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <details>
 <summary>6 events: call, check, judge, run, describe, offer</summary>
 
-- `on("tool.call", matcher?, hook)`  
+- <a id="ref-tool-call"></a>[↩](ALL_INTERFACES.md#tool-call) `on("tool.call", matcher?, hook)`  
   Fires when the engine is about to run a tool. Each `next(e)` runs the hooks beneath, then core (the permission prompt, the tool itself). Demo: examples: [01](../01-tool-call/mod/hooks/register.tsx#L7), [02](../02-permission-verdicts/mod/hooks/register.tsx#L25), [10](../10-panes/mod/hooks/register.tsx#L44), [11](../11-band-cell/mod/hooks/register.tsx#L36), [13](../13-chrome/mod/hooks/register.tsx#L34), [16](../16-own-rows/mod/hooks/register.tsx#L24), [18](../18-memory-timers/mod/hooks/register.tsx#L43), [20](../20-subagents/mod/hooks/register.tsx#L36).  
   - input `e`: `ToolCallInput`
     - `tool: string` - The name of the tool being called (`Bash`); comparing it narrows `e` once the table has entries.
@@ -2097,7 +2097,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
         - `context?: readonly string[]` - As on an answered result.
         - `isReadOnly?: true` - As on an answered result: the tool held the input it ran read-only.
 
-- `on("tool.check", matcher?, hook)`  
+- <a id="ref-tool-check"></a>[↩](ALL_INTERFACES.md#tool-check) `on("tool.check", matcher?, hook)`  
   Fires when the engine decides whether a tool call may run, after the `tool.call` and PreToolUse hooks and before the mode settles an ask. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L17).  
   - input `e`: `ToolCheckInput`
     - `tool: string` - As the model names it (`Bash`, `mcp__server__tool`); the key a matcher narrows on.
@@ -2121,7 +2121,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("tool.check", { tool: "Read" }, () => ({ decision: "allow" }))
   ```
 
-- `on("tool.judge", matcher?, hook)`  
+- <a id="ref-tool-judge"></a>[↩](ALL_INTERFACES.md#tool-judge) `on("tool.judge", matcher?, hook)`  
   Fires when auto mode is about to ask its classifier about a call, after every rule, hook and check that only a person may answer. Demo: examples: [02](../02-permission-verdicts/README.md#how-it-works).  
   - input `e`: `ToolJudgeInput`
     - `tool: string` - As the model names it (`Bash`, `mcp__server__tool`); the key a matcher narrows on.
@@ -2143,7 +2143,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
     e.isReadOnly ? { decision: "allow" } : next(e))
   ```
 
-- `on("tool.run", matcher?, hook)`  
+- <a id="ref-tool-run"></a>[↩](ALL_INTERFACES.md#tool-run) `on("tool.run", matcher?, hook)`  
   Fires when a call has been allowed and is about to run: after `tool.call`, PreToolUse, `tool.check` and whoever settled an ask; never for a refusal. Demo: examples: [01](../01-tool-call/mod/hooks/register.tsx#L11), [08](../08-custom-tools/mod/hooks/register.tsx#L43).  
   - input `e`: `ToolCallInput`
     - `tool: string` - The name of the tool being called (`Bash`); comparing it narrows `e` once the table has entries.
@@ -2174,7 +2174,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("tool.run", { tool: "mcp__lab__ping" }, () => ({ result: "pong" }))
   ```
 
-- `on("tool.describe", matcher?, hook)`  
+- <a id="ref-tool-describe"></a>[↩](ALL_INTERFACES.md#tool-describe) `on("tool.describe", matcher?, hook)`  
   Fires when the engine first renders the tool's schema in a session; `next(e)` resolves to `{ description, isDeferred? }`. Demo: examples: [08](../08-custom-tools/mod/hooks/register.tsx#L53).  
   - input `e`: `ToolDescribeInput`
     - `tool: string` - As the model sees the name (`Bash`, `mcp__server__tool`); the key a matcher narrows on.
@@ -2195,7 +2195,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("tool.describe", { tool: "Bash" }, ($, e) => ({ ...e, description }))
   ```
 
-- `on("tool.offer", matcher?, hook)`  
+- <a id="ref-tool-offer"></a>[↩](ALL_INTERFACES.md#tool-offer) `on("tool.offer", matcher?, hook)`  
   Fires once per tool before a loop's first request, and again when its model calls the tool; `next(e)` resolves to `{ isOffered: true }`. Demo: examples: [08](../08-custom-tools/README.md#how-it-works).  
   - input `e`: `ToolOfferInput`
     - `tool: string` - The tool's name (`Bash`, `mcp__server__tool`); the key a matcher narrows on.
@@ -2220,7 +2220,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <details>
 <summary>13 events: render, resolve, press, input, select, message, fault, pointer, scroll, focus, key, tip, offer</summary>
 
-- `on("ui.render", matcher?, hook)`  
+- <a id="ref-ui-render"></a>[↩](ALL_INTERFACES.md#ui-render) `on("ui.render", matcher?, hook)`  
   Fires when the engine is about to draw a component: once per input value (props, viewport width), plugin load or `$.ui.invalidate("ui.render")`. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L31), [04](../04-turns-from-outside/mod/hooks/register.tsx#L55), [06](../06-engine-words/mod/hooks/register.tsx#L42), [09](../09-commands-settings/mod/hooks/register.tsx#L48), [10](../10-panes/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L20), [12](../12-redraw-transcript/mod/hooks/register.tsx#L52), [13](../13-chrome/mod/hooks/register.tsx#L36), [14](../14-telling-the-person/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L113), [16](../16-own-rows/mod/hooks/register.tsx#L47), [18](../18-memory-timers/mod/hooks/register.tsx#L29), [19](../19-model-calls/mod/hooks/register.tsx#L37), [22](../22-model-request/mod/hooks/register.tsx#L14), [23](../23-host/mod/hooks/register.tsx#L176), [25](../25-version-control/mod/hooks/register.tsx#L87).  
   - input `e`: `RenderInput`
   - result, what the hook returns: `RenderElement` - The tree to draw; `{ type: "engine", ref }` is core's own drawing.
@@ -2415,12 +2415,12 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
         - `type: 'engine'` - The component core draws itself, with the props held under `ref`.
         - `ref: number` - Which drawing: the number core answered from `next(e)`, under which it holds the props it received; 0, as any number `next` did not hand this hook, draws the props as this hook received them.
 
-- `on("ui.resolve", matcher?, hook)`  
+- <a id="ref-ui-resolve"></a>[↩](ALL_INTERFACES.md#ui-resolve) `on("ui.resolve", matcher?, hook)`  
   Fires when the plugins load (not per draw), once per surface, component and plugin: `e` names the surface and component, never the props. Demo: examples: [10](../10-panes/mod/hooks/register.tsx#L61).  
   - input `e`: `ResolveInput`
   - result, what the hook returns: `ElementTable` - The surface's element table (Elements[e.surface]): constructors from props to a RenderElement.
 
-- `on("ui.press", matcher?, hook)`  
+- <a id="ref-ui-press"></a>[↩](ALL_INTERFACES.md#ui-press) `on("ui.press", matcher?, hook)`  
   Fires when a `Button` a render hook drew is pressed on a surface; `e` is `{ plugin, element, component, surface }`, `element` the button's `key`. Demo: examples: [10](../10-panes/README.md#how-it-works).  
   - input `e`: `UiPressArgument`
     - `plugin: string` - Whose `ui.render` hook drew the element.
@@ -2433,7 +2433,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   - result, what the hook returns: `UiPressResult` - `{ element }`: the element whose handler the press reached.
     - `element: string` - Which handler the press reached, by its Button's `key`.
 
-- `on("ui.input", matcher?, hook)`  
+- <a id="ref-ui-input"></a>[↩](ALL_INTERFACES.md#ui-input) `on("ui.input", matcher?, hook)`  
   Fires when an `Input` a render hook drew changes or is submitted; `e` is `{ plugin, element, component, surface, kind, value }`. Demo: examples: [10](../10-panes/README.md#how-it-works).  
   - input `e`: `UiInputArgument`
     - `plugin: string` - Whose `ui.render` hook drew the element.
@@ -2447,7 +2447,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
     - `element: string` - Which handler the input reached, by its Input's `key`.
     - `value: string` - The text the handler received.
 
-- `on("ui.select", matcher?, hook)`  
+- <a id="ref-ui-select"></a>[↩](ALL_INTERFACES.md#ui-select) `on("ui.select", matcher?, hook)`  
   Fires when a `Select` a render hook drew is picked from; `e` is `{ plugin, element, component, surface, value }`. Demo: examples: [10](../10-panes/README.md#how-it-works).  
   - input `e`: `UiSelectArgument`
     - `plugin: string` - Whose `ui.render` hook drew the element.
@@ -2460,7 +2460,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
     - `element: string` - Which handler the pick reached, by its Select's `key`.
     - `value: string` - What the handler received: the option's value as the chain left it.
 
-- `on("ui.message", matcher?, hook)`  
+- <a id="ref-ui-message"></a>[↩](ALL_INTERFACES.md#ui-message) `on("ui.message", matcher?, hook)`  
   Fires when a `Client` THIS plugin drew posts from its surface module (`surface.post(data)`); only this plugin's hooks see it. Demo: examples: [15](../15-pixels/README.md#how-it-works).  
   - input `e`: `UiMessageArgument`
     - `surface: RenderSurface` - Where the instance is drawn: `terminal`, or `desktop` once it has them.
@@ -2472,7 +2472,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   - result, what the hook returns: `UiMessageResult` - `{ props? }`: the posting instance's next props, when a hook hands some.
     - `props?: unknown` - The instance's next props, plain data (JsonValue) bounded as a `Client`'s props are; absent leaves the instance's props as they were.
 
-- `on("ui.fault", matcher?, hook)`  
+- <a id="ref-ui-fault"></a>[↩](ALL_INTERFACES.md#ui-fault) `on("ui.fault", matcher?, hook)`  
   Fires when a `Client` THIS plugin drew failed on a surface: its module did not load, its drawing failed, or its code failed after it had drawn. Demo: examples: [15](../15-pixels/README.md#how-it-works).  
   - input `e`: `UiFaultInput`
     - `surface: RenderSurface` - Where the instance failed: `terminal`, or the remote surface that told the engine (`desktop`).
@@ -2487,7 +2487,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("ui.fault", ($, e, next) => ($.ui.log(e.reason), next(e)))
   ```
 
-- `on("ui.pointer", matcher?, hook)`  
+- <a id="ref-ui-pointer"></a>[↩](ALL_INTERFACES.md#ui-pointer) `on("ui.pointer", matcher?, hook)`  
   Fires when the person clicks or taps the backdrop where no part of the app covers it. Only the hooks of the plugin that set the theme see it. Demo: examples: 24 (planned).  
   - input `e`: `UiPointerInput`
     - `surface: RenderSurface` - Where it came from: `desktop` or `mobile`.
@@ -2502,7 +2502,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("ui.pointer", ($, e, next) => (clicks++, $.ui.invalidate("ui.render"), next(e)))
   ```
 
-- `on("ui.scroll", matcher?, hook)`  
+- <a id="ref-ui-scroll"></a>[↩](ALL_INTERFACES.md#ui-scroll) `on("ui.scroll", matcher?, hook)`  
   Fires before a site's window moves: the person's wheel or scroll keys on a `Pane` body or the `AbovePrompt` band, at its edges too; `$.ui.scroll`. Demo: examples: [10](../10-panes/README.md#how-it-works).  
   - input `e`: `UiScrollInput`
     - `component: UiScrollComponent` - Which site: a `Pane` body or the `AbovePrompt` band.
@@ -2527,7 +2527,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("ui.scroll", { requestId: "log" }, ($, e) => (scrollOwnRows(e.by), {}))
   ```
 
-- `on("ui.focus", matcher?, hook)`  
+- <a id="ref-ui-focus"></a>[↩](ALL_INTERFACES.md#ui-focus) `on("ui.focus", matcher?, hook)`  
   Fires before a site's focus ring moves: the person's Tab, arrows or click in a `Pane` or the band; an `autoFocus` element taking it; `$.ui.focus`. Demo: examples: [10](../10-panes/README.md#how-it-works).  
   - input `e`: `UiFocusInput`
     - `component: UiFocusComponent` - Which site: a `Pane` body or the `AbovePrompt` band.
@@ -2547,7 +2547,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("ui.focus", { requestId: "list" }, ($, e, next) => (mark(e), next(e)))
   ```
 
-- `on("ui.key", matcher?, hook)`  
+- <a id="ref-ui-key"></a>[↩](ALL_INTERFACES.md#ui-key) `on("ui.key", matcher?, hook)`  
   Fires in the terminal for a key pressed at the prompt, in a `Pane` or in the band, before anything on screen handles it. Demo: examples: [10](../10-panes/README.md#how-it-works).  
   - input `e`: `UiKeyInput`
     - `key: string` - A special key's name (`up`, `down`, `left`, `right`, `return`, `tab`, `backspace`, `delete`, `pageup`, `home`, ...) or the character typed.
@@ -2563,7 +2563,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("ui.key", { component: "Prompt", key: "escape" }, () => ({}))
   ```
 
-- `on("ui.tip", matcher?, hook)`  
+- <a id="ref-ui-tip"></a>[↩](ALL_INTERFACES.md#ui-tip) `on("ui.tip", matcher?, hook)`  
   Fires in the terminal when the spinner's next tip is due, once a submission has settled; `next(e)` resolves to `{ id }`, null for no tip. Demo: examples: [13](../13-chrome/mod/hooks/register.tsx#L96).  
   - input `e`: `UiTipInput`
     - `candidates: readonly UiTipCandidate[]` - In catalog order, possibly none.
@@ -2576,7 +2576,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
         - `text: string`
         - `label?: string`
 
-- `on("ui.offer", matcher?, hook)`  
+- <a id="ref-ui-offer"></a>[↩](ALL_INTERFACES.md#ui-offer) `on("ui.offer", matcher?, hook)`  
   Fires in the terminal before one of Claude Code's own upsell or hint toasts shows; `next(e)` resolves to `{ isShown: true }`. Demo: examples: [13](../13-chrome/mod/hooks/register.tsx#L99).  
   - input `e`: `UiOfferInput`
     - `kind: 'upsell' | 'hint'` - `upsell` suggests a feature or a model to try; `hint` names a key or a command, or says that the person's issue closed (`closed-issue-notice`).
@@ -2596,7 +2596,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <details>
 <summary>3 events: offer, spawn, report</summary>
 
-- `on("agent.offer", matcher?, hook)`  
+- <a id="ref-agent-offer"></a>[↩](ALL_INTERFACES.md#agent-offer) `on("agent.offer", matcher?, hook)`  
   Fires when the engine offers an agent type to the model, in the agent listing and again at dispatch; `next(e)` resolves to `{ isOffered: true }`. Demo: examples: [20](../20-subagents/mod/hooks/register.tsx#L33).  
   - input `e`: `AgentOfferInput`
     - `agent: string` - Which type (`Explore`, `Plan`, a plugin's agent); the key a matcher narrows on.
@@ -2612,7 +2612,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("agent.offer", { agent: "Plan" }, () => ({ isOffered: false }))
   ```
 
-- `on("agent.spawn", matcher?, hook)`  
+- <a id="ref-agent-spawn"></a>[↩](ALL_INTERFACES.md#agent-spawn) `on("agent.spawn", matcher?, hook)`  
   Fires when the Agent tool, or a workflow script's `agent()` (`e.workflow`), is about to start an agent, its model not yet resolved. Demo: examples: [20](../20-subagents/mod/hooks/register.tsx#L46).  
   - input `e`: `AgentSpawnInput`
     - `tool_use_id: string` - The Agent tool call this spawn belongs to (for `$.ui.notice`).
@@ -2645,7 +2645,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
       - variant 2: `{ deny, model?, agentId?, ... }`
         - `deny: string` - Refuses the spawn, so nothing starts; the text is the Agent tool's error, the error a workflow script's `agent()` call throws, or the answer of the command that asked for a fork.
 
-- `on("agent.report", matcher?, hook)`  
+- <a id="ref-agent-report"></a>[↩](ALL_INTERFACES.md#agent-report) `on("agent.report", matcher?, hook)`  
   Fires before an agent's report reaches its parent, for each run that ends or is stopped. `next(e)` answers auto mode's review and delivers nothing. Demo: examples: [20](../20-subagents/mod/hooks/register.tsx#L49).  
   - input `e`: `AgentReportInput`
     - `agentId: string` - The agent whose report this is, as `agent.spawn` answered it.
@@ -2678,7 +2678,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <details>
 <summary>11 events: submit, fill, suggest, edit, change, autocomplete, section, context, compose, attachment, mention</summary>
 
-- `on("prompt.submit", matcher?, hook)`  
+- <a id="ref-prompt-submit"></a>[↩](ALL_INTERFACES.md#prompt-submit) `on("prompt.submit", matcher?, hook)`  
   Fires when a prompt is submitted, before the turn starts. `next(e)` runs the hooks beneath and the UserPromptSubmit settings hooks, then it enters. Demo: examples: [03](../03-prompt-intake/mod/hooks/register.tsx#L17), [05](../05-prompt-box/mod/hooks/register.tsx#L54), [11](../11-band-cell/mod/hooks/register.tsx#L28), [15](../15-pixels/mod/hooks/register.tsx#L127), [16](../16-own-rows/mod/hooks/register.tsx#L17), [18](../18-memory-timers/mod/hooks/register.tsx#L38), [19](../19-model-calls/mod/hooks/register.tsx#L42).  
   - input `e`: `PromptSubmitInput`
     - `text: string` - The prompt's text as typed, pastes already expanded: what will reach the model, or a slash command's line as `command.run` left it (`command`).
@@ -2772,7 +2772,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
       - variant 2: `{ drop, text?, context?, ... }`
         - `drop: string` - The prompt did not enter: a hook's refusal, a settings hook's block beneath, or the engine's own (a Stop stands, a host's limit reached).
 
-- `on("prompt.fill", matcher?, hook)`  
+- <a id="ref-prompt-fill"></a>[↩](ALL_INTERFACES.md#prompt-fill) `on("prompt.fill", matcher?, hook)`  
   Fires when a text is about to be put in the prompt box as the person's draft (a plugin's `$.prompt.fill`); `next(e)` writes it by `e.mode`. Demo: examples: [05](../05-prompt-box/README.md#how-it-works).  
   - input `e`: `PromptFillInput`
     - `text: string` - What the box takes; the person edits it or presses Enter.
@@ -2797,7 +2797,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("prompt.fill", ($, e, next) => next({ ...e, text: e.text.trim() }))
   ```
 
-- `on("prompt.suggest", matcher?, hook)`  
+- <a id="ref-prompt-suggest"></a>[↩](ALL_INTERFACES.md#prompt-suggest) `on("prompt.suggest", matcher?, hook)`  
   Fires when a text is proposed as the prompt box's dim suggestion, Tab to take: the engine's guess after a turn, or a plugin's `$.prompt.suggest`. Demo: examples: [05](../05-prompt-box/mod/hooks/register.tsx#L61).  
   - input `e`: `PromptSuggestInput`
     - `text: string` - The proposed prompt: shown, not written; taking it puts it in the box for editing.
@@ -2814,7 +2814,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("prompt.suggest", () => ({ isShown: false }))
   ```
 
-- `on("prompt.edit", matcher?, hook)`  
+- <a id="ref-prompt-edit"></a>[↩](ALL_INTERFACES.md#prompt-edit) `on("prompt.edit", matcher?, hook)`  
   Fires when the person edits the main prompt box: a key the editor took as an edit, or a paste; `next(e)` resolves the box the editor shows. Demo: examples: [05](../05-prompt-box/mod/hooks/register.tsx#L34).  
   - input `e`: `PromptEditInput`
     - `origin: PromptEditOrigin` - Who edits (PromptEditOrigin): the person at the composer.
@@ -2841,7 +2841,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("prompt.edit", ($, e) => ({ text: e.text, cursor: e.cursor }))
   ```
 
-- `on("prompt.change", matcher?, hook)`  
+- <a id="ref-prompt-change"></a>[↩](ALL_INTERFACES.md#prompt-change) `on("prompt.change", matcher?, hook)`  
   Fires after the main prompt box's text changed and no `prompt.edit` carried it: a recalled history entry, a clear, a plugin's fill. Demo: examples: [05](../05-prompt-box/README.md#how-it-works).  
   - input `e`: `PromptChangeInput`
     - `text: string` - The draft as it stands when the event is raised; what `$.prompt.read()` answers then.
@@ -2867,7 +2867,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("prompt.change", ($, e, next) => ($.ui.status(e.origin.kind), next(e)))
   ```
 
-- `on("prompt.autocomplete", matcher?, hook)`  
+- <a id="ref-prompt-autocomplete"></a>[↩](ALL_INTERFACES.md#prompt-autocomplete) `on("prompt.autocomplete", matcher?, hook)`  
   Fires as the person types in the main prompt box, for the token at the cursor; `next(e)` resolves to `{ suggestions }`, rows for the typeahead. Demo: examples: [05](../05-prompt-box/mod/hooks/register.tsx#L42).  
   - input `e`: `PromptAutocompleteInput`
     - `text: string` - The whole draft in the prompt box.
@@ -2880,7 +2880,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("prompt.autocomplete", () => ({ suggestions: [{ text: "#123" }] }))
   ```
 
-- `on("prompt.section", matcher?, hook)`  
+- <a id="ref-prompt-section"></a>[↩](ALL_INTERFACES.md#prompt-section) `on("prompt.section", matcher?, hook)`  
   Fires once per named section of the system prompt, when the engine assembles it; `next(e)` resolves to `{ text }` as core computed it. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L30).  
   - input `e`: `PromptSectionInput`
     - `name: string` - The section's id (`env_info_simple`, `memory`, ...), the same on every model and the one `prompt.compose` lists; the key a matcher narrows on.
@@ -2892,7 +2892,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("prompt.section", { name: "memory" }, () => ({ text: null }))
   ```
 
-- `on("prompt.context", matcher?, hook)`  
+- <a id="ref-prompt-context"></a>[↩](ALL_INTERFACES.md#prompt-context) `on("prompt.context", matcher?, hook)`  
   Fires once per conversation, when the engine computes the context blocks its first user message carries; `next(e)` resolves to `{ blocks }`. Demo: examples: [06](../06-engine-words/README.md#how-it-works).  
   - input `e`: `PromptContextInput`
     - `blocks: readonly PromptContextBlock[]` - From core: `claudeMd` (when instruction files are loaded), `userEmail`, `attachedProject`, `currentDate`, each only when present.
@@ -2904,7 +2904,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("prompt.context", () => ({ blocks: [] }))
   ```
 
-- `on("prompt.compose", matcher?, hook)`  
+- <a id="ref-prompt-compose"></a>[↩](ALL_INTERFACES.md#prompt-compose) `on("prompt.compose", matcher?, hook)`  
   Fires when the engine renders a system prompt; `next(e)` resolves to `{ sections }`, each `{ id, text, scope }`, in the order they are sent. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L13).  
   - input `e`: `PromptComposeInput`
     - `model: string` - The id of the model the request is for; pinned, the field a matcher narrows on.
@@ -2918,7 +2918,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   - result, what the hook returns: `PromptComposeResult` - `{ sections }`, every `shared` one ahead of every `session` one (a section left out is not sent).
     - `sections: readonly PromptComposeSection[]`
 
-- `on("prompt.attachment", matcher?, hook)`  
+- <a id="ref-prompt-attachment"></a>[↩](ALL_INTERFACES.md#prompt-attachment) `on("prompt.attachment", matcher?, hook)`  
   Fires once per message the engine injects for the model on its own (a reminder, a mode transition, a mentioned file), before its row is stored. Demo: examples: [07](../07-mentions-reminders/mod/hooks/register.tsx#L41).  
   - input `e`: `PromptAttachmentInput`
     - `type: string` - As the engine names the attachment's kind; the key a matcher narrows on.
@@ -2940,7 +2940,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("prompt.attachment", { type: "todo_reminder" }, () => ({ text: null }))
   ```
 
-- `on("prompt.mention", matcher?, hook)`  
+- <a id="ref-prompt-mention"></a>[↩](ALL_INTERFACES.md#prompt-mention) `on("prompt.mention", matcher?, hook)`  
   Fires once per path a prompt names after an `@`, a directory aside, before the engine reads it; `next(e)` reads it and resolves `{ type }`. Demo: examples: [07](../07-mentions-reminders/mod/hooks/register.tsx#L19).  
   - input `e`: `PromptMentionInput`
     - `mention: string` - What followed the `@`, a path as the person typed it, a fragment included (`#L10-20`).
@@ -2967,7 +2967,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <details>
 <summary>2 events: run, describe</summary>
 
-- `on("command.run", matcher?, hook)`  
+- <a id="ref-command-run"></a>[↩](ALL_INTERFACES.md#command-run) `on("command.run", matcher?, hook)`  
   Fires when a slash command is about to run (`/name args` typed, or a plugin's `$.command.run`); `next(e)` resolves to `{ text }`, its output. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L23), [09](../09-commands-settings/mod/hooks/register.tsx#L29), [10](../10-panes/mod/hooks/register.tsx#L32), [19](../19-model-calls/mod/hooks/register.tsx#L29), [21](../21-compaction/mod/hooks/register.tsx#L19), [22](../22-model-request/mod/hooks/register.tsx#L26), [23](../23-host/mod/hooks/register.tsx#L161), [25](../25-version-control/mod/hooks/register.tsx#L82).  
   - input `e`: `CommandRunInput`
     - `command: string` - Names the command without its slash (`compact`, `hello`), aliases and folds resolved; the key a matcher narrows on.
@@ -3023,7 +3023,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("command.run", { command: "hello" }, () => ({ text: "hello" }))
   ```
 
-- `on("command.describe", matcher?, hook)`  
+- <a id="ref-command-describe"></a>[↩](ALL_INTERFACES.md#command-describe) `on("command.describe", matcher?, hook)`  
   Fires once per command, when the engine lists it for the typeahead and `/help`; `next(e)` resolves to `{ description, argumentHint, isHidden }`. Demo: examples: [09](../09-commands-settings/README.md#how-it-works).  
   - input `e`: `CommandDescribeInput`
     - `command: string` - Names the command without its slash; the key a matcher narrows on.
@@ -3047,7 +3047,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <details>
 <summary>2 events: set, describe</summary>
 
-- `on("config.set", matcher?, hook)`  
+- <a id="ref-config-set"></a>[↩](ALL_INTERFACES.md#config-set) `on("config.set", matcher?, hook)`  
   Fires when a `/config` row is about to change, from the menu or a plugin's `$.config.set`; `next(e)` resolves to `{ value }` once written. Demo: examples: [09](../09-commands-settings/mod/hooks/register.tsx#L59).  
   - input `e`: `ConfigSetInput`
     - `key: string` - Names the row: the panel's own id for a built-in (`theme`, `verbose`, `autoCompact`), `<plugin>.<field>` for a plugin's `userConfig` field.
@@ -3075,7 +3075,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("config.set", { key: "theme" }, () => ({ deny: "the theme stays" }))
   ```
 
-- `on("config.describe", matcher?, hook)`  
+- <a id="ref-config-describe"></a>[↩](ALL_INTERFACES.md#config-describe) `on("config.describe", matcher?, hook)`  
   Fires once per `/config` row, when the menu lists it and for `$.config.list`; `next(e)` resolves to `{ label, description, isHidden }`. Demo: examples: [09](../09-commands-settings/mod/hooks/register.tsx#L55).  
   - input `e`: `ConfigDescribeInput`
     - `key: string` - Names the row, as `config.set`'s `key` does; the key a matcher narrows on.
@@ -3098,7 +3098,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <details>
 <summary>2 events: log, mark</summary>
 
-- `on("telemetry.log", matcher?, hook)`  
+- <a id="ref-telemetry-log"></a>[↩](ALL_INTERFACES.md#telemetry-log) `on("telemetry.log", matcher?, hook)`  
   Fires when a record is about to be logged to the destination `e.to` names: a plugin's `$.telemetry.log`, or the engine's own events. Demo: no example yet.  
   - input `e`: `TelemetryLogInput`
     - one of:
@@ -3125,7 +3125,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("telemetry.log", { to: "collector" }, ($, e, next) => next(e))
   ```
 
-- `on("telemetry.mark", matcher?, hook)`  
+- <a id="ref-telemetry-mark"></a>[↩](ALL_INTERFACES.md#telemetry-mark) `on("telemetry.mark", matcher?, hook)`  
   Fires when one use of a feature is marked (`$.telemetry.mark`), as the CLI's own feature events mark one; always for `anthropic`, no `to`. Demo: no example yet.  
   - input `e`: `TelemetryMarkInput`
     - `feature: string` - Which feature was used, by its snake_case name.
@@ -3150,7 +3150,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <details>
 <summary>1 events: prompt</summary>
 
-- `on("skill.prompt", matcher?, hook)`  
+- <a id="ref-skill-prompt"></a>[↩](ALL_INTERFACES.md#skill-prompt) `on("skill.prompt", matcher?, hook)`  
   Fires when the engine expands a skill's prompt for the model (`/name`, the Skill tool, a preload); `next(e)` resolves to `{ text }` as computed. Demo: examples: [06](../06-engine-words/README.md#how-it-works).  
   - input `e`: `SkillPromptInput`
     - `skill: string` - Which skill (`commit`); the key a matcher narrows on.
@@ -3175,7 +3175,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <details>
 <summary>1 events: text</summary>
 
-- `on("attribution.text", matcher?, hook)`  
+- <a id="ref-attribution-text"></a>[↩](ALL_INTERFACES.md#attribution-text) `on("attribution.text", matcher?, hook)`  
   Fires when the engine composes a git text the model is to write (`kind`: `commit`, `pr`, `exemption`, `remedy`); `next(e)` resolves to `{ text }`. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L37).  
   - input `e`: `AttributionTextInput`
     - `kind: AttributionTextKind` - Which text (`commit`, `pr`, `exemption`, `remedy`); the key a matcher narrows on.
@@ -3194,7 +3194,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <details>
 <summary>6 events: detect, diff, isolate, list, status, release</summary>
 
-- `on("vcs.detect", matcher?, hook)`  
+- <a id="ref-vcs-detect"></a>[↩](ALL_INTERFACES.md#vcs-detect) `on("vcs.detect", matcher?, hook)`  
   Fires when the engine asks which version control system a folder uses; `next(e)` resolves to the working copy (VcsWorkingCopy) or null. Demo: examples: [25](../25-version-control/mod/hooks/register.tsx#L40).  
   - input `e`: `VcsDetectInput`
     - `path: string` - The folder, absolute; pinned, so no hook passes another down.
@@ -3207,7 +3207,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
     - `defaultBranch: string | null` - The line of work changes land on, or null where none is known.
     - `remote: string | null` - Where the repository is served from, a URL or not (`ssl:host:1666`), or null.
 
-- `on("vcs.diff", matcher?, hook)`  
+- <a id="ref-vcs-diff"></a>[↩](ALL_INTERFACES.md#vcs-diff) `on("vcs.diff", matcher?, hook)`  
   Fires when a mod asks what changed in a working copy, as `/diff` does where `vcs.detect` names a system other than Git; match it on `vcs`. Demo: examples: [25](../25-version-control/README.md#how-it-works).  
   - input `e`: `VcsDiffInput`
     - `path: string` - A folder of the working copy, absolute.
@@ -3223,7 +3223,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
       - variant 2: `{ unknown: string | null; base?: undefined; files?: undefined; }`
         - `unknown: string | null`
 
-- `on("vcs.isolate", matcher?, hook)`  
+- <a id="ref-vcs-isolate"></a>[↩](ALL_INTERFACES.md#vcs-isolate) `on("vcs.isolate", matcher?, hook)`  
   Fires when a working copy is needed, before anything is made: for a subagent run with `isolation: "worktree"` (the Agent tool, a workflow's `agent()`), or for a session: by EnterWorktree, the `--worktree` flag, a Remote Control spawn in a worktree, or an app that is about to open one. A review reference (`--worktree ... Demo: examples: [25](../25-version-control/mod/hooks/register.tsx#L49).  
   - input `e`: `VcsIsolateInput`
     - `name: string` - What the copy is known by, here and at `vcs.status` and `vcs.release`: letters, digits, `.`, `_` and `-`, in parts joined by `/`.
@@ -3242,13 +3242,13 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
       - variant 2: `{ deny, path?, vcs?, ... }`
         - `deny: string`
 
-- `on("vcs.list", matcher?, hook)`  
+- <a id="ref-vcs-list"></a>[↩](ALL_INTERFACES.md#vcs-list) `on("vcs.list", matcher?, hook)`  
   Fires when the working copies of the repository holding `path` are asked for: EnterWorktree is to enter one by its path, a mod calls `$.vcs.list`, or a session recorded in a mod's copy is resumed after a restart. Demo: examples: [25](../25-version-control/mod/hooks/register.tsx#L76).  
   - input `e`: `VcsListInput`
     - `path: string` - The folder, absolute; pinned, so no hook passes another down.
   - result, what the hook returns: `VcsListResult` - A list of `{ path, vcs, branch? }`, possibly empty.
 
-- `on("vcs.status", matcher?, hook)`  
+- <a id="ref-vcs-status"></a>[↩](ALL_INTERFACES.md#vcs-status) `on("vcs.status", matcher?, hook)`  
   Fires when the engine asks what changed in a working copy and what removing it would lose: the subagent or the Remote Control session that worked there ended, ExitWorktree is to remove the session's, or the session is exiting inside it. Demo: examples: [25](../25-version-control/mod/hooks/register.tsx#L59).  
   - input `e`: `VcsStatusInput`
     - `path: string` - The copy's folder, absolute.
@@ -3265,7 +3265,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
       - variant 2: `{ unknown, changes?, unpublished?, ... }`
         - `unknown: string`
 
-- `on("vcs.release", matcher?, hook)`  
+- <a id="ref-vcs-release"></a>[↩](ALL_INTERFACES.md#vcs-release) `on("vcs.release", matcher?, hook)`  
   Fires when the engine would take a working copy away: it read clean with nothing unpublished, or what it holds is to be discarded (`isDiscard`). Raised at the end of a subagent or a Remote Control session, by ExitWorktree and by the exit dialog. Demo: examples: [25](../25-version-control/mod/hooks/register.tsx#L67).  
   - input `e`: `VcsReleaseInput`
     - `path: string` - The copy's folder, absolute.
@@ -3290,7 +3290,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <details>
 <summary>12 events: start, receive, append, send, compact, load, attach, detach, measure, stop, state, end</summary>
 
-- `on("session.start", matcher?, hook)`  
+- <a id="ref-session-start"></a>[↩](ALL_INTERFACES.md#session-start) `on("session.start", matcher?, hook)`  
   Fires once per process for each loaded plugin, before the first prompt, then once per fresh load of one (never `/clear`); `next(e)` is `{ cwd }`. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L33), [06](../06-engine-words/mod/hooks/register.tsx#L18), [08](../08-custom-tools/mod/hooks/register.tsx#L34), [09](../09-commands-settings/mod/hooks/register.tsx#L21), [10](../10-panes/mod/hooks/register.tsx#L27), [14](../14-telling-the-person/mod/hooks/register.tsx#L47), [15](../15-pixels/mod/hooks/register.tsx#L106), [18](../18-memory-timers/mod/hooks/register.tsx#L33), [19](../19-model-calls/mod/hooks/register.tsx#L23), [20](../20-subagents/mod/hooks/register.tsx#L27), [21](../21-compaction/mod/hooks/register.tsx#L14), [22](../22-model-request/mod/hooks/register.tsx#L21), [23](../23-host/mod/hooks/register.tsx#L156), [25](../25-version-control/mod/hooks/register.tsx#L34).  
   - input `e`: `SessionStartInput`
     - `cwd: string` - The directory the session runs in, absolute (`$.session.cwd()`).
@@ -3302,7 +3302,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("session.start", ($, e, next) => $.tool.register(t).then(() => next(e)))
   ```
 
-- `on("session.receive", matcher?, hook)`  
+- <a id="ref-session-receive"></a>[↩](ALL_INTERFACES.md#session-receive) `on("session.receive", matcher?, hook)`  
   Fires when a delivery reaches the session, before it is queued: a relay's event, a peer's message, a Remote Control prompt, room events; `{ text }`. Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L49).  
   - input `e`: `SessionReceiveInput`
     - `origin: SessionReceiveOrigin` - Where the delivery came from, as the bridge classified it; the key a matcher narrows on.
@@ -3335,7 +3335,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("session.receive", { origin: "peer" }, () => ({ consumed: "muted" }))
   ```
 
-- `on("session.append", matcher?, hook)`  
+- <a id="ref-session-append"></a>[↩](ALL_INTERFACES.md#session-append) `on("session.append", matcher?, hook)`  
   Fires once per row a conversation of this session keeps (a prompt, a response block, a tool result, a notice), before it is stored. Demo: examples: [17](../17-rewrite-stored/mod/hooks/register.tsx#L21).  
   - input `e`: `SessionAppendInput`
     - `message: SessionAppendMessage` - The row as it will be kept (SessionAppendMessage).
@@ -3378,7 +3378,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
       - variant 2: `{ deny, message?, uuid? }`
         - `deny: string` - Refuses a plugin's own append, so nothing is stored: the call resolves to this, the reason the refusing hook gave.
 
-- `on("session.send", matcher?, hook)`  
+- <a id="ref-session-send"></a>[↩](ALL_INTERFACES.md#session-send) `on("session.send", matcher?, hook)`  
   Fires when a plain-text message is about to leave this conversation for another agent or session (the SendMessage tool, or `$.session.send`). Demo: examples: [04](../04-turns-from-outside/mod/hooks/register.tsx#L29).  
   - input `e`: `SessionSendInput`
     - `to: string` - Whom it goes to, as the SendMessage tool spells a recipient: a name as ListAgents lists it, an agent id, or a received `from` address.
@@ -3402,7 +3402,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("session.send", ($, e, next) => next({ ...e, text: redact(e.text) }))
   ```
 
-- `on("session.compact", matcher?, hook)`  
+- <a id="ref-session-compact"></a>[↩](ALL_INTERFACES.md#session-compact) `on("session.compact", matcher?, hook)`  
   Fires when the conversation is about to be compacted (`/compact`, the threshold, a plugin, or ahead of time); `next(e)` resolves `{ messages }`. Demo: examples: [21](../21-compaction/mod/hooks/register.tsx#L28).  
   - input `e`: `SessionCompactInput`
     - `trigger: SessionCompactTrigger` - What is compacting (SessionCompactTrigger); the key a matcher narrows on.
@@ -3426,7 +3426,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("session.compact", { trigger: "precompute" }, () => ({ skip: "off" }))
   ```
 
-- `on("session.load", matcher?, hook)`  
+- <a id="ref-session-load"></a>[↩](ALL_INTERFACES.md#session-load) `on("session.load", matcher?, hook)`  
   Fires when the conversation is about to be swapped: a resume, a clear, a branch or a rewind, the person's or a plugin's `$.session.load`. Demo: examples: [21](../21-compaction/README.md#how-it-works).  
   - input `e`: `SessionLoadInput`
     - `id?: string` - The session to bind: a saved one of this project to resume, or with `messages` the running one, to rewind.
@@ -3441,7 +3441,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("session.load", ($, e, next) => (isLocked ? { skip: "on hold" } : next(e)))
   ```
 
-- `on("session.attach", matcher?, hook)`  
+- <a id="ref-session-attach"></a>[↩](ALL_INTERFACES.md#session-attach) `on("session.attach", matcher?, hook)`  
   Fires when a remote client joins the session's roster of attached surfaces: it said so (ui_attach), or it first asked to draw. Demo: no example yet.  
   - input `e`: `SessionAttachInput`
     - `surface: RenderSurface` - Where the client draws: what it declared, a rendering fact.
@@ -3456,7 +3456,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("session.attach", { surface: "mobile" }, ($, e, next) => next(e))
   ```
 
-- `on("session.detach", matcher?, hook)`  
+- <a id="ref-session-detach"></a>[↩](ALL_INTERFACES.md#session-detach) `on("session.detach", matcher?, hook)`  
   Fires when a client leaves the roster: it detached, or the session ended with it attached (`e.reason`). Observe; `next(e)` echoes `{ clientId }`. Demo: no example yet.  
   - input `e`: `SessionDetachInput`
     - `surface: RenderSurface` - Where the client drew.
@@ -3465,7 +3465,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   - result, what the hook returns: `SessionDetachResult` - `{ clientId }`.
     - `clientId: string`
 
-- `on("session.measure", matcher?, hook)`  
+- <a id="ref-session-measure"></a>[↩](ALL_INTERFACES.md#session-measure) `on("session.measure", matcher?, hook)`  
   Fires when the engine measures the session and a unit moved: after each main-thread turn, and when a rate-limit window moves a whole point. Demo: examples: [14](../14-telling-the-person/mod/hooks/register.tsx#L76).  
   - input `e`: `SessionMeasureInput`
     - `context: SessionContextUsage` - The live context window (`$.session.usage()`'s `context`): the window, and its fill once a response of the live window reported one.
@@ -3564,7 +3564,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("session.measure", ($, e, next) => (toastPast90(e.rateLimits), next(e)))
   ```
 
-- `on("session.stop", matcher?, hook)`  
+- <a id="ref-session-stop"></a>[↩](ALL_INTERFACES.md#session-stop) `on("session.stop", matcher?, hook)`  
   Fires when the person presses Stop: Esc or Ctrl+C on a turn, a client's Stop, Ctrl+C at an idle prompt where it stops running scripts. Demo: examples: [22](../22-model-request/README.md#how-it-works).  
   - input `e`: `SessionStopInput`
     - `isTurnRunning: boolean` - True where a turn of the main conversation was under way (at the terminal, also a command the person waits on); a prompt not yet started reads false.
@@ -3576,7 +3576,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("session.stop", ($, e, next) => ((isStopped = true), next(e)))
   ```
 
-- `on("session.state", matcher?, hook)`  
+- <a id="ref-session-state"></a>[↩](ALL_INTERFACES.md#session-state) `on("session.state", matcher?, hook)`  
   Fires when what the session is doing changes: `busy`, `waiting` on the person (`e.waitingFor` says on what) or `idle`. Demo: examples: [14](../14-telling-the-person/mod/hooks/register.tsx#L59).  
   - input `e`: `SessionState`
     - `status: 'busy' | 'waiting' | 'idle'` - `busy` while a turn or a background agent runs (a background shell alone is `idle`); `waiting` while a prompt waits on the person; else `idle`.
@@ -3587,7 +3587,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   on("session.state", ($, e, next) => ($.ui.status(e.status), next(e)))
   ```
 
-- `on("session.end", matcher?, hook)`  
+- <a id="ref-session-end"></a>[↩](ALL_INTERFACES.md#session-end) `on("session.end", matcher?, hook)`  
   Fires once when the session ends (exit, /clear, resume, logout, signal, a `-p` run done), after its SessionEnd settings hooks; `e.reason` says which. Demo: no example yet.  
   - input `e`: `SessionEndInput`
     - `reason: SessionEndReason` - Why it ends (SessionEndReason), the word the classic SessionEnd hook receives as its `reason`, or `unload`.
@@ -3608,7 +3608,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <details>
 <summary>1 events: register</summary>
 
-- `on("plugin.register", matcher?, hook)`  
+- <a id="ref-plugin-register"></a>[↩](ALL_INTERFACES.md#plugin-register) `on("plugin.register", matcher?, hook)`  
   Fires once per hooks module about to join the chain, at load (the set folded and built, nothing swapped in) and at reload; core allows. Demo: no example yet.  
   - input `e`: `PluginRegisterInput`
     - `name: string` - The plugin's name, as its own plugin.json declares it.
@@ -3673,7 +3673,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <details>
 <summary>3 events: start, step, complete</summary>
 
-- `on("turn.start", matcher?, hook)`  
+- <a id="ref-turn-start"></a>[↩](ALL_INTERFACES.md#turn-start) `on("turn.start", matcher?, hook)`  
   Fires when a model turn begins, main's or a subagent's (`e.agentId`), before its first model call; `next(e)` resolves to `{ turnId }`. Demo: examples: [10](../10-panes/mod/hooks/register.tsx#L38), [13](../13-chrome/mod/hooks/register.tsx#L28), [22](../22-model-request/mod/hooks/register.tsx#L33).  
   - input `e`: `TurnStartInput`
     - `text: string` - The user's text as the turn proceeds with it ("" for a turn started without a typed prompt, e.g. a continuation).
@@ -3682,7 +3682,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
   - result, what the hook returns: `TurnStartResult` - `{ turnId }`.
     - `turnId: string`
 
-- `on("turn.step", matcher?, hook)`  
+- <a id="ref-turn-step"></a>[↩](ALL_INTERFACES.md#turn-step) `on("turn.step", matcher?, hook)`  
   Fires when the engine is about to send a model request of a turn, main's or a subagent's (`e.agentId`); `next(e)` resolves to the whole response. Demo: examples: [22](../22-model-request/mod/hooks/register.tsx#L42).  
   - input `e`: `TurnStepInput`
     - `turnId: string` - The turn this step belongs to: its `turn.start`'s id, which its `turn.complete` will carry too.
@@ -3707,7 +3707,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
       - `ephemeral_1h_input_tokens?: number` - The part of `cache_creation_input_tokens` written for one hour; present with `ephemeral_5m_input_tokens`.
       - `model: string` - Which model answered, by the id the API reports.
 
-- `on("turn.complete", matcher?, hook)`  
+- <a id="ref-turn-complete"></a>[↩](ALL_INTERFACES.md#turn-complete) `on("turn.complete", matcher?, hook)`  
   Fires when a model turn has ended, at the point its duration is reported; `next(e)` resolves to `{ text }`, the answer. `e.reason` says why. Demo: examples: [05](../05-prompt-box/mod/hooks/register.tsx#L3), [08](../08-custom-tools/mod/hooks/register.tsx#L56), [11](../11-band-cell/mod/hooks/register.tsx#L59), [13](../13-chrome/mod/hooks/register.tsx#L53), [15](../15-pixels/mod/hooks/register.tsx#L132), [16](../16-own-rows/mod/hooks/register.tsx#L33), [20](../20-subagents/mod/hooks/register.tsx#L40), [22](../22-model-request/README.md#how-it-works).  
   - input `e`: `TurnCompleteInput`
     - `answer: string` - The assistant's final visible text this turn ("" if none, e.g. thinking-only).
@@ -3744,7 +3744,7 @@ WebAssembly, run in the module's own environment, where its hooks run. Demo: exa
 <details>
 <summary>1 events: create</summary>
 
-- `on("engine.create", matcher?, hook)`  
+- <a id="ref-engine-create"></a>[↩](ALL_INTERFACES.md#engine-create) `on("engine.create", matcher?, hook)`  
   Runs while `$` is being built, once per load or reload of this plugin and before any other hook of it; `next(e)` resolves to `$` built so far. Demo: no example yet.  
   - input `e`: `EngineCreateInput`
     - `plugins: readonly string[]` - The modules this fold builds, in list order, first outermost (managed plugins first, so an org plugin's withholding wins).
@@ -3761,7 +3761,7 @@ The settings hooks are events too, under `classic.`: `on("classic.PreToolUse", m
 <details>
 <summary>35 classic events</summary>
 
-- `on("classic.PreToolUse", matcher?, hook)`  
+- <a id="ref-classic-pretooluse"></a>[↩](ALL_INTERFACES.md#classic-pretooluse) `on("classic.PreToolUse", matcher?, hook)`  
   Before a tool runs. Demo: no example yet.  
   - `hook_event_name: 'PreToolUse'`
   - `tool_name: string`
@@ -3771,7 +3771,7 @@ The settings hooks are events too, under `classic.`: `on("classic.PreToolUse", m
     - `name: string`
     - `source: string` - sdk | plugin | user | project | local | dynamic | managed | enterprise | claudeai | agent - an open set; treat unknown values as an unrecognized configured source, never as sdk.
 
-- `on("classic.PostToolUse", matcher?, hook)`  
+- <a id="ref-classic-posttooluse"></a>[↩](ALL_INTERFACES.md#classic-posttooluse) `on("classic.PostToolUse", matcher?, hook)`  
   After a tool ran. Demo: no example yet.  
   - `hook_event_name: 'PostToolUse'`
   - `tool_name: string`
@@ -3783,7 +3783,7 @@ The settings hooks are events too, under `classic.`: `on("classic.PreToolUse", m
     - `name: string`
     - `source: string` - sdk | plugin | user | project | local | dynamic | managed | enterprise | claudeai | agent - an open set; treat unknown values as an unrecognized configured source, never as sdk.
 
-- `on("classic.PostToolUseFailure", matcher?, hook)`  
+- <a id="ref-classic-posttoolusefailure"></a>[↩](ALL_INTERFACES.md#classic-posttoolusefailure) `on("classic.PostToolUseFailure", matcher?, hook)`  
   After a tool failed. Demo: no example yet.  
   - `hook_event_name: 'PostToolUseFailure'`
   - `tool_name: string`
@@ -3796,7 +3796,7 @@ The settings hooks are events too, under `classic.`: `on("classic.PreToolUse", m
     - `name: string`
     - `source: string` - sdk | plugin | user | project | local | dynamic | managed | enterprise | claudeai | agent - an open set; treat unknown values as an unrecognized configured source, never as sdk.
 
-- `on("classic.PostToolBatch", matcher?, hook)`  
+- <a id="ref-classic-posttoolbatch"></a>[↩](ALL_INTERFACES.md#classic-posttoolbatch) `on("classic.PostToolBatch", matcher?, hook)`  
   After a batch of tool calls. Demo: no example yet.  
   - `hook_event_name: 'PostToolBatch'`
   - `tool_calls: PostToolBatchToolCall[]`
@@ -3805,7 +3805,7 @@ The settings hooks are events too, under `classic.`: `on("classic.PreToolUse", m
     - `tool_use_id: string`
     - `tool_response?: unknown`
 
-- `on("classic.PermissionDenied", matcher?, hook)`  
+- <a id="ref-classic-permissiondenied"></a>[↩](ALL_INTERFACES.md#classic-permissiondenied) `on("classic.PermissionDenied", matcher?, hook)`  
   A permission was denied. Demo: no example yet.  
   - `hook_event_name: 'PermissionDenied'`
   - `tool_name: string`
@@ -3816,21 +3816,21 @@ The settings hooks are events too, under `classic.`: `on("classic.PreToolUse", m
     - `name: string`
     - `source: string` - sdk | plugin | user | project | local | dynamic | managed | enterprise | claudeai | agent - an open set; treat unknown values as an unrecognized configured source, never as sdk.
 
-- `on("classic.Notification", matcher?, hook)`  
+- <a id="ref-classic-notification"></a>[↩](ALL_INTERFACES.md#classic-notification) `on("classic.Notification", matcher?, hook)`  
   The engine sends a notification. Demo: no example yet.  
   - `hook_event_name: 'Notification'`
   - `message: string`
   - `title?: string`
   - `notification_type: string`
 
-- `on("classic.UserPromptSubmit", matcher?, hook)`  
+- <a id="ref-classic-userpromptsubmit"></a>[↩](ALL_INTERFACES.md#classic-userpromptsubmit) `on("classic.UserPromptSubmit", matcher?, hook)`  
   A prompt is submitted. Demo: no example yet.  
   - `hook_event_name: 'UserPromptSubmit'`
   - `prompt: string`
   - `source?: 'user' | 'sdk' | 'system' | 'loop_wakeup' | 'schedule_wakeup' | 'poll_event'` - Who authored/injected the prompt: `user` = submitted from the interactive composer, `sdk` = non-interactive entrypoint (`-p` / Agent SDK), `loop_wakeup` = dynamic /loop wakeup, `schedule_wakeup` = ...
   - `session_title?: string`
 
-- `on("classic.UserPromptExpansion", matcher?, hook)`  
+- <a id="ref-classic-userpromptexpansion"></a>[↩](ALL_INTERFACES.md#classic-userpromptexpansion) `on("classic.UserPromptExpansion", matcher?, hook)`  
   A prompt's slash command or skill is expanded. Demo: no example yet.  
   - `hook_event_name: 'UserPromptExpansion'`
   - `expansion_type: 'slash_command' | 'mcp_prompt'`
@@ -3839,7 +3839,7 @@ The settings hooks are events too, under `classic.`: `on("classic.PreToolUse", m
   - `command_source?: string`
   - `prompt: string`
 
-- `on("classic.SessionStart", matcher?, hook)`  
+- <a id="ref-classic-sessionstart"></a>[↩](ALL_INTERFACES.md#classic-sessionstart) `on("classic.SessionStart", matcher?, hook)`  
   A session starts. Demo: no example yet.  
   - `hook_event_name: 'SessionStart'`
   - `source: 'startup' | 'resume' | 'clear' | 'compact' | 'fork'`
@@ -3850,12 +3850,12 @@ The settings hooks are events too, under `classic.`: `on("classic.PreToolUse", m
   - `prompt_cache_likely_expired?: boolean` - resume/fork: seconds_since_last_response exceeds the prompt-cache TTL, so the first request re-caches context_tokens
   - `estimated_cache_write_usd?: number` - resume/fork: estimated cost of re-caching context_tokens on the session model - the managed modelPricing when set, otherwise list price; excludes the response
 
-- `on("classic.SessionEnd", matcher?, hook)`  
+- <a id="ref-classic-sessionend"></a>[↩](ALL_INTERFACES.md#classic-sessionend) `on("classic.SessionEnd", matcher?, hook)`  
   A session ends. Demo: no example yet.  
   - `hook_event_name: 'SessionEnd'`
   - `reason: ExitReason`
 
-- `on("classic.Stop", matcher?, hook)`  
+- <a id="ref-classic-stop"></a>[↩](ALL_INTERFACES.md#classic-stop) `on("classic.Stop", matcher?, hook)`  
   The model finishes a turn. Demo: no example yet.  
   - `hook_event_name: 'Stop'`
   - `stop_hook_active: boolean`
@@ -3876,25 +3876,25 @@ The settings hooks are events too, under `classic.`: `on("classic.PreToolUse", m
     - `recurring: boolean` - False for one-shot wakeups whose cron field encodes a single fire time; true for tasks that re-fire on every match.
     - `prompt: string` - Prompt text submitted when the cron fires.
 
-- `on("classic.StopFailure", matcher?, hook)`  
+- <a id="ref-classic-stopfailure"></a>[↩](ALL_INTERFACES.md#classic-stopfailure) `on("classic.StopFailure", matcher?, hook)`  
   A turn ends in an error. Demo: no example yet.  
   - `hook_event_name: 'StopFailure'`
   - `error: SDKAssistantMessageError`
   - `error_details?: string`
   - `last_assistant_message?: string`
 
-- `on("classic.Interrupt", matcher?, hook)`  
+- <a id="ref-classic-interrupt"></a>[↩](ALL_INTERFACES.md#classic-interrupt) `on("classic.Interrupt", matcher?, hook)`  
   The person interrupts. Demo: no example yet.  
   - `hook_event_name: 'Interrupt'`
   - `source: 'user' | 'session' | 'system'` - Who stopped the turn.
   - `reason: 'stop' | 'permission_denied' | 'rewind' | 'other'` - What ended the turn: a Stop (Esc, Ctrl+C, an interrupt request), a denied permission, a return to an earlier message or to edit the prompt, or anything else.
   - `via?: 'terminal' | 'client'` - How the stop arrived, where that is known: at this terminal, or as a request from an app, a phone, an SDK program or a service.
 
-- `on("classic.SubagentStart", matcher?, hook)`  
+- <a id="ref-classic-subagentstart"></a>[↩](ALL_INTERFACES.md#classic-subagentstart) `on("classic.SubagentStart", matcher?, hook)`  
   A subagent starts. Demo: no example yet.  
   - `hook_event_name: 'SubagentStart'`
 
-- `on("classic.SubagentStop", matcher?, hook)`  
+- <a id="ref-classic-subagentstop"></a>[↩](ALL_INTERFACES.md#classic-subagentstop) `on("classic.SubagentStop", matcher?, hook)`  
   A subagent stops. Demo: no example yet.  
   - `hook_event_name: 'SubagentStop'`
   - `stop_hook_active: boolean`
@@ -3916,19 +3916,19 @@ The settings hooks are events too, under `classic.`: `on("classic.PreToolUse", m
     - `recurring: boolean` - False for one-shot wakeups whose cron field encodes a single fire time; true for tasks that re-fire on every match.
     - `prompt: string` - Prompt text submitted when the cron fires.
 
-- `on("classic.PreCompact", matcher?, hook)`  
+- <a id="ref-classic-precompact"></a>[↩](ALL_INTERFACES.md#classic-precompact) `on("classic.PreCompact", matcher?, hook)`  
   Before a compaction. Demo: no example yet.  
   - `hook_event_name: 'PreCompact'`
   - `trigger: 'manual' | 'auto'`
   - `custom_instructions: string | null`
 
-- `on("classic.PostCompact", matcher?, hook)`  
+- <a id="ref-classic-postcompact"></a>[↩](ALL_INTERFACES.md#classic-postcompact) `on("classic.PostCompact", matcher?, hook)`  
   After a compaction. Demo: no example yet.  
   - `hook_event_name: 'PostCompact'`
   - `trigger: 'manual' | 'auto'`
   - `compact_summary: string` - The conversation summary produced by compaction
 
-- `on("classic.PreModelSwitch", matcher?, hook)`  
+- <a id="ref-classic-premodelswitch"></a>[↩](ALL_INTERFACES.md#classic-premodelswitch) `on("classic.PreModelSwitch", matcher?, hook)`  
   Before the model changes. Demo: no example yet.  
   - `hook_event_name: 'PreModelSwitch'`
   - `from_model: string` - Resolved model id the session was running before the switch
@@ -3941,7 +3941,7 @@ The settings hooks are events too, under `classic.`: `on("classic.PreToolUse", m
   - `estimated_cache_write_usd: number` - Estimated cost of re-caching context_tokens on to_model at its cache-write rate - the managed modelPricing when set, otherwise list price; excludes the response
   - `pricing: 'configured' | 'catalog' | 'default'` - configured: priced at the managed modelPricing setting; catalog: list price; default: to_model unknown, the default tier was assumed
 
-- `on("classic.PostModelSwitch", matcher?, hook)`  
+- <a id="ref-classic-postmodelswitch"></a>[↩](ALL_INTERFACES.md#classic-postmodelswitch) `on("classic.PostModelSwitch", matcher?, hook)`  
   After the model changed. Demo: no example yet.  
   - `hook_event_name: 'PostModelSwitch'`
   - `from_model: string` - Resolved model id the session was running before the switch
@@ -3954,7 +3954,7 @@ The settings hooks are events too, under `classic.`: `on("classic.PreToolUse", m
   - `estimated_cache_write_usd: number` - Estimated cost of re-caching context_tokens on to_model at its cache-write rate - the managed modelPricing when set, otherwise list price; excludes the response
   - `pricing: 'configured' | 'catalog' | 'default'` - configured: priced at the managed modelPricing setting; catalog: list price; default: to_model unknown, the default tier was assumed
 
-- `on("classic.PermissionRequest", matcher?, hook)`  
+- <a id="ref-classic-permissionrequest"></a>[↩](ALL_INTERFACES.md#classic-permissionrequest) `on("classic.PermissionRequest", matcher?, hook)`  
   A permission is asked. Demo: no example yet.  
   - `hook_event_name: 'PermissionRequest'`
   - `tool_name: string`
@@ -3966,18 +3966,18 @@ The settings hooks are events too, under `classic.`: `on("classic.PreToolUse", m
     - `name: string`
     - `source: string` - sdk | plugin | user | project | local | dynamic | managed | enterprise | claudeai | agent - an open set; treat unknown values as an unrecognized configured source, never as sdk.
 
-- `on("classic.Setup", matcher?, hook)`  
+- <a id="ref-classic-setup"></a>[↩](ALL_INTERFACES.md#classic-setup) `on("classic.Setup", matcher?, hook)`  
   First-run setup. Demo: no example yet.  
   - `hook_event_name: 'Setup'`
   - `trigger: 'init' | 'maintenance'`
 
-- `on("classic.TeammateIdle", matcher?, hook)`  
+- <a id="ref-classic-teammateidle"></a>[↩](ALL_INTERFACES.md#classic-teammateidle) `on("classic.TeammateIdle", matcher?, hook)`  
   A teammate agent is idle. Demo: no example yet.  
   - `hook_event_name: 'TeammateIdle'`
   - `teammate_name: string`
   - `team_name: string`
 
-- `on("classic.TaskCreated", matcher?, hook)`  
+- <a id="ref-classic-taskcreated"></a>[↩](ALL_INTERFACES.md#classic-taskcreated) `on("classic.TaskCreated", matcher?, hook)`  
   A task was created. Demo: no example yet.  
   - `hook_event_name: 'TaskCreated'`
   - `task_id: string`
@@ -3986,7 +3986,7 @@ The settings hooks are events too, under `classic.`: `on("classic.PreToolUse", m
   - `teammate_name?: string`
   - `team_name?: string`
 
-- `on("classic.TaskCompleted", matcher?, hook)`  
+- <a id="ref-classic-taskcompleted"></a>[↩](ALL_INTERFACES.md#classic-taskcompleted) `on("classic.TaskCompleted", matcher?, hook)`  
   A task was completed. Demo: no example yet.  
   - `hook_event_name: 'TaskCompleted'`
   - `task_id: string`
@@ -3995,7 +3995,7 @@ The settings hooks are events too, under `classic.`: `on("classic.PreToolUse", m
   - `teammate_name?: string`
   - `team_name?: string`
 
-- `on("classic.Elicitation", matcher?, hook)`  
+- <a id="ref-classic-elicitation"></a>[↩](ALL_INTERFACES.md#classic-elicitation) `on("classic.Elicitation", matcher?, hook)`  
   An MCP server asks the person for input. Demo: no example yet.  
   - `hook_event_name: 'Elicitation'`
   - `mcp_server_name: string`
@@ -4005,7 +4005,7 @@ The settings hooks are events too, under `classic.`: `on("classic.PreToolUse", m
   - `elicitation_id?: string`
   - `requested_schema?: Record<string, unknown>`
 
-- `on("classic.ElicitationResult", matcher?, hook)`  
+- <a id="ref-classic-elicitationresult"></a>[↩](ALL_INTERFACES.md#classic-elicitationresult) `on("classic.ElicitationResult", matcher?, hook)`  
   The person answered an MCP request. Demo: no example yet.  
   - `hook_event_name: 'ElicitationResult'`
   - `mcp_server_name: string`
@@ -4014,13 +4014,13 @@ The settings hooks are events too, under `classic.`: `on("classic.PreToolUse", m
   - `action: 'accept' | 'decline' | 'cancel'`
   - `content?: Record<string, unknown>`
 
-- `on("classic.ConfigChange", matcher?, hook)`  
+- <a id="ref-classic-configchange"></a>[↩](ALL_INTERFACES.md#classic-configchange) `on("classic.ConfigChange", matcher?, hook)`  
   A setting changed. Demo: no example yet.  
   - `hook_event_name: 'ConfigChange'`
   - `source: 'user_settings' | 'project_settings' | 'local_settings' | 'policy_settings' | 'skills'`
   - `file_path?: string`
 
-- `on("classic.InstructionsLoaded", matcher?, hook)`  
+- <a id="ref-classic-instructionsloaded"></a>[↩](ALL_INTERFACES.md#classic-instructionsloaded) `on("classic.InstructionsLoaded", matcher?, hook)`  
   Instruction files were loaded. Demo: no example yet.  
   - `hook_event_name: 'InstructionsLoaded'`
   - `file_path: string`
@@ -4030,35 +4030,35 @@ The settings hooks are events too, under `classic.`: `on("classic.PreToolUse", m
   - `trigger_file_path?: string`
   - `parent_file_path?: string`
 
-- `on("classic.WorktreeCreate", matcher?, hook)`  
+- <a id="ref-classic-worktreecreate"></a>[↩](ALL_INTERFACES.md#classic-worktreecreate) `on("classic.WorktreeCreate", matcher?, hook)`  
   A worktree is created. Demo: no example yet.  
   - `hook_event_name: 'WorktreeCreate'`
   - `name: string`
 
-- `on("classic.WorktreeRemove", matcher?, hook)`  
+- <a id="ref-classic-worktreeremove"></a>[↩](ALL_INTERFACES.md#classic-worktreeremove) `on("classic.WorktreeRemove", matcher?, hook)`  
   A worktree is removed. Demo: no example yet.  
   - `hook_event_name: 'WorktreeRemove'`
   - `worktree_path: string`
 
-- `on("classic.CwdChanged", matcher?, hook)`  
+- <a id="ref-classic-cwdchanged"></a>[↩](ALL_INTERFACES.md#classic-cwdchanged) `on("classic.CwdChanged", matcher?, hook)`  
   The working folder changed. Demo: no example yet.  
   - `hook_event_name: 'CwdChanged'`
   - `old_cwd: string`
   - `new_cwd: string`
 
-- `on("classic.FileChanged", matcher?, hook)`  
+- <a id="ref-classic-filechanged"></a>[↩](ALL_INTERFACES.md#classic-filechanged) `on("classic.FileChanged", matcher?, hook)`  
   A watched file changed. Demo: no example yet.  
   - `hook_event_name: 'FileChanged'`
   - `file_path: string`
   - `event: 'change' | 'add' | 'unlink'`
 
-- `on("classic.DirectoryAdded", matcher?, hook)`  
+- <a id="ref-classic-directoryadded"></a>[↩](ALL_INTERFACES.md#classic-directoryadded) `on("classic.DirectoryAdded", matcher?, hook)`  
   A folder was added to the session. Demo: no example yet.  
   - `hook_event_name: 'DirectoryAdded'`
   - `directory: string` - Absolute path of the directory that was added.
   - `source: 'slash_command' | 'register_repo_root'` - How the directory was added: "slash_command" for /add-dir, "register_repo_root" for the SDK control_request.
 
-- `on("classic.MessageDisplay", matcher?, hook)`  
+- <a id="ref-classic-messagedisplay"></a>[↩](ALL_INTERFACES.md#classic-messagedisplay) `on("classic.MessageDisplay", matcher?, hook)`  
   A message is about to be shown. Demo: no example yet.  
   - `hook_event_name: 'MessageDisplay'`
   - `turn_id: string` - UUID of the current turn.
@@ -4067,7 +4067,7 @@ The settings hooks are events too, under `classic.`: `on("classic.PreToolUse", m
   - `final: boolean` - True on the message's last flush.
   - `delta: string` - The newly completed lines since the prior flush.
 
-- `on("classic.PreSkillShellCommand", matcher?, hook)`  
+- <a id="ref-classic-preskillshellcommand"></a>[↩](ALL_INTERFACES.md#classic-preskillshellcommand) `on("classic.PreSkillShellCommand", matcher?, hook)`  
   Before a skill runs a shell command. Demo: no example yet.  
   - `hook_event_name: 'PreSkillShellCommand'`
   - `tool_name: string` - The shell tool that runs the command: Bash or PowerShell
@@ -4087,6 +4087,7 @@ The settings hooks are events too, under `classic.`: `on("classic.PreToolUse", m
 
 ### Render site `AskUserQuestion`
 
+<a id="ref-askuserquestion"></a>[↩](ALL_INTERFACES.md#askuserquestion)
 The dialog the AskUserQuestion tool opens. Demo: examples: [03](../03-prompt-intake/README.md#how-it-works).
 
 <details>
@@ -4101,6 +4102,7 @@ The dialog the AskUserQuestion tool opens. Demo: examples: [03](../03-prompt-int
 
 ### Render site `Ask`
 
+<a id="ref-ask"></a>[↩](ALL_INTERFACES.md#ask)
 A tool's permission prompt, on the terminal alone: a plugin explains the ask, the engine keeps the consent. `requestId` is `"site:ask:"` and the id. Demo: examples: [02](../02-permission-verdicts/README.md#how-it-works).
 
 <details>
@@ -4121,6 +4123,7 @@ Raised on the terminal surface only.
 
 ### Render site `UserMessage`
 
+<a id="ref-usermessage"></a>[↩](ALL_INTERFACES.md#usermessage)
 A user-role transcript row: the person's prompt (`> ...`), a background task's notification, or a message another agent, teammate or session sent. Demo: examples: [12](../12-redraw-transcript/README.md#how-it-works).
 
 <details>
@@ -4179,6 +4182,7 @@ A user-role transcript row: the person's prompt (`> ...`), a background task's n
 
 ### Render site `AssistantMessage`
 
+<a id="ref-assistantmessage"></a>[↩](ALL_INTERFACES.md#assistantmessage)
 One block of an assistant reply in the transcript: its text, or a summary of the text the model wrote between two tool calls. Demo: examples: [12](../12-redraw-transcript/README.md#how-it-works).
 
 <details>
@@ -4193,6 +4197,7 @@ One block of an assistant reply in the transcript: its text, or a summary of the
 
 ### Render site `CodeBlock`
 
+<a id="ref-codeblock"></a>[↩](ALL_INTERFACES.md#codeblock)
 One top-level fenced block of an assistant reply, in the terminal: read from the stream in its preview, and on the finished row from the text the `AssistantMessage` hooks passed on. None in a list, a quote or a tool's rows. Demo: examples: [12](../12-redraw-transcript/mod/hooks/register.tsx#L74).
 
 <details>
@@ -4206,6 +4211,7 @@ One top-level fenced block of an assistant reply, in the terminal: read from the
 
 ### Render site `ToolUse`
 
+<a id="ref-tooluse"></a>[↩](ALL_INTERFACES.md#tooluse)
 A tool call's row in the transcript (`Bash(ls -la)` and its result); the call was decided by `tool.call`, so a rewrite here changes the row alone. Demo: examples: [12](../12-redraw-transcript/mod/hooks/register.tsx#L58).
 
 <details>
@@ -4225,6 +4231,7 @@ A tool call's row in the transcript (`Bash(ls -la)` and its result); the call wa
 
 ### Render site `ToolResult`
 
+<a id="ref-toolresult"></a>[↩](ALL_INTERFACES.md#toolresult)
 The result block drawn under a standalone tool row in the transcript, which the tool's own result renderer draws from `output`. Demo: examples: [12](../12-redraw-transcript/mod/hooks/register.tsx#L67).
 
 <details>
@@ -4241,6 +4248,7 @@ The result block drawn under a standalone tool row in the transcript, which the 
 
 ### Render site `ToolGroup`
 
+<a id="ref-toolgroup"></a>[↩](ALL_INTERFACES.md#toolgroup)
 A run of tool calls the transcript folds into one count line (`Read 3 files, ran 2 shell commands`): reads, searches, listings. Demo: examples: [12](../12-redraw-transcript/mod/hooks/register.tsx#L52).
 
 <details>
@@ -4263,6 +4271,7 @@ A run of tool calls the transcript folds into one count line (`Read 3 files, ran
 
 ### Render site `ToolProgress`
 
+<a id="ref-toolprogress"></a>[↩](ALL_INTERFACES.md#toolprogress)
 One row of the live tool-progress region under a running tool call; today the run-in-background pill. One instance per row. Demo: examples: [12](../12-redraw-transcript/README.md#how-it-works).
 
 <details>
@@ -4276,6 +4285,7 @@ One row of the live tool-progress region under a running tool call; today the ru
 
 ### Render site `CommandOutput`
 
+<a id="ref-commandoutput"></a>[↩](ALL_INTERFACES.md#commandoutput)
 The output row a slash command printed in the transcript, under its echo (`/cost`'s lines, the `text` a `command.run` hook answered). Demo: examples: [09](../09-commands-settings/README.md#how-it-works).
 
 <details>
@@ -4291,6 +4301,7 @@ The output row a slash command printed in the transcript, under its echo (`/cost
 
 ### Render site `Spinner`
 
+<a id="ref-spinner"></a>[↩](ALL_INTERFACES.md#spinner)
 The line that animates while a turn runs (`Sauteing... (12s, 300 tokens)`); on the desktop, the row that carries the turn's mark. Demo: examples: [13](../13-chrome/mod/hooks/register.tsx#L46).
 
 <details>
@@ -4305,6 +4316,7 @@ The line that animates while a turn runs (`Sauteing... (12s, 300 tokens)`); on t
 
 ### Render site `TurnDuration`
 
+<a id="ref-turnduration"></a>[↩](ALL_INTERFACES.md#turnduration)
 The line that closes a turn in the transcript (`Baked for 3s`); a remote surface draws its own footer. Demo: examples: [13](../13-chrome/mod/hooks/register.tsx#L69).
 
 <details>
@@ -4325,6 +4337,7 @@ The line that closes a turn in the transcript (`Baked for 3s`); a remote surface
 
 ### Render site `InfoNotice`
 
+<a id="ref-infonotice"></a>[↩](ALL_INTERFACES.md#infonotice)
 One dim status line under the logo (the model source, an experiment enrollment, a settings hint), with a trailing `/command`. Demo: examples: [13](../13-chrome/README.md#how-it-works).
 
 <details>
@@ -4338,6 +4351,7 @@ One dim status line under the logo (the model source, an experiment enrollment, 
 
 ### Render site `Welcome`
 
+<a id="ref-welcome"></a>[↩](ALL_INTERFACES.md#welcome)
 The terminal's welcome logo: the mascot, and the version, model, plan and folder lines. One instance per header: `requestId` is `"site:welcome"` in the session's own, `"site:welcome:copy"` where `isLive` is false. Demo: examples: [13](../13-chrome/mod/hooks/register.tsx#L82).
 
 <details>
@@ -4359,6 +4373,7 @@ Raised on the terminal surface only.
 
 ### Render site `SessionMode`
 
+<a id="ref-sessionmode"></a>[↩](ALL_INTERFACES.md#sessionmode)
 The dim mode labels at the right of the prompt footer (`focus`, `memory paused`), joined by ` & `. One instance. Demo: examples: [13](../13-chrome/README.md#how-it-works).
 
 <details>
@@ -4370,6 +4385,7 @@ The dim mode labels at the right of the prompt footer (`focus`, `memory paused`)
 
 ### Render site `PromptHint`
 
+<a id="ref-prompthint"></a>[↩](ALL_INTERFACES.md#prompthint)
 The dim hint line under the prompt (`? for shortcuts`, `esc to interrupt`, the pills beside them). One instance. Demo: examples: [13](../13-chrome/mod/hooks/register.tsx#L104).
 
 <details>
@@ -4384,6 +4400,7 @@ The dim hint line under the prompt (`? for shortcuts`, `esc to interrupt`, the p
 
 ### Render site `StatusLine`
 
+<a id="ref-statusline"></a>[↩](ALL_INTERFACES.md#statusline)
 The status line under the prompt, above the hint line, asked whether or not the person's settings name a `statusLine` command. One instance. Demo: examples: [14](../14-telling-the-person/mod/hooks/register.tsx#L53).
 
 <details>
@@ -4399,6 +4416,7 @@ The status line under the prompt, above the hint line, asked whether or not the 
 
 ### Render site `Placeholder`
 
+<a id="ref-placeholder"></a>[↩](ALL_INTERFACES.md#placeholder)
 The dim example in a new session's empty prompt box. One instance, which a hook that names no `component` does not hear. Demo: examples: [13](../13-chrome/mod/hooks/register.tsx#L75).
 
 <details>
@@ -4417,6 +4435,7 @@ Raised on the terminal surface only.
 
 ### Render site `AbovePrompt`
 
+<a id="ref-aboveprompt"></a>[↩](ALL_INTERFACES.md#aboveprompt)
 The band directly above the prompt input, where the surveys draw; of its own the engine draws a `[-]` beside the tree, an `n more` row under it. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L31), [04](../04-turns-from-outside/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L65), [15](../15-pixels/mod/hooks/register.tsx#L151), [18](../18-memory-timers/mod/hooks/register.tsx#L50), [19](../19-model-calls/mod/hooks/register.tsx#L53), [22](../22-model-request/mod/hooks/register.tsx#L75).
 
 <details>
@@ -4438,6 +4457,7 @@ The band directly above the prompt input, where the surveys draw; of its own the
 
 ### Render site `AbovePromptList`
 
+<a id="ref-abovepromptlist"></a>[↩](ALL_INTERFACES.md#abovepromptlist)
 The band's arrangement once its rows settled, heard by a hook naming it or a bare `on("*")`; what settles is the whole band. Demo: examples: [11](../11-band-cell/README.md#how-it-works).
 
 <details>
@@ -4460,6 +4480,7 @@ The band's arrangement once its rows settled, heard by a hook naming it or a bar
 
 ### Render site `BesidePrompt`
 
+<a id="ref-besideprompt"></a>[↩](ALL_INTERFACES.md#besideprompt)
 The room to the right of the prompt, for a small thing: a meter, a status glyph, a sprite. Gone while anything asks the person something. Demo: examples: [11](../11-band-cell/mod/hooks/register.tsx#L80).
 
 <details>
@@ -4477,6 +4498,7 @@ The room to the right of the prompt, for a small thing: a meter, a status glyph,
 
 ### Render site `BesidePromptList`
 
+<a id="ref-besidepromptlist"></a>[↩](ALL_INTERFACES.md#besidepromptlist)
 The order of the cells beside the prompt, left to right, heard by a hook naming it or a bare `on("*")`. Demo: examples: [11](../11-band-cell/README.md#how-it-works).
 
 <details>
@@ -4488,6 +4510,7 @@ The order of the cells beside the prompt, left to right, heard by a hook naming 
 
 ### Render site `AgentRow`
 
+<a id="ref-agentrow"></a>[↩](ALL_INTERFACES.md#agentrow)
 One agent's row in the at-a-glance agent list (the terminal's, under the prompt; the desktop's, in the session rail's Background tasks; VS Code's running subagents): a subagent's or a teammate's, `requestId` its `id`. Demo: examples: [20](../20-subagents/README.md#how-it-works).
 
 <details>
@@ -4537,6 +4560,7 @@ One agent's row in the at-a-glance agent list (the terminal's, under the prompt;
 
 ### Render site `CommandRow`
 
+<a id="ref-commandrow"></a>[↩](ALL_INTERFACES.md#commandrow)
 A command's row in the slash menu: the label drawn where its name stands, so a color or a badge is what the tree draws. `requestId` opens with `"site:command-row:"`, one for each row. Demo: examples: [09](../09-commands-settings/mod/hooks/register.tsx#L48).
 
 <details>
@@ -4551,6 +4575,7 @@ A command's row in the slash menu: the label drawn where its name stands, so a c
 
 ### Render site `ContextMenu`
 
+<a id="ref-contextmenu"></a>[↩](ALL_INTERFACES.md#contextmenu)
 The menu the person opens on something in the transcript (a right-click in the desktop app): the rows a plugin adds to it. The engine draws none. Demo: examples: 24 (planned).
 
 <details>
@@ -4573,6 +4598,7 @@ The menu the person opens on something in the transcript (a right-click in the d
 
 ### Render site `Pane`
 
+<a id="ref-pane"></a>[↩](ALL_INTERFACES.md#pane)
 The framed region a plugin opened with `$.ui.open({ id })`: one instance per id (`requestId`), its body the hook's tree, one shown, the rest tabs. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L42), [10](../10-panes/mod/hooks/register.tsx#L60), [19](../19-model-calls/mod/hooks/register.tsx#L67), [23](../23-host/mod/hooks/register.tsx#L176), [25](../25-version-control/mod/hooks/register.tsx#L87).
 
 <details>
@@ -4595,6 +4621,7 @@ The framed region a plugin opened with `$.ui.open({ id })`: one instance per id 
 
 ### Render site `Placed`
 
+<a id="ref-placed"></a>[↩](ALL_INTERFACES.md#placed)
 A row a plugin placed in the transcript (`$.ui.place`): empty until a hook draws it, in the row's place in the conversation. Demo: examples: [16](../16-own-rows/README.md#how-it-works).
 
 <details>
@@ -4608,6 +4635,7 @@ A row a plugin placed in the transcript (`$.ui.place`): empty until a hook draws
 
 ### Render site `Backdrop`
 
+<a id="ref-backdrop"></a>[↩](ALL_INTERFACES.md#backdrop)
 The session's backdrop (`$.theme.set`), drawn behind the conversation by the desktop and mobile apps alone: empty until a hook draws it. Demo: examples: 24 (planned).
 
 <details>
@@ -4625,6 +4653,7 @@ The session's backdrop (`$.theme.set`), drawn behind the conversation by the des
 
 ### Render site `Underlay`
 
+<a id="ref-underlay"></a>[↩](ALL_INTERFACES.md#underlay)
 A layer over the whole window that lies under the interface, takes no input, and is gone while anything asks the person. Demo: examples: [15](../15-pixels/mod/hooks/register.tsx#L139).
 
 <details>
@@ -4641,6 +4670,7 @@ A layer over the whole window that lies under the interface, takes no input, and
 
 ### Render site `UnderlayList`
 
+<a id="ref-underlaylist"></a>[↩](ALL_INTERFACES.md#underlaylist)
 The order of the underlay's layers, first on top, heard by a hook naming it or a bare `on("*")`: each cell is the first layer's that painted it. Demo: examples: [15](../15-pixels/README.md#how-it-works).
 
 <details>
@@ -4656,6 +4686,7 @@ The tags a render hook draws with: `const { Box, Text } = $.ui.resolve(e)`. Each
 
 ### Element `<Box>`
 
+<a id="ref-box"></a>[↩](ALL_INTERFACES.md#box)
 A container with layout. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L38), [04](../04-turns-from-outside/mod/hooks/register.tsx#L60), [06](../06-engine-words/mod/hooks/register.tsx#L51), [10](../10-panes/mod/hooks/register.tsx#L66), [11](../11-band-cell/mod/hooks/register.tsx#L70), [12](../12-redraw-transcript/mod/hooks/register.tsx#L36), [13](../13-chrome/mod/hooks/register.tsx#L86), [14](../14-telling-the-person/mod/hooks/register.tsx#L56), [15](../15-pixels/mod/hooks/register.tsx#L145), [16](../16-own-rows/mod/hooks/register.tsx#L52), [18](../18-memory-timers/mod/hooks/register.tsx#L56), [19](../19-model-calls/mod/hooks/register.tsx#L73), [22](../22-model-request/mod/hooks/register.tsx#L82), [23](../23-host/mod/hooks/register.tsx#L181), [25](../25-version-control/mod/hooks/register.tsx#L100).
 
 <details>
@@ -4721,6 +4752,7 @@ A container with layout. Carried by: terminal, desktop, mobile, vscode. Demo: ex
 
 ### Element `<Text>`
 
+<a id="ref-text"></a>[↩](ALL_INTERFACES.md#text)
 A run of text. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L39), [04](../04-turns-from-outside/mod/hooks/register.tsx#L61), [06](../06-engine-words/mod/hooks/register.tsx#L52), [09](../09-commands-settings/mod/hooks/register.tsx#L51), [10](../10-panes/mod/hooks/register.tsx#L67), [11](../11-band-cell/mod/hooks/register.tsx#L71), [12](../12-redraw-transcript/mod/hooks/register.tsx#L37), [13](../13-chrome/mod/hooks/register.tsx#L87), [14](../14-telling-the-person/mod/hooks/register.tsx#L56), [15](../15-pixels/mod/hooks/register.tsx#L156), [16](../16-own-rows/mod/hooks/register.tsx#L53), [18](../18-memory-timers/mod/hooks/register.tsx#L57), [19](../19-model-calls/mod/hooks/register.tsx#L60), [22](../22-model-request/mod/hooks/register.tsx#L83), [23](../23-host/mod/hooks/register.tsx#L178), [25](../25-version-control/mod/hooks/register.tsx#L101).
 
 <details>
@@ -4756,6 +4788,7 @@ A run of text. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [0
 
 ### Element `<Button>`
 
+<a id="ref-button"></a>[↩](ALL_INTERFACES.md#button)
 A pressable button. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L57), [10](../10-panes/mod/hooks/register.tsx#L74), [12](../12-redraw-transcript/mod/hooks/register.tsx#L81), [25](../25-version-control/mod/hooks/register.tsx#L105).
 
 <details>
@@ -4786,6 +4819,7 @@ A pressable button. Carried by: terminal, desktop, mobile, vscode. Demo: example
 
 ### Element `<Input>`
 
+<a id="ref-input"></a>[↩](ALL_INTERFACES.md#input)
 A text field. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [10](../10-panes/README.md#how-it-works).
 
 <details>
@@ -4823,6 +4857,7 @@ A text field. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [10
 
 ### Element `<Select>`
 
+<a id="ref-select"></a>[↩](ALL_INTERFACES.md#select)
 A choice list. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [10](../10-panes/README.md#how-it-works).
 
 <details>
@@ -4847,6 +4882,7 @@ A choice list. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [1
 
 ### Element `<Link>`
 
+<a id="ref-link"></a>[↩](ALL_INTERFACES.md#link)
 A link. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [12](../12-redraw-transcript/README.md#how-it-works).
 
 <details>
@@ -4859,6 +4895,7 @@ A link. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [12](../1
 
 ### Element `<Code>`
 
+<a id="ref-code"></a>[↩](ALL_INTERFACES.md#code)
 A code view. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [12](../12-redraw-transcript/mod/hooks/register.tsx#L74).
 
 <details>
@@ -4875,6 +4912,7 @@ A code view. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [12]
 
 ### Element `<Markdown>`
 
+<a id="ref-markdown"></a>[↩](ALL_INTERFACES.md#markdown)
 Rendered markdown. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [12](../12-redraw-transcript/README.md#how-it-works).
 
 <details>
@@ -4890,6 +4928,7 @@ Rendered markdown. Carried by: terminal, desktop, mobile, vscode. Demo: examples
 
 ### Element `<Progress>`
 
+<a id="ref-progress"></a>[↩](ALL_INTERFACES.md#progress)
 A progress bar. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [11](../11-band-cell/README.md#how-it-works).
 
 <details>
@@ -4905,6 +4944,7 @@ A progress bar. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [
 
 ### Element `<Client>`
 
+<a id="ref-client"></a>[↩](ALL_INTERFACES.md#client)
 A region one of the plugin's surface modules draws (ClientModule), named by `module`: a string literal, the module's path relative to this file. Carried by: terminal, desktop. Demo: examples: [15](../15-pixels/README.md#how-it-works).
 
 <details>
@@ -4922,6 +4962,7 @@ A region one of the plugin's surface modules draws (ClientModule), named by `mod
 
 ### Element `<Raster>`
 
+<a id="ref-raster"></a>[↩](ALL_INTERFACES.md#raster)
 Cell graphics (terminal). Carried by: terminal. Demo: examples: [12](../12-redraw-transcript/mod/hooks/register.tsx#L38), [15](../15-pixels/mod/hooks/register.tsx#L146), [23](../23-host/mod/hooks/register.tsx#L184).
 
 <details>
@@ -4936,6 +4977,7 @@ Cell graphics (terminal). Carried by: terminal. Demo: examples: [12](../12-redra
 
 ### Element `<Image>`
 
+<a id="ref-image"></a>[↩](ALL_INTERFACES.md#image)
 A picture (terminal). Carried by: terminal. Demo: examples: [15](../15-pixels/README.md#how-it-works).
 
 <details>
@@ -4974,6 +5016,7 @@ A picture (terminal). Carried by: terminal. Demo: examples: [15](../15-pixels/RE
 
 ### Element `<Svg>`
 
+<a id="ref-svg"></a>[↩](ALL_INTERFACES.md#svg)
 An SVG drawing (desktop, mobile). Carried by: desktop, mobile, vscode. Demo: examples: 24 (planned).
 
 <details>
@@ -4989,6 +5032,7 @@ An SVG drawing (desktop, mobile). Carried by: desktop, mobile, vscode. Demo: exa
 
 ### Element `<Shader>`
 
+<a id="ref-shader"></a>[↩](ALL_INTERFACES.md#shader)
 A GPU shader (desktop, mobile). Carried by: desktop, mobile. Demo: examples: 24 (planned).
 
 <details>
