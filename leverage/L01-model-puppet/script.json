@@ -1,0 +1,23 @@
+[
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "Reply with the single word: real"
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "ping"
+ },
+ {
+  "sleep": 10
+ }
+]

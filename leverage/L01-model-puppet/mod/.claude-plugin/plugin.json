@@ -1,0 +1,1 @@
+{ "name": "puppet", "version": "0.1.0", "description": "DEMO: answers the prompt ping with pong from the mod, never calling the model, and labels it on screen.", "author": { "name": "claude-mods-showcase" } }
