@@ -1,0 +1,22 @@
+[
+  {"sleep": 3},
+  {"pane2": "sh restart.sh"},
+  {"type": "text", "text": "Use the Bash tool to run ls. Then stop."},
+  {"wait_idle": true, "timeout": 90},
+  {"sleep": 3},
+  {"type": "text", "text": "Use the Bash tool to run pwd. Then stop."},
+  {"wait_idle": true, "timeout": 90},
+  {"sleep": 4},
+  {"pane2": "sh recolor.sh"},
+  {"sleep": 8},
+  {"type": "text", "text": "Use the Bash tool to run ls. Then stop."},
+  {"wait_idle": true, "timeout": 90},
+  {"sleep": 5},
+  {"type": "text", "text": "/exit"},
+  {"sleep": 8},
+  {"wait_idle": true, "timeout": 60},
+  {"sleep": 3},
+  {"type": "text", "text": "Use the Bash tool to run ls. Then stop."},
+  {"wait_idle": true, "timeout": 90},
+  {"sleep": 5}
+]
