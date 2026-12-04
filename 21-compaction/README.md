@@ -19,6 +19,37 @@ You ask for a 5-step deploy checklist and get it. You type `/pin`: a toast says 
 - With the mod: you pick what survives (`/pin`), and a hook on the compaction adds those answers to what is kept, unchanged.
 - Limit: a summary often keeps a short list well, and we did not run a plain compaction to compare. Pinning matters most for long or exact text that a summary would shorten.
 
+## Behind the scenes
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Model as Summarizer
+    Note over Mod: session.start
+    Mod->>CC: $.command.register /pin
+    You->>CC: /pin
+    CC->>Mod: command.run pin
+    Mod->>CC: $.session.messages
+    Mod->>Mod: store newest answer in state
+    Mod-->>You: $.ui.toast Pinned
+    You->>CC: /compact
+    CC->>Mod: session.compact manual
+    alt nothing pinned
+        Mod->>CC: next e unchanged
+    else something pinned
+        Mod->>CC: next with extra instructions
+        CC->>Model: summarize with the rule
+        Model-->>CC: summary
+        CC-->>Mod: out with messages
+        Mod->>CC: append pinned text to messages
+        Mod-->>You: $.ui.toast kept
+    end
+```
+
+The mod does not summarize anything. It tells the summarizer, through `instructions`, not to retell the pinned answers. Then it adds the pinned text to the new message list itself, so the words survive exactly. The pin is plugin state, read again at compaction time.
+
 ## How it works
 
 - Event `session.start` and call `$.command.register`: add `/pin`.

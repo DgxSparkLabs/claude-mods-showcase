@@ -26,6 +26,38 @@ Known limits:
 - When a test run fails, the hook gets a plain string instead of `{ stdout, stderr }`. The mod reads both shapes.
 - The demo uses `unittest`. It does not use `pytest`.
 
+## Behind the scenes
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Tool as Bash
+    participant Screen
+    You->>CC: run the unittest command
+    CC->>Tool: Bash runs the tests
+    Tool-->>CC: verbose test output
+    CC->>Mod: ui.render ToolGroup
+    Mod->>CC: next with isExpanded true
+    CC->>Mod: ui.render ToolUse
+    alt output has test lines
+        Mod-->>Screen: Raster grid and failed names
+    else no test lines
+        Mod->>CC: next e default row
+    end
+    CC->>Mod: ui.render ToolResult
+    Mod-->>Screen: empty Box so no second copy
+    Note over CC: model answers with an sh block
+    CC->>Mod: ui.render CodeBlock
+    Mod-->>Screen: framed block with Run button
+    You->>Mod: press r
+    Mod->>CC: $.tool.call Bash
+    Mod-->>You: $.ui.toast Ran it
+```
+
+This mod works only at draw time. The tests run as usual and the model reads the normal text. The mod receives the render request for each piece of the transcript and returns a different tree, a row of colored squares in place of the lines. The raw output is untouched, so `ctrl+o` still shows it.
+
 ## How it works
 
 - Event [`ui.render`](../docs/DOLLAR_REFERENCE.md#event-group-ui) for [`ToolGroup`](../docs/DOLLAR_REFERENCE.md#render-site-toolgroup): unfolds a folded run of tool calls, so each Bash call is a row.

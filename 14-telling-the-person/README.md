@@ -27,6 +27,41 @@ Known limits:
 - The context toast fires every 2 points, because a 1000k window never nears a high level.
 - The seed sets `defaultMode` to `default`, so the permission dialog opens.
 
+## Behind the scenes
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Screen
+    participant OS as Desktop
+    Note over Mod: session.start
+    Mod->>CC: $.clock.every 1000 tick
+    CC->>Mod: session.state busy
+    Mod-->>Screen: $.ui.status working
+    CC->>Mod: session.state waiting
+    Mod->>Mod: note reason and start time
+    loop every second
+        Mod-->>Screen: $.ui.status and StatusLine
+        Mod-->>Screen: $.ui.log every 10 s
+    end
+    opt waiting 30 s
+        Mod->>OS: $.ui.notify
+        Mod-->>Screen: $.ui.toast
+    end
+    You->>CC: answer
+    CC->>Mod: session.state busy
+    opt notification was sent
+        Mod->>OS: $.ui.cancelNotify
+        Mod-->>Screen: $.ui.toast taken back
+    end
+    CC->>Mod: session.measure
+    Mod-->>Screen: toast each 2 points of context
+```
+
+The mod keeps a tiny state machine fed by `session.state` and a one-second timer that redraws it. The timer, not an event, decides when 30 seconds have passed. The same line goes to three places: the pinned status, the `StatusLine` row, and the log. The notification is raised once and taken back when you answer.
+
 ## How it works
 
 - Event [`session.start`](../docs/DOLLAR_REFERENCE.md#event-group-session): starts a one-second timer.

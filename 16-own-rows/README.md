@@ -17,6 +17,37 @@ You ask Claude to add a `--verbose` flag to `cli.py`. It edits the file and answ
 - Plain: every row in the transcript comes from the engine (your prompts, answers, tool calls, notices). A plugin can print a dim line with `$.ui.log`, but that line is not a kept row and is gone after a resume.
 - With the mod: the mod appends a row with its own name (`recap.card`) and its own data. The transcript file keeps it, the mod draws it as it likes, and a resume brings it back. The model does not read the row, because it is a notice.
 
+## Behind the scenes
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Model
+    participant Disk as Transcript
+    You->>CC: prompt
+    CC->>Mod: prompt.submit
+    Mod->>Mod: clear the files list
+    CC->>Model: request
+    loop each Edit or Write
+        CC->>Mod: tool.call
+        Mod->>CC: next e runs the tool
+        Mod->>Mod: remember the file name
+    end
+    Model-->>CC: answer
+    CC->>Mod: turn.complete
+    Mod->>Model: $.model.complete haiku recap
+    Model-->>Mod: 12 word recap
+    Mod->>CC: $.session.messages count cards
+    Mod->>Disk: $.session.append recap.card row
+    CC->>Mod: ui.render plugin recap card
+    Mod-->>You: framed card with recap and files
+    Note over Disk: after /clear and /resume the row is drawn again
+```
+
+The mod adds its own row to the conversation. After the turn it asks a cheap model for a recap and appends a named system row. The row is stored in the transcript, so it comes back on `/resume`, and the engine asks the mod to draw it each time. The main model never reads it.
+
 ## How it works
 
 - Event `tool.call` for `Edit` and `Write`: remember the file name of each change in this turn.

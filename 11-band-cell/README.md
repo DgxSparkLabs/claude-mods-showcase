@@ -26,6 +26,37 @@ Known limits:
 - The red rule also matches "Error" or "Traceback" in the output, even when the exit code is 0.
 - The `Write` tool has a chip, but the recording does not use it. It is not tested.
 
+## Behind the scenes
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Tool
+    participant Screen
+    You->>CC: prompt
+    CC->>Mod: prompt.submit
+    Mod->>Mod: clear chips
+    Mod->>CC: $.session.usage start cost
+    loop each Read Edit Write Bash
+        CC->>Mod: tool.call
+        Mod->>Tool: next e runs the tool
+        Tool-->>Mod: result or error
+        Mod->>Mod: add chip r w or red
+        Mod->>CC: $.session.usage
+        Mod->>CC: $.ui.invalidate
+    end
+    CC->>Mod: ui.render AbovePrompt
+    Mod-->>Screen: footprints chips
+    CC->>Mod: ui.render BesidePrompt
+    Mod-->>Screen: cost cell
+    CC->>Mod: turn.complete
+    Mod->>CC: $.session.usage last cost
+```
+
+The mod never changes what a tool does. It lets `next(e)` run the tool, looks at the result, and writes one small chip into plugin state. Two render sites read that state: the row above the prompt box and the cell beside it. The cost is the session estimate minus the value noted at `prompt.submit`.
+
 ## How it works
 
 - Event [`prompt.submit`](../docs/DOLLAR_REFERENCE.md#event-group-prompt): clears the chips and notes the session cost at the start.

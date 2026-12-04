@@ -19,6 +19,42 @@ You ask the model to rename the function `load` to `read_config` in all files of
 - With the mod: the turn fills a panel with its files, and you decide per file with the keyboard. The pane stays up to date as the model edits.
 - The demo shows the cost too: a rename that is half reverted breaks the imports. The pane gives the control, it does not judge.
 
+## Behind the scenes
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Model
+    participant Disk
+    Note over Mod: session.start
+    Mod->>CC: $.command.register /files
+    You->>CC: rename load in all files
+    CC->>Mod: turn.start
+    Mod->>Mod: empty the change list
+    CC->>Model: request
+    loop each Edit Write MultiEdit
+        Model->>CC: tool call
+        CC->>Mod: tool.call
+        Mod->>Disk: $.fs.read before
+        Mod->>CC: next e runs the tool
+        CC->>Disk: file edited
+        Mod->>Disk: $.fs.read after
+        Mod->>Mod: keep path before after in state
+    end
+    You->>CC: /files
+    CC->>Mod: command.run
+    Mod->>CC: $.ui.open pane
+    CC->>Mod: ui.render Pane
+    Mod-->>You: one button per file
+    You->>Mod: press 2 then r
+    Mod->>Disk: $.fs.write old text back
+    Mod-->>You: $.ui.toast Reverted
+```
+
+The mod sits beside the tool call, not in front of it. For every edit it takes two copies of the file, one before `next(e)` and one after, and keeps both in plugin state. The pane is a view of that list. A revert is a plain write of the old copy. The model is not asked and does not know until its next turn, when it reads the files again.
+
 ## How it works
 
 - Event `session.start` and call `$.command.register`: add `/files`.

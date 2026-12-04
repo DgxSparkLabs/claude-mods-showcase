@@ -26,6 +26,41 @@ Known limits:
 - The last test result is read from a seeded `.pytest_cache/v/cache/lastfailed`.
 - The hint counts the upsells it declined. The recording shows `upsells: declined`. The count was not seen working, because no upsell was offered.
 
+## Behind the scenes
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Repo as Repo and shell
+    participant Screen
+    Note over Mod: Welcome draw
+    CC->>Mod: ui.render Welcome
+    Mod->>Repo: $.process.run git and grep
+    Mod-->>Screen: three repo facts
+    You->>CC: prompt
+    CC->>Mod: turn.start
+    Mod->>Mod: clear spinner word
+    loop each Read or Bash
+        CC->>Mod: tool.call
+        Mod->>Mod: set word reading or running
+        Mod->>CC: $.ui.invalidate
+        CC->>Mod: ui.render Spinner
+        Mod-->>Screen: real step in the spinner
+        Mod->>CC: next e
+    end
+    CC->>Mod: turn.complete
+    Mod->>Mod: tokens per second and last question
+    Mod->>Repo: $.process.run write .chrome-asked
+    CC->>Mod: ui.render TurnDuration
+    Mod-->>Screen: speed
+    CC->>Mod: ui.offer upsell
+    Mod-->>CC: isShown false
+```
+
+The mod changes the small pieces of chrome around the chat, not the chat. Each piece has its own render site or event. The mod answers with a changed prop, a new tree or `isShown: false`. Facts come from the repo itself through `$.process.run`. The last question is kept in a file, so the empty box of a new session can show it.
+
 ## How it works
 
 - Event [`turn.start`](../docs/DOLLAR_REFERENCE.md#event-group-turn): clears the spinner word.

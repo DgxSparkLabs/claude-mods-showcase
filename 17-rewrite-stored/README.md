@@ -21,6 +21,34 @@ Then the recording searches every saved transcript for the key. The count of lin
 - With the mod: every row passes your hook before it is stored and before it is sent. The key never reaches the model and never reaches the disk.
 - The rewrite is one function. It does not need to know which tool made the row.
 
+## Behind the scenes
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Tool as Read
+    participant Disk as Transcript
+    participant Model
+    You->>CC: show me .env
+    CC->>Tool: Read .env
+    Tool-->>CC: text with the key
+    CC->>Mod: session.append tool result row
+    Mod->>Mod: clean masks DEMO-KEY and key shapes
+    alt a key was found
+        Mod-->>You: $.ui.status secret never lands
+    else nothing found
+        Mod->>Mod: row unchanged
+    end
+    Mod->>CC: next with the masked row
+    CC->>Disk: store the masked row
+    CC->>Model: next request has the masked form
+    Note over Mod: other rows pass the same hook
+```
+
+The mod sits on the write path of the conversation. Every row goes through `session.append` before it is stored, and the mod returns a changed copy. Because the stored row is the changed one, the transcript file, the model and the next request all see the masked text. The screen showed the real text only while the tool ran.
+
 ## How it works
 
 - Event `session.append`: runs once for every row the conversation keeps (prompt, response block, tool result, notice), before the row is stored.

@@ -19,6 +19,39 @@ A band above the prompt counts tool calls in three places at once: `module varia
 - With the mod: the host holds named values for you (`$.state`, kept until the session ends, even across edits of your code), a small store file shared by all sessions (`$.store`), and timers (`$.clock`). Editing the mod while you work does not lose your numbers, and a new session can still read the old ones.
 - The part new mod authors get wrong: a normal variable in the file is lost at each reload. Keep anything you draw in `$.state`, and anything you need next week in `$.store`.
 
+## Behind the scenes
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Host as Host state
+    participant Disk as Plugin store file
+    Note over Mod: session.start
+    Mod->>CC: $.clock.every 5000
+    loop each timer tick
+        Mod->>Host: update secs
+    end
+    You->>CC: prompt
+    CC->>Mod: prompt.submit
+    Mod->>Mod: ensureTimer
+    CC->>Mod: tool.call
+    Mod->>CC: next e runs the tool
+    Mod->>Mod: module variable plus 1
+    Mod->>Host: update calls
+    Mod->>Disk: $.store.set total
+    Mod->>CC: $.ui.invalidate
+    CC->>Mod: ui.render AbovePrompt
+    Mod-->>You: four numbers in the band
+    Note over Mod: file edited so the mod reloads
+    Mod->>Mod: module variable and timer are lost
+    Host-->>Mod: state calls and secs survive
+    Disk-->>Mod: store total survives
+```
+
+The mod keeps one count in four places with four lifetimes. A module variable dies at a reload. `$.state` lives in the host and survives it. `$.store` is a file and survives a restart too. The timer is lost at a reload, so each hook asks for it again. The band shows all four side by side.
+
 ## How it works
 
 - Event `tool.call`: after the tool ran, count one call in a module variable, in `$.state` and in `$.store`.
