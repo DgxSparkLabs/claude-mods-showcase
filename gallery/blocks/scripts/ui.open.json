@@ -1,0 +1,22 @@
+[
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/show before"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/show ui.open"
+ },
+ {
+  "sleep": 8
+ },
+ {
+  "sleep": 4
+ }
+]

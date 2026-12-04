@@ -1,0 +1,40 @@
+[
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/show before"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/show Button"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "keys": "p"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "keys": "p"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "keys": "x"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "sleep": 4
+ }
+]

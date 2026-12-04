@@ -1,0 +1,64 @@
+[
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/show before"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/show Select"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "keys": "Down"
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "keys": "Down"
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "keys": "Enter"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "keys": "Down"
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "keys": "Up"
+ },
+ {
+  "sleep": 1
+ },
+ {
+  "keys": "Up"
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "keys": "Enter"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "sleep": 4
+ }
+]

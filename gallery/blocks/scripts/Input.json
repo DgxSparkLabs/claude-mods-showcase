@@ -1,0 +1,40 @@
+[
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/show before"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/show Input"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "keys": "h e l l o"
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "keys": "Space w o r l d"
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "keys": "Enter"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "sleep": 4
+ }
+]

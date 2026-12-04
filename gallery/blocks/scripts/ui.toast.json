@@ -1,0 +1,28 @@
+[
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/show before"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/show ui.toast"
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "mark": "after"
+ },
+ {
+  "sleep": 10
+ },
+ {
+  "sleep": 4
+ }
+]
