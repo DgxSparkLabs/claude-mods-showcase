@@ -1,0 +1,1 @@
+{ "name": "toolcache", "version": "0.1.0", "description": "Remembers the real result of a read-only command, answers repeats from the store marked (cached), and forgets everything when a file is edited.", "author": { "name": "claude-mods-showcase" } }

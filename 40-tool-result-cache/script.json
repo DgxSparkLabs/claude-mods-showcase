@@ -1,0 +1,72 @@
+[
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "Use the Bash tool to run exactly: sh check.sh. Then run exactly: grep -n TODO app.py. Then run exactly: sh check.sh again, then grep -n TODO app.py again, then sh check.sh a third time. One Bash call each, do not combine, do not skip any repeat. Then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 170
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 1
+ },
+ {
+  "type": "text",
+  "text": "Use the Edit tool to replace \"handle strings\" with \"done\" in app.py. Then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 1
+ },
+ {
+  "type": "text",
+  "text": "Use the Bash tool to run exactly: sh check.sh. Then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 1
+ },
+ {
+  "wait_idle": true,
+  "timeout": 40
+ },
+ {
+  "sleep": 14
+ }
+]
