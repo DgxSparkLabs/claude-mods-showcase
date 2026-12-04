@@ -19,34 +19,62 @@ You ask Claude to add a `--verbose` flag to `cli.py`. It edits the file and answ
 
 ## Behind the scenes
 
+How to read this: time runs top to bottom. Each coloured column is one actor. Arrows are messages; the step numbers match the list below.
+
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px', 'noteBkgColor': '#fff7cc'}}}%%
 sequenceDiagram
-    actor You
-    participant CC as Claude Code
-    participant Mod as The mod hooks
-    participant Model
-    participant Disk as Transcript
-    You->>CC: prompt
-    CC->>Mod: prompt.submit
-    Mod->>Mod: clear the files list
-    CC->>Model: request
-    loop each Edit or Write
-        CC->>Mod: tool.call
-        Mod->>CC: next e runs the tool
-        Mod->>Mod: remember the file name
+    box rgb(255, 228, 240) You
+        participant You as 👤 You
     end
-    Model-->>CC: answer
-    CC->>Mod: turn.complete
-    Mod->>Model: $.model.complete haiku recap
-    Model-->>Mod: 12 word recap
-    Mod->>CC: $.session.messages count cards
-    Mod->>Disk: $.session.append recap.card row
-    CC->>Mod: ui.render plugin recap card
-    Mod-->>You: framed card with recap and files
-    Note over Disk: after /clear and /resume the row is drawn again
+    box rgb(227, 242, 253) Claude Code
+        participant CC as 🖥️ Claude Code
+    end
+    box rgb(255, 236, 204) The mod
+        participant Mod as 🔌 The mod
+    end
+    box rgb(237, 231, 246) Models
+        participant Model as 🧠 Model
+        participant Haiku as 🧠 Small model
+    end
+    box rgb(232, 245, 233) Stored
+        participant Disk as 💾 Transcript
+    end
+    You->>CC: 1. you send a prompt
+    CC->>Mod: 2. the mod sees it - prompt.submit
+    Note over Mod: The mod empties its list of changed files
+    CC->>Model: 3. Claude Code sends the request
+    Model-->>CC: 4. the model edits files and answers
+    CC->>Mod: 5. each Edit or Write is seen - tool.call
+    Note over Mod: The mod remembers each file name
+    CC->>Mod: 6. the turn ends - turn.complete
+    Mod->>Haiku: 7. ask for a recap of 12 words - $.model.complete
+    Haiku-->>Mod: 8. the recap
+    Mod->>CC: 9. count the cards so far - $.session.messages
+    Mod->>Disk: 10. save a named row with the recap - $.session.append
+    CC->>Mod: 11. the row needs drawing - ui.render
+    Mod-->>You: 12. a framed card with the recap and the files
+    Note over Disk: After /clear and /resume the row is stored, so it is drawn again
 ```
 
-The mod adds its own row to the conversation. After the turn it asks a cheap model for a recap and appends a named system row. The row is stored in the transcript, so it comes back on `/resume`, and the engine asks the mod to draw it each time. The main model never reads it.
+**Step by step**
+
+1. You send a prompt.
+2. Claude Code tells the mod. The mod empties its list of changed files. `prompt.submit` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-prompt))
+3. Claude Code sends the request to the model, as normal.
+4. The model edits files and writes its answer.
+5. Each time the model edits or writes a file, the mod notes the file name and lets the tool run. `tool.call` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-tool))
+6. The turn ends. `turn.complete` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-turn))
+7. The mod asks a small, cheap model to sum up the answer in at most 12 words. `$.model.complete` ([reference](../docs/DOLLAR_REFERENCE.md#noun-model))
+8. The small model returns the recap line.
+9. The mod counts the earlier cards, to number the new one. `$.session.messages` ([reference](../docs/DOLLAR_REFERENCE.md#noun-session))
+10. The mod adds a row to the conversation, named `recap.card`. The row is stored in the transcript file. `$.session.append` ([reference](../docs/DOLLAR_REFERENCE.md#noun-session))
+11. Claude Code asks the mod how to draw that named row. `ui.render` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-ui))
+12. The mod draws a framed card: "Recap 1", the line, and the files changed.
+
+What the mod creates: the `recap.card` row, a card in the conversation. The main model never reads it.
+
+The mod adds its own row to the conversation. After the turn it asks a cheap model for a recap and stores it as a named row. Because the row is in the transcript, it comes back on `/resume`, and Claude Code asks the mod to draw it each time.
 
 ## How it works
 

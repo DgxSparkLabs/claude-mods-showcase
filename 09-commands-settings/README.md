@@ -21,33 +21,61 @@ You type `/make` and the menu lists three commands with a green MAKE badge: `/ma
 
 ## Behind the scenes
 
+How to read this: time runs top to bottom. Each coloured column is one actor. Arrows are messages; the step numbers match the list below.
+
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px', 'noteBkgColor': '#fff7cc'}}}%%
 sequenceDiagram
-    actor You
-    participant CC as Claude Code
-    participant Mod as The mod hooks
-    participant Disk as Makefile
-    participant Make as make process
-    CC->>Mod: session.start
-    Mod->>Disk: $.fs.read Makefile
-    Mod->>CC: $.command.register make-target per target
-    You->>CC: run slash make-test
-    CC->>Mod: command.run
-    Mod->>CC: $.config.list to read make.quiet
-    Mod->>Make: $.process.run make test
-    Make-->>Mod: output and exit code
-    Mod-->>CC: text with exit, time and 0 tokens
-    CC->>Mod: ui.render CommandRow gives the MAKE badge
-    You->>CC: set make.quiet to false during a build
-    CC->>Mod: config.set
-    alt a make command is running
-        Mod-->>CC: deny with the reason
-    else none running
-        Mod->>CC: next e
+    box rgb(255, 228, 240) You
+        participant You as 👤 You
     end
+    box rgb(227, 242, 253) Claude Code
+        participant CC as 🖥️ Claude Code
+    end
+    box rgb(255, 236, 204) The mod
+        participant Mod as 🔌 The mod
+    end
+    box rgb(232, 245, 233) Files and programs
+        participant Disk as 💾 Makefile
+        participant Make as 🛠️ make
+    end
+    CC->>Mod: 1. the session opens - session.start
+    Mod->>Disk: 2. read the Makefile - $.fs.read
+    Mod->>CC: 3. add one slash command per target - $.command.register
+    You->>CC: 4. you type slash make-test
+    CC->>Mod: 5. Claude Code asks the mod to run it - command.run
+    Mod->>CC: 6. read the quiet setting - $.config.list
+    Mod->>Make: 7. run make test - $.process.run
+    Make-->>Mod: 8. output and exit code
+    Mod-->>CC: 9. print the text, no model turn - command.run answer
+    Note over Mod: Answering without passing on means no model turn starts and no token is spent
+    CC->>Mod: 10. the menu row is drawn - ui.render
+    Mod-->>CC: 11. a green MAKE badge
+    You->>CC: 12. you turn quiet mode off while a build runs
+    CC->>Mod: 13. the change is offered to the mod - config.set
+    Mod-->>CC: 14. refused with the reason
 ```
 
-The mod turns a Makefile into slash commands. Each command runs code and prints text, so no model turn starts and no token is spent. The mod also adds a settings row, and a guard on it that refuses a change while a build runs.
+**Step by step**
+
+1. The session opens. The mod gets its first chance to act. `session.start` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-session))
+2. The mod reads the `Makefile` of the folder to find the targets. `$.fs.read` ([reference](../docs/DOLLAR_REFERENCE.md#noun-fs))
+3. For each target the mod adds a slash command, like `/make-test`. `$.command.register` ([reference](../docs/DOLLAR_REFERENCE.md#noun-command))
+4. You type one of the new commands.
+5. Claude Code does not run it itself. It asks the mod. `command.run` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-command))
+6. The mod checks whether quiet mode is on, so it knows whether to print the command line. `$.config.list` ([reference](../docs/DOLLAR_REFERENCE.md#noun-config))
+7. The mod starts the real `make` program with the target name. `$.process.run` ([reference](../docs/DOLLAR_REFERENCE.md#noun-process))
+8. `make` returns its output and an exit code.
+9. The mod answers with text: output, exit code, time and `0 tokens`. The model never sees it. `command.run` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-command))
+10. Claude Code draws each row of the slash menu and offers it to the mod. `ui.render` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-ui))
+11. The mod replaces the row's extra part with a green MAKE badge. Only `Box` and `Text` are allowed here.
+12. You try to switch the quiet setting off with `/config make.quiet=false`, while `/make-build` still runs.
+13. Before saving, Claude Code offers the change to the mod. `config.set` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-config))
+14. The mod says no and gives the reason, because a build is running. The setting stays on.
+
+What the mod creates: `/make-test`, `/make-lint` and `/make-build` are slash commands that run one Makefile target each. `make.quiet` is a settings row, "Run make in quiet mode", that hides the `$ make ...` line.
+
+The mod turns a Makefile into slash commands. Each command runs a program and prints its text, so no model turn starts and no token is spent. The mod also adds a settings row, with a guard that refuses a change while a build runs.
 
 ## How it works
 

@@ -28,38 +28,65 @@ Known limits:
 
 ## Behind the scenes
 
+How to read this: time runs top to bottom. Each coloured column is one actor. Arrows are messages; the step numbers match the list below.
+
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px', 'noteBkgColor': '#fff7cc'}}}%%
 sequenceDiagram
-    actor You
-    participant CC as Claude Code
-    participant Mod as The mod hooks
-    participant Repo as Repo and shell
-    participant Screen
-    Note over Mod: Welcome draw
-    CC->>Mod: ui.render Welcome
-    Mod->>Repo: $.process.run git and grep
-    Mod-->>Screen: three repo facts
-    You->>CC: prompt
-    CC->>Mod: turn.start
-    Mod->>Mod: clear spinner word
-    loop each Read or Bash
-        CC->>Mod: tool.call
-        Mod->>Mod: set word reading or running
-        Mod->>CC: $.ui.invalidate
-        CC->>Mod: ui.render Spinner
-        Mod-->>Screen: real step in the spinner
-        Mod->>CC: next e
+    box rgb(255, 228, 240) You
+        participant You as 👤 You
     end
-    CC->>Mod: turn.complete
-    Mod->>Mod: tokens per second and last question
-    Mod->>Repo: $.process.run write .chrome-asked
-    CC->>Mod: ui.render TurnDuration
-    Mod-->>Screen: speed
-    CC->>Mod: ui.offer upsell
-    Mod-->>CC: isShown false
+    box rgb(227, 242, 253) Claude Code
+        participant CC as 🖥️ Claude Code
+    end
+    box rgb(255, 236, 204) The mod
+        participant Mod as 🔌 The mod
+    end
+    box rgb(232, 245, 233) Repo and shell
+        participant Repo as 🛠️ git and shell
+    end
+    box rgb(224, 247, 250) Screen
+        participant Screen as 🖼️ Screen
+    end
+    CC->>Mod: 1. the welcome box needs drawing - ui.render
+    Mod->>Repo: 2. ask git and grep for three facts - $.process.run
+    Mod-->>Screen: 3. branch, open TODOs, last test run
+    You->>CC: 4. you send a prompt
+    CC->>Mod: 5. a turn starts - turn.start
+    CC->>Mod: 6. the model uses Read or Bash - tool.call
+    Mod->>CC: 7. ask for a redraw - $.ui.invalidate
+    CC->>Mod: 8. the spinner needs drawing - ui.render
+    Mod-->>Screen: 9. the spinner names the real step
+    Note over Mod: Steps 6 to 9 repeat for each tool call
+    CC->>Mod: 10. the turn ends - turn.complete
+    Mod->>Repo: 11. save the last question in a file - $.process.run
+    CC->>Mod: 12. the duration line needs drawing - ui.render
+    Mod-->>Screen: 13. tokens per second
+    CC->>Mod: 14. Claude Code wants to show an upsell - ui.offer
+    Mod-->>CC: 15. do not show it
 ```
 
-The mod changes the small pieces of chrome around the chat, not the chat. Each piece has its own render site or event. The mod answers with a changed prop, a new tree or `isShown: false`. Facts come from the repo itself through `$.process.run`. The last question is kept in a file, so the empty box of a new session can show it.
+**Step by step**
+
+1. When the session opens, Claude Code asks the mod to draw the welcome box. `ui.render` ([Welcome](../docs/DOLLAR_REFERENCE.md#render-site-welcome))
+2. The mod runs `git` and `grep` in the folder. `$.process.run` ([reference](../docs/DOLLAR_REFERENCE.md#noun-process))
+3. The welcome box shows the branch, the number of TODOs, and the last test result. The logo is gone.
+4. You send a prompt.
+5. The mod clears the word it kept for the spinner. `turn.start` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-turn))
+6. The model reads a file or runs a command. The mod notes which one. `tool.call` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-tool))
+7. The mod asks Claude Code to redraw. `$.ui.invalidate` ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
+8. Claude Code asks the mod what to draw in the spinner. `ui.render` ([Spinner](../docs/DOLLAR_REFERENCE.md#render-site-spinner))
+9. The spinner says "reading parse.py" or "running python3 test_parse.py", instead of a made-up word.
+10. The turn ends. The mod works out tokens per second and finds the last question in the answer. `turn.complete` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-turn))
+11. The mod writes that question to the file `.chrome-asked`, so a new session can show it. `$.process.run` ([reference](../docs/DOLLAR_REFERENCE.md#noun-process))
+12. Claude Code asks the mod what to draw on the "done" line. `ui.render` ([TurnDuration](../docs/DOLLAR_REFERENCE.md#render-site-turnduration))
+13. The line shows the speed, for example "55 tokens, 8.2 tok/s".
+14. Claude Code offers a paid upgrade message. `ui.offer` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-ui))
+15. The mod answers `isShown: false`, so it never appears. It counts the refusals for the hint line.
+
+What the mod creates: `.chrome-asked` is a small file in the repo that keeps the last unanswered question. The empty prompt box shows it as "Unanswered: ...".
+
+The mod changes the small pieces around the chat, not the chat. Each piece has its own draw request or event. The mod answers with a changed value, a new picture or "do not show". The facts come from the repo itself.
 
 ## How it works
 
