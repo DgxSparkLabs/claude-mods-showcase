@@ -1,0 +1,1 @@
+{ "name": "pin", "version": "0.1.0", "description": "/pin marks the last answer; a compaction keeps pinned answers word for word beside its summary.", "types": "./types/index.d.ts", "author": { "name": "claude-mods-showcase" } }

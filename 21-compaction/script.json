@@ -1,0 +1,18 @@
+[
+  {"sleep": 3},
+  {"type": "text", "text": "Write a 5-step deploy checklist. Do not use tools. Number the steps and keep each under 12 words."},
+  {"wait_idle": true, "timeout": 90},
+  {"sleep": 2},
+  {"type": "text", "text": "/pin"},
+  {"sleep": 3},
+  {"type": "text", "text": "Name three colors. Do not use tools."},
+  {"wait_idle": true, "timeout": 90},
+  {"type": "text", "text": "Name three fruits. Do not use tools."},
+  {"wait_idle": true, "timeout": 90},
+  {"sleep": 2},
+  {"type": "text", "text": "/compact"},
+  {"sleep": 25},
+  {"type": "text", "text": "Repeat the deploy checklist word for word. Do not use tools."},
+  {"wait_idle": true, "timeout": 90},
+  {"sleep": 4}
+]
