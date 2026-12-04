@@ -21,6 +21,34 @@ Three prompts, each with an `@` mention.
 - Plain: `@path` reads the bytes of the file. A `PreToolUse` hook does not fire for it, because an `@` read is not a tool call. A binary file gives noise, and a secret file gives the secret.
 - With the mod: the hook runs before the engine reads the path. It can read another path, add context lines, or refuse. So the mod decides what the file means.
 
+## Behind the scenes
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Tool as sqlite3 and python3
+    participant Model
+    You->>CC: prompt with an at mention
+    CC->>Mod: prompt.mention with the path
+    alt path ends in .env
+        Mod-->>CC: deny with a reason
+    else path ends in .sqlite
+        Mod->>Tool: $.process.run sqlite3 schema to a temp file
+        Mod-->>CC: next with path of the schema text
+    else path ends in .png
+        Mod->>CC: next to read the picture as usual
+        Mod->>Tool: $.process.run reads the PNG header
+        Mod-->>CC: result plus one line of facts in context
+    end
+    CC->>Mod: prompt.attachment type todo_reminder
+    Mod-->>CC: next with a one line reminder
+    CC->>Model: prompt with the mention content
+```
+
+The mod sits where Claude Code resolves an at mention into content. It changes what an `@` points at, or what is added beside it, before the model reads anything. It never calls the model.
+
 ## How it works
 
 - Event `prompt.mention`: fires once per `@path`, before the engine reads it. `next(e)` reads the file. `next({ ...e, path })` reads another file. `{ deny: reason }` reads nothing.

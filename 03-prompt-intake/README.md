@@ -19,6 +19,30 @@ You type a vague prompt: `make parse.py better`. Before the model sees it, a que
 - With the mod: the hook sits between Enter and the turn. It talks to you first, so the model spends no token on a guess.
 - If you dismiss the dialog, your prompt still runs as you typed it. Nothing is lost.
 
+## Behind the scenes
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Model
+    You->>CC: type a prompt and press Enter
+    CC->>Mod: prompt.submit with the text
+    alt text matches the vague pattern
+        Mod->>You: $.ui.ask Better how
+        You-->>Mod: Faster
+        Mod->>CC: $.ui.status intake made it Faster
+        Mod->>CC: next with the rewritten text
+    else clear prompt or slash command
+        Mod->>CC: next with e unchanged
+    end
+    CC->>Model: start the turn with the text it got
+    Note over Mod: a dismissed dialog passes the original text on
+```
+
+The mod sits between Enter and the turn. It never calls the model. It asks you one question, then rewrites the prompt with your answer before the turn begins.
+
 ## How it works
 
 - Event `prompt.submit`: runs after Enter, before the prompt enters the session.

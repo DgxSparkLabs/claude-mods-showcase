@@ -25,6 +25,34 @@ The mod acts on your draft before it becomes a prompt. You type a line that hold
 
 Plain Claude Code cannot colour part of the draft, add its own typeahead rows, or change the engine's suggestion.
 
+## Behind the scenes
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Repo as Repo via grep
+    participant Model
+    You->>CC: type in the prompt box
+    CC->>Mod: prompt.edit
+    Mod->>CC: $.prompt.paint secret runs in red
+    You->>CC: type hash after fix
+    CC->>Mod: prompt.autocomplete
+    Mod->>Repo: $.process.run grep TODO
+    Repo-->>Mod: file, line and text rows
+    Mod-->>CC: suggestion rows added
+    You->>CC: press Enter
+    CC->>Mod: prompt.submit
+    Mod->>CC: next with secret replaced by placeholder
+    CC->>Model: turn with the clean text
+    CC->>Mod: prompt.suggest after the turn
+    Mod->>Repo: grep TODO again
+    Mod-->>CC: the second TODO as the dim suggestion
+```
+
+The mod works on the draft before it is a prompt: it paints it, adds typeahead rows and cleans it on Enter. The model only ever sees the cleaned text. The mod never calls the model.
+
 ## How it works
 
 All code is in `mod/hooks/register.tsx`.

@@ -19,6 +19,33 @@ You ask "Explain git rebase." The answer is a long list. Then you type `/xray`. 
 - With the mod: you read each section as the engine composes it, replace one by its id, and rewrite the text the engine asks the model to put in commits.
 - A rewrite of a section normally waits for a new thread, because a changed system prompt breaks the prompt cache. The mod asks for it at once with `breakPromptCache: true`, and the engine prints a dim line that names the mod.
 
+## Behind the scenes
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Engine as Prompt composer
+    participant Model
+    You->>CC: type slash xray
+    CC->>Mod: command.run
+    Mod->>CC: $.ui.open pane xray
+    CC->>Mod: ui.render for the Pane
+    Mod->>Engine: $.prompt.compose
+    Engine-->>Mod: the sections with id and text
+    Mod-->>CC: draws rows with size bars
+    You->>Mod: press r on the pane
+    Mod->>CC: $.ui.invalidate prompt.section
+    CC->>Mod: prompt.section for session_guidance
+    Mod-->>CC: short rule text with breakPromptCache
+    CC->>Mod: attribution.text for a commit
+    Mod-->>CC: engine text plus a trailer line
+    CC->>Model: next turn with the changed prompt
+```
+
+The system prompt is built from named sections, and the mod stands at two points where the engine builds its own text. It reads the sections to draw the pane, and replaces one section on request. It also adds a line to the commit instructions. The model gets the new words, and the mod never calls it.
+
 ## How it works
 
 - Event `session.start` and call `$.command.register`: add `/xray`.

@@ -22,6 +22,34 @@ A folder called `inbox/` is watched by the mod. Nobody types anything in the mai
 - With the mod, any event can start a turn in the session you already have open, with all its context. When Claude is busy, the new text joins the running turn.
 - Plain Claude Code shows a message from another session as it arrived. The mod can rewrite it, label it or drop it before the model reads it.
 
+## Behind the scenes
+
+```mermaid
+sequenceDiagram
+    participant A as Session A
+    participant Mod as The mod hooks
+    participant Disk
+    participant B as Session B
+    participant Model
+    A->>Mod: session.start
+    Mod->>Disk: write .drop/a.id and list inbox
+    Mod->>Mod: $.clock.every 2000 runs scan
+    B->>Mod: session.start with DROP_ROLE B
+    Mod->>Disk: tellA waits for .drop/a.id
+    loop every 2 s
+        Mod->>Disk: $.fs.list inbox
+    end
+    Disk-->>Mod: new file crash-0412.txt
+    Mod->>A: $.prompt.submit A file arrived
+    A->>Model: turn starts with no typing
+    B->>A: $.session.send run the tests
+    A->>Mod: session.receive from a peer
+    Mod->>A: next with from session B label
+    A->>Model: turn runs the tests
+```
+
+The mod gives the session two doors besides the keyboard: a timer that watches a folder, and a message from another session. Both end in a turn. The mod never calls the model. It only submits a prompt, or labels a message, and the engine runs the turn.
+
 ## How it works
 
 | Piece | Event or `$` call | What it does |

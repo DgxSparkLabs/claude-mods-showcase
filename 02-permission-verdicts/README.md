@@ -19,6 +19,37 @@ Plain Claude Code decides from rules: a tool name and a pattern, such as `Edit(*
 
 With this mod the verdict comes from live state: a counter the mod keeps while the session runs. Any number the mod can count can change the verdict.
 
+## Behind the scenes
+
+```mermaid
+sequenceDiagram
+    participant Model
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant State as Counter atom
+    actor You
+    Model->>CC: Edit call
+    CC->>Mod: tool.check for Edit
+    Mod->>State: read spent lines
+    State-->>Mod: lines used so far
+    alt used plus this edit is 14 or less
+        Mod-->>CC: decision allow
+    else over the allowance
+        Mod-->>CC: decision ask with reason
+        CC->>You: permission dialog shows the reason
+        You-->>CC: press 1 for Yes
+    end
+    CC->>Mod: tool.call for Edit
+    Mod->>CC: next runs the edit
+    CC-->>Mod: result
+    Mod->>State: update spent by lines of the edit
+    CC->>Mod: ui.render AbovePrompt
+    Mod->>State: read spent
+    Mod-->>CC: draws the allowance bar
+```
+
+The mod splits one decision across three hooks that share a counter. `tool.check` decides, `tool.call` spends, `ui.render` shows. The counter is mod state that lives as long as the session. The mod never calls the model, and when the check fails it asks instead of allowing.
+
 ## How it works
 
 - `tool.check` on `Edit` runs before the permission dialog. The hook reads the lines spent so far, adds the lines of this edit, and returns `{ decision: 'allow' }` or `{ decision: 'ask', reason }`. The reason is what the dialog shows.

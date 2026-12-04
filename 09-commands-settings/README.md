@@ -19,6 +19,36 @@ You type `/make` and the menu lists three commands with a green MAKE badge: `/ma
 - Plain: a custom slash command is a Markdown file. It is a prompt that the model reads and then runs with its tools, so it costs a turn and tokens, and the model may word the output its own way. The `/config` list has only the rows the engine ships.
 - With the mod: a command is code. It runs the program itself with `$.process.run` and prints the result as the command's output. The menu row can be restyled, a settings row can be added, and a change to any row, the engine's own included, can be refused from code.
 
+## Behind the scenes
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Disk as Makefile
+    participant Make as make process
+    CC->>Mod: session.start
+    Mod->>Disk: $.fs.read Makefile
+    Mod->>CC: $.command.register make-target per target
+    You->>CC: run slash make-test
+    CC->>Mod: command.run
+    Mod->>CC: $.config.list to read make.quiet
+    Mod->>Make: $.process.run make test
+    Make-->>Mod: output and exit code
+    Mod-->>CC: text with exit, time and 0 tokens
+    CC->>Mod: ui.render CommandRow gives the MAKE badge
+    You->>CC: set make.quiet to false during a build
+    CC->>Mod: config.set
+    alt a make command is running
+        Mod-->>CC: deny with the reason
+    else none running
+        Mod->>CC: next e
+    end
+```
+
+The mod turns a Makefile into slash commands. Each command runs code and prints text, so no model turn starts and no token is spent. The mod also adds a settings row, and a guard on it that refuses a change while a build runs.
+
 ## How it works
 
 - Event `session.start`: read `Makefile` with `$.fs.read`, and call `$.command.register` once for each target. The name is `make-<target>` (names take letters, digits, `_` and `-`, so a colon is not possible). `immediate: true` lets a command run while another one is busy.

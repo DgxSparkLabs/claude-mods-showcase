@@ -23,6 +23,36 @@ After each turn the recording presses `ctrl+o` for a few seconds, so the tool re
 | A settings hook can block a tool call or change its input from a shell script. | A mod can also answer the call with a result of its own, and read the real result before the model does. |
 | A hook cannot run the tool and then edit what it returned. | The mod runs the tool with `next`, edits `result` and `text`, and returns it. |
 
+## Behind the scenes
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Model
+    participant Tool as Bash tool
+    participant Disk
+    You->>CC: ask to delete notes/old.md
+    CC->>Model: run the prompt
+    Model->>CC: Bash call rm notes/old.md
+    CC->>Mod: tool.call for Bash
+    alt command is a plain rm
+        Mod->>Disk: $.process.run moves file to .understudy
+        Mod-->>CC: result caught by understudy, next not called
+    else command is a plain ls
+        Mod->>Tool: next with command ls -logA
+        Tool-->>Mod: real result
+        Mod-->>CC: result plus footer line
+    else any other command
+        Mod->>Tool: next with e unchanged
+        Tool-->>CC: real result
+    end
+    CC->>Model: tool result
+```
+
+The mod sits at the tool call, between the model and the tool. For a delete it answers in place, so the tool never runs. For `ls` it runs the tool through `next` with a new input and edits the result before the model reads it.
+
 ## How it works
 
 One hook, `tool.call`, matched to the `Bash` tool. `$.process.run` moves the file. `next` runs the tool.

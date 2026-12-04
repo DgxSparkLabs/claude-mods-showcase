@@ -29,6 +29,32 @@ After each turn the recording presses `ctrl+o` for a few seconds, so the tool re
 
 The tool still looks like any MCP tool to the model. Its name is `mcp__mirror__my_context`.
 
+## Behind the scenes
+
+```mermaid
+sequenceDiagram
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Sess as Session usage
+    participant Model
+    CC->>Mod: session.start
+    Mod->>CC: $.tool.register my_context and my_cost
+    CC->>Mod: tool.describe for each tool
+    Mod->>Sess: $.session.usage
+    Sess-->>Mod: tokens, percent and cost
+    Mod-->>CC: description with the percent filled in
+    CC->>Model: tool list with those descriptions
+    Model->>CC: call my_context and my_cost
+    CC->>Mod: tool.run for each tool
+    Mod->>Sess: $.session.usage
+    Mod-->>CC: result text, no real tool runs
+    CC->>Model: results
+    CC->>Mod: turn.complete
+    Mod->>CC: $.ui.invalidate tool.describe
+```
+
+The mod registers tools that have no program behind them. When the model calls one, the mod answers from the live session numbers. It also rewrites each tool description after every turn, so the model sees the current fill before it decides to call.
+
 ## How it works
 
 - Call `$.tool.register({ name, description, inputSchema, isDeferred: false })` at `session.start`. The hook awaits it, so the tools are listed from turn one. `isDeferred: false` puts the schema in the prompt, so the model does not need a tool search first.
