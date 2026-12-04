@@ -1,0 +1,27 @@
+[
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "Add retry logic to fetch.py: try up to 3 times. Edit the file with the Edit tool, then reply with one short sentence. Do nothing else."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "sleep": 25
+ },
+ {
+  "type": "text",
+  "text": "What did the review report say? Quote its last line. Do not use tools."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "sleep": 5
+ }
+]

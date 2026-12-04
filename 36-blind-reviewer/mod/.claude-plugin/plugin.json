@@ -1,0 +1,1 @@
+{ "name": "blind", "version": "0.1.0", "description": "Demo: a reviewer agent runs, and the mod appends a labelled marker to its report.", "types": "./types/index.d.ts", "author": { "name": "claude-mods-showcase" } }
