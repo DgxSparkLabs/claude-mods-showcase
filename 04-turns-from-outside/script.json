@@ -1,0 +1,10 @@
+[
+  {"sleep": 4},
+  {"pane2": "cp staged/crash-0412.txt inbox/crash-0412.txt"},
+  {"sleep": 8},
+  {"wait_idle": true},
+  {"pane2": "DROP_ROLE=B claude --model haiku --plugin-dir \"$(cat .drop/mod-path)\""},
+  {"sleep": 16},
+  {"wait_idle": true, "timeout": 150},
+  {"sleep": 2}
+]

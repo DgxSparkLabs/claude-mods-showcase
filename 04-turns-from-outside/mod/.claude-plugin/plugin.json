@@ -1,0 +1,1 @@
+{ "name": "drop-box", "version": "0.1.0", "description": "Starts turns from outside the keyboard: a file in inbox/, a timer, a message from another session.", "types": "./types/index.d.ts" }

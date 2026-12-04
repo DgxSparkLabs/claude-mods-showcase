@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "app.py", line 6, in report
+    return [average(b) for b in batches]
+  File "app.py", line 2, in average
+    return sum(values) / len(values)
+ZeroDivisionError: division by zero
