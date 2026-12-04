@@ -49,7 +49,7 @@ Mods are an early-access API and change between releases. Each folder README nam
 | [07](07-mentions-reminders/) | <a href="07-mentions-reminders/"><img src="07-mentions-reminders/recording.svg" width="260" alt="Recording of demo 07"></a> | **[@-mentions and reminders](07-mentions-reminders/)**<br>@ means what it means | Redirect or refuse what `@path` reads; rewrite injected reminders. |
 | [08](08-custom-tools/) | <a href="08-custom-tools/"><img src="08-custom-tools/recording.svg" width="260" alt="Recording of demo 08"></a> | **[Custom tools](08-custom-tools/)**<br>Tools that look at the model | Give the model new tools that run inside the session. |
 | 09 | planned | **Slash commands and settings rows** | Add `/commands` at run time and guard `/config` rows. |
-| 10 | planned | **Panes** | A framed panel beside the chat with buttons, inputs and selects. |
+| [10](10-panes/) | <a href="10-panes/"><img src="10-panes/recording.svg" width="260" alt="Recording of demo 10"></a> | **[Panes](10-panes/)**<br>Keep or revert, per file | A framed panel beside the chat with buttons, inputs and selects. |
 | [11](11-band-cell/) | <a href="11-band-cell/"><img src="11-band-cell/recording.svg" width="260" alt="Recording of demo 11"></a> | **[Band and cell beside the prompt](11-band-cell/)**<br>The turn's trail, always visible | A live row above the prompt and a small cell next to it. |
 | 12 | planned | **Redraw the transcript** | Draw tool rows, results, code blocks and messages your way. |
 | 13 | planned | **The chrome** | Spinner words, turn duration, welcome header, placeholder, tips. |
