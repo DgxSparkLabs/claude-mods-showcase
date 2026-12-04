@@ -17,7 +17,7 @@ You type `/make` and the menu lists three commands with a green MAKE badge: `/ma
 ## Plain Claude Code vs with this mod
 
 - Plain: a custom slash command is a Markdown file. It is a prompt that the model reads and then runs with its tools, so it costs a turn and tokens, and the model may word the output its own way. The `/config` list has only the rows the engine ships.
-- With the mod: a command is code. It runs the program itself with `$.process.run` and prints the result as the command's output. The menu row can be restyled, a settings row can be added, and a change to any row, the engine's own included, can be refused from code.
+- With the mod: a command is code. It runs the program itself with [`$.process.run`](../docs/DOLLAR_REFERENCE.md#ref-dollar-process-run) and prints the result as the command's output. The menu row can be restyled, a settings row can be added, and a change to any row, the engine's own included, can be refused from code.
 
 ## Behind the scenes
 
@@ -57,19 +57,19 @@ sequenceDiagram
 
 **Step by step**
 
-1. The session opens. The mod gets its first chance to act. `session.start` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-session))
-2. The mod reads the `Makefile` of the folder to find the targets. `$.fs.read` ([reference](../docs/DOLLAR_REFERENCE.md#noun-fs))
-3. For each target the mod adds a slash command, like `/make-test`. `$.command.register` ([reference](../docs/DOLLAR_REFERENCE.md#noun-command))
+1. The session opens. The mod gets its first chance to act. [`session.start`](../docs/DOLLAR_REFERENCE.md#ref-session-start) ([reference](../docs/DOLLAR_REFERENCE.md#event-group-session))
+2. The mod reads the `Makefile` of the folder to find the targets. [`$.fs.read`](../docs/DOLLAR_REFERENCE.md#ref-dollar-fs-read) ([reference](../docs/DOLLAR_REFERENCE.md#noun-fs))
+3. For each target the mod adds a slash command, like `/make-test`. [`$.command.register`](../docs/DOLLAR_REFERENCE.md#ref-dollar-command-register) ([reference](../docs/DOLLAR_REFERENCE.md#noun-command))
 4. You type one of the new commands.
-5. Claude Code does not run it itself. It asks the mod. `command.run` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-command))
-6. The mod checks whether quiet mode is on, so it knows whether to print the command line. `$.config.list` ([reference](../docs/DOLLAR_REFERENCE.md#noun-config))
-7. The mod starts the real `make` program with the target name. `$.process.run` ([reference](../docs/DOLLAR_REFERENCE.md#noun-process))
+5. Claude Code does not run it itself. It asks the mod. [`command.run`](../docs/DOLLAR_REFERENCE.md#ref-command-run) ([reference](../docs/DOLLAR_REFERENCE.md#event-group-command))
+6. The mod checks whether quiet mode is on, so it knows whether to print the command line. [`$.config.list`](../docs/DOLLAR_REFERENCE.md#ref-dollar-config-list) ([reference](../docs/DOLLAR_REFERENCE.md#noun-config))
+7. The mod starts the real `make` program with the target name. [`$.process.run`](../docs/DOLLAR_REFERENCE.md#ref-dollar-process-run) ([reference](../docs/DOLLAR_REFERENCE.md#noun-process))
 8. `make` returns its output and an exit code.
-9. The mod answers with text: output, exit code, time and `0 tokens`. The model never sees it. `command.run` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-command))
-10. Claude Code draws each row of the slash menu and offers it to the mod. `ui.render` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-ui))
-11. The mod replaces the row's extra part with a green MAKE badge. Only `Box` and `Text` are allowed here.
+9. The mod answers with text: output, exit code, time and `0 tokens`. The model never sees it. [`command.run`](../docs/DOLLAR_REFERENCE.md#ref-command-run) ([reference](../docs/DOLLAR_REFERENCE.md#event-group-command))
+10. Claude Code draws each row of the slash menu and offers it to the mod. [`ui.render`](../docs/DOLLAR_REFERENCE.md#ref-ui-render) ([reference](../docs/DOLLAR_REFERENCE.md#event-group-ui))
+11. The mod replaces the row's extra part with a green MAKE badge. Only [`Box`](../docs/DOLLAR_REFERENCE.md#ref-box) and [`Text`](../docs/DOLLAR_REFERENCE.md#ref-text) are allowed here.
 12. You try to switch the quiet setting off with `/config make.quiet=false`, while `/make-build` still runs.
-13. Before saving, Claude Code offers the change to the mod. `config.set` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-config))
+13. Before saving, Claude Code offers the change to the mod. [`config.set`](../docs/DOLLAR_REFERENCE.md#ref-config-set) ([reference](../docs/DOLLAR_REFERENCE.md#event-group-config))
 14. The mod says no and gives the reason, because a build is running. The setting stays on.
 
 What the mod creates: `/make-test`, `/make-lint` and `/make-build` are slash commands that run one Makefile target each. `make.quiet` is a settings row, "Run make in quiet mode", that hides the `$ make ...` line.
@@ -78,11 +78,11 @@ The mod turns a Makefile into slash commands. Each command runs a program and pr
 
 ## How it works
 
-- Event `session.start`: read `Makefile` with `$.fs.read`, and call `$.command.register` once for each target. The name is `make-<target>` (names take letters, digits, `_` and `-`, so a colon is not possible). `immediate: true` lets a command run while another one is busy.
-- Event `command.run`: runs `make` (or `make -s`) with `$.process.run` and answers `{ text }`. Answering without calling `next` means the engine starts no turn.
-- Event `ui.render` with `component: 'CommandRow'`: draws the badge. Only `Box` and `Text` are allowed in this tree.
-- The manifest's `userConfig` field `quiet` makes the `/config` row. Event `config.describe` renames it. `$.config.list()` reads its value.
-- Event `config.set` for the key `make.quiet`: answers `{ deny }` while a build runs.
+- Event [`session.start`](../docs/DOLLAR_REFERENCE.md#ref-session-start): read `Makefile` with [`$.fs.read`](../docs/DOLLAR_REFERENCE.md#ref-dollar-fs-read), and call [`$.command.register`](../docs/DOLLAR_REFERENCE.md#ref-dollar-command-register) once for each target. The name is `make-<target>` (names take letters, digits, `_` and `-`, so a colon is not possible). `immediate: true` lets a command run while another one is busy.
+- Event [`command.run`](../docs/DOLLAR_REFERENCE.md#ref-command-run): runs `make` (or `make -s`) with [`$.process.run`](../docs/DOLLAR_REFERENCE.md#ref-dollar-process-run) and answers `{ text }`. Answering without calling `next` means the engine starts no turn.
+- Event [`ui.render`](../docs/DOLLAR_REFERENCE.md#ref-ui-render) with `component: 'CommandRow'`: draws the badge. Only [`Box`](../docs/DOLLAR_REFERENCE.md#ref-box) and [`Text`](../docs/DOLLAR_REFERENCE.md#ref-text) are allowed in this tree.
+- The manifest's `userConfig` field `quiet` makes the `/config` row. Event [`config.describe`](../docs/DOLLAR_REFERENCE.md#ref-config-describe) renames it. [`$.config.list()`](../docs/DOLLAR_REFERENCE.md#ref-dollar-config-list) reads its value.
+- Event [`config.set`](../docs/DOLLAR_REFERENCE.md#ref-config-set) for the key `make.quiet`: answers `{ deny }` while a build runs.
 
 Key lines in `mod/hooks/register.tsx`:
 
@@ -98,7 +98,7 @@ on('config.set', { key: KEY }, ($, e, next) => {
 Things that differ from the first plan:
 
 - The plan used `/make:test`. A command name cannot hold a colon, so the commands are `/make-test`, `/make-lint` and `/make-build`.
-- In the trial, moving through the `/config` menu with the arrow keys was not reliable in tmux (a key landed on the engine's "Claude-drafted feedback" row instead). So the recording turns the row on with `/config make.quiet=true`, which goes through the same `config.set` hook. The menu is used to show that the row is there.
+- In the trial, moving through the `/config` menu with the arrow keys was not reliable in tmux (a key landed on the engine's "Claude-drafted feedback" row instead). So the recording turns the row on with `/config make.quiet=true`, which goes through the same [`config.set`](../docs/DOLLAR_REFERENCE.md#ref-config-set) hook. The menu is used to show that the row is there.
 - The command output is plain text, not Markdown code, because the output row printed code fences as they were.
 
 ## Try it
@@ -112,3 +112,21 @@ Start it in a folder that has a `Makefile`. Type `/make`, run a target, then ope
 ## Recorded on
 
 Claude Code 2.1.336, model haiku, 110x44 terminal, by `python3 runner/record.py 09-commands-settings --rows 44`.
+
+## Interfaces used
+
+Generated by `python3 tools/crosslink.py`. Each item: its full entry in the `$` reference, then the line in this demo that uses it.
+
+- [`ui.render`](../docs/DOLLAR_REFERENCE.md#ref-ui-render) · [`mod/hooks/register.tsx` line 48](mod/hooks/register.tsx#L48)
+- [`command.run`](../docs/DOLLAR_REFERENCE.md#ref-command-run) · [`mod/hooks/register.tsx` line 29](mod/hooks/register.tsx#L29)
+- [`config.set`](../docs/DOLLAR_REFERENCE.md#ref-config-set) · [`mod/hooks/register.tsx` line 59](mod/hooks/register.tsx#L59)
+- [`config.describe`](../docs/DOLLAR_REFERENCE.md#ref-config-describe) · [`mod/hooks/register.tsx` line 55](mod/hooks/register.tsx#L55)
+- [`session.start`](../docs/DOLLAR_REFERENCE.md#ref-session-start) · [`mod/hooks/register.tsx` line 21](mod/hooks/register.tsx#L21)
+- [`$.ui.resolve`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-resolve) · [`mod/hooks/register.tsx` line 50](mod/hooks/register.tsx#L50)
+- [`$.command.register`](../docs/DOLLAR_REFERENCE.md#ref-dollar-command-register) · [`mod/hooks/register.tsx` line 23](mod/hooks/register.tsx#L23)
+- [`$.config.list`](../docs/DOLLAR_REFERENCE.md#ref-dollar-config-list) · [`mod/hooks/register.tsx` line 13](mod/hooks/register.tsx#L13)
+- [`$.fs.read`](../docs/DOLLAR_REFERENCE.md#ref-dollar-fs-read) · [`mod/hooks/register.tsx` line 7](mod/hooks/register.tsx#L7)
+- [`$.clock.now`](../docs/DOLLAR_REFERENCE.md#ref-dollar-clock-now) · [`mod/hooks/register.tsx` line 36](mod/hooks/register.tsx#L36)
+- [`$.process.run`](../docs/DOLLAR_REFERENCE.md#ref-dollar-process-run) · [`mod/hooks/register.tsx` line 37](mod/hooks/register.tsx#L37)
+- [`CommandRow`](../docs/DOLLAR_REFERENCE.md#ref-commandrow) · [`mod/hooks/register.tsx` line 48](mod/hooks/register.tsx#L48)
+- [`Text`](../docs/DOLLAR_REFERENCE.md#ref-text) · [`mod/hooks/register.tsx` line 51](mod/hooks/register.tsx#L51)

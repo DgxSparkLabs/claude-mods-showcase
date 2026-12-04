@@ -16,8 +16,8 @@ You type `/qr`. The mod asks git for the remote of this folder (`https://github.
 ## Plain Claude Code vs with this mod
 
 - Plain: to get the remote, the model must call a shell tool, and the answer is text. A QR code needs a program the model has to write or find, then run through the shell; you pay tokens and wait for each step.
-- With the mod: the mod runs `git` itself (`$.process.run`), runs the encoder itself (`$.wasm.compile`) and draws the result as cells (`Raster`). It takes a few tens of milliseconds and costs nothing.
-- The demo makes no network call. `$.http.fetch`, `$.fs` and `$.mcp` belong to the same host layer and work the same way: the mod acts, the model does not.
+- With the mod: the mod runs `git` itself ([`$.process.run`](../docs/DOLLAR_REFERENCE.md#ref-dollar-process-run)), runs the encoder itself ([`$.wasm.compile`](../docs/DOLLAR_REFERENCE.md#ref-dollar-wasm-compile)) and draws the result as cells ([`Raster`](../docs/DOLLAR_REFERENCE.md#ref-raster)). It takes a few tens of milliseconds and costs nothing.
+- The demo makes no network call. [`$.http.fetch`](../docs/DOLLAR_REFERENCE.md#ref-dollar-http-fetch), [`$.fs`](../docs/DOLLAR_REFERENCE.md#noun-fs) and [`$.mcp`](../docs/DOLLAR_REFERENCE.md#noun-mcp) belong to the same host layer and work the same way: the mod acts, the model does not.
 
 ## Behind the scenes
 
@@ -71,21 +71,21 @@ sequenceDiagram
 7. The module hands the check bytes back. [`memory`](../docs/DOLLAR_REFERENCE.md#noun-wasm)
 8. The mod opens a pane for the picture. [`$.ui.open`](../docs/DOLLAR_REFERENCE.md#noun-ui)
 9. Claude Code asks the mod what to draw in the pane. [`ui.render`](../docs/DOLLAR_REFERENCE.md#event-group-ui)
-10. The mod answers with two text lines and a `Raster`, a grid of coloured cells. Each cell holds two QR modules. [`Raster`](../docs/DOLLAR_REFERENCE.md#element-raster)
+10. The mod answers with two text lines and a [`Raster`](../docs/DOLLAR_REFERENCE.md#ref-raster), a grid of coloured cells. Each cell holds two QR modules. [`Raster`](../docs/DOLLAR_REFERENCE.md#element-raster)
 11. Claude Code draws the pane on the screen. Esc closes it. [`Pane`](../docs/DOLLAR_REFERENCE.md#render-site-pane)
 12. The mod gives the command its own output text. That text is the only reply, and it says no model was called. [`command.run`](../docs/DOLLAR_REFERENCE.md#event-group-command)
 
 `/qr` is the command this mod adds. It draws a QR code of the repository address, or of a web address you type. `rs.wasm` is the small module that does the error-check maths. It was written by hand, and `tools/build_rs_wasm.py` builds it.
 
-The mod answers a slash command on its own. The model is never asked. The host calls do the work. A child process finds the remote, a WebAssembly module makes the check bytes, and a `Raster` draws the picture.
+The mod answers a slash command on its own. The model is never asked. The host calls do the work. A child process finds the remote, a WebAssembly module makes the check bytes, and a [`Raster`](../docs/DOLLAR_REFERENCE.md#ref-raster) draws the picture.
 
 ## How it works
 
-- Event `session.start` and call `$.command.register`: add `/qr`.
-- Event `command.run` (matcher `command: 'qr'`): `e.args` is the text after `/qr`. With no argument the mod calls `$.process.run(['git', 'remote', 'get-url', 'origin'])`: no shell, an argument list. Then it calls `$.ui.open` for the pane.
-- Call `$.wasm.compile('../wasm/rs.wasm')`, then `WebAssembly.instantiate`. The module exports `ecc(dataPtr, n, eccLen, outPtr)`, a Reed-Solomon encoder over GF(256). The mod writes the data bytes into the module's memory and reads the check bytes back.
+- Event [`session.start`](../docs/DOLLAR_REFERENCE.md#ref-session-start) and call [`$.command.register`](../docs/DOLLAR_REFERENCE.md#ref-dollar-command-register): add `/qr`.
+- Event [`command.run`](../docs/DOLLAR_REFERENCE.md#ref-command-run) (matcher `command: 'qr'`): `e.args` is the text after `/qr`. With no argument the mod calls `$.process.run(['git', 'remote', 'get-url', 'origin'])`: no shell, an argument list. Then it calls [`$.ui.open`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-open) for the pane.
+- Call [`$.wasm.compile('../wasm/rs.wasm')`](../docs/DOLLAR_REFERENCE.md#ref-dollar-wasm-compile), then `WebAssembly.instantiate`. The module exports `ecc(dataPtr, n, eccLen, outPtr)`, a Reed-Solomon encoder over GF(256). The mod writes the data bytes into the module's memory and reads the check bytes back.
 - The rest of the QR code is plain code in `register.tsx`: byte mode bits, the matrix with finder, timing and alignment patterns, the zigzag placement, eight masks with a penalty score, format bits. It covers versions 1 to 4 at level L (up to 78 bytes).
-- Event `ui.render` for the `Pane`: draws two text lines and a `Raster`. Each cell is a `▀` with the upper module as foreground and the lower module as background, so one cell holds two modules and the code stays square.
+- Event [`ui.render`](../docs/DOLLAR_REFERENCE.md#ref-ui-render) for the [`Pane`](../docs/DOLLAR_REFERENCE.md#ref-pane): draws two text lines and a [`Raster`](../docs/DOLLAR_REFERENCE.md#ref-raster). Each cell is a `▀` with the upper module as foreground and the lower module as background, so one cell holds two modules and the code stays square.
 - `rs.wasm` has no toolchain behind it: `tools/build_rs_wasm.py` writes the bytes by hand. It was checked against a reference in Python and against a known test vector. `claude plugin validate` lists its imports (none) and exports.
 
 Key lines in `mod/hooks/register.tsx`:
@@ -113,3 +113,20 @@ Run `/qr`, then `/qr` followed by any address of up to 78 bytes. Esc closes the 
 ## Recorded on
 
 Claude Code 2.1.336, model haiku, 110x44 terminal, by `python3 runner/record.py 23-host --rows 44`.
+
+## Interfaces used
+
+Generated by `python3 tools/crosslink.py`. Each item: its full entry in the `$` reference, then the line in this demo that uses it.
+
+- [`ui.render`](../docs/DOLLAR_REFERENCE.md#ref-ui-render) · [`mod/hooks/register.tsx` line 176](mod/hooks/register.tsx#L176)
+- [`command.run`](../docs/DOLLAR_REFERENCE.md#ref-command-run) · [`mod/hooks/register.tsx` line 161](mod/hooks/register.tsx#L161)
+- [`session.start`](../docs/DOLLAR_REFERENCE.md#ref-session-start) · [`mod/hooks/register.tsx` line 156](mod/hooks/register.tsx#L156)
+- [`$.ui.resolve`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-resolve) · [`mod/hooks/register.tsx` line 177](mod/hooks/register.tsx#L177)
+- [`$.ui.open`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-open) · [`mod/hooks/register.tsx` line 172](mod/hooks/register.tsx#L172)
+- [`$.command.register`](../docs/DOLLAR_REFERENCE.md#ref-dollar-command-register) · [`mod/hooks/register.tsx` line 157](mod/hooks/register.tsx#L157)
+- [`$.process.run`](../docs/DOLLAR_REFERENCE.md#ref-dollar-process-run) · [`mod/hooks/register.tsx` line 165](mod/hooks/register.tsx#L165)
+- [`$.wasm.compile`](../docs/DOLLAR_REFERENCE.md#ref-dollar-wasm-compile) · [`mod/hooks/register.tsx` line 17](mod/hooks/register.tsx#L17)
+- [`Pane`](../docs/DOLLAR_REFERENCE.md#ref-pane) · [`mod/hooks/register.tsx` line 176](mod/hooks/register.tsx#L176)
+- [`Box`](../docs/DOLLAR_REFERENCE.md#ref-box) · [`mod/hooks/register.tsx` line 181](mod/hooks/register.tsx#L181)
+- [`Text`](../docs/DOLLAR_REFERENCE.md#ref-text) · [`mod/hooks/register.tsx` line 178](mod/hooks/register.tsx#L178)
+- [`Raster`](../docs/DOLLAR_REFERENCE.md#ref-raster) · [`mod/hooks/register.tsx` line 184](mod/hooks/register.tsx#L184)

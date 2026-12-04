@@ -18,11 +18,11 @@ A hook has the shape `($, e, next)`. Several mods are stacked, and the chain ord
 
 A hook can watch (call `next` and return its result), change (call `next` with a changed `e`, or change the result), or replace (return without calling `next`).
 
-To draw, a `ui.render` hook returns a tree of building blocks such as Box, Text and Button, taken from `$.ui.resolve(e)`, for one spot on the screen.
+To draw, a [`ui.render`](docs/DOLLAR_REFERENCE.md#ref-ui-render) hook returns a tree of building blocks such as Box, Text and Button, taken from [`$.ui.resolve(e)`](docs/DOLLAR_REFERENCE.md#ref-dollar-ui-resolve), for one spot on the screen.
 
-A mod has three places to keep data. Module variables are lost on reload. `$.state` survives a hot reload and lasts for the session. `$.store` survives across sessions.
+A mod has three places to keep data. Module variables are lost on reload. [`$.state`](docs/DOLLAR_REFERENCE.md#noun-state) survives a hot reload and lasts for the session. [`$.store`](docs/DOLLAR_REFERENCE.md#noun-store) survives across sessions.
 
-A mod is a plugin folder: `plugin.json`, `hooks/hooks.json` and `hooks/register.tsx`, plus `types/index.d.ts` for `$.state`. Load it with `claude --plugin-dir`; saving a file reloads it.
+A mod is a plugin folder: `plugin.json`, `hooks/hooks.json` and `hooks/register.tsx`, plus `types/index.d.ts` for [`$.state`](docs/DOLLAR_REFERENCE.md#noun-state). Load it with `claude --plugin-dir`; saving a file reloads it.
 
 A mod runs inside the session process and can see and rewrite your prompts, tool calls, results and the screen. Installing one is full trust.
 

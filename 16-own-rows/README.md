@@ -14,7 +14,7 @@ You ask Claude to add a `--verbose` flag to `cli.py`. It edits the file and answ
 
 ## Plain Claude Code vs with this mod
 
-- Plain: every row in the transcript comes from the engine (your prompts, answers, tool calls, notices). A plugin can print a dim line with `$.ui.log`, but that line is not a kept row and is gone after a resume.
+- Plain: every row in the transcript comes from the engine (your prompts, answers, tool calls, notices). A plugin can print a dim line with [`$.ui.log`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-log), but that line is not a kept row and is gone after a resume.
 - With the mod: the mod appends a row with its own name (`recap.card`) and its own data. The transcript file keeps it, the mod draws it as it likes, and a resume brings it back. The model does not read the row, because it is a notice.
 
 ## Behind the scenes
@@ -59,16 +59,16 @@ sequenceDiagram
 **Step by step**
 
 1. You send a prompt.
-2. Claude Code tells the mod. The mod empties its list of changed files. `prompt.submit` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-prompt))
+2. Claude Code tells the mod. The mod empties its list of changed files. [`prompt.submit`](../docs/DOLLAR_REFERENCE.md#ref-prompt-submit) ([reference](../docs/DOLLAR_REFERENCE.md#event-group-prompt))
 3. Claude Code sends the request to the model, as normal.
 4. The model edits files and writes its answer.
-5. Each time the model edits or writes a file, the mod notes the file name and lets the tool run. `tool.call` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-tool))
-6. The turn ends. `turn.complete` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-turn))
-7. The mod asks a small, cheap model to sum up the answer in at most 12 words. `$.model.complete` ([reference](../docs/DOLLAR_REFERENCE.md#noun-model))
+5. Each time the model edits or writes a file, the mod notes the file name and lets the tool run. [`tool.call`](../docs/DOLLAR_REFERENCE.md#ref-tool-call) ([reference](../docs/DOLLAR_REFERENCE.md#event-group-tool))
+6. The turn ends. [`turn.complete`](../docs/DOLLAR_REFERENCE.md#ref-turn-complete) ([reference](../docs/DOLLAR_REFERENCE.md#event-group-turn))
+7. The mod asks a small, cheap model to sum up the answer in at most 12 words. [`$.model.complete`](../docs/DOLLAR_REFERENCE.md#ref-dollar-model-complete) ([reference](../docs/DOLLAR_REFERENCE.md#noun-model))
 8. The small model returns the recap line.
-9. The mod counts the earlier cards, to number the new one. `$.session.messages` ([reference](../docs/DOLLAR_REFERENCE.md#noun-session))
-10. The mod adds a row to the conversation, named `recap.card`. The row is stored in the transcript file. `$.session.append` ([reference](../docs/DOLLAR_REFERENCE.md#noun-session))
-11. Claude Code asks the mod how to draw that named row. `ui.render` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-ui))
+9. The mod counts the earlier cards, to number the new one. [`$.session.messages`](../docs/DOLLAR_REFERENCE.md#ref-dollar-session-messages) ([reference](../docs/DOLLAR_REFERENCE.md#noun-session))
+10. The mod adds a row to the conversation, named `recap.card`. The row is stored in the transcript file. [`$.session.append`](../docs/DOLLAR_REFERENCE.md#ref-dollar-session-append) ([reference](../docs/DOLLAR_REFERENCE.md#noun-session))
+11. Claude Code asks the mod how to draw that named row. [`ui.render`](../docs/DOLLAR_REFERENCE.md#ref-ui-render) ([reference](../docs/DOLLAR_REFERENCE.md#event-group-ui))
 12. The mod draws a framed card: "Recap 1", the line, and the files changed.
 
 What the mod creates: the `recap.card` row, a card in the conversation. The main model never reads it.
@@ -77,10 +77,10 @@ The mod adds its own row to the conversation. After the turn it asks a cheap mod
 
 ## How it works
 
-- Event `tool.call` for `Edit` and `Write`: remember the file name of each change in this turn.
-- Event `turn.complete`: ask `$.model.complete({ model: 'haiku', ... })` for a recap of at most 12 words, then call `$.session.append` with `type: 'system'`, `name: 'recap.card'` and `data: { n, line, files }`.
-- Event `ui.render` with matcher `{ plugin: 'recap', component: 'card' }`: the engine raises it for each named row, with `props.text` and `props.data`. The hook draws the frame.
-- Call `$.session.messages({ name: 'recap.card' })`: counts the cards so far, for the number.
+- Event [`tool.call`](../docs/DOLLAR_REFERENCE.md#ref-tool-call) for `Edit` and `Write`: remember the file name of each change in this turn.
+- Event [`turn.complete`](../docs/DOLLAR_REFERENCE.md#ref-turn-complete): ask [`$.model.complete({ model: 'haiku', ... })`](../docs/DOLLAR_REFERENCE.md#ref-dollar-model-complete) for a recap of at most 12 words, then call [`$.session.append`](../docs/DOLLAR_REFERENCE.md#ref-dollar-session-append) with `type: 'system'`, `name: 'recap.card'` and `data: { n, line, files }`.
+- Event [`ui.render`](../docs/DOLLAR_REFERENCE.md#ref-ui-render) with matcher `{ plugin: 'recap', component: 'card' }`: the engine raises it for each named row, with `props.text` and `props.data`. The hook draws the frame.
+- Call [`$.session.messages({ name: 'recap.card' })`](../docs/DOLLAR_REFERENCE.md#ref-dollar-session-messages): counts the cards so far, for the number.
 
 Key lines in `mod/hooks/register.tsx`:
 
@@ -94,7 +94,7 @@ await $.session.append({
 
 Two things differ from the plan:
 
-- The plan said to use `$.ui.place` and state with `lasts: "transcript"`. The docs say `$.ui.place` rows are display only and `--resume` brings none back. A named row from `$.session.append` is stored in the transcript, so the demo uses that, and needs no plugin state.
+- The plan said to use [`$.ui.place`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-place) and state with `lasts: "transcript"`. The docs say [`$.ui.place`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-place) rows are display only and `--resume` brings none back. A named row from [`$.session.append`](../docs/DOLLAR_REFERENCE.md#ref-dollar-session-append) is stored in the transcript, so the demo uses that, and needs no plugin state.
 - The plan said the driver quits and runs `claude --resume`. The recorder runs one session, so the demo uses `/clear` and then `/resume` inside it.
 
 ## Try it
@@ -108,3 +108,18 @@ Ask Claude to edit a file. A card follows each answer. Run `/clear`, then `/resu
 ## Recorded on
 
 Claude Code 2.1.336, model haiku, 110x44 terminal, by `python3 runner/record.py 16-own-rows --rows 44`.
+
+## Interfaces used
+
+Generated by `python3 tools/crosslink.py`. Each item: its full entry in the `$` reference, then the line in this demo that uses it.
+
+- [`tool.call`](../docs/DOLLAR_REFERENCE.md#ref-tool-call) · [`mod/hooks/register.tsx` line 24](mod/hooks/register.tsx#L24)
+- [`ui.render`](../docs/DOLLAR_REFERENCE.md#ref-ui-render) · [`mod/hooks/register.tsx` line 47](mod/hooks/register.tsx#L47)
+- [`prompt.submit`](../docs/DOLLAR_REFERENCE.md#ref-prompt-submit) · [`mod/hooks/register.tsx` line 17](mod/hooks/register.tsx#L17)
+- [`turn.complete`](../docs/DOLLAR_REFERENCE.md#ref-turn-complete) · [`mod/hooks/register.tsx` line 33](mod/hooks/register.tsx#L33)
+- [`$.ui.resolve`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-resolve) · [`mod/hooks/register.tsx` line 48](mod/hooks/register.tsx#L48)
+- [`$.model.complete`](../docs/DOLLAR_REFERENCE.md#ref-dollar-model-complete) · [`mod/hooks/register.tsx` line 9](mod/hooks/register.tsx#L9)
+- [`$.session.messages`](../docs/DOLLAR_REFERENCE.md#ref-dollar-session-messages) · [`mod/hooks/register.tsx` line 36](mod/hooks/register.tsx#L36)
+- [`$.session.append`](../docs/DOLLAR_REFERENCE.md#ref-dollar-session-append) · [`mod/hooks/register.tsx` line 38](mod/hooks/register.tsx#L38)
+- [`Box`](../docs/DOLLAR_REFERENCE.md#ref-box) · [`mod/hooks/register.tsx` line 52](mod/hooks/register.tsx#L52)
+- [`Text`](../docs/DOLLAR_REFERENCE.md#ref-text) · [`mod/hooks/register.tsx` line 53](mod/hooks/register.tsx#L53)

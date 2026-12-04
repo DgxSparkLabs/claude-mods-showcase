@@ -2,7 +2,7 @@
 
 ## What you will see
 
-A band above the prompt counts tool calls in three places at once: `module variable`, `this session ($.state)` and `all sessions ($.store)`, plus a `timer` that counts seconds. You ask for two tool calls and all three numbers read 2 (the store also holds counts from earlier sessions). Then the driver edits the mod's source file, changing `const COLOR = 'cyan'` to `'magenta'`. The mod reloads, a line says `tally: reloaded`, and the band turns magenta. The `module variable` falls back to 0. The `$.state` number stays, and so does the timer. After one more call the module variable is 1 and `$.state` is 3. Last, the driver types `/exit` and starts a new session. Now `this session` is 0 and `all sessions` is still 3. One call later it is 4.
+A band above the prompt counts tool calls in three places at once: `module variable`, `this session ($.state)` and `all sessions ($.store)`, plus a `timer` that counts seconds. You ask for two tool calls and all three numbers read 2 (the store also holds counts from earlier sessions). Then the driver edits the mod's source file, changing `const COLOR = 'cyan'` to `'magenta'`. The mod reloads, a line says `tally: reloaded`, and the band turns magenta. The `module variable` falls back to 0. The [`$.state`](../docs/DOLLAR_REFERENCE.md#noun-state) number stays, and so does the timer. After one more call the module variable is 1 and [`$.state`](../docs/DOLLAR_REFERENCE.md#noun-state) is 3. Last, the driver types `/exit` and starts a new session. Now `this session` is 0 and `all sessions` is still 3. One call later it is 4.
 
 ![recording](recording.svg)
 
@@ -16,8 +16,8 @@ A band above the prompt counts tool calls in three places at once: `module varia
 ## Plain Claude Code vs with this mod
 
 - Plain: a hook is a shell command that starts and ends on each event. It keeps nothing unless it writes a file itself, and it has no timer and no way to redraw the screen.
-- With the mod: the host holds named values for you (`$.state`, kept until the session ends, even across edits of your code), a small store file shared by all sessions (`$.store`), and timers (`$.clock`). Editing the mod while you work does not lose your numbers, and a new session can still read the old ones.
-- The part new mod authors get wrong: a normal variable in the file is lost at each reload. Keep anything you draw in `$.state`, and anything you need next week in `$.store`.
+- With the mod: the host holds named values for you ([`$.state`](../docs/DOLLAR_REFERENCE.md#noun-state), kept until the session ends, even across edits of your code), a small store file shared by all sessions ([`$.store`](../docs/DOLLAR_REFERENCE.md#noun-store)), and timers ([`$.clock`](../docs/DOLLAR_REFERENCE.md#noun-clock)). Editing the mod while you work does not lose your numbers, and a new session can still read the old ones.
+- The part new mod authors get wrong: a normal variable in the file is lost at each reload. Keep anything you draw in [`$.state`](../docs/DOLLAR_REFERENCE.md#noun-state), and anything you need next week in [`$.store`](../docs/DOLLAR_REFERENCE.md#noun-store).
 
 ## Behind the scenes
 
@@ -76,15 +76,15 @@ sequenceDiagram
 
 The band is the one thing this mod creates. It shows four numbers with four lifetimes. `tally` is the band's name. `/exit` and the colour edit are done by helper scripts in `seed/`, not by the mod.
 
-The mod keeps one count in four places with four lifetimes. A plain variable dies at a reload. `$.state` lives in the host and survives a reload. `$.store` is a file and survives a restart too. The timer stops at a reload, so each hook asks for it again.
+The mod keeps one count in four places with four lifetimes. A plain variable dies at a reload. [`$.state`](../docs/DOLLAR_REFERENCE.md#noun-state) lives in the host and survives a reload. [`$.store`](../docs/DOLLAR_REFERENCE.md#noun-store) is a file and survives a restart too. The timer stops at a reload, so each hook asks for it again.
 
 ## How it works
 
-- Event `tool.call`: after the tool ran, count one call in a module variable, in `$.state` and in `$.store`.
-- `$.state`: the values `calls` and `secs` are declared in `mod/types/index.d.ts` (the contract) and used through `atom`, `read` and `update` from `claude-code`. Reading one while drawing makes the band redraw when it changes.
-- `$.store.get` and `$.store.set`: the key `total`, a JSON file of the plugin's own that all sessions share.
-- `$.clock.every(5000, ...)`: the timer. The docs say `every` stops at a reload, so `ensureTimer` runs in `session.start`, `prompt.submit` and `tool.call`, and starts it again when the fresh copy of the file has no timer.
-- Event `ui.render` for `AbovePrompt`: draws the band.
+- Event [`tool.call`](../docs/DOLLAR_REFERENCE.md#ref-tool-call): after the tool ran, count one call in a module variable, in [`$.state`](../docs/DOLLAR_REFERENCE.md#noun-state) and in [`$.store`](../docs/DOLLAR_REFERENCE.md#noun-store).
+- [`$.state`](../docs/DOLLAR_REFERENCE.md#noun-state): the values `calls` and `secs` are declared in `mod/types/index.d.ts` (the contract) and used through `atom`, `read` and `update` from `claude-code`. Reading one while drawing makes the band redraw when it changes.
+- [`$.store.get`](../docs/DOLLAR_REFERENCE.md#ref-dollar-store-get) and [`$.store.set`](../docs/DOLLAR_REFERENCE.md#ref-dollar-store-set): the key `total`, a JSON file of the plugin's own that all sessions share.
+- [`$.clock.every(5000, ...)`](../docs/DOLLAR_REFERENCE.md#ref-dollar-clock-every): the timer. The docs say `every` stops at a reload, so `ensureTimer` runs in [`session.start`](../docs/DOLLAR_REFERENCE.md#ref-session-start), [`prompt.submit`](../docs/DOLLAR_REFERENCE.md#ref-prompt-submit) and [`tool.call`](../docs/DOLLAR_REFERENCE.md#ref-tool-call), and starts it again when the fresh copy of the file has no timer.
+- Event [`ui.render`](../docs/DOLLAR_REFERENCE.md#ref-ui-render) for [`AbovePrompt`](../docs/DOLLAR_REFERENCE.md#ref-aboveprompt): draws the band.
 
 Key lines in `mod/hooks/register.tsx`:
 
@@ -120,3 +120,20 @@ Ask for a tool call such as "Use the Bash tool to run ls". Then change `COLOR` i
 ## Recorded on
 
 Claude Code 2.1.336, model haiku, 110x36 terminal, by `python3 runner/record.py 18-memory-timers --rows 36`.
+
+## Interfaces used
+
+Generated by `python3 tools/crosslink.py`. Each item: its full entry in the `$` reference, then the line in this demo that uses it.
+
+- [`tool.call`](../docs/DOLLAR_REFERENCE.md#ref-tool-call) · [`mod/hooks/register.tsx` line 43](mod/hooks/register.tsx#L43)
+- [`ui.render`](../docs/DOLLAR_REFERENCE.md#ref-ui-render) · [`mod/hooks/register.tsx` line 29](mod/hooks/register.tsx#L29)
+- [`prompt.submit`](../docs/DOLLAR_REFERENCE.md#ref-prompt-submit) · [`mod/hooks/register.tsx` line 38](mod/hooks/register.tsx#L38)
+- [`session.start`](../docs/DOLLAR_REFERENCE.md#ref-session-start) · [`mod/hooks/register.tsx` line 33](mod/hooks/register.tsx#L33)
+- [`$.ui.invalidate`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-invalidate) · [`mod/hooks/register.tsx` line 29](mod/hooks/register.tsx#L29)
+- [`$.ui.resolve`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-resolve) · [`mod/hooks/register.tsx` line 51](mod/hooks/register.tsx#L51)
+- [`$.store.get`](../docs/DOLLAR_REFERENCE.md#ref-dollar-store-get) · [`mod/hooks/register.tsx` line 27](mod/hooks/register.tsx#L27)
+- [`$.store.set`](../docs/DOLLAR_REFERENCE.md#ref-dollar-store-set) · [`mod/hooks/register.tsx` line 28](mod/hooks/register.tsx#L28)
+- [`$.clock.every`](../docs/DOLLAR_REFERENCE.md#ref-dollar-clock-every) · [`mod/hooks/register.tsx` line 19](mod/hooks/register.tsx#L19)
+- [`AbovePrompt`](../docs/DOLLAR_REFERENCE.md#ref-aboveprompt) · [`mod/hooks/register.tsx` line 50](mod/hooks/register.tsx#L50)
+- [`Box`](../docs/DOLLAR_REFERENCE.md#ref-box) · [`mod/hooks/register.tsx` line 56](mod/hooks/register.tsx#L56)
+- [`Text`](../docs/DOLLAR_REFERENCE.md#ref-text) · [`mod/hooks/register.tsx` line 57](mod/hooks/register.tsx#L57)

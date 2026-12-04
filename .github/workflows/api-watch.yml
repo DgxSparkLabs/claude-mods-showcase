@@ -69,6 +69,9 @@ jobs:
             echo "The regenerated docs/api-snapshot.json and docs/DOLLAR_REFERENCE.md are in the artifact \`api-watch-regenerated\` of this run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
           } >> "$RUNNER_TEMP/issue-body.md"
 
+      - name: Check the cross-links (every link to the reference hits an anchor)
+        run: python3 tools/crosslink.py "$RUNNER_TEMP/claude-code.d.ts" --check
+
       - name: Keep the regenerated files
         if: steps.compare.outputs.changed == 'true'
         uses: actions/upload-artifact@v4

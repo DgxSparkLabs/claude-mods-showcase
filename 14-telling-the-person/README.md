@@ -22,8 +22,8 @@ You ask Claude to run `make deploy-dry`. A permission dialog opens and the recor
 
 Known limits:
 
-- A permission dialog hides the status line and the bar toasts. So the wait is also written to the transcript with `$.ui.log` every 10 seconds.
-- The OS notification is not checked. tmux has no channel, and `$.ui.notify` returns `no-channel`.
+- A permission dialog hides the status line and the bar toasts. So the wait is also written to the transcript with [`$.ui.log`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-log) every 10 seconds.
+- The OS notification is not checked. tmux has no channel, and [`$.ui.notify`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-notify) returns `no-channel`.
 - The context toast fires every 2 points, because a 1000k window never nears a high level.
 - The seed sets `defaultMode` to `default`, so the permission dialog opens.
 
@@ -66,24 +66,24 @@ sequenceDiagram
 
 **Step by step**
 
-1. When the session opens, the mod asks for a timer that fires every second. `$.clock.every` ([reference](../docs/DOLLAR_REFERENCE.md#noun-clock))
-2. Claude Code tells the mod its state changed to busy. `session.state` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-session))
-3. The mod shows "working" with a clock in the pinned status line. `$.ui.status` ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
+1. When the session opens, the mod asks for a timer that fires every second. [`$.clock.every`](../docs/DOLLAR_REFERENCE.md#ref-dollar-clock-every) ([reference](../docs/DOLLAR_REFERENCE.md#noun-clock))
+2. Claude Code tells the mod its state changed to busy. [`session.state`](../docs/DOLLAR_REFERENCE.md#ref-session-state) ([reference](../docs/DOLLAR_REFERENCE.md#event-group-session))
+3. The mod shows "working" with a clock in the pinned status line. [`$.ui.status`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-status) ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
 4. Claude Code tells the mod it waits for you, for example for a permission. The mod keeps the reason and the time.
-5. Each second the mod redraws the line "waiting on you: reason, time". It also draws the `StatusLine` row, which stays visible under a permission dialog. `ui.render` ([StatusLine](../docs/DOLLAR_REFERENCE.md#render-site-statusline))
-6. Every 10 seconds the mod writes a log line in the transcript. `$.ui.log` ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
-7. After 30 seconds of waiting, the mod raises a desktop notification, once. `$.ui.notify` ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
-8. A toast on the screen says the notification was raised. `$.ui.toast` ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
+5. Each second the mod redraws the line "waiting on you: reason, time". It also draws the [`StatusLine`](../docs/DOLLAR_REFERENCE.md#ref-statusline) row, which stays visible under a permission dialog. [`ui.render`](../docs/DOLLAR_REFERENCE.md#ref-ui-render) ([StatusLine](../docs/DOLLAR_REFERENCE.md#render-site-statusline))
+6. Every 10 seconds the mod writes a log line in the transcript. [`$.ui.log`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-log) ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
+7. After 30 seconds of waiting, the mod raises a desktop notification, once. [`$.ui.notify`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-notify) ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
+8. A toast on the screen says the notification was raised. [`$.ui.toast`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-toast) ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
 9. You answer the question.
-10. Claude Code tells the mod it is busy again. `session.state`
-11. The mod removes the desktop notification, because it is no longer needed. `$.ui.cancelNotify` ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
+10. Claude Code tells the mod it is busy again. [`session.state`](../docs/DOLLAR_REFERENCE.md#ref-session-state)
+11. The mod removes the desktop notification, because it is no longer needed. [`$.ui.cancelNotify`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-cancelnotify) ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
 12. A toast says "notification taken back".
-13. Claude Code measures how full the context is. `session.measure` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-session))
+13. Claude Code measures how full the context is. [`session.measure`](../docs/DOLLAR_REFERENCE.md#ref-session-measure) ([reference](../docs/DOLLAR_REFERENCE.md#event-group-session))
 14. Each time the use passes another 2 points, the mod shows a toast.
 
 What the mod creates: nothing new to type. It adds a status line, log lines, toasts and one desktop notification, all about the same fact: Claude is waiting on you.
 
-The mod keeps a tiny state, busy, waiting or idle, and a one-second timer that redraws it. The same line goes to three places: the pinned status, the `StatusLine` row, and the log. The notification is raised once and taken back when you answer.
+The mod keeps a tiny state, busy, waiting or idle, and a one-second timer that redraws it. The same line goes to three places: the pinned status, the [`StatusLine`](../docs/DOLLAR_REFERENCE.md#ref-statusline) row, and the log. The notification is raised once and taken back when you answer.
 
 ## How it works
 
@@ -120,3 +120,23 @@ Ask Claude to run `make deploy-dry` in a copy of `seed/`. Leave the dialog open 
 ## Recorded on
 
 Claude Code 2.1.336, model haiku, 110x32 terminal, by `python3 runner/record.py 14-telling-the-person`.
+
+## Interfaces used
+
+Generated by `python3 tools/crosslink.py`. Each item: its full entry in the `$` reference, then the line in this demo that uses it.
+
+- [`ui.render`](../docs/DOLLAR_REFERENCE.md#ref-ui-render) · [`mod/hooks/register.tsx` line 28](mod/hooks/register.tsx#L28)
+- [`session.start`](../docs/DOLLAR_REFERENCE.md#ref-session-start) · [`mod/hooks/register.tsx` line 47](mod/hooks/register.tsx#L47)
+- [`session.measure`](../docs/DOLLAR_REFERENCE.md#ref-session-measure) · [`mod/hooks/register.tsx` line 76](mod/hooks/register.tsx#L76)
+- [`session.state`](../docs/DOLLAR_REFERENCE.md#ref-session-state) · [`mod/hooks/register.tsx` line 59](mod/hooks/register.tsx#L59)
+- [`$.ui.invalidate`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-invalidate) · [`mod/hooks/register.tsx` line 28](mod/hooks/register.tsx#L28)
+- [`$.ui.resolve`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-resolve) · [`mod/hooks/register.tsx` line 54](mod/hooks/register.tsx#L54)
+- [`$.ui.log`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-log) · [`mod/hooks/register.tsx` line 33](mod/hooks/register.tsx#L33)
+- [`$.ui.toast`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-toast) · [`mod/hooks/register.tsx` line 39](mod/hooks/register.tsx#L39)
+- [`$.ui.notify`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-notify) · [`mod/hooks/register.tsx` line 37](mod/hooks/register.tsx#L37)
+- [`$.ui.cancelNotify`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-cancelnotify) · [`mod/hooks/register.tsx` line 65](mod/hooks/register.tsx#L65)
+- [`$.ui.status`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-status) · [`mod/hooks/register.tsx` line 34](mod/hooks/register.tsx#L34)
+- [`$.clock.every`](../docs/DOLLAR_REFERENCE.md#ref-dollar-clock-every) · [`mod/hooks/register.tsx` line 48](mod/hooks/register.tsx#L48)
+- [`StatusLine`](../docs/DOLLAR_REFERENCE.md#ref-statusline) · [`mod/hooks/register.tsx` line 53](mod/hooks/register.tsx#L53)
+- [`Box`](../docs/DOLLAR_REFERENCE.md#ref-box) · [`mod/hooks/register.tsx` line 56](mod/hooks/register.tsx#L56)
+- [`Text`](../docs/DOLLAR_REFERENCE.md#ref-text) · [`mod/hooks/register.tsx` line 56](mod/hooks/register.tsx#L56)

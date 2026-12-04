@@ -69,17 +69,17 @@ sequenceDiagram
 1. You ask the model to run the tests.
 2. The model runs them with the `Bash` tool, as normal.
 3. The tool returns many lines of output. The mod does not change them. The model reads the normal text.
-4. To draw a folded group of tool calls, Claude Code asks the mod. `ui.render` ([ToolGroup](../docs/DOLLAR_REFERENCE.md#render-site-toolgroup))
+4. To draw a folded group of tool calls, Claude Code asks the mod. [`ui.render`](../docs/DOLLAR_REFERENCE.md#ref-ui-render) ([ToolGroup](../docs/DOLLAR_REFERENCE.md#render-site-toolgroup))
 5. The mod asks Claude Code to draw the group open, so each Bash call is its own row.
-6. For the Bash row, Claude Code asks the mod again. `ui.render` ([ToolUse](../docs/DOLLAR_REFERENCE.md#render-site-tooluse))
-7. If the output has test lines, the mod draws one square per test, green for pass and red for fail, with the failed names. Otherwise it keeps the normal row. `$.ui.resolve` ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
-8. Claude Code asks the mod what to draw for the result. `ui.render` ([ToolResult](../docs/DOLLAR_REFERENCE.md#render-site-toolresult))
+6. For the Bash row, Claude Code asks the mod again. [`ui.render`](../docs/DOLLAR_REFERENCE.md#ref-ui-render) ([ToolUse](../docs/DOLLAR_REFERENCE.md#render-site-tooluse))
+7. If the output has test lines, the mod draws one square per test, green for pass and red for fail, with the failed names. Otherwise it keeps the normal row. [`$.ui.resolve`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-resolve) ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
+8. Claude Code asks the mod what to draw for the result. [`ui.render`](../docs/DOLLAR_REFERENCE.md#ref-ui-render) ([ToolResult](../docs/DOLLAR_REFERENCE.md#render-site-toolresult))
 9. The mod draws an empty box, so the text is not shown twice.
-10. Later the model answers with a `sh` code block. Claude Code asks the mod to draw it. `ui.render` ([CodeBlock](../docs/DOLLAR_REFERENCE.md#render-site-codeblock))
-11. The mod draws the block in a frame, with a Run button. `<Button>` ([reference](../docs/DOLLAR_REFERENCE.md#element-button))
+10. Later the model answers with a `sh` code block. Claude Code asks the mod to draw it. [`ui.render`](../docs/DOLLAR_REFERENCE.md#ref-ui-render) ([CodeBlock](../docs/DOLLAR_REFERENCE.md#render-site-codeblock))
+11. The mod draws the block in a frame, with a Run button. [`<Button>`](../docs/DOLLAR_REFERENCE.md#ref-button) ([reference](../docs/DOLLAR_REFERENCE.md#element-button))
 12. You press `r`.
-13. The mod runs the block's command through the Bash tool. `$.tool.call` ([reference](../docs/DOLLAR_REFERENCE.md#noun-tool))
-14. A short message says "Ran it". `$.ui.toast` ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
+13. The mod runs the block's command through the Bash tool. [`$.tool.call`](../docs/DOLLAR_REFERENCE.md#ref-dollar-tool-call) ([reference](../docs/DOLLAR_REFERENCE.md#noun-tool))
+14. A short message says "Ran it". [`$.ui.toast`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-toast) ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
 
 What the mod creates: the colour grid replaces the test lines, and `ctrl+o` still shows the raw output. The Run button turns a shell code block into a one-key command.
 
@@ -89,9 +89,9 @@ This mod works only when the screen is drawn. The tests run as usual and the mod
 
 - Event [`ui.render`](../docs/DOLLAR_REFERENCE.md#event-group-ui) for [`ToolGroup`](../docs/DOLLAR_REFERENCE.md#render-site-toolgroup): unfolds a folded run of tool calls, so each Bash call is a row.
 - Event [`ui.render`](../docs/DOLLAR_REFERENCE.md#event-group-ui) for [`ToolUse`](../docs/DOLLAR_REFERENCE.md#render-site-tooluse): when the output has `test_x (...) ... ok` lines, draws the grid.
-- Event [`ui.render`](../docs/DOLLAR_REFERENCE.md#event-group-ui) for [`ToolResult`](../docs/DOLLAR_REFERENCE.md#render-site-toolresult): returns an empty `Box`, so the text is not shown twice.
+- Event [`ui.render`](../docs/DOLLAR_REFERENCE.md#event-group-ui) for [`ToolResult`](../docs/DOLLAR_REFERENCE.md#render-site-toolresult): returns an empty [`Box`](../docs/DOLLAR_REFERENCE.md#ref-box), so the text is not shown twice.
 - Event [`ui.render`](../docs/DOLLAR_REFERENCE.md#event-group-ui) for [`CodeBlock`](../docs/DOLLAR_REFERENCE.md#render-site-codeblock): draws a closed `sh` block with a button.
-- Call [`$.ui.resolve(e)`](../docs/DOLLAR_REFERENCE.md#noun-ui): gives `Box`, `Text`, `Raster` and `Button`. See [`<Raster>`](../docs/DOLLAR_REFERENCE.md#element-raster) and [`<Button>`](../docs/DOLLAR_REFERENCE.md#element-button).
+- Call [`$.ui.resolve(e)`](../docs/DOLLAR_REFERENCE.md#noun-ui): gives [`Box`](../docs/DOLLAR_REFERENCE.md#ref-box), [`Text`](../docs/DOLLAR_REFERENCE.md#ref-text), [`Raster`](../docs/DOLLAR_REFERENCE.md#ref-raster) and [`Button`](../docs/DOLLAR_REFERENCE.md#ref-button). See [`<Raster>`](../docs/DOLLAR_REFERENCE.md#element-raster) and [`<Button>`](../docs/DOLLAR_REFERENCE.md#element-button).
 - Call [`$.tool.call`](../docs/DOLLAR_REFERENCE.md#noun-tool): the button runs the command through the Bash tool.
 - Call [`$.ui.toast`](../docs/DOLLAR_REFERENCE.md#noun-ui): says "Ran it" after the button runs.
 
@@ -124,3 +124,20 @@ Ask Claude to run `python3 -m unittest discover -v` in the folder `seed/`.
 ## Recorded on
 
 Claude Code 2.1.336, model haiku, 110x44 terminal, by `python3 runner/record.py 12-redraw-transcript --rows 44`.
+
+## Interfaces used
+
+Generated by `python3 tools/crosslink.py`. Each item: its full entry in the `$` reference, then the line in this demo that uses it.
+
+- [`ui.render`](../docs/DOLLAR_REFERENCE.md#ref-ui-render) · [`mod/hooks/register.tsx` line 52](mod/hooks/register.tsx#L52)
+- [`$.ui.resolve`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-resolve) · [`mod/hooks/register.tsx` line 33](mod/hooks/register.tsx#L33)
+- [`$.ui.toast`](../docs/DOLLAR_REFERENCE.md#ref-dollar-ui-toast) · [`mod/hooks/register.tsx` line 84](mod/hooks/register.tsx#L84)
+- [`$.tool.call`](../docs/DOLLAR_REFERENCE.md#ref-dollar-tool-call) · [`mod/hooks/register.tsx` line 83](mod/hooks/register.tsx#L83)
+- [`CodeBlock`](../docs/DOLLAR_REFERENCE.md#ref-codeblock) · [`mod/hooks/register.tsx` line 74](mod/hooks/register.tsx#L74)
+- [`ToolUse`](../docs/DOLLAR_REFERENCE.md#ref-tooluse) · [`mod/hooks/register.tsx` line 58](mod/hooks/register.tsx#L58)
+- [`ToolResult`](../docs/DOLLAR_REFERENCE.md#ref-toolresult) · [`mod/hooks/register.tsx` line 67](mod/hooks/register.tsx#L67)
+- [`ToolGroup`](../docs/DOLLAR_REFERENCE.md#ref-toolgroup) · [`mod/hooks/register.tsx` line 52](mod/hooks/register.tsx#L52)
+- [`Box`](../docs/DOLLAR_REFERENCE.md#ref-box) · [`mod/hooks/register.tsx` line 36](mod/hooks/register.tsx#L36)
+- [`Text`](../docs/DOLLAR_REFERENCE.md#ref-text) · [`mod/hooks/register.tsx` line 37](mod/hooks/register.tsx#L37)
+- [`Button`](../docs/DOLLAR_REFERENCE.md#ref-button) · [`mod/hooks/register.tsx` line 81](mod/hooks/register.tsx#L81)
+- [`Raster`](../docs/DOLLAR_REFERENCE.md#ref-raster) · [`mod/hooks/register.tsx` line 38](mod/hooks/register.tsx#L38)
