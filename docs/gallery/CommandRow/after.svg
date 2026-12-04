@@ -1,0 +1,443 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="856" height="520" viewBox="0 0 856 520" role="img" aria-label="console2svg output">
+<style>
+.c2.c { font-family: "JetBrains Mono","Cascadia Mono","Segoe UI Mono","Noto Sans Mono","SFMono-Regular",Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace; font-size: 14px; }
+.c2 text { white-space: pre; dominant-baseline: alphabetic; }
+.c2 .q { shape-rendering: crispEdges; }
+.c2 .c2b { animation: c2b 1s step-start infinite; }
+
+.c2 .aa{fill:#FFFF00;font-weight:bold}
+.c2 .ab{fill:#FEFEFE;font-weight:bold}
+.c2 .ac{fill:#d4d4d4}
+.c2 .ad{fill:#949494}
+.c2 .ae{fill:#AFD7FF}
+.c2 .af{fill:#9F9F9F}
+.c2 .ag{fill:#FFD700}
+.c2 .ah{fill:#D2FFFF;font-weight:bold}
+.c2 .ai{fill:#FFFFFF}
+.c2 .aj{fill:#FFA2FF;font-weight:bold}
+@keyframes c2b { 50% { visibility: hidden; } }
+</style><defs><pattern id="c2-redacted-stripe" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 0h8v8H0z" fill="#1e1e1e" /><path d="M-2,2 L2,-2 M0,8 L8,0 M6,10 L10,6" stroke="#d4d4d4" stroke-width="2" opacity="0.3" /></pattern></defs><defs>
+<linearGradient id="c2bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1a1d2e" /><stop offset="100%" stop-color="#252840" /></linearGradient>
+</defs>
+<rect width="856" height="520" fill="url(#c2bg)" />
+<rect width="856" height="520" fill="#1e1e1e" />
+<defs>
+<g id="c2r0" class="c2 c" xml:space="preserve">
+<rect width="840" height="18" id="c2e0" fill="#1e1e1e" />
+</g>
+<g id="c2r1" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<path d="M0 8.5H840V9.5H0Z" id="c2e1" fill="#FFD700" />
+</g>
+<g id="c2r2" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="aa" x="8.4" y="14" textLength="75.6">Accessing</text>
+<text class="aa" x="92.4" y="14" textLength="84">workspace:</text>
+</g>
+<g id="c2r3" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ab" x="8.4" y="14" textLength="151.2">/tmp/demo-fk5ilff8</text>
+</g>
+<g id="c2r4" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ac" x="8.4" y="14" textLength="756">Quick safety check: Is this a project you created or one you trust? (Like your own code, a</text>
+</g>
+<g id="c2r5" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ac" x="8.4" y="14" textLength="823.2">well-known open source project, or work from your team). If not, take a moment to review what's in</text>
+</g>
+<g id="c2r6" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ac" x="8.4" y="14" textLength="151.2">this folder first.</text>
+</g>
+<g id="c2r7" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ac" x="8.4" y="14" textLength="512.4">Claude Code'll be able to read, edit, and execute files here.</text>
+</g>
+<g id="c2r8" class="c2 c"><use href="#c2r0" />
+<g xml:space="preserve" transform="translate(8.4)">
+<rect width="117.6" height="18" id="c2e2" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke" />
+<a href="https://code.claude.com/docs/en/security" target="_blank" rel="noopener noreferrer"><text class="ad" y="14" textLength="117.6">Security guide</text></a>
+</g>
+</g>
+<g id="c2r9" class="c2 c"><use href="#c2r0" />
+<g xml:space="preserve" transform="translate(8.4)">
+<rect width="84" height="18" id="c2e3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke" />
+<text class="ae" y="14" textLength="8.4">❯</text>
+<text class="ae" x="16.8" y="14" textLength="25.2">No,</text>
+<text class="ae" x="50.4" y="14" textLength="33.6">exit</text>
+</g>
+</g>
+<g id="c2r10" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ac" x="25.2" y="14" textLength="201.6">Yes, I trust this folder</text>
+</g>
+<g id="c2r11" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="8.4" y="14" textLength="42">Enter</text>
+<text class="ad" x="58.8" y="14" textLength="16.8">to</text>
+<text class="ad" x="84" y="14" textLength="58.8">confirm</text>
+<text class="ad" x="151.2" y="14" textLength="8.4">·</text>
+<text class="ad" x="168" y="14" textLength="25.2">Esc</text>
+<text class="ad" x="201.6" y="14" textLength="16.8">to</text>
+<text class="ad" x="226.8" y="14" textLength="50.4">cancel</text>
+</g>
+<g id="c2r12" class="c2 c"><use href="#c2r9" />
+<g xml:space="preserve" transform="translate(8.4)">
+<use href="#c2e3" />
+<text class="ac" x="16.8" y="14" textLength="67.2">No, exit</text>
+</g>
+</g>
+<g id="c2r13" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ae" x="8.4" y="14" textLength="8.4">❯</text>
+<text class="ae" x="25.2" y="14" textLength="201.6">Yes, I trust this folder</text>
+</g>
+<g id="c2r14" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<rect class="q" x="16.8" width="50.4" height="18" id="c2e4" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke" />
+<text class="ab" x="92.4" y="14" textLength="92.4">Claude Code</text>
+<text class="ad" x="193.2" y="14" textLength="67.2">v2.1.336</text>
+<rect class="q" x="16.8" width="8.4" height="9" id="c2e5" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="50.4" width="8.4" height="9" id="c2e6" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="12.6" width="4.2" height="18" id="c2e7" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="25.2" width="25.2" height="18" id="c2e8" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="58.8" width="8.4" height="18" id="c2e9" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="16.8" y="9" width="4.2" height="9" id="c2e10" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="50.4" y="9" width="4.2" height="9" id="c2e11" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+</g>
+<g id="c2r15" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<rect class="q" x="16.8" width="42" height="18" id="c2e12" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke" />
+<text class="ad" x="92.4" y="14" textLength="201.6">Haiku 5.5 · Claude Ultra</text>
+<rect class="q" x="4.2" width="12.6" height="9" id="c2e13" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="67.2" width="8.4" height="9" id="c2e14" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="16.8" width="50.4" height="18" id="c2e15" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="12.6" y="9" width="4.2" height="9" id="c2e16" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+</g>
+<g id="c2r16" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="92.4" y="14" textLength="151.2">/tmp/demo-fk5ilff8</text>
+<rect class="q" x="12.6" width="4.2" height="9" id="c2e17" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="21" width="4.2" height="9" id="c2e18" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="54.6" width="4.2" height="9" id="c2e19" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="63" width="4.2" height="9" id="c2e20" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+</g>
+<g id="c2r17" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="672" y="14" textLength="151.2">◐ medium · /effort</text>
+</g>
+<g id="c2r18" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<path d="M0 8.5H840V9.5H0Z" id="c2e21" fill="#808080" />
+</g>
+<g id="c2r19" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ac" y="14" textLength="16.8">❯ </text>
+<text class="af" x="16.8" y="14" textLength="277.2">Try "write a test for &lt;filepath&gt;"</text>
+</g>
+<g id="c2r20" class="c2 c"><use href="#c2r0" />
+<g xml:space="preserve" transform="translate(16.8)">
+<rect width="126" height="18" id="c2e22" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke" />
+<text class="ag" y="14" textLength="126">⏵⏵ auto mode on</text>
+</g>
+</g>
+<g id="c2r21" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ag" x="16.8" y="14" textLength="126">⏵⏵ auto mode on</text>
+<text class="ad" x="151.2" y="14" textLength="268.8">(shift+tab to cycle) · ← 1 agent</text>
+</g>
+<g id="c2r22" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ae" x="16.8" y="14" textLength="798">❯ /plugin-authoring           Write a mod: a live pane, view or behaviour change in Claude Code</text>
+</g>
+<g id="c2r23" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="33.6" y="14" textLength="604.8">/claude-api                 Build and debug apps that use the Claude API</text>
+</g>
+<g id="c2r24" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="33.6" y="14" textLength="646.8">/access                     View the verification programs your account is in</text>
+</g>
+<g id="c2r25" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="33.6" y="14" textLength="428.4">/add-dir                    Add a working directory</text>
+</g>
+<g id="c2r26" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="33.6" y="14" textLength="655.2">/advisor                    Let Claude consult a stronger model at key moments</text>
+</g>
+<g id="c2r27" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ac" y="14" textLength="25.2">❯ /</text>
+</g>
+<g id="c2r28" class="c2 c"><use href="#c2r21" />
+<g xml:space="preserve" transform="translate(319.2)">
+<rect width="100.8" height="18" id="c2e23" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke" />
+</g>
+</g>
+<g id="c2r29" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ae" x="16.8" y="14" textLength="25.2">❯ /</text>
+<text class="ah" x="42" y="14" textLength="8.4">s</text>
+<text class="ae" x="50.4" y="14" textLength="361.2">hip                       Open a pull reque</text>
+<text class="ah" x="411.6" y="14" textLength="8.4">s</text>
+<text class="ae" x="420" y="14" textLength="361.2">t if there is none (on GitHub), review your</text>
+</g>
+<g id="c2r30" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ae" x="268.8" y="14" textLength="176.4">change, then watch it</text>
+</g>
+<g id="c2r31" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="33.6" y="14" textLength="8.4">/</text>
+<text class="ab" x="42" y="14" textLength="8.4">s</text>
+<text class="ad" x="50.4" y="14" textLength="294">how                       Light one</text>
+<text class="ab" x="352.8" y="14" textLength="8.4">s</text>
+<text class="ad" x="361.2" y="14" textLength="319.2">creen spot: /show &lt;Name&gt;, or /show off</text>
+</g>
+<g id="c2r32" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="33.6" y="14" textLength="8.4">/</text>
+<text class="ab" x="42" y="14" textLength="8.4">s</text>
+<text class="ad" x="50.4" y="14" textLength="302.4">lides                     Make a new</text>
+<text class="ab" x="361.2" y="14" textLength="8.4">S</text>
+<text class="ad" x="369.6" y="14" textLength="268.8">lides deck artifact from a brief</text>
+</g>
+<g id="c2r33" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="33.6" y="14" textLength="8.4">/</text>
+<text class="ab" x="42" y="14" textLength="8.4">s</text>
+<text class="ad" x="50.4" y="14" textLength="235.2">kills                     Li</text>
+<text class="ab" x="285.6" y="14" textLength="8.4">s</text>
+<text class="ad" x="294" y="14" textLength="151.2">t available skills</text>
+</g>
+<g id="c2r34" class="c2 c"><use href="#c2r27" />
+<g xml:space="preserve" transform="translate(25.2)">
+<rect width="8.4" height="18" id="c2e24" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke" />
+<text class="ac" y="14" textLength="8.4">s</text>
+</g>
+</g>
+<g id="c2r35" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ae" x="16.8" y="14" textLength="25.2">❯ /</text>
+<text class="ah" x="42" y="14" textLength="16.8">sh</text>
+<text class="ae" x="58.8" y="14" textLength="722.4">ip                       Open a pull request if there is none (on GitHub), review your</text>
+</g>
+<g id="c2r36" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="33.6" y="14" textLength="8.4">/</text>
+<text class="ab" x="42" y="14" textLength="16.8">sh</text>
+<text class="ad" x="58.8" y="14" textLength="411.6">ow                       Light one screen spot: /</text>
+<text class="ab" x="470.4" y="14" textLength="16.8">sh</text>
+<text class="ad" x="487.2" y="14" textLength="193.2">ow &lt;Name&gt;, or /show off</text>
+</g>
+<g id="c2r37" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="33.6" y="14" textLength="50.4">/bug (</text>
+<text class="ab" x="84" y="14" textLength="16.8">sh</text>
+<text class="ad" x="100.8" y="14" textLength="294">are)                Report a bug or</text>
+<text class="ab" x="403.2" y="14" textLength="16.8">sh</text>
+<text class="ad" x="420" y="14" textLength="134.4">are your session</text>
+</g>
+<g id="c2r38" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="33.6" y="14" textLength="117.6">/code-review (</text>
+<text class="ab" x="151.2" y="14" textLength="16.8">sh</text>
+<text class="ad" x="168" y="14" textLength="621.6">ip:review)  3 free /ultrareview · Review the current diff or a PR for bugs</text>
+</g>
+<g id="c2r39" class="c2 c"><use href="#c2r34" />
+<g xml:space="preserve" transform="translate(33.6)">
+<use href="#c2e24" />
+<text class="ac" y="14" textLength="8.4">h</text>
+</g>
+</g>
+<g id="c2r40" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="588" y="14" textLength="235.2">ctrl+y to paste deleted text</text>
+</g>
+<g id="c2r41" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ac" y="14" textLength="16.8">❯ </text>
+<text class="ae" x="16.8" y="14" textLength="42">/show</text>
+<text class="ac" x="67.2" y="14" textLength="84">CommandRow</text>
+</g>
+<g id="c2r42" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="16.8" y="14" textLength="806.4">tmux focus-events off · add 'set -g focus-events on' to ~/.tmux.conf and reattach for focus tra…</text>
+</g>
+<g id="c2r43" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<rect class="q" width="159.6" height="18" id="c2e25" fill="#3A3A3A" stroke="#3A3A3A" stroke-width="2" vector-effect="non-scaling-stroke" />
+<text class="ad" y="14" textLength="8.4">❯</text>
+<text class="ai" x="16.8" y="14" textLength="134.4">/show CommandRow</text>
+</g>
+<g id="c2r44" class="c2 c"><use href="#c2r41" />
+<g xml:space="preserve" transform="translate(16.8)">
+<rect width="134.4" height="18" id="c2e26" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke" />
+</g>
+</g>
+<g id="c2r45" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="16.8" y="14" textLength="25.2">⎿  </text>
+<text class="ac" x="42" y="14" textLength="445.2">spots-b: Lit: CommandRow. Look for the magenta frame.</text>
+</g>
+<g id="c2r46" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ae" x="16.8" y="14" textLength="16.8">❯*</text>
+<text class="aj" x="33.6" y="14" textLength="67.2">plugin-…</text>
+<text class="ae" x="109.2" y="14" textLength="142.8">/plugin-authoring</text>
+<text class="ae" x="268.8" y="14" textLength="546">Write a mod: a live pane, view or behaviour change in Claude Code</text>
+</g>
+<g id="c2r47" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="25.2" y="14" textLength="8.4">*</text>
+<text class="aj" x="33.6" y="14" textLength="117.6">claude-api ◀ …</text>
+<text class="ad" x="159.6" y="14" textLength="478.8">/claude-api  Build and debug apps that use the Claude API</text>
+</g>
+<g id="c2r48" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="25.2" y="14" textLength="8.4">*</text>
+<text class="aj" x="33.6" y="14" textLength="151.2">access ◀ CommandR…</text>
+<text class="ad" x="193.2" y="14" textLength="487.2">/access  View the verification programs your account is in</text>
+</g>
+<g id="c2r49" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="25.2" y="14" textLength="8.4">*</text>
+<text class="aj" x="33.6" y="14" textLength="142.8">add-dir ◀ Comman…</text>
+<text class="ad" x="184.8" y="14" textLength="277.2">/add-dir  Add a working directory</text>
+</g>
+<g id="c2r50" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="25.2" y="14" textLength="8.4">*</text>
+<text class="aj" x="33.6" y="14" textLength="142.8">advisor ◀ Comman…</text>
+<text class="ad" x="184.8" y="14" textLength="504">/advisor  Let Claude consult a stronger model at key moments</text>
+</g>
+<g id="c2r51" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ae" x="16.8" y="14" textLength="16.8">❯*</text>
+<text class="aj" x="33.6" y="14" textLength="142.8">ship ◀ CommandRow</text>
+<text class="ae" x="184.8" y="14" textLength="8.4">/</text>
+<text class="ah" x="193.2" y="14" textLength="8.4">s</text>
+<text class="ae" x="201.6" y="14" textLength="25.2">hip</text>
+<text class="ae" x="268.8" y="14" textLength="142.8">Open a pull reque</text>
+<text class="ah" x="411.6" y="14" textLength="8.4">s</text>
+<text class="ae" x="420" y="14" textLength="361.2">t if there is none (on GitHub), review your</text>
+</g>
+<g id="c2r52" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="25.2" y="14" textLength="8.4">*</text>
+<text class="aj" x="33.6" y="14" textLength="142.8">show ◀ CommandRow</text>
+<text class="ad" x="184.8" y="14" textLength="8.4">/</text>
+<text class="ab" x="193.2" y="14" textLength="8.4">s</text>
+<text class="ad" x="201.6" y="14" textLength="142.8">how     Light one</text>
+<text class="ab" x="352.8" y="14" textLength="8.4">s</text>
+<text class="ad" x="361.2" y="14" textLength="319.2">creen spot: /show &lt;Name&gt;, or /show off</text>
+</g>
+<g id="c2r53" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="25.2" y="14" textLength="8.4">*</text>
+<text class="aj" x="33.6" y="14" textLength="151.2">slides ◀ CommandR…</text>
+<text class="ad" x="193.2" y="14" textLength="8.4">/</text>
+<text class="ab" x="201.6" y="14" textLength="8.4">s</text>
+<text class="ad" x="210" y="14" textLength="142.8">lides  Make a new</text>
+<text class="ab" x="361.2" y="14" textLength="8.4">S</text>
+<text class="ad" x="369.6" y="14" textLength="268.8">lides deck artifact from a brief</text>
+</g>
+<g id="c2r54" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="25.2" y="14" textLength="8.4">*</text>
+<text class="aj" x="33.6" y="14" textLength="151.2">skills ◀ CommandR…</text>
+<text class="ad" x="193.2" y="14" textLength="8.4">/</text>
+<text class="ab" x="201.6" y="14" textLength="8.4">s</text>
+<text class="ad" x="210" y="14" textLength="75.6">kills  Li</text>
+<text class="ab" x="285.6" y="14" textLength="8.4">s</text>
+<text class="ad" x="294" y="14" textLength="151.2">t available skills</text>
+</g>
+<g id="c2r55" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ae" x="16.8" y="14" textLength="16.8">❯*</text>
+<text class="aj" x="33.6" y="14" textLength="142.8">ship ◀ CommandRow</text>
+<text class="ae" x="184.8" y="14" textLength="8.4">/</text>
+<text class="ah" x="193.2" y="14" textLength="16.8">sh</text>
+<text class="ae" x="210" y="14" textLength="16.8">ip</text>
+<text class="ae" x="268.8" y="14" textLength="512.4">Open a pull request if there is none (on GitHub), review your</text>
+</g>
+<g id="c2r56" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="25.2" y="14" textLength="8.4">*</text>
+<text class="aj" x="33.6" y="14" textLength="142.8">show ◀ CommandRow</text>
+<text class="ad" x="184.8" y="14" textLength="8.4">/</text>
+<text class="ab" x="193.2" y="14" textLength="16.8">sh</text>
+<text class="ad" x="210" y="14" textLength="260.4">ow     Light one screen spot: /</text>
+<text class="ab" x="470.4" y="14" textLength="16.8">sh</text>
+<text class="ad" x="487.2" y="14" textLength="193.2">ow &lt;Name&gt;, or /show off</text>
+</g>
+<g id="c2r57" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="25.2" y="14" textLength="8.4">*</text>
+<text class="aj" x="33.6" y="14" textLength="109.2">bug ◀ Comman…</text>
+<text class="ad" x="151.2" y="14" textLength="50.4">/bug (</text>
+<text class="ab" x="201.6" y="14" textLength="16.8">sh</text>
+<text class="ad" x="218.4" y="14" textLength="176.4">are)  Report a bug or</text>
+<text class="ab" x="403.2" y="14" textLength="16.8">sh</text>
+<text class="ad" x="420" y="14" textLength="134.4">are your session</text>
+</g>
+</defs>
+<g transform="translate(8 8)">
+<g>
+<use href="#c2r0" display="inline" />
+<use href="#c2r14" y="18">
+</use>
+<use href="#c2r15" y="36">
+</use>
+<use href="#c2r16" y="54">
+</use>
+<use href="#c2r0" y="72">
+</use>
+<use href="#c2r0" y="90" display="inline" />
+<use href="#c2r43" y="108">
+</use>
+<use href="#c2r45" y="126">
+</use>
+<use href="#c2r0" y="144">
+</use>
+<use href="#c2r0" y="162" display="inline" />
+<use href="#c2r0" y="180">
+</use>
+<use href="#c2r0" y="198" display="inline" />
+<use href="#c2r0" y="216">
+</use>
+<use href="#c2r0" y="234" display="inline" />
+<use href="#c2r0" y="252">
+</use>
+<use href="#c2r0" y="270">
+</use>
+<use href="#c2r0" y="288" display="inline" />
+<use href="#c2r0" y="306">
+</use>
+<use href="#c2r0" y="324" display="inline" />
+<use href="#c2r55" y="342">
+</use>
+<use href="#c2r30" y="360">
+</use>
+<use href="#c2r56" y="378">
+</use>
+<use href="#c2r57" y="396">
+</use>
+<use href="#c2r38" y="414">
+</use>
+<use href="#c2r18" y="432">
+</use>
+<use href="#c2r39" y="450">
+</use>
+<use href="#c2r18" y="468">
+</use>
+<use href="#c2r28" y="486">
+</use>
+<g>
+<rect class="u" x="42" y="450" width="8.4" height="18" fill="#d4d4d4" opacity="0.65" />
+</g>
+</g>
+</g>
+</svg>

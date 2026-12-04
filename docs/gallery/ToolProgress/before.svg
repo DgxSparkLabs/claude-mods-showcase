@@ -1,0 +1,1190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="856" height="520" viewBox="0 0 856 520" role="img" aria-label="console2svg output">
+<style>
+.c2.c { font-family: "JetBrains Mono","Cascadia Mono","Segoe UI Mono","Noto Sans Mono","SFMono-Regular",Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace; font-size: 14px; }
+.c2 text { white-space: pre; dominant-baseline: alphabetic; }
+.c2 .q { shape-rendering: crispEdges; }
+.c2 .c2b { animation: c2b 1s step-start infinite; }
+
+.c2 .aa{fill:#FFFF00;font-weight:bold}
+.c2 .ab{fill:#FEFEFE;font-weight:bold}
+.c2 .ac{fill:#d4d4d4}
+.c2 .ad{fill:#949494}
+.c2 .ae{fill:#AFD7FF}
+.c2 .af{fill:#9F9F9F}
+.c2 .ag{fill:#FFD700}
+.c2 .ah{fill:#D78787}
+.c2 .ai{fill:#FFFFFF}
+.c2 .aj{fill:#FFAF87}
+.c2 .ak{fill:#D7AF87}
+.c2 .al{fill:#B2B2B2;font-weight:bold}
+.c2 .am{fill:#FFA2FF;font-weight:bold}
+@keyframes c2b { 50% { visibility: hidden; } }
+</style><defs><pattern id="c2-redacted-stripe" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 0h8v8H0z" fill="#1e1e1e" /><path d="M-2,2 L2,-2 M0,8 L8,0 M6,10 L10,6" stroke="#d4d4d4" stroke-width="2" opacity="0.3" /></pattern></defs><defs>
+<linearGradient id="c2bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1a1d2e" /><stop offset="100%" stop-color="#252840" /></linearGradient>
+</defs>
+<rect width="856" height="520" fill="url(#c2bg)" />
+<rect width="856" height="520" fill="#1e1e1e" />
+<defs>
+<g id="c2r0" class="c2 c" xml:space="preserve">
+<rect width="840" height="18" id="c2e0" fill="#1e1e1e" />
+</g>
+<g id="c2r1" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<path d="M0 8.5H840V9.5H0Z" id="c2e1" fill="#FFD700" />
+</g>
+<g id="c2r2" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="aa" x="8.4" y="14" textLength="75.6">Accessing</text>
+<text class="aa" x="92.4" y="14" textLength="84">workspace:</text>
+</g>
+<g id="c2r3" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ab" x="8.4" y="14" textLength="151.2">/tmp/demo-qos_cxit</text>
+</g>
+<g id="c2r4" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ac" x="8.4" y="14" textLength="756">Quick safety check: Is this a project you created or one you trust? (Like your own code, a</text>
+</g>
+<g id="c2r5" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ac" x="8.4" y="14" textLength="823.2">well-known open source project, or work from your team). If not, take a moment to review what's in</text>
+</g>
+<g id="c2r6" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ac" x="8.4" y="14" textLength="151.2">this folder first.</text>
+</g>
+<g id="c2r7" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ac" x="8.4" y="14" textLength="512.4">Claude Code'll be able to read, edit, and execute files here.</text>
+</g>
+<g id="c2r8" class="c2 c"><use href="#c2r0" />
+<g xml:space="preserve" transform="translate(8.4)">
+<rect width="117.6" height="18" id="c2e2" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke" />
+<a href="https://code.claude.com/docs/en/security" target="_blank" rel="noopener noreferrer"><text class="ad" y="14" textLength="117.6">Security guide</text></a>
+</g>
+</g>
+<g id="c2r9" class="c2 c"><use href="#c2r0" />
+<g xml:space="preserve" transform="translate(8.4)">
+<rect width="84" height="18" id="c2e3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke" />
+<text class="ae" y="14" textLength="8.4">❯</text>
+<text class="ae" x="16.8" y="14" textLength="25.2">No,</text>
+<text class="ae" x="50.4" y="14" textLength="33.6">exit</text>
+</g>
+</g>
+<g id="c2r10" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ac" x="25.2" y="14" textLength="201.6">Yes, I trust this folder</text>
+</g>
+<g id="c2r11" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="8.4" y="14" textLength="42">Enter</text>
+<text class="ad" x="58.8" y="14" textLength="16.8">to</text>
+<text class="ad" x="84" y="14" textLength="58.8">confirm</text>
+<text class="ad" x="151.2" y="14" textLength="8.4">·</text>
+<text class="ad" x="168" y="14" textLength="25.2">Esc</text>
+<text class="ad" x="201.6" y="14" textLength="16.8">to</text>
+<text class="ad" x="226.8" y="14" textLength="50.4">cancel</text>
+</g>
+<g id="c2r12" class="c2 c"><use href="#c2r9" />
+<g xml:space="preserve" transform="translate(8.4)">
+<use href="#c2e3" />
+<text class="ac" x="16.8" y="14" textLength="67.2">No, exit</text>
+</g>
+</g>
+<g id="c2r13" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ae" x="8.4" y="14" textLength="8.4">❯</text>
+<text class="ae" x="25.2" y="14" textLength="201.6">Yes, I trust this folder</text>
+</g>
+<g id="c2r14" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<rect class="q" x="16.8" width="50.4" height="18" id="c2e4" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke" />
+<text class="ab" x="92.4" y="14" textLength="92.4">Claude Code</text>
+<text class="ad" x="193.2" y="14" textLength="67.2">v2.1.336</text>
+<rect class="q" x="16.8" width="8.4" height="9" id="c2e5" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="50.4" width="8.4" height="9" id="c2e6" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="12.6" width="4.2" height="18" id="c2e7" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="25.2" width="25.2" height="18" id="c2e8" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="58.8" width="8.4" height="18" id="c2e9" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="16.8" y="9" width="4.2" height="9" id="c2e10" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="50.4" y="9" width="4.2" height="9" id="c2e11" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+</g>
+<g id="c2r15" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<rect class="q" x="16.8" width="42" height="18" id="c2e12" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke" />
+<text class="ad" x="92.4" y="14" textLength="201.6">Haiku 5.5 · Claude Ultra</text>
+<rect class="q" x="4.2" width="12.6" height="9" id="c2e13" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="67.2" width="8.4" height="9" id="c2e14" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="16.8" width="50.4" height="18" id="c2e15" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="12.6" y="9" width="4.2" height="9" id="c2e16" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+</g>
+<g id="c2r16" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="92.4" y="14" textLength="151.2">/tmp/demo-qos_cxit</text>
+<rect class="q" x="12.6" width="4.2" height="9" id="c2e17" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="21" width="4.2" height="9" id="c2e18" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="54.6" width="4.2" height="9" id="c2e19" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+<rect class="q" x="63" width="4.2" height="9" id="c2e20" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke" />
+</g>
+<g id="c2r17" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="672" y="14" textLength="151.2">◐ medium · /effort</text>
+</g>
+<g id="c2r18" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<path d="M0 8.5H840V9.5H0Z" id="c2e21" fill="#808080" />
+</g>
+<g id="c2r19" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ac" y="14" textLength="16.8">❯ </text>
+<text class="af" x="16.8" y="14" textLength="218.4">Try "fix typecheck errors"</text>
+</g>
+<g id="c2r20" class="c2 c"><use href="#c2r0" />
+<g xml:space="preserve" transform="translate(16.8)">
+<rect width="126" height="18" id="c2e22" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke" />
+<text class="ag" y="14" textLength="126">⏵⏵ auto mode on</text>
+</g>
+</g>
+<g id="c2r21" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ag" x="16.8" y="14" textLength="126">⏵⏵ auto mode on</text>
+<text class="ad" x="151.2" y="14" textLength="268.8">(shift+tab to cycle) · ← 1 agent</text>
+</g>
+<g id="c2r22" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="16.8" y="14" textLength="806.4">tmux focus-events off · add 'set -g focus-events on' to ~/.tmux.conf and reattach for focus tra…</text>
+</g>
+<g id="c2r23" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ac" y="14" textLength="386.4">❯ Run `sleep 9` with the Bash tool. Then stop.</text>
+</g>
+<g id="c2r24" class="c2 c"><use href="#c2r21" />
+<g xml:space="preserve" transform="translate(319.2)">
+<rect width="100.8" height="18" id="c2e23" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke" />
+</g>
+</g>
+<g id="c2r25" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">·</text>
+<text class="ah" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+</g>
+<g id="c2r26" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" y="14" textLength="16.8">❯ </text>
+</g>
+<g id="c2r27" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ag" x="16.8" y="14" textLength="126">⏵⏵ auto mode on</text>
+<text class="ad" x="151.2" y="14" textLength="428.4">(shift+tab to cycle) · esc to interrupt · ← 1 agent</text>
+</g>
+<g id="c2r28" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<rect class="q" width="840" height="18" id="c2e24" fill="#3A3A3A" stroke="#3A3A3A" stroke-width="2" vector-effect="non-scaling-stroke" />
+<text class="ad" y="14" textLength="8.4">❯</text>
+<text class="ai" x="16.8" y="14" textLength="25.2">Run</text>
+<text class="ae" x="50.4" y="14" textLength="58.8">sleep 9</text>
+<text class="ai" x="117.6" y="14" textLength="252">with the Bash tool. Then stop.</text>
+</g>
+<g id="c2r29" class="c2 c"><use href="#c2r25" />
+<g xml:space="preserve">
+<rect width="8.4" height="18" id="c2e25" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke" />
+<text class="ah" y="14" textLength="8.4">✶</text>
+</g>
+</g>
+<g id="c2r30" class="c2 c"><use href="#c2r29" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">✻</text>
+</g>
+</g>
+<g id="c2r31" class="c2 c"><use href="#c2r30" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">✽</text>
+</g>
+</g>
+<g id="c2r32" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ac" x="16.8" y="14" textLength="58.8">Running</text>
+<text class="ab" x="84" y="14" textLength="8.4">1</text>
+<text class="ac" x="100.8" y="14" textLength="117.6">shell command…</text>
+</g>
+<g id="c2r33" class="c2 c"><use href="#c2r29" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">✢</text>
+</g>
+</g>
+<g id="c2r34" class="c2 c"><use href="#c2r32" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">●</text>
+</g>
+</g>
+<g id="c2r35" class="c2 c"><use href="#c2r0" />
+<g xml:space="preserve">
+<use href="#c2e2" />
+<text class="ad" x="16.8" y="14" textLength="100.8">⎿  $ sleep 9</text>
+</g>
+</g>
+<g id="c2r36" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">·</text>
+<text class="ah" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="58.8">(2s · ↓</text>
+<text class="ad" x="218.4" y="14" textLength="75.6">4 tokens)</text>
+</g>
+<g id="c2r37" class="c2 c"><use href="#c2r36" />
+<g xml:space="preserve" transform="translate(134.4)">
+<rect width="92.4" height="18" id="c2e26" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke" />
+<text class="aj" y="14" textLength="8.4">…</text>
+<text class="ad" x="16.8" y="14" textLength="58.8">(2s · ↓</text>
+<text class="ad" x="84" y="14" textLength="8.4">7</text>
+</g>
+</g>
+<g id="c2r38" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✢</text>
+<text class="ah" x="16.8" y="14" textLength="109.2">Metamorphosin</text>
+<text class="aj" x="126" y="14" textLength="16.8">g…</text>
+<text class="ad" x="151.2" y="14" textLength="58.8">(2s · ↓</text>
+<text class="ad" x="218.4" y="14" textLength="84">11 tokens)</text>
+</g>
+<g id="c2r39" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ac" x="16.8" y="14" textLength="184.8">Sleeping for 9 seconds</text>
+</g>
+<g id="c2r40" class="c2 c"><use href="#c2r38" />
+<g xml:space="preserve" transform="translate(16.8)">
+<rect width="109.2" height="18" id="c2e27" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke" />
+<text class="aj" y="14" textLength="109.2">Metamorphosin</text>
+</g>
+</g>
+<g id="c2r41" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✽</text>
+<text class="aj" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="58.8">(2s · ↓</text>
+<text class="ad" x="218.4" y="14" textLength="84">66 tokens)</text>
+</g>
+<g id="c2r42" class="c2 c"><use href="#c2r39" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">●</text>
+</g>
+</g>
+<g id="c2r43" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✽</text>
+<text class="ak" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="58.8">(3s · ↓</text>
+<text class="ad" x="218.4" y="14" textLength="84">69 tokens)</text>
+</g>
+<g id="c2r44" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✻</text>
+<text class="ah" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="58.8">(3s · ↓</text>
+<text class="ad" x="218.4" y="14" textLength="84">72 tokens)</text>
+</g>
+<g id="c2r45" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✶</text>
+<text class="ah" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="58.8">(3s · ↓</text>
+<text class="ad" x="218.4" y="14" textLength="84">76 tokens)</text>
+</g>
+<g id="c2r46" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">*</text>
+<text class="ah" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="58.8">(3s · ↓</text>
+<text class="ad" x="218.4" y="14" textLength="84">77 tokens)</text>
+</g>
+<g id="c2r47" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">·</text>
+<text class="ak" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="58.8">(3s · ↓</text>
+<text class="ad" x="218.4" y="14" textLength="84">81 tokens)</text>
+</g>
+<g id="c2r48" class="c2 c"><use href="#c2r47" />
+<g xml:space="preserve" transform="translate(159.6)">
+<rect width="75.6" height="18" id="c2e28" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke" />
+<text class="ad" y="14" textLength="50.4">4s · ↓</text>
+<text class="ad" x="58.8" y="14" textLength="16.8">82</text>
+</g>
+</g>
+<g id="c2r49" class="c2 c"><use href="#c2r48" />
+<g xml:space="preserve" transform="translate(16.8)">
+<use href="#c2e22" />
+<text class="aj" y="14" textLength="126">Metamorphosing…</text>
+</g>
+</g>
+<g id="c2r50" class="c2 c"><use href="#c2r49" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">✢</text>
+</g>
+</g>
+<g id="c2r51" class="c2 c"><use href="#c2r50" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">*</text>
+</g>
+</g>
+<g id="c2r52" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✻</text>
+<text class="aj" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="58.8">(4s · ↓</text>
+<text class="ad" x="218.4" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r53" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✽</text>
+<text class="ak" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="58.8">(5s · ↓</text>
+<text class="ad" x="218.4" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r54" class="c2 c"><use href="#c2r39" />
+<g xml:space="preserve" transform="translate(201.6)">
+<rect width="42" height="18" id="c2e29" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke" />
+<text class="ad" x="8.4" y="14" textLength="33.6">· 2s</text>
+</g>
+</g>
+<g id="c2r55" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✶</text>
+<text class="ah" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="58.8">(5s · ↓</text>
+<text class="ad" x="218.4" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r56" class="c2 c"><use href="#c2r54" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">●</text>
+</g>
+</g>
+<g id="c2r57" class="c2 c"><use href="#c2r55" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">*</text>
+</g>
+</g>
+<g id="c2r58" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">·</text>
+<text class="ak" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="58.8">(5s · ↓</text>
+<text class="ad" x="218.4" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r59" class="c2 c"><use href="#c2r35" />
+<g xml:space="preserve" transform="translate(117.6)">
+<use href="#c2e29" />
+<text class="ad" x="8.4" y="14" textLength="33.6">(3s)</text>
+</g>
+</g>
+<g id="c2r60" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="42" y="14" textLength="369.6">(ctrl+b ctrl+b (twice) to run in background)</text>
+</g>
+<g id="c2r61" class="c2 c"><use href="#c2r58" />
+<g xml:space="preserve" transform="translate(159.6)">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">6</text>
+</g>
+</g>
+<g id="c2r62" class="c2 c"><use href="#c2r54" />
+<g xml:space="preserve" transform="translate(226.8)">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">3</text>
+</g>
+</g>
+<g id="c2r63" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✢</text>
+<text class="aj" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="58.8">(6s · ↓</text>
+<text class="ad" x="218.4" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r64" class="c2 c"><use href="#c2r63" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">*</text>
+</g>
+</g>
+<g id="c2r65" class="c2 c"><use href="#c2r64" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">✶</text>
+</g>
+</g>
+<g id="c2r66" class="c2 c"><use href="#c2r62" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">●</text>
+</g>
+</g>
+<g id="c2r67" class="c2 c"><use href="#c2r65" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">✽</text>
+</g>
+</g>
+<g id="c2r68" class="c2 c"><use href="#c2r59" />
+<g xml:space="preserve" transform="translate(134.4)">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">4</text>
+</g>
+</g>
+<g id="c2r69" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✽</text>
+<text class="ak" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="58.8">(7s · ↓</text>
+<text class="ad" x="218.4" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r70" class="c2 c"><use href="#c2r66" />
+<g xml:space="preserve" transform="translate(226.8)">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">4</text>
+</g>
+</g>
+<g id="c2r71" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ac" x="16.8" y="14" textLength="184.8">Sleeping for 9 seconds</text>
+<text class="ad" x="210" y="14" textLength="33.6">· 4s</text>
+</g>
+<g id="c2r72" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✶</text>
+<text class="ah" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="58.8">(7s · ↓</text>
+<text class="ad" x="218.4" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r73" class="c2 c"><use href="#c2r72" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">*</text>
+</g>
+</g>
+<g id="c2r74" class="c2 c"><use href="#c2r73" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">✢</text>
+</g>
+</g>
+<g id="c2r75" class="c2 c"><use href="#c2r68" />
+<g xml:space="preserve" transform="translate(134.4)">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">5</text>
+</g>
+</g>
+<g id="c2r76" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">·</text>
+<text class="ak" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="58.8">(7s · ↓</text>
+<text class="ad" x="218.4" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r77" class="c2 c"><use href="#c2r76" />
+<g xml:space="preserve" transform="translate(159.6)">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">8</text>
+</g>
+</g>
+<g id="c2r78" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" y="14" textLength="8.4">●</text>
+<text class="ac" x="16.8" y="14" textLength="184.8">Sleeping for 9 seconds</text>
+<text class="ad" x="210" y="14" textLength="33.6">· 5s</text>
+</g>
+<g id="c2r79" class="c2 c"><use href="#c2r77" />
+<g xml:space="preserve" transform="translate(16.8)">
+<use href="#c2e22" />
+<text class="aj" y="14" textLength="126">Metamorphosing…</text>
+</g>
+</g>
+<g id="c2r80" class="c2 c"><use href="#c2r79" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">*</text>
+</g>
+</g>
+<g id="c2r81" class="c2 c"><use href="#c2r78" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+</g>
+</g>
+<g id="c2r82" class="c2 c"><use href="#c2r80" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">✶</text>
+</g>
+</g>
+<g id="c2r83" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✻</text>
+<text class="aj" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="58.8">(8s · ↓</text>
+<text class="ad" x="218.4" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r84" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="16.8" y="14" textLength="142.8">⎿  $ sleep 9 (6s)</text>
+</g>
+<g id="c2r85" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✽</text>
+<text class="ak" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="58.8">(9s · ↓</text>
+<text class="ad" x="218.4" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r86" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" y="14" textLength="8.4">●</text>
+<text class="ac" x="16.8" y="14" textLength="184.8">Sleeping for 9 seconds</text>
+<text class="ad" x="210" y="14" textLength="33.6">· 6s</text>
+</g>
+<g id="c2r87" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✶</text>
+<text class="ah" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="58.8">(9s · ↓</text>
+<text class="ad" x="218.4" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r88" class="c2 c"><use href="#c2r87" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">✢</text>
+</g>
+</g>
+<g id="c2r89" class="c2 c"><use href="#c2r86" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+</g>
+</g>
+<g id="c2r90" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">·</text>
+<text class="ak" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="58.8">(9s · ↓</text>
+<text class="ad" x="218.4" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r91" class="c2 c"><use href="#c2r84" />
+<g xml:space="preserve" transform="translate(134.4)">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">7</text>
+</g>
+</g>
+<g id="c2r92" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">·</text>
+<text class="ak" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="67.2">(10s · ↓</text>
+<text class="ad" x="226.8" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r93" class="c2 c"><use href="#c2r89" />
+<g xml:space="preserve" transform="translate(226.8)">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">7</text>
+</g>
+</g>
+<g id="c2r94" class="c2 c"><use href="#c2r92" />
+<g xml:space="preserve" transform="translate(16.8)">
+<use href="#c2e22" />
+<text class="aj" y="14" textLength="126">Metamorphosing…</text>
+</g>
+</g>
+<g id="c2r95" class="c2 c"><use href="#c2r93" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">●</text>
+</g>
+</g>
+<g id="c2r96" class="c2 c"><use href="#c2r94" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">*</text>
+</g>
+</g>
+<g id="c2r97" class="c2 c"><use href="#c2r96" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">✻</text>
+</g>
+</g>
+<g id="c2r98" class="c2 c"><use href="#c2r97" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">✽</text>
+</g>
+</g>
+<g id="c2r99" class="c2 c"><use href="#c2r91" />
+<g xml:space="preserve" transform="translate(134.4)">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">8</text>
+</g>
+</g>
+<g id="c2r100" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✽</text>
+<text class="ak" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="67.2">(11s · ↓</text>
+<text class="ad" x="226.8" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r101" class="c2 c"><use href="#c2r93" />
+<g xml:space="preserve" transform="translate(226.8)">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">8</text>
+</g>
+</g>
+<g id="c2r102" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✶</text>
+<text class="ah" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="67.2">(11s · ↓</text>
+<text class="ad" x="226.8" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r103" class="c2 c"><use href="#c2r101" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">●</text>
+</g>
+</g>
+<g id="c2r104" class="c2 c"><use href="#c2r102" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">✢</text>
+</g>
+</g>
+<g id="c2r105" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">·</text>
+<text class="ak" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="67.2">(11s · ↓</text>
+<text class="ad" x="226.8" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r106" class="c2 c"><use href="#c2r105" />
+<g xml:space="preserve" transform="translate(168)">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">2</text>
+</g>
+</g>
+<g id="c2r107" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✢</text>
+<text class="aj" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="67.2">(12s · ↓</text>
+<text class="ad" x="226.8" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r108" class="c2 c"><use href="#c2r107" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">*</text>
+</g>
+</g>
+<g id="c2r109" class="c2 c"><use href="#c2r108" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">✻</text>
+</g>
+</g>
+<g id="c2r110" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✽</text>
+<text class="ak" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="67.2">(12s · ↓</text>
+<text class="ad" x="226.8" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r111" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✽</text>
+<text class="ah" x="16.8" y="14" textLength="126">Metamorphosing…</text>
+<text class="ad" x="151.2" y="14" textLength="67.2">(13s · ↓</text>
+<text class="ad" x="226.8" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r112" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="16.8" y="14" textLength="25.2">Ran</text>
+<text class="al" x="50.4" y="14" textLength="8.4">1</text>
+<text class="ad" x="67.2" y="14" textLength="109.2">shell command</text>
+</g>
+<g id="c2r113" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ai" y="14" textLength="8.4">●</text>
+<text class="ac" x="16.8" y="14" textLength="42">Done.</text>
+<text class="ae" x="67.2" y="14" textLength="58.8">sleep 9</text>
+<text class="ac" x="134.4" y="14" textLength="210">completed with no output.</text>
+</g>
+<g id="c2r114" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" y="14" textLength="8.4">✻</text>
+<text class="ad" x="16.8" y="14" textLength="243.6">Brewed for 13s · done 6:25 AM</text>
+</g>
+<g id="c2r115" class="c2 c"><use href="#c2r26" />
+<g xml:space="preserve">
+<rect width="16.8" height="18" id="c2e30" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke" />
+<text class="ac" y="14" textLength="16.8">❯ </text>
+</g>
+</g>
+<g id="c2r116" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ac" y="14" textLength="16.8">❯ </text>
+<text class="ae" x="16.8" y="14" textLength="42">/show</text>
+<text class="ac" x="67.2" y="14" textLength="100.8">ToolProgress</text>
+</g>
+<g id="c2r117" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<rect class="q" width="176.4" height="18" id="c2e31" fill="#3A3A3A" stroke="#3A3A3A" stroke-width="2" vector-effect="non-scaling-stroke" />
+<text class="ad" y="14" textLength="8.4">❯</text>
+<text class="ai" x="16.8" y="14" textLength="151.2">/show ToolProgress</text>
+</g>
+<g id="c2r118" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="16.8" y="14" textLength="25.2">⎿  </text>
+<text class="ac" x="42" y="14" textLength="462">spots-b: Lit: ToolProgress. Look for the magenta frame.</text>
+</g>
+<g id="c2r119" class="c2 c"><use href="#c2r0" />
+<g xml:space="preserve">
+<rect width="134.4" height="18" id="c2e32" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke" />
+<text class="ah" y="14" textLength="8.4">✻</text>
+<text class="ah" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+</g>
+</g>
+<g id="c2r120" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" x="16.8" y="14" textLength="285.6">⎿  Tip: Share Claude Code and earn</text>
+<text class="ah" x="310.8" y="14" textLength="25.2">$10</text>
+<text class="ad" x="344.4" y="14" textLength="151.2">in usage credits ·</text>
+<text class="ah" x="504" y="14" textLength="58.8">/passes</text>
+</g>
+<g id="c2r121" class="c2 c"><use href="#c2r119" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">*</text>
+</g>
+</g>
+<g id="c2r122" class="c2 c"><use href="#c2r121" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">·</text>
+</g>
+</g>
+<g id="c2r123" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">*</text>
+<text class="ah" x="16.8" y="14" textLength="92.4">Gallivantin</text>
+<text class="aj" x="109.2" y="14" textLength="16.8">g…</text>
+<text class="ad" x="134.4" y="14" textLength="58.8">(1s · ↓</text>
+<text class="ad" x="201.6" y="14" textLength="75.6">3 tokens)</text>
+</g>
+<g id="c2r124" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✻</text>
+<text class="ah" x="16.8" y="14" textLength="84">Gallivanti</text>
+<text class="aj" x="100.8" y="14" textLength="25.2">ng…</text>
+<text class="ad" x="134.4" y="14" textLength="58.8">(1s · ↓</text>
+<text class="ad" x="201.6" y="14" textLength="75.6">7 tokens)</text>
+</g>
+<g id="c2r125" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✽</text>
+<text class="ah" x="16.8" y="14" textLength="75.6">Gallivant</text>
+<text class="aj" x="92.4" y="14" textLength="25.2">ing</text>
+<text class="ah" x="117.6" y="14" textLength="8.4">…</text>
+<text class="ad" x="134.4" y="14" textLength="58.8">(1s · ↓</text>
+<text class="ad" x="201.6" y="14" textLength="84">10 tokens)</text>
+</g>
+<g id="c2r126" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✽</text>
+<text class="ak" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+<text class="ad" x="134.4" y="14" textLength="58.8">(2s · ↓</text>
+<text class="ad" x="201.6" y="14" textLength="84">53 tokens)</text>
+</g>
+<g id="c2r127" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✶</text>
+<text class="ah" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+<text class="ad" x="134.4" y="14" textLength="58.8">(2s · ↓</text>
+<text class="ad" x="201.6" y="14" textLength="84">66 tokens)</text>
+</g>
+<g id="c2r128" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">*</text>
+<text class="ah" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+<text class="ad" x="134.4" y="14" textLength="58.8">(2s · ↓</text>
+<text class="ad" x="201.6" y="14" textLength="84">69 tokens)</text>
+</g>
+<g id="c2r129" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">·</text>
+<text class="ak" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+<text class="ad" x="134.4" y="14" textLength="58.8">(2s · ↓</text>
+<text class="ad" x="201.6" y="14" textLength="84">72 tokens)</text>
+</g>
+<g id="c2r130" class="c2 c"><use href="#c2r129" />
+<g xml:space="preserve" transform="translate(210)">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">6</text>
+</g>
+</g>
+<g id="c2r131" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✢</text>
+<text class="aj" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+<text class="ad" x="134.4" y="14" textLength="58.8">(3s · ↓</text>
+<text class="ad" x="201.6" y="14" textLength="84">79 tokens)</text>
+</g>
+<g id="c2r132" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✶</text>
+<text class="aj" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+<text class="ad" x="134.4" y="14" textLength="58.8">(3s · ↓</text>
+<text class="ad" x="201.6" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r133" class="c2 c"><use href="#c2r132" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">✻</text>
+</g>
+</g>
+<g id="c2r134" class="c2 c"><use href="#c2r133" />
+<g xml:space="preserve">
+<use href="#c2e22" />
+<text class="ah" y="14" textLength="8.4">✽</text>
+<text class="ak" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+</g>
+</g>
+<g id="c2r135" class="c2 c"><use href="#c2r134" />
+<g xml:space="preserve" transform="translate(142.8)">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">4</text>
+</g>
+</g>
+<g id="c2r136" class="c2 c"><use href="#c2r135" />
+<g xml:space="preserve">
+<use href="#c2e22" />
+<text class="ah" y="14" textLength="8.4">✶</text>
+<text class="ah" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+</g>
+</g>
+<g id="c2r137" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">*</text>
+<text class="ah" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+<text class="ad" x="134.4" y="14" textLength="58.8">(4s · ↓</text>
+<text class="ad" x="201.6" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r138" class="c2 c"><use href="#c2r137" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">✢</text>
+</g>
+</g>
+<g id="c2r139" class="c2 c"><use href="#c2r138" />
+<g xml:space="preserve">
+<use href="#c2e22" />
+<text class="ah" y="14" textLength="8.4">·</text>
+<text class="ak" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+</g>
+</g>
+<g id="c2r140" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="am" y="14" textLength="504">◀ ToolProgress  (ctrl+b ctrl+b (twice) to run in background)</text>
+</g>
+<g id="c2r141" class="c2 c"><use href="#c2r139" />
+<g xml:space="preserve" transform="translate(16.8)">
+<use href="#c2e32" />
+<text class="aj" y="14" textLength="109.2">Gallivanting…</text>
+<text class="ad" x="117.6" y="14" textLength="16.8">(5</text>
+</g>
+</g>
+<g id="c2r142" class="c2 c"><use href="#c2r141" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">*</text>
+</g>
+</g>
+<g id="c2r143" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✻</text>
+<text class="aj" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+<text class="ad" x="134.4" y="14" textLength="58.8">(5s · ↓</text>
+<text class="ad" x="201.6" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r144" class="c2 c"><use href="#c2r143" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">✽</text>
+</g>
+</g>
+<g id="c2r145" class="c2 c"><use href="#c2r144" />
+<g xml:space="preserve" transform="translate(16.8)">
+<use href="#c2e27" />
+<text class="ak" y="14" textLength="109.2">Gallivanting…</text>
+</g>
+</g>
+<g id="c2r146" class="c2 c"><use href="#c2r145" />
+<g xml:space="preserve" transform="translate(142.8)">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">6</text>
+</g>
+</g>
+<g id="c2r147" class="c2 c"><use href="#c2r146" />
+<g xml:space="preserve">
+<use href="#c2e22" />
+<text class="ah" y="14" textLength="8.4">✶</text>
+<text class="ah" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+</g>
+</g>
+<g id="c2r148" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✢</text>
+<text class="ah" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+<text class="ad" x="134.4" y="14" textLength="58.8">(6s · ↓</text>
+<text class="ad" x="201.6" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r149" class="c2 c"><use href="#c2r148" />
+<g xml:space="preserve">
+<use href="#c2e22" />
+<text class="ah" y="14" textLength="8.4">·</text>
+<text class="ak" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+</g>
+</g>
+<g id="c2r150" class="c2 c"><use href="#c2r149" />
+<g xml:space="preserve" transform="translate(142.8)">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">7</text>
+</g>
+</g>
+<g id="c2r151" class="c2 c"><use href="#c2r150" />
+<g xml:space="preserve">
+<use href="#c2e22" />
+<text class="ah" y="14" textLength="8.4">✢</text>
+<text class="aj" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+</g>
+</g>
+<g id="c2r152" class="c2 c"><use href="#c2r151" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">*</text>
+</g>
+</g>
+<g id="c2r153" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✻</text>
+<text class="aj" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+<text class="ad" x="134.4" y="14" textLength="58.8">(7s · ↓</text>
+<text class="ad" x="201.6" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r154" class="c2 c"><use href="#c2r153" />
+<g xml:space="preserve">
+<use href="#c2e22" />
+<text class="ah" y="14" textLength="8.4">✽</text>
+<text class="ak" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+</g>
+</g>
+<g id="c2r155" class="c2 c"><use href="#c2r154" />
+<g xml:space="preserve" transform="translate(142.8)">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">8</text>
+</g>
+</g>
+<g id="c2r156" class="c2 c"><use href="#c2r155" />
+<g xml:space="preserve">
+<use href="#c2e22" />
+<text class="ah" y="14" textLength="8.4">✻</text>
+<text class="ah" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+</g>
+</g>
+<g id="c2r157" class="c2 c"><use href="#c2r156" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">*</text>
+</g>
+</g>
+<g id="c2r158" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✢</text>
+<text class="ah" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+<text class="ad" x="134.4" y="14" textLength="58.8">(8s · ↓</text>
+<text class="ad" x="201.6" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r159" class="c2 c"><use href="#c2r158" />
+<g xml:space="preserve">
+<use href="#c2e22" />
+<text class="ah" y="14" textLength="8.4">·</text>
+<text class="ak" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+</g>
+</g>
+<g id="c2r160" class="c2 c"><use href="#c2r159" />
+<g xml:space="preserve" transform="translate(142.8)">
+<use href="#c2e25" />
+<text class="ad" y="14" textLength="8.4">9</text>
+</g>
+</g>
+<g id="c2r161" class="c2 c"><use href="#c2r160" />
+<g xml:space="preserve">
+<use href="#c2e22" />
+<text class="ah" y="14" textLength="8.4">✢</text>
+<text class="aj" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+</g>
+</g>
+<g id="c2r162" class="c2 c"><use href="#c2r161" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">*</text>
+</g>
+</g>
+<g id="c2r163" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✻</text>
+<text class="aj" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+<text class="ad" x="134.4" y="14" textLength="58.8">(9s · ↓</text>
+<text class="ad" x="201.6" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r164" class="c2 c"><use href="#c2r163" />
+<g xml:space="preserve">
+<use href="#c2e22" />
+<text class="ah" y="14" textLength="8.4">✽</text>
+<text class="ak" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+</g>
+</g>
+<g id="c2r165" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✽</text>
+<text class="ak" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+<text class="ad" x="134.4" y="14" textLength="67.2">(10s · ↓</text>
+<text class="ad" x="210" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r166" class="c2 c"><use href="#c2r165" />
+<g xml:space="preserve">
+<use href="#c2e22" />
+<text class="ah" y="14" textLength="8.4">✻</text>
+<text class="ah" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+</g>
+</g>
+<g id="c2r167" class="c2 c"><use href="#c2r166" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">✶</text>
+</g>
+</g>
+<g id="c2r168" class="c2 c"><use href="#c2r167" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">✢</text>
+</g>
+</g>
+<g id="c2r169" class="c2 c"><use href="#c2r168" />
+<g xml:space="preserve">
+<use href="#c2e22" />
+<text class="ah" y="14" textLength="8.4">·</text>
+<text class="ak" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+</g>
+</g>
+<g id="c2r170" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">·</text>
+<text class="aj" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+<text class="ad" x="134.4" y="14" textLength="67.2">(11s · ↓</text>
+<text class="ad" x="210" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r171" class="c2 c"><use href="#c2r170" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">✶</text>
+</g>
+</g>
+<g id="c2r172" class="c2 c"><use href="#c2r171" />
+<g xml:space="preserve">
+<use href="#c2e25" />
+<text class="ah" y="14" textLength="8.4">✽</text>
+</g>
+</g>
+<g id="c2r173" class="c2 c"><use href="#c2r172" />
+<g xml:space="preserve" transform="translate(16.8)">
+<use href="#c2e27" />
+<text class="ak" y="14" textLength="109.2">Gallivanting…</text>
+</g>
+</g>
+<g id="c2r174" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ah" y="14" textLength="8.4">✻</text>
+<text class="ah" x="16.8" y="14" textLength="109.2">Gallivanting…</text>
+<text class="ad" x="134.4" y="14" textLength="67.2">(12s · ↓</text>
+<text class="ad" x="210" y="14" textLength="84">82 tokens)</text>
+</g>
+<g id="c2r175" class="c2 c" xml:space="preserve">
+<use href="#c2e0" />
+<text class="ad" y="14" textLength="8.4">✻</text>
+<text class="ad" x="16.8" y="14" textLength="252">Churned for 12s · done 6:26 AM</text>
+</g>
+</defs>
+<g transform="translate(8 8)">
+<g>
+<use href="#c2r0">
+</use>
+<use href="#c2r14" y="18">
+</use>
+<use href="#c2r15" y="36">
+</use>
+<use href="#c2r16" y="54">
+</use>
+<use href="#c2r0" y="72">
+</use>
+<use href="#c2r0" y="90">
+</use>
+<use href="#c2r28" y="108">
+</use>
+<use href="#c2r0" y="126">
+</use>
+<use href="#c2r112" y="144">
+</use>
+<use href="#c2r0" y="162">
+</use>
+<use href="#c2r113" y="180">
+</use>
+<use href="#c2r0" y="198">
+</use>
+<use href="#c2r114" y="216">
+</use>
+<use href="#c2r0" y="234">
+</use>
+<use href="#c2r0" y="252">
+</use>
+<use href="#c2r0" y="270">
+</use>
+<use href="#c2r0" y="288">
+</use>
+<use href="#c2r0" y="306">
+</use>
+<use href="#c2r0" y="324">
+</use>
+<use href="#c2r0" y="342">
+</use>
+<use href="#c2r0" y="360">
+</use>
+<use href="#c2r0" y="378">
+</use>
+<use href="#c2r0" y="396">
+</use>
+<use href="#c2r0" y="414">
+</use>
+<use href="#c2r18" y="432">
+</use>
+<use href="#c2r115" y="450">
+</use>
+<use href="#c2r18" y="468">
+</use>
+<use href="#c2r21" y="486">
+</use>
+<g>
+<rect class="u" x="16.8" y="450" width="8.4" height="18" fill="#d4d4d4" opacity="0.65" />
+</g>
+</g>
+</g>
+</svg>
