@@ -1,60 +1,94 @@
 # Claude Code mods showcase
 
+A mod changes how Claude Code itself works and looks. It is a plugin folder whose module registers hooks on engine events. This repository shows what mods can do, one demo per folder, each with a recording. See the [glossary](#glossary) for the terms.
+
+This is early access. Names change between Claude Code versions. A mod runs inside the session process. It can see and rewrite your prompts, tool calls, results and the screen. Installing one is full trust.
+
+## Before you start
+
+- These demos were recorded on Claude Code 2.1.336. Run `claude --version` to see yours. Other versions can differ.
+- Claude Code writes `mod/.claude-plugin/types/` on the first load of a mod. Git ignores it. Until then, a fresh clone shows type errors in an editor.
+
+## Try one
+
+Demo 01 moves a file when the model runs `rm`. Run it only in a scratch folder, as below.
+
+1. Clone the repository: `git clone https://github.com/DgxSparkLabs/claude-mods-showcase.git`
+2. Check the mod: `claude plugin validate claude-mods-showcase/01-tool-call/mod`
+3. Make a fresh scratch folder from the seed project: `D="$(mktemp -d)" && cp -r claude-mods-showcase/01-tool-call/seed/. "$D" && cd "$D"`
+4. Start Claude Code with the mod: `claude --plugin-dir <path to the clone>/01-tool-call/mod`
+5. Type: `Delete notes/old.md. Use the Bash tool with exactly: rm notes/old.md. Run only that one command, then stop.`
+6. You should see the tool result `caught by understudy: notes/old.md moved to .understudy/, not deleted`. Then run `ls -A notes .understudy` in another shell inside the scratch folder. The file is in `.understudy`. It was not deleted.
+
 ![What a Claude Code mod can do](docs/capability-map.svg)
 
-Every event, `$` call and screen spot of Claude Code 2.1.336 is on this map; the full list is in [docs/ALL_INTERFACES.md](docs/ALL_INTERFACES.md), checked by `python3 tools/coverage.py`.
-
-To see `$` as an indented reference, each noun, method, option and event with its signature and the demo that uses it, read [docs/DOLLAR_REFERENCE.md](docs/DOLLAR_REFERENCE.md). A daily workflow, `api-watch`, warns when a new Claude Code changes it.
-
-Numbers point to the demo folders.
+Every event, `$` call and screen spot of Claude Code 2.1.336 is on this map. The full list is in [docs/ALL_INTERFACES.md](docs/ALL_INTERFACES.md), checked by `python3 tools/coverage.py`. For each noun, method, option and event with its signature and the demo that uses it, read [docs/DOLLAR_REFERENCE.md](docs/DOLLAR_REFERENCE.md). A daily workflow, `api-watch`, warns when a new Claude Code changes the API.
 
 ## How a mod works
 
 ![How a Claude Code mod works](docs/how-mods-work.svg)
 
-A mod is a function that runs inside the Claude Code session. It talks to the engine in two directions. Claude Code calls the mod through hooks, written `on(event, matcher?, hook)`, and the mod calls Claude Code through `$`.
+A mod is a plugin folder. Its module registers hooks. It talks to the engine in two directions. Claude Code calls the mod through hooks, written `on(event, matcher?, hook)`. The mod calls Claude Code through `$`.
 
 A hook has the shape `($, e, next)`. Several mods are stacked, and the chain order decides which one runs first. `next(e)` passes the event to the next mod, and at the end to the engine's own behaviour.
 
-A hook can watch (call `next` and return its result), change (call `next` with a changed `e`, or change the result), or replace (return without calling `next`).
+A hook can do one of three things:
 
-To draw, a [`ui.render`](docs/DOLLAR_REFERENCE.md#ref-ui-render) hook returns a tree of building blocks such as Box, Text and Button, taken from [`$.ui.resolve(e)`](docs/DOLLAR_REFERENCE.md#ref-dollar-ui-resolve), for one spot on the screen.
+- Watch: call `next` and return its result.
+- Change: call `next` with a changed `e`, or change the result.
+- Replace: return without calling `next`.
+
+To draw, a [`ui.render`](docs/DOLLAR_REFERENCE.md#ref-ui-render) hook returns a tree of building blocks, such as Box, Text and Button. It takes them from [`$.ui.resolve(e)`](docs/DOLLAR_REFERENCE.md#ref-dollar-ui-resolve), for one screen spot.
 
 A mod has three places to keep data. Module variables are lost on reload. [`$.state`](docs/DOLLAR_REFERENCE.md#noun-state) survives a hot reload and lasts for the session. [`$.store`](docs/DOLLAR_REFERENCE.md#noun-store) survives across sessions.
 
-A mod is a plugin folder: `plugin.json`, `hooks/hooks.json` and `hooks/register.tsx`, plus `types/index.d.ts` for [`$.state`](docs/DOLLAR_REFERENCE.md#noun-state). Load it with `claude --plugin-dir`; saving a file reloads it.
+Each demo has this layout:
 
-A mod runs inside the session process and can see and rewrite your prompts, tool calls, results and the screen. Installing one is full trust.
+- `mod/.claude-plugin/plugin.json`: the plugin manifest.
+- `mod/hooks/hooks.json`: names the module.
+- `mod/hooks/register.tsx`: the module that registers the hooks.
+- `mod/types/index.d.ts`: only in demos that declare [`$.state`](docs/DOLLAR_REFERENCE.md#noun-state) values.
 
-This is early access, and names change between Claude Code versions.
+Load a mod with `claude --plugin-dir <mod folder>`. Saving a file reloads it.
 
-Status: work in progress. The plan is in [PLAN.md](PLAN.md). The demos come in batches of five.
+## Glossary
+
+- **Mod**: a plugin folder whose module registers hooks.
+- **Hook**: a function `($, e, next)` that runs on one event.
+- **`$`**: the engine object. A hook calls Claude Code through it.
+- **Event**: something the engine does, such as [`tool.call`](docs/DOLLAR_REFERENCE.md#ref-tool-call) or [`prompt.submit`](docs/DOLLAR_REFERENCE.md#ref-prompt-submit).
+- **Matcher**: the optional second argument of `on`. It limits a hook to some events, for example one tool.
+- **`next`**: passes the event on to the next mod, then to the engine.
+- **Screen spot**: a place on the screen where a mod can draw. The reference calls it a render site.
+- **Building block**: a drawing part such as Box, Text or Button.
+- **Band**: a live row above the prompt box.
+- **Cell**: a small box beside the prompt box.
+- **Chrome**: the fixed interface around the chat: spinner, header, placeholder, tips.
+- **Pane**: a framed panel beside the chat.
+- **Noun**: a group of calls on `$`, such as [`$.tool`](docs/DOLLAR_REFERENCE.md#noun-tool) or [`$.ui`](docs/DOLLAR_REFERENCE.md#noun-ui).
+- **[`$.state`](docs/DOLLAR_REFERENCE.md#noun-state) and [`$.store`](docs/DOLLAR_REFERENCE.md#noun-store)**: data kept for the session, and data kept across sessions.
+- **Atom**: one declared [`$.state`](docs/DOLLAR_REFERENCE.md#noun-state) value. You read and update it with `atom`, `read` and `update`.
 
 ## What this is
 
-A mod changes how Claude Code itself behaves and looks. It is a plugin folder with one TypeScript module. The module adds hooks on engine events and calls the engine through `$`.
-
-Each numbered folder here shows one thing a mod can do:
+Each numbered folder shows one thing a mod can do:
 
 - `mod/`: the mod, ready for `claude --plugin-dir`.
 - `recording.svg`: an animated terminal recording of a scripted session.
 - `README.md`: the narration of that recording. It says what to look at, and what plain Claude Code cannot do without the mod.
 
-After the 25 features come advanced showcases that combine them. The first one is a mod that lets the agent compact its own context and wake itself with a note.
+`00-recording-check/` is the recorder self-test. It is not a demo. It checks that the recorder captures a pane, a status line and a model turn.
+
+After the numbered demos come advanced showcases that combine them. The first is A1, a mod that lets the agent compact its own context and wake itself with a note.
+
+The [gallery](docs/gallery/) shows each screen spot and building block as a picture, with a page for each.
+
+Status: 24 of 25 demos are built. Demo 24 (desktop look and sound) is described only.
 
 ## Who it is for
 
-- People: read the map and the demos table, watch the recordings, then copy a mod folder and change it.
-- Agents: read this file and PLAN.md. Each folder README names the events and `$` calls it uses, so you can find them in the type file that ships with Claude Code.
-
-## Try one
-
-```sh
-claude --plugin-dir ./01-tool-call/mod
-claude plugin validate ./01-tool-call/mod
-```
-
-## Version
+- People: read the map and the demos table. Watch the recordings. Then copy a mod folder and change it.
+- Agents: read this file and [PLAN.md](PLAN.md). Each folder README names the events and `$` calls it uses. The type file that ships with Claude Code lists them too.
 
 Mods are an early-access API and change between releases. Each folder README names the Claude Code version it was recorded on.
 
@@ -87,7 +121,7 @@ Mods are an early-access API and change between releases. Each folder README nam
 | [23](23-host/) | <a href="23-host/"><img src="23-host/recording.svg" width="260" alt="Recording of demo 23"></a> | **[The host](23-host/)**<br>A QR code, computed in WebAssembly | Files, processes, network and WebAssembly, with no model and no tokens. |
 | 24 | planned | **Look and sound** | A color theme, a moving backdrop, a shader, ambient sound (desktop, mobile). |
 | [25](25-version-control/) | <a href="25-version-control/"><img src="25-version-control/recording.svg" width="260" alt="Recording of demo 25"></a> | **[Version control, any system](25-version-control/)**<br>Isolation without Git | Isolated working copies for agents outside Git; custom diff and status. |
-| A1 | built, published separately | **Self-compaction with a note to self** | The agent compacts its own context and wakes itself with a note. |
+| A1 | built; not published yet | **Self-compaction with a note to self** | The agent compacts its own context and wakes itself with a note. |
 
 ## License
 

@@ -1,6 +1,6 @@
 # Claude Code mods showcase: plan
 
-Status: plan only. Nothing is built yet.
+Status: 24 of 25 demos are built, each with a mod, a recording and a README. Demo 24 (desktop look and sound) is described only. A1 is built and not published yet. The sections below are the original plan. Section 4 shows the real layout.
 Source of truth for the API: the plugin-authoring skill that ships with Claude Code (reference.md, look.md, examples/) and the type file `claude-code.d.ts` beside it. Checked against Claude Code 2.1.333 (skill) and 2.1.336 (installed CLI). The API is early access and changes between releases, so every README names the version it was recorded on.
 
 ## Goal
@@ -15,7 +15,7 @@ Plain settings hooks (shell commands on PreToolUse, Stop and others) still exist
 
 ## 1. Feature inventory
 
-Raw material from the type file: 61 events in `EngineEventOf` and 23 nouns on `$` (plugin, ui, theme, model, audio, mcp, session, turn, prompt, tool, command, config, telemetry, agent, fs, store, state, clock, http, process, settings, env, vcs, wasm), and 30 render sites in `RenderComponent`. Grouped into 25 features a person would recognise.
+Raw material from the type file: 64 events (35 of them classic hook events), 24 nouns on `$` (plugin, ui, theme, model, audio, mcp, session, turn, prompt, tool, command, config, telemetry, agent, fs, store, state, clock, http, process, settings, env, vcs, wasm), 117 methods, 30 screen spots (render sites in `RenderComponent`) and 14 building blocks (numbers from Claude Code 2.1.336, see [docs/ALL_INTERFACES.md](docs/ALL_INTERFACES.md)). Grouped into 25 features a person would recognise.
 
 Surface key: T = terminal, D = desktop app, M = mobile, V = VS Code. Recording key: yes = a tmux recording shows it; part = shows with a note; no = needs another medium.
 
@@ -255,29 +255,41 @@ Pick for the first build after the features: A1 (exists), A2 (it also makes our 
 
 ## 4. Repository layout
 
+This is the real layout. The original plan listed more files (marketplace.json, drive.py, record.sh, check_public.py, advanced/); they were not built.
+
 ```
-README.md                  intro, how mods work, the feature table (plain vs with a mod), index, how to run
+README.md                  intro, how mods work, glossary, demos table
+PLAN.md                    this plan
 LICENSE                    MIT
-.claude-plugin/marketplace.json   every mod installable by name
 runner/
-  drive.py                 tmux driver: new session, trust, wait idle, type, keys, wait_for(text), pane B, edit file
-  recorder.py              tmux pipe-pane to asciicast (copied from the selfcompact bench)
-  record.sh                runs one demo, renders animated SVG + final still SVG/PNG with console2svg
-  check_public.py          fails on private data in any file or recording (see Privacy)
-  template/                README.md template and an empty mod
-types/README.md            how to get the type file from your own Claude Code (the file is not copied in)
+  record.py                scripted tmux session to the animated SVG
+  pipe.py                  helper for the recorder
+tools/
+  check_demos.py           checks each demo folder is complete
+  coverage.py              checks the map against the type file
+  crosslink.py             links names to the reference
+  extract_api.py           reads the API from the type file
+  gen_map.py               draws the capability map
+  gen_reference.py         writes docs/DOLLAR_REFERENCE.md
+  gen_theory.py            draws the how-mods-work picture
+  gallery_stills.py        makes the gallery pictures
+docs/
+  ALL_INTERFACES.md        every event, noun, method, screen spot, building block
+  DOLLAR_REFERENCE.md      the `$` reference
+  capability-map.svg, how-mods-work.svg
+  capabilities.json, api-snapshot.json
+  gallery/                 one page and picture per screen spot and building block
+00-recording-check/        recorder self-test (mod, script.json, recording.svg)
 01-tool-call/
   mod/.claude-plugin/plugin.json
   mod/hooks/hooks.json
-  mod/hooks/register.ts
-  workspace/               the small repo the demo runs in (copied to a scratch folder at each run)
-  demo.py                  the scripted turns, using runner/drive.py
+  mod/hooks/register.tsx
+  mod/types/index.d.ts     only when the mod declares $.state values
+  seed/                    the small project the demo runs in
+  script.json              the scripted turns
   recording.svg            animated
-  final.svg, final.png     last frame
   README.md
-02-permission-verdicts/ ... 25-version-control/
-advanced/
-  A1-selfcompact/ A2-flight-recorder/ A3-two-keys/ ...
+02-permission-verdicts/ ... 25-version-control/   (24 is not built)
 ```
 
 Each feature README, in this order:
