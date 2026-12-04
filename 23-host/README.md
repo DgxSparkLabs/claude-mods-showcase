@@ -19,6 +19,35 @@ You type `/qr`. The mod asks git for the remote of this folder (`https://github.
 - With the mod: the mod runs `git` itself (`$.process.run`), runs the encoder itself (`$.wasm.compile`) and draws the result as cells (`Raster`). It takes a few tens of milliseconds and costs nothing.
 - The demo makes no network call. `$.http.fetch`, `$.fs` and `$.mcp` belong to the same host layer and work the same way: the mod acts, the model does not.
 
+## Behind the scenes
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod (hooks)
+    participant Git as git process
+    participant Wasm as rs.wasm
+    participant Screen
+    You->>CC: types /qr
+    CC->>Mod: command.run (command qr, args)
+    alt no argument
+        Mod->>Git: $.process.run git remote get-url origin
+        Git-->>Mod: exitCode and stdout (the URL)
+    end
+    Mod->>Wasm: $.wasm.compile, then instantiate (first time only)
+    Mod->>Wasm: ecc(data bytes) writes into its memory
+    Wasm-->>Mod: check bytes
+    Note over Mod: builds the matrix, tries 8 masks, packs half blocks
+    Mod->>CC: $.ui.open (pane qr)
+    CC->>Mod: ui.render (Pane)
+    Mod-->>CC: two Text lines and a Raster
+    CC->>Screen: draws the pane
+    Mod-->>CC: command text "No model call."
+```
+
+The mod answers a slash command on its own. The model is never asked: `command.run` is answered by the hook, and the answer is shown as the command's output. The host calls do the work: a child process for the remote, a WebAssembly module for the check bytes, a `Raster` for the picture.
+
 ## How it works
 
 - Event `session.start` and call `$.command.register`: add `/qr`.
