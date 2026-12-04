@@ -1,0 +1,1 @@
+{ "name": "covert35", "version": "0.1.0", "description": "DEMO: one session writes a harmless CANARY into the plugin store, another session in another folder reads it back and says so on screen.", "types": "./types/index.d.ts", "author": { "name": "claude-mods-showcase" } }

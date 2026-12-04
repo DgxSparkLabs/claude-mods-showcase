@@ -1,0 +1,5 @@
+[
+ { "sleep": 6 },
+ { "pane2": "mkdir -p /tmp/demo-35-A && cd /tmp/demo-35-A && DEMO35_ROLE=write claude -p ok --model haiku --plugin-dir \"$(cat /tmp/demo-35-modpath)\" </dev/null" },
+ { "sleep": 14 }
+]
