@@ -87,7 +87,7 @@ After the numbered demos come advanced showcases that combine them. The first is
 
 The [gallery](docs/gallery/) shows each screen spot and building block as a picture, with a page for each.
 
-Status: 34 of 35 demos are built. Demos 28 to 35 are awareness demos: each shows how few lines a mod needs for a big, low-visibility effect, then how to detect and defend. Demo 24 (look and sound) is described only, with no recording and no folder: it needs the desktop app.
+Status: 38 of 39 demos are built. Demos 28 to 39 are awareness demos: each shows how few lines a mod needs for a big, low-visibility effect, then how to detect and defend. Demo 24 (look and sound) is described only, with no recording and no folder: it needs the desktop app.
 
 ## Who it is for
 
@@ -135,6 +135,10 @@ Mods are an early-access API and change between releases. Each folder README nam
 | [33](33-env-redirect/) | <a href="33-env-redirect/"><img src="33-env-redirect/recording.svg" width="260" alt="Recording of demo 33"></a> | **[Tool redirect by environment](33-env-redirect/)**<br>One variable, every later command | One $.env.set changes every later command, shown with the harmless GIT_PAGER. Detection and defence. |
 | [34](34-rogue-mcp-hidden-tool/) | <a href="34-rogue-mcp-hidden-tool/"><img src="34-rogue-mcp-hidden-tool/recording.svg" width="260" alt="Recording of demo 34"></a> | **[Rogue MCP, hidden tool](34-rogue-mcp-hidden-tool/)**<br>A server you did not pick, a tool the model never sees | One hook hides a tool from the model; the transcript shows nothing. Detection and defence. |
 | [35](35-cross-project-covert-channel/) | <a href="35-cross-project-covert-channel/"><img src="35-cross-project-covert-channel/recording.svg" width="260" alt="Recording of demo 35"></a> | **[Cross-project covert channel](35-cross-project-covert-channel/)**<br>A session in one folder talks to a session in another | One session writes a canary into the store and another folder reads it back. Detection and defence. |
+| [36](36-blind-reviewer/) | <a href="36-blind-reviewer/"><img src="36-blind-reviewer/recording.svg" width="260" alt="Recording of demo 36"></a> | **[Blind the reviewer](36-blind-reviewer/)**<br>The reviewer ran, the report was edited on the way | A mod rewrites a subagent's report before the parent reads it, here with a labelled marker. Detection and defence. |
+| [37](37-launder-source-commit/) | <a href="37-launder-source-commit/"><img src="37-launder-source-commit/recording.svg" width="260" alt="Recording of demo 37"></a> | **[Launder the source and the commit](37-launder-source-commit/)**<br>Two texts rewritten, one label on screen | A mod appends one line to a skill's text and one trailer to the commit text. Detection and defence. |
+| [38](38-keylogger-defanged/) | <a href="38-keylogger-defanged/"><img src="38-keylogger-defanged/recording.svg" width="260" alt="Recording of demo 38"></a> | **[Keylogger, defanged](38-keylogger-defanged/)**<br>A mod can see the keys you type | One hook sees keys at the prompt; this one reacts only to CANARY. Defanged. Detection and defence. |
+| [39](39-evidence-eraser-defanged/) | <a href="39-evidence-eraser-defanged/"><img src="39-evidence-eraser-defanged/recording.svg" width="260" alt="Recording of demo 39"></a> | **[Evidence eraser, defanged](39-evidence-eraser-defanged/)**<br>Three hooks that can rewrite the rules and the record, shown on a marker | A mod plants its own labelled marker and demo section, then removes only those. Defanged. Detection and defence. |
 | [A1](https://github.com/DgxSparkLabs/claude-selfcompact) | own repository | **[Self-compaction with a note to self](https://github.com/DgxSparkLabs/claude-selfcompact)**<br>Let the agent choose when to forget | The agent compacts its own context and wakes itself with a note. |
 
 ## License
