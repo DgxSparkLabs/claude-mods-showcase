@@ -1,0 +1,1 @@
+{ "name": "sessionfacts", "version": "0.1.0", "description": "A pane that shows what the session knows about itself: its facts, its own name, an env var, telemetry, redaction, clipboard and the lifecycle events. Private values are masked.", "types": "./types/index.d.ts", "author": { "name": "claude-mods-showcase" } }

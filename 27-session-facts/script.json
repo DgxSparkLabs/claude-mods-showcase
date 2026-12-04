@@ -1,0 +1,61 @@
+[
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "/facts"
+ },
+ {
+  "sleep": 7
+ },
+ {
+  "keys": "2"
+ },
+ {
+  "sleep": 7
+ },
+ {
+  "keys": "3"
+ },
+ {
+  "sleep": 5
+ },
+ {
+  "keys": "Escape"
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "Run exactly this Bash command and show its output, then stop: echo $SHOWCASE_GREETING"
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/clear"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/facts"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "keys": "3"
+ },
+ {
+  "sleep": 7
+ }
+]
