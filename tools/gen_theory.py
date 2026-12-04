@@ -27,7 +27,7 @@ B(40, y0 + 24, 300, 190, BLUE); T(56, y0 + 52, 'Claude Code (the engine)', 17, T
 for i, t in enumerate(['prompts, tool calls, results', 'permission asks, the screen', 'the session and its files']): T(56, y0 + 82 + 22 * i, t, 14)
 B(860, y0 + 24, 300, 190, GREEN); T(876, y0 + 52, 'Your mod (one module)', 17, TX, bold=True)
 T(876, y0 + 82, 'a function that runs in the', 14); T(876, y0 + 104, 'same process as the session', 14)
-T(876, y0 + 134, 'register($) { ... }', 14, DIM, MONO)
+T(876, y0 + 134, 'register(on, options) { ... }', 14, DIM, MONO)
 A(350, y0 + 80, 850, y0 + 80, ORANGE)
 T(600, y0 + 62, 'hooks: Claude Code calls the mod', 16, ORANGE, bold=True, anchor='middle')
 T(600, y0 + 106, 'on(event, matcher?, hook)', 15, TX, MONO, anchor='middle')
@@ -43,11 +43,11 @@ for i, x in enumerate(cx):
     B(x, y1 + 44, 200, 74, GREEN); T(x + 12, y1 + 70, names[i], 16, TX, bold=True)
     T(x + 12, y1 + 96, 'hook($, e, next)', 14, DIM, MONO)
     if i < 2: A(x + 202, y1 + 81, cx[i + 1] - 2, y1 + 81)
-    T(x + 100, y1 + 138, 'loads %s' % ['first', 'second', 'third'][i] + (' = runs first' if i == 0 else ''), 13, ORANGE, anchor='middle')
+    T(x + 100, y1 + 138, ['outermost', 'next', 'next'][i], 13, ORANGE, anchor='middle')
 A(742, y1 + 81, 808, y1 + 81)
 B(810, y1 + 44, 350, 74, BLUE); T(824, y1 + 70, "The engine's own behaviour", 16, TX, bold=True); T(824, y1 + 96, 'what Claude Code does with no mod', 14, DIM)
 T(300, y1 + 36, 'next(e) hands e on, and the answer comes back up the chain', 14, ORANGE, anchor='start')
-T(40, y1 + 162, 'Load order decides who runs first. What a hook does with next gives three powers:', 15, TX, bold=True)
+T(40, y1 + 162, 'The chain order decides who runs first. What a hook does with next gives three powers:', 15, TX, bold=True)
 cards = [('Watch', GREEN, ['const r = await next(e)', 'log(e, r)', 'return r'], 'Look at it. Change nothing.'),
          ('Change', ORANGE, ['next({ ...e, x })', '// or edit the result', 'return changed'], 'Pass on a different e,', 'or return a different result.'),
          ('Replace', RED, ['// never call next', 'return myAnswer'], 'Answer in place of the engine;', 'later mods never see it.')]
@@ -59,7 +59,7 @@ for i, (t, c, code, *desc) in enumerate(cards):
 # 3 drawing
 y2 = 770; H(y2, 3, 'Drawing: a ui.render hook returns building blocks for a screen spot')
 B(40, y2 + 24, 480, 196, GREEN); T(56, y2 + 50, 'ui.render hook', 16, TX, bold=True)
-for i, l in enumerate(['on("ui.render", { kind: "Pane" },', '  async ($, e, next) => {', '    const { Box, Text, Button } = $.ui.resolve(e)', '    return <Box><Text>Hello</Text>', '      <Button>Keep</Button></Box>', '  })']):
+for i, l in enumerate(['on("ui.render", { component: "Pane" },', '  async ($, e, next) => {', '    const { Box, Text, Button } = $.ui.resolve(e)', '    return <Box><Text>Hello</Text>', '      <Button>Keep</Button></Box>', '  })']):
     T(56, y2 + 76 + 19 * i, l, 12, TX, MONO)
 A(530, y2 + 120, 640, y2 + 120)
 T(585, y2 + 108, 'a tree', 13, ORANGE, anchor='middle')

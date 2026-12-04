@@ -12,7 +12,7 @@ Numbers point to the demo folders.
 
 A mod is a function that runs inside the Claude Code session. It talks to the engine in two directions. Claude Code calls the mod through hooks, written `on(event, matcher?, hook)`, and the mod calls Claude Code through `$`.
 
-A hook has the shape `($, e, next)`. Several mods are stacked, and the load order decides which one runs first. `next(e)` passes the event to the next mod, and at the end to the engine's own behaviour.
+A hook has the shape `($, e, next)`. Several mods are stacked, and the chain order decides which one runs first. `next(e)` passes the event to the next mod, and at the end to the engine's own behaviour.
 
 A hook can watch (call `next` and return its result), change (call `next` with a changed `e`, or change the result), or replace (return without calling `next`).
 
@@ -68,7 +68,7 @@ Mods are an early-access API and change between releases. Each folder README nam
 | 06 | planned | **The engine's own words** | Read and change the system prompt, its sections and commit trailers. |
 | [07](07-mentions-reminders/) | <a href="07-mentions-reminders/"><img src="07-mentions-reminders/recording.svg" width="260" alt="Recording of demo 07"></a> | **[@-mentions and reminders](07-mentions-reminders/)**<br>@ means what it means | Redirect or refuse what `@path` reads; rewrite injected reminders. |
 | [08](08-custom-tools/) | <a href="08-custom-tools/"><img src="08-custom-tools/recording.svg" width="260" alt="Recording of demo 08"></a> | **[Custom tools](08-custom-tools/)**<br>Tools that look at the model | Give the model new tools that run inside the session. |
-| 09 | planned | **Slash commands and settings rows** | Add `/commands` at run time and guard `/config` rows. |
+| [09](09-commands-settings/) | <a href="09-commands-settings/"><img src="09-commands-settings/recording.svg" width="260" alt="Recording of demo 09"></a> | **[Slash commands and settings rows](09-commands-settings/)**<br>Your Makefile, zero-token commands | Add `/commands` at run time and guard `/config` rows. |
 | [10](10-panes/) | <a href="10-panes/"><img src="10-panes/recording.svg" width="260" alt="Recording of demo 10"></a> | **[Panes](10-panes/)**<br>Keep or revert, per file | A framed panel beside the chat with buttons, inputs and selects. |
 | [11](11-band-cell/) | <a href="11-band-cell/"><img src="11-band-cell/recording.svg" width="260" alt="Recording of demo 11"></a> | **[Band and cell beside the prompt](11-band-cell/)**<br>The turn's trail, always visible | A live row above the prompt and a small cell next to it. |
 | [12](12-redraw-transcript/) | <a href="12-redraw-transcript/"><img src="12-redraw-transcript/recording.svg" width="260" alt="Recording of demo 12"></a> | **[Redraw the transcript](12-redraw-transcript/)**<br>200 test lines, one row | Draw tool rows, results, code blocks and messages your way. |

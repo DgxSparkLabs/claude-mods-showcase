@@ -13,7 +13,7 @@
 <text x="876" y="170" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="17" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Your mod (one module)</text>
 <text x="876" y="200" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">a function that runs in the</text>
 <text x="876" y="222" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">same process as the session</text>
-<text x="876" y="252" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">register($) { ... }</text>
+<text x="876" y="252" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">register(on, options) { ... }</text>
 <line x1="350" y1="198" x2="850" y2="198" stroke="#ffb454" stroke-width="2.5" marker-end="url(#a)"/>
 <text x="600" y="180" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#ffb454" font-weight="700" text-anchor="middle" xml:space="preserve" style="white-space:pre">hooks: Claude Code calls the mod</text>
 <text x="600" y="224" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#e8edf7" text-anchor="middle" xml:space="preserve" style="white-space:pre">on(event, matcher?, hook)</text>
@@ -28,22 +28,22 @@
 <text x="52" y="462" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Mod A</text>
 <text x="52" y="488" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">hook($, e, next)</text>
 <line x1="242" y1="473" x2="288" y2="473" stroke="#ffb454" stroke-width="2.5" marker-end="url(#a)"/>
-<text x="140" y="530" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#ffb454" text-anchor="middle" xml:space="preserve" style="white-space:pre">loads first = runs first</text>
+<text x="140" y="530" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#ffb454" text-anchor="middle" xml:space="preserve" style="white-space:pre">outermost</text>
 <rect x="290" y="436" width="200" height="74" rx="8" fill="#1a2233" stroke="#9be37f" stroke-width="1.5"/>
 <text x="302" y="462" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Mod B</text>
 <text x="302" y="488" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">hook($, e, next)</text>
 <line x1="492" y1="473" x2="538" y2="473" stroke="#ffb454" stroke-width="2.5" marker-end="url(#a)"/>
-<text x="390" y="530" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#ffb454" text-anchor="middle" xml:space="preserve" style="white-space:pre">loads second</text>
+<text x="390" y="530" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#ffb454" text-anchor="middle" xml:space="preserve" style="white-space:pre">next</text>
 <rect x="540" y="436" width="200" height="74" rx="8" fill="#1a2233" stroke="#9be37f" stroke-width="1.5"/>
 <text x="552" y="462" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Mod C</text>
 <text x="552" y="488" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">hook($, e, next)</text>
-<text x="640" y="530" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#ffb454" text-anchor="middle" xml:space="preserve" style="white-space:pre">loads third</text>
+<text x="640" y="530" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#ffb454" text-anchor="middle" xml:space="preserve" style="white-space:pre">next</text>
 <line x1="742" y1="473" x2="808" y2="473" stroke="#ffb454" stroke-width="2.5" marker-end="url(#a)"/>
 <rect x="810" y="436" width="350" height="74" rx="8" fill="#1a2233" stroke="#5ec8ff" stroke-width="1.5"/>
 <text x="824" y="462" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">The engine's own behaviour</text>
 <text x="824" y="488" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">what Claude Code does with no mod</text>
 <text x="300" y="428" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#ffb454" text-anchor="start" xml:space="preserve" style="white-space:pre">next(e) hands e on, and the answer comes back up the chain</text>
-<text x="40" y="554" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Load order decides who runs first. What a hook does with next gives three powers:</text>
+<text x="40" y="554" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">The chain order decides who runs first. What a hook does with next gives three powers:</text>
 <rect x="40" y="570" width="360" height="150" rx="8" fill="#1a2233" stroke="#9be37f" stroke-width="1.5"/>
 <text x="54" y="597" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="17" fill="#9be37f" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Watch</text>
 <text x="54" y="624" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">const r = await next(e)</text>
@@ -68,7 +68,7 @@
 <text x="72" y="770" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="22" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Drawing: a ui.render hook returns building blocks for a screen spot</text>
 <rect x="40" y="794" width="480" height="196" rx="8" fill="#1a2233" stroke="#9be37f" stroke-width="1.5"/>
 <text x="56" y="820" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">ui.render hook</text>
-<text x="56" y="846" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">on("ui.render", { kind: "Pane" },</text>
+<text x="56" y="846" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">on("ui.render", { component: "Pane" },</text>
 <text x="56" y="865" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">  async ($, e, next) =&gt; {</text>
 <text x="56" y="884" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">    const { Box, Text, Button } = $.ui.resolve(e)</text>
 <text x="56" y="903" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">    return &lt;Box&gt;&lt;Text&gt;Hello&lt;/Text&gt;</text>
