@@ -21,34 +21,66 @@ You ask the model to add retry logic to `fetch.py`. It edits the file and answer
 
 ## Behind the scenes
 
+How to read this: time runs top to bottom. Each coloured column is one actor. Arrows are messages; the step numbers match the list below.
+
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px', 'noteBkgColor': '#fff7cc'}}}%%
 sequenceDiagram
-    actor You
-    participant CC as Claude Code
-    participant Mod as The mod hooks
-    participant Model
-    participant Agent as eyes review agent
-    Mod->>CC: $.agent.register eyes review
-    Mod->>CC: agent.offer says not offered
-    You->>CC: Add retry logic to fetch.py
-    CC->>Model: turn
-    Model->>CC: Edit fetch.py
-    CC->>Mod: tool.call Edit
-    Mod->>Mod: state edited = true
-    CC->>Mod: turn.complete on main loop
-    Mod->>CC: $.agent.spawn eyes review
-    CC->>Mod: agent.spawn
-    Mod-->>CC: next with model haiku
-    CC->>Agent: start on fetch.py
-    Agent-->>CC: report with VERDICT
-    CC->>Mod: agent.report
-    Mod->>You: $.ui.status and $.ui.toast badge
-    Mod-->>CC: report text with badge in front
-    You->>CC: What did the review say
-    CC->>Model: report with badge is in context
+    box rgb(255, 228, 240) 👤 You
+      participant You as 👤 You
+    end
+    box rgb(227, 242, 253) 🖥️ Claude Code
+      participant CC as 🖥️ Claude Code
+    end
+    box rgb(255, 236, 204) 🔌 The mod
+      participant Mod as 🔌 The mod
+    end
+    box rgb(237, 231, 246) 🧠 Model
+      participant Model as 🧠 Model
+    end
+    box rgb(237, 231, 246) 🤖 Review agent
+      participant Agent as 🤖 Review agent
+    end
+    box rgb(224, 247, 250) 🖼️ Screen
+      participant Screen as 🖼️ Screen
+    end
+    Mod->>CC: 1. the session opens and the mod defines a review agent - $.agent.register
+    Mod->>CC: 2. the mod says the model may not call this agent - agent.offer
+    You->>CC: 3. you ask for retry logic in fetch.py
+    Model->>CC: 4. the model edits fetch.py with the Edit tool
+    CC->>Mod: 5. an edit is about to run - tool.call
+    Note over Mod: it notes in state that code changed
+    CC->>Mod: 6. the turn on the main thread ends - turn.complete
+    Mod->>CC: 7. the mod starts the review agent itself - $.agent.spawn
+    CC->>Mod: 8. Claude Code asks the mod about the start, and the mod picks the small model haiku - agent.spawn
+    CC->>Agent: 9. the agent starts and reads fetch.py
+    Agent-->>CC: 10. the agent sends its report with a VERDICT line
+    CC->>Mod: 11. Claude Code hands the report to the mod - agent.report
+    Mod->>Screen: 12. the mod shows a badge in the status line and in a toast - $.ui.status
+    Mod-->>CC: 13. the mod returns the report with the badge in front
+    You->>CC: 14. you ask what the review said and the model quotes the badge
 ```
 
-The mod, not the model, decides when the agent runs. It watches edits, waits for the turn to end, and starts the agent itself. Two more hooks sit on the agent: one forces its model, one rewrites its report before the parent reads it.
+**Step by step**
+
+1. At the start of the session the mod defines an agent type named `eyes:review`. It may only read files and has its own short prompt. [`$.agent.register`](../docs/DOLLAR_REFERENCE.md#noun-agent)
+2. The mod tells Claude Code that the model is never offered this agent. Only the mod can start it. [`agent.offer`](../docs/DOLLAR_REFERENCE.md#event-group-agent)
+3. You ask for a code change. [`prompt`](../docs/DOLLAR_REFERENCE.md#event-group-prompt)
+4. The model edits the file. `Edit`
+5. Claude Code tells the mod about the edit. The mod sets a flag in plugin state. [`tool.call`](../docs/DOLLAR_REFERENCE.md#event-group-tool)
+6. The turn on the main thread ends. The mod checks the flag, which is set. [`turn.complete`](../docs/DOLLAR_REFERENCE.md#event-group-turn)
+7. The mod starts the review agent on the edited file, without the model asking. [`$.agent.spawn`](../docs/DOLLAR_REFERENCE.md#noun-agent)
+8. Before the agent starts, the mod forces it onto the cheap model haiku. This holds for every subagent of the session. [`agent.spawn`](../docs/DOLLAR_REFERENCE.md#event-group-agent)
+9. The agent starts, reads the file once and gives a verdict. [`subagentType`](../docs/DOLLAR_REFERENCE.md#event-group-agent)
+10. The agent answers with `VERDICT: ok` or `VERDICT: N issue(s)` and one line per issue. [`report`](../docs/DOLLAR_REFERENCE.md#event-group-agent)
+11. Claude Code hands the report to the mod before the main model sees it. [`agent.report`](../docs/DOLLAR_REFERENCE.md#event-group-agent)
+12. The mod turns the verdict into a badge such as `[eyes: 2 ISSUE(S)]`. It shows the badge in the status line and as a toast. [`$.ui.status`](../docs/DOLLAR_REFERENCE.md#noun-ui)
+13. The mod returns the report with the badge written in front, so the main model reads the badge first. [`agent.report`](../docs/DOLLAR_REFERENCE.md#event-group-agent)
+14. You ask what the review said. The model quotes the report, badge first. [`prompt`](../docs/DOLLAR_REFERENCE.md#event-group-prompt)
+
+`eyes:review` is the review agent this mod adds. It reads the edited file and replies with a verdict. The badge, for example `[eyes: PASS]`, is the short result the mod writes in front of that report.
+
+The mod, not the model, decides when the agent runs. It watches for edits, waits for the turn to end, and starts the agent itself. Two more hooks sit on the agent. One forces its model, and one rewrites its report before the parent reads it.
 
 ## How it works
 
