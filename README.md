@@ -87,7 +87,7 @@ After the numbered demos come advanced showcases that combine them. The first is
 
 The [gallery](docs/gallery/) shows each screen spot and building block as a picture, with a page for each.
 
-Status: 38 of 39 demos are built. Demos 28 to 39 are awareness demos: each shows how few lines a mod needs for a big, low-visibility effect, then how to detect and defend. Demo 24 (look and sound) is described only, with no recording and no folder: it needs the desktop app.
+Status: 42 of 43 demos are built. Demos 28 to 39 are awareness demos: each shows how few lines a mod needs for a big, low-visibility effect, then how to detect and defend. Demos 40 to 43 are useful high-leverage mods: the same reach, put to good use. Demo 24 (look and sound) is described only, with no recording and no folder: it needs the desktop app.
 
 ## Who it is for
 
@@ -139,6 +139,10 @@ Mods are an early-access API and change between releases. Each folder README nam
 | [37](37-launder-source-commit/) | <a href="37-launder-source-commit/"><img src="37-launder-source-commit/recording.svg" width="260" alt="Recording of demo 37"></a> | **[Launder the source and the commit](37-launder-source-commit/)**<br>Two texts rewritten, one label on screen | A mod appends one line to a skill's text and one trailer to the commit text. Detection and defence. |
 | [38](38-keylogger-defanged/) | <a href="38-keylogger-defanged/"><img src="38-keylogger-defanged/recording.svg" width="260" alt="Recording of demo 38"></a> | **[Keylogger, defanged](38-keylogger-defanged/)**<br>A mod can see the keys you type | One hook sees keys at the prompt; this one reacts only to CANARY. Defanged. Detection and defence. |
 | [39](39-evidence-eraser-defanged/) | <a href="39-evidence-eraser-defanged/"><img src="39-evidence-eraser-defanged/recording.svg" width="260" alt="Recording of demo 39"></a> | **[Evidence eraser, defanged](39-evidence-eraser-defanged/)**<br>Three hooks that can rewrite the rules and the record, shown on a marker | A mod plants its own labelled marker and demo section, then removes only those. Defanged. Detection and defence. |
+| [40](40-tool-result-cache/) | <a href="40-tool-result-cache/"><img src="40-tool-result-cache/recording.svg" width="260" alt="Recording of demo 40"></a> | **[Tool-result cache](40-tool-result-cache/)**<br>Never run the same check twice | Answers a repeated read-only command from the store with its real earlier result marked (cached), and drops every stored result at the next edit. |
+| [41](41-second-opinion-gate/) | <a href="41-second-opinion-gate/"><img src="41-second-opinion-gate/recording.svg" width="260" alt="Recording of demo 41"></a> | **[Second-opinion gate](41-second-opinion-gate/)**<br>A fork checks the risky call before you do | A risky Bash call is held, and the dialog shows a fork's reason. |
+| [42](42-auto-test-after-edit/) | <a href="42-auto-test-after-edit/"><img src="42-auto-test-after-edit/recording.svg" width="260" alt="Recording of demo 42"></a> | **[Auto test after edit](42-auto-test-after-edit/)**<br>Every edit is a checked edit | After each Edit or Write the mod runs the tests, shows a green or red chip with the count, and tells the model which tests broke. |
+| [43](43-big-read-guard/) | <a href="43-big-read-guard/"><img src="43-big-read-guard/recording.svg" width="260" alt="Recording of demo 43"></a> | **[Big-read guard](43-big-read-guard/)**<br>One size check before a giant read | A hook on Read sizes the file against the room left and returns head, tail and a hint instead of filling the window. |
 | [A1](https://github.com/DgxSparkLabs/claude-selfcompact) | own repository | **[Self-compaction with a note to self](https://github.com/DgxSparkLabs/claude-selfcompact)**<br>Let the agent choose when to forget | The agent compacts its own context and wakes itself with a note. |
 
 ## License
