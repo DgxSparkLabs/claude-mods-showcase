@@ -1,0 +1,1 @@
+{ "name": "eyes", "version": "0.1.0", "description": "After a turn that edited code, the mod spawns a review agent on the cheapest model and puts a verdict badge on its report.", "types": "./types/index.d.ts", "author": { "name": "claude-mods-showcase" } }
