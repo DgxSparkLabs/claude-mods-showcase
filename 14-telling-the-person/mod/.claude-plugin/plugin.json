@@ -1,0 +1,1 @@
+{ "name": "waiting", "version": "0.1.0", "description": "Pins a line that says what the session waits on and for how long, raises a desktop notification after 30 s, takes it back on an answer, and toasts when context use crosses a level.", "author": { "name": "claude-mods-showcase" } }

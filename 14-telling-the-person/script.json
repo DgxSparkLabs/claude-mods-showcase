@@ -1,0 +1,11 @@
+[
+ {"sleep": 3},
+ {"type": "text", "text": "Run `make deploy-dry` with the Bash tool and show me its output. Then stop."},
+ {"sleep": 40},
+ {"keys": "1"},
+ {"sleep": 6},
+ {"keys": "C-o"},
+ {"sleep": 3},
+ {"wait_idle": true, "timeout": 60},
+ {"sleep": 5}
+]
