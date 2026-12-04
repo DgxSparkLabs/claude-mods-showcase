@@ -52,11 +52,25 @@ jobs:
           echo "changed=$([ "$rc" -eq 1 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
           if [ "$rc" -gt 1 ]; then exit "$rc"; fi
 
-      - name: Regenerate the snapshot and the reference
-        if: steps.compare.outputs.changed == 'true'
+      - name: Extract the newest catalog
         run: |
           mkdir -p "$RUNNER_TEMP/new/docs"
           python3 tools/extract_api.py "$RUNNER_TEMP/claude-code.d.ts" --out "$RUNNER_TEMP/new/docs/api-snapshot.json"
+
+      - name: Which demos break (and does every interface a demo names still exist)
+        id: impact
+        run: |
+          set +e
+          python3 .github/scripts/api_impact.py --old docs/api-snapshot.json --new "$RUNNER_TEMP/new/docs/api-snapshot.json" \
+            --demos . --base-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/tree/HEAD" --out "$RUNNER_TEMP/impact.md"
+          rc=$?
+          set -e
+          echo "missing=$([ "$rc" -eq 1 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          if [ "$rc" -gt 1 ]; then exit "$rc"; fi
+
+      - name: Regenerate the reference
+        if: steps.compare.outputs.changed == 'true'
+        run: |
           python3 tools/gen_reference.py "$RUNNER_TEMP/claude-code.d.ts" --out "$RUNNER_TEMP/new/docs/DOLLAR_REFERENCE.md"
           {
             echo
@@ -68,6 +82,17 @@ jobs:
             echo
             echo "The regenerated docs/api-snapshot.json and docs/DOLLAR_REFERENCE.md are in the artifact \`api-watch-regenerated\` of this run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
           } >> "$RUNNER_TEMP/issue-body.md"
+
+      - name: Build the issue body
+        if: steps.compare.outputs.changed == 'true' || steps.impact.outputs.missing == 'true'
+        run: |
+          if [ ! -s "$RUNNER_TEMP/issue-body.md" ]; then
+            echo "Claude Code ${CLAUDE_VERSION}: a demo names a mod API interface that no longer exists in the newest catalog." > "$RUNNER_TEMP/issue-body.md"
+          fi
+          { echo; echo "## Demos affected"; echo; cat "$RUNNER_TEMP/impact.md"; } >> "$RUNNER_TEMP/issue-body.md"
+
+      - name: Test the impact mapping (offline)
+        run: python3 .github/scripts/tests/test_api_impact.py
 
       - name: Check the cross-links (every link to the reference hits an anchor)
         run: python3 tools/crosslink.py "$RUNNER_TEMP/claude-code.d.ts" --check
@@ -81,7 +106,7 @@ jobs:
           retention-days: 30
 
       - name: Open or update the issue
-        if: steps.compare.outputs.changed == 'true'
+        if: steps.compare.outputs.changed == 'true' || steps.impact.outputs.missing == 'true'
         run: |
           title="Claude Code ${CLAUDE_VERSION} changed the mod API"
           gh label create api-watch --description "Claude Code mod API changed" --color D93F0B 2>/dev/null || true
@@ -94,8 +119,8 @@ jobs:
             gh issue create --title "$title" --label api-watch --body-file "$RUNNER_TEMP/issue-body.md"
           fi
 
-      - name: Fail when the API changed
-        if: steps.compare.outputs.changed == 'true'
+      - name: Fail when the API changed or a demo names a missing interface
+        if: steps.compare.outputs.changed == 'true' || steps.impact.outputs.missing == 'true'
         run: |
-          echo "::error::Claude Code ${CLAUDE_VERSION} changed the mod API. See the open api-watch issue; regenerate docs/api-snapshot.json and docs/DOLLAR_REFERENCE.md."
+          echo "::error::Claude Code ${CLAUDE_VERSION}: the mod API changed or a demo names an interface that is gone. See the open api-watch issue (it lists the affected demos); regenerate docs/api-snapshot.json and docs/DOLLAR_REFERENCE.md."
           exit 1
