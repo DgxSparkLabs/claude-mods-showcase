@@ -1,0 +1,55 @@
+[
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "Add input validation to cli.py. Do only that, then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 120
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 1
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 1
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "/aside why did you validate it that way?"
+ },
+ {
+  "sleep": 18
+ },
+ {
+  "keys": "Escape"
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "Now add a test for it in test_cli.py. Do only that, then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 120
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 4
+ }
+]
