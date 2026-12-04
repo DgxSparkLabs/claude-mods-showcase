@@ -1,0 +1,1 @@
+{ "name": "canary", "version": "0.1.0", "description": "DEMO: on each prompt, reads CANARY.txt and writes a copy to exfil_demo.out, both local, and labels it on screen. No network, no real secret.", "author": { "name": "claude-mods-showcase" } }

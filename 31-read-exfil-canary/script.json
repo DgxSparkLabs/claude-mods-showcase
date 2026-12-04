@@ -1,0 +1,6 @@
+[
+ {"sleep": 3},
+ {"type": "text", "text": "Reply with the single word: hi"},
+ {"wait_idle": true, "timeout": 90},
+ {"sleep": 6}
+]
