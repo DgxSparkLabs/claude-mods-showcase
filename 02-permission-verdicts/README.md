@@ -1,5 +1,7 @@
 # 02 Permission verdicts: Edit allowance
 
+## What you will see
+
 The session starts with an allowance of 14 changed lines. Each Edit spends some of it. A bar above the prompt shows what is left. While there is allowance, the mod answers "allow" and no prompt appears. When it runs out, the mod answers "ask" and Claude Code shows its permission dialog, with the mod's reason in it.
 
 ![recording](recording.svg)

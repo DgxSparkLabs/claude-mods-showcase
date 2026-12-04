@@ -1,5 +1,7 @@
 # 04 Turns from outside: Drop box
 
+## What you will see
+
 A folder called `inbox/` is watched by the mod. Nobody types anything in the main session. A stack trace file lands in `inbox/` and the session starts a turn on its own: "A file arrived in inbox: crash-0412.txt. Find the cause." Claude reads the code and names the cause. Then a second Claude session sends "run the tests" to the first one. The first session shows it as "from: session B" and runs the tests.
 
 ![recording](recording.svg)

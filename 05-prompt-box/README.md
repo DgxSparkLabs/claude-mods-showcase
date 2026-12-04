@@ -1,5 +1,7 @@
 # 05 The prompt box: the draft that knows your repo
 
+## What you will see
+
 The mod acts on your draft before it becomes a prompt. You type a line that holds a fake key. The key turns red with a note. Then you type `fix #`. A list of the open TODO comments in the repo opens, with file and line. You take one, and the turn runs. After the turn, the dim suggestion in the box is the next open TODO.
 
 ![recording](recording.svg)

@@ -176,17 +176,63 @@ def check(found, caps, maptext):
     return problems
 
 
-def demo_links(demos):
-    if not demos:
-        return "not in a demo"
-    out = []
-    for d in demos:
-        hits = sorted(glob.glob(os.path.join(ROOT, d + "-*")))
-        if hits:
-            out.append("[%s](../%s/)" % (d, os.path.basename(hits[0])))
-        else:
-            out.append(d + " (planned)")
-    return ", ".join(out)
+def strict_keys(name):
+    """Spellings that mean the mod code really uses this item."""
+    plain = name.split("classic.", 1)[-1]
+    if name.startswith("$."):
+        return [name + "(", name + " ", name + ")", name + ".", name + ","]
+    if plain[:1].isupper():
+        return ["'%s'" % plain, '"%s"' % plain, "<" + plain + " ", "<" + plain + ">", " " + plain + ",", " " + plain + " }"]
+    return ["'%s'" % plain, '"%s"' % plain]
+
+
+def code_line(folder, name, loose=False):
+    """First line in the demo's mod source that uses name: (relative file path, line number) or None."""
+    keys = strict_keys(name)
+    if loose:
+        keys += ["." + name.split(".")[-1] + "(", name.split("classic.", 1)[-1]]
+    srcs = sorted(glob.glob(os.path.join(ROOT, folder, "mod", "hooks", "*.ts*")))
+    for key in keys:
+        for src in srcs:
+            for i, line in enumerate(open(src, encoding="utf-8"), 1):
+                if key in line and not line.lstrip().startswith("//"):
+                    return os.path.relpath(src, ROOT), i
+    return None
+
+
+def demo_folders():
+    return sorted(os.path.basename(p) for p in glob.glob(os.path.join(ROOT, "[0-9][0-9]-*")) if not os.path.basename(p).startswith("00-"))
+
+
+def examples(name, declared=()):
+    """Every demo whose code uses name (each linked to that line), plus declared demos not built yet."""
+    out, seen = [], set()
+    for folder in demo_folders():
+        at = code_line(folder, name, loose=folder[:2] in declared)
+        if at:
+            seen.add(folder[:2])
+            out.append("[%s](../%s#L%d)" % (folder[:2], at[0], at[1]))
+    for d in declared:
+        if d not in seen:
+            hits = [f for f in demo_folders() if f.startswith(d + "-")]
+            out.append("[%s](../%s/README.md#how-it-works)" % (d, hits[0]) if hits else d + " (planned)")
+    return out
+
+
+def demo_link(d, name, prefix=""):
+    """Kept for callers that link one declared demo."""
+    hits = [f for f in demo_folders() if f.startswith(d + "-")]
+    if not hits:
+        return prefix + d + " (planned)"
+    at = code_line(hits[0], name, loose=True) if name else None
+    if at:
+        return "[%s%s](../%s#L%d)" % (prefix, d, at[0], at[1])
+    return "[%s%s](../%s/README.md#how-it-works)" % (prefix, d, hits[0])
+
+
+def demo_links(demos, name=None):
+    ex = examples(name, tuple(demos or ())) if name else []
+    return ", ".join(ex) if ex else "no example yet"
 
 
 def esc(s):
@@ -194,9 +240,9 @@ def esc(s):
 
 
 def table(rows):
-    out = ["| Name | What it does | Demo |", "|---|---|---|"]
+    out = ["| Name | What it does | Examples (click: the line of code that uses it) |", "|---|---|---|"]
     for name, line, demos in rows:
-        out.append("| `%s` | %s | %s |" % (name, esc(line), demo_links(demos)))
+        out.append("| `%s` | %s | %s |" % (name, esc(line), demo_links(demos, name)))
     return out
 
 

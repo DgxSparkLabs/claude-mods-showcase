@@ -42,13 +42,11 @@ class Ref:
     def demos(self, group, key):
         e = self.caps.get(group, {}).get(key)
         ds = e.get("demos", []) if e else []
-        if not ds:
-            return "no demo yet"
-        out = []
-        for dm in ds:
-            hits = sorted(glob.glob(os.path.join(cov.ROOT, dm + "-*")))
-            out.append("[demo %s](../%s/)" % (dm, os.path.basename(hits[0])) if hits else "demo %s (planned)" % dm)
-        return ", ".join(out)
+        name = key if group in ("events", "classic", "spots", "elements") else "$." + key
+        if group == "classic":
+            name = "classic." + key
+        ex = cov.examples(name, tuple(ds))
+        return ("examples: " + ", ".join(ex)) if ex else "no example yet"
 
 
 def code(s):
