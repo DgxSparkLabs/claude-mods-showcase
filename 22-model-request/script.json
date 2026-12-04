@@ -1,0 +1,62 @@
+[
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "Use the Write tool to create hello.py containing print(\"hi\"). Then use the Bash tool to run exactly: python3 hello.py. Do only that, then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 150
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 1
+ },
+ {
+  "type": "text",
+  "text": "!rm hello.py"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "/replay"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "Use the Write tool to create hello.py containing print(\"hi\"). Then use the Bash tool to run exactly: python3 hello.py. Do only that, then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 60
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 1
+ },
+ {
+  "sleep": 8
+ }
+]

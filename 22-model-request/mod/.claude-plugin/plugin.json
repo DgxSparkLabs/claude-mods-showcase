@@ -1,0 +1,1 @@
+{ "name": "tape", "version": "0.1.0", "description": "Records every model request of a turn and replays it later with no model call and zero tokens; the band shows the tokens of each step.", "types": "./types/index.d.ts", "author": { "name": "claude-mods-showcase" } }
