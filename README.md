@@ -13,7 +13,7 @@ This is early access. Names change between Claude Code versions. A mod runs insi
 
 Demo 01 moves a file when the model runs `rm`. Run it only in a scratch folder, as below.
 
-1. Clone the repository: `git clone https://github.com/DgxSparkLabs/claude-mods-showcase.git`
+1. Clone the repository: `git clone <this repository's URL>` (the green Code button on the GitHub page gives it)
 2. Check the mod: `claude plugin validate claude-mods-showcase/01-tool-call/mod`
 3. Make a fresh scratch folder from the seed project: `D="$(mktemp -d)" && cp -r claude-mods-showcase/01-tool-call/seed/. "$D" && cd "$D"`
 4. Start Claude Code with the mod: `claude --plugin-dir <path to the clone>/01-tool-call/mod`
