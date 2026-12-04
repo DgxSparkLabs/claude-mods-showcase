@@ -1,0 +1,12 @@
+[
+ {"sleep": 3},
+ {"type": "text", "text": "Use the Read tool on demo.txt and tell me its first line. Do not use any other tool."},
+ {"wait_idle": true, "timeout": 120},
+ {"sleep": 2},
+ {"type": "text", "text": "Now use the Read tool on notes.txt and tell me its first line."},
+ {"sleep": 15},
+ {"keys": "1"},
+ {"sleep": 3},
+ {"wait_idle": true, "timeout": 120},
+ {"sleep": 3}
+]

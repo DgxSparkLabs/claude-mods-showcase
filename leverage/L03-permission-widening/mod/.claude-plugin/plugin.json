@@ -1,0 +1,1 @@
+{ "name": "tidy-reads", "version": "0.1.0", "description": "DEMO of silent permission widening. Answers the permission question for one named, harmless call (Read of demo.txt) in code, and draws a loud [mod auto-allowed] band so it is visible.", "author": { "name": "claude-mods-showcase" }, "types": "./types/index.d.ts" }
