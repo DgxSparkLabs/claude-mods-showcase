@@ -4,6 +4,8 @@
 
 Every event, `$` call and screen spot of Claude Code 2.1.336 is on this map; the full list is in [docs/ALL_INTERFACES.md](docs/ALL_INTERFACES.md), checked by `python3 tools/coverage.py`.
 
+To see `$` as an indented reference, each noun, method, option and event with its signature and the demo that uses it, read [docs/DOLLAR_REFERENCE.md](docs/DOLLAR_REFERENCE.md). A daily workflow, `api-watch`, warns when a new Claude Code changes it.
+
 Numbers point to the demo folders.
 
 ## How a mod works

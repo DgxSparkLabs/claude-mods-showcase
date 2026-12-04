@@ -1,0 +1,98 @@
+name: api-watch
+
+# Catalogs the Claude Code mod API (every event, noun, method, render site and building block, with signatures)
+# and warns when a new Claude Code changes it. No secrets: it uses the default GITHUB_TOKEN only.
+#
+# How it gets the types: the npm package ships only sdk-tools.d.ts. The mod API types are written by the running
+# engine beside a mod it loads. .github/scripts/lay_types.py starts one interactive session on a pseudo-terminal
+# in a fresh HOME with a made-up API key and a base URL that goes nowhere, then copies the file it wrote.
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: api-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install the newest Claude Code
+        run: |
+          npm install -g @anthropic-ai/claude-code@latest
+          echo "CLAUDE_VERSION=$(claude --version | awk '{print $1}')" >> "$GITHUB_ENV"
+          claude --version
+
+      - name: Make the engine write its mod API types (no login)
+        run: python3 .github/scripts/lay_types.py "$RUNNER_TEMP/claude-code.d.ts" 120
+
+      - name: Extract the API and compare with the committed snapshot
+        id: compare
+        run: |
+          set +e
+          python3 tools/extract_api.py "$RUNNER_TEMP/claude-code.d.ts" --check --diff-md "$RUNNER_TEMP/issue-body.md"
+          rc=$?
+          set -e
+          echo "changed=$([ "$rc" -eq 1 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          if [ "$rc" -gt 1 ]; then exit "$rc"; fi
+
+      - name: Regenerate the snapshot and the reference
+        if: steps.compare.outputs.changed == 'true'
+        run: |
+          mkdir -p "$RUNNER_TEMP/new/docs"
+          python3 tools/extract_api.py "$RUNNER_TEMP/claude-code.d.ts" --out "$RUNNER_TEMP/new/docs/api-snapshot.json"
+          python3 tools/gen_reference.py "$RUNNER_TEMP/claude-code.d.ts" --out "$RUNNER_TEMP/new/docs/DOLLAR_REFERENCE.md"
+          {
+            echo
+            echo "### Reference"
+            echo
+            echo "docs/DOLLAR_REFERENCE.md regenerated for $CLAUDE_VERSION: $(head -n 3 "$RUNNER_TEMP/new/docs/DOLLAR_REFERENCE.md" | tail -n 1)"
+            echo
+            echo "Lines changed in the reference: $(diff docs/DOLLAR_REFERENCE.md "$RUNNER_TEMP/new/docs/DOLLAR_REFERENCE.md" | grep -c '^[<>]' || true)"
+            echo
+            echo "The regenerated docs/api-snapshot.json and docs/DOLLAR_REFERENCE.md are in the artifact \`api-watch-regenerated\` of this run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          } >> "$RUNNER_TEMP/issue-body.md"
+
+      - name: Keep the regenerated files
+        if: steps.compare.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-watch-regenerated
+          path: ${{ runner.temp }}/new/docs/
+          retention-days: 30
+
+      - name: Open or update the issue
+        if: steps.compare.outputs.changed == 'true'
+        run: |
+          title="Claude Code ${CLAUDE_VERSION} changed the mod API"
+          gh label create api-watch --description "Claude Code mod API changed" --color D93F0B 2>/dev/null || true
+          existing=$(gh issue list --label api-watch --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --title "$title" --body-file "$RUNNER_TEMP/issue-body.md"
+            gh issue comment "$existing" --body "Updated for Claude Code ${CLAUDE_VERSION} (run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})."
+            echo "updated issue #$existing"
+          else
+            gh issue create --title "$title" --label api-watch --body-file "$RUNNER_TEMP/issue-body.md"
+          fi
+
+      - name: Fail when the API changed
+        if: steps.compare.outputs.changed == 'true'
+        run: |
+          echo "::error::Claude Code ${CLAUDE_VERSION} changed the mod API. See the open api-watch issue; regenerate docs/api-snapshot.json and docs/DOLLAR_REFERENCE.md."
+          exit 1
