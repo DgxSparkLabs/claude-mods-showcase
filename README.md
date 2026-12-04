@@ -50,7 +50,7 @@ Mods are an early-access API and change between releases. Each folder README nam
 | [08](08-custom-tools/) | <a href="08-custom-tools/"><img src="08-custom-tools/recording.svg" width="260" alt="Recording of demo 08"></a> | **[Custom tools](08-custom-tools/)**<br>Tools that look at the model | Give the model new tools that run inside the session. |
 | 09 | planned | **Slash commands and settings rows** | Add `/commands` at run time and guard `/config` rows. |
 | 10 | planned | **Panes** | A framed panel beside the chat with buttons, inputs and selects. |
-| 11 | planned | **Band and cell beside the prompt** | A live row above the prompt and a small cell next to it. |
+| [11](11-band-cell/) | <a href="11-band-cell/"><img src="11-band-cell/recording.svg" width="260" alt="Recording of demo 11"></a> | **[Band and cell beside the prompt](11-band-cell/)**<br>The turn's trail, always visible | A live row above the prompt and a small cell next to it. |
 | 12 | planned | **Redraw the transcript** | Draw tool rows, results, code blocks and messages your way. |
 | 13 | planned | **The chrome** | Spinner words, turn duration, welcome header, placeholder, tips. |
 | 14 | planned | **Telling the person** | Status line, toasts, OS notifications and dialog notices. |
