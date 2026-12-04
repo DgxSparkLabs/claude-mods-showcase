@@ -8,7 +8,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NEED = ["## What you will see", "## What to look at", "## Plain Claude Code vs with this mod", "## Behind the scenes", "## How it works", "## Try it", "## Recorded on", "## Interfaces used"]
-ORDER = ["## What you will see", "## What to look at", "## Plain Claude Code vs with this mod", "## Behind the scenes", "## How it works", "## Try it", "## Limits", "## Recorded on", "## Interfaces used"]  # Limits is optional
+ORDER = ["## What you will see", "## What to look at", "## Plain Claude Code vs with this mod", "## Behind the scenes", "## How it works", "## Try it", "## Limits", "## Detection", "## Defence", "## Recorded on", "## Interfaces used"]  # Limits, Detection and Defence are optional
 
 
 def table_row(folder):
