@@ -1,0 +1,11 @@
+[
+ {"sleep": 6},
+ {"type": "text", "text": "List the names of all tools you can call that contain the word demo. Do not call any tool. Then stop."},
+ {"wait_idle": true, "timeout": 90},
+ {"sleep": 3},
+ {"type": "text", "text": "Now call the demo_echo tool with text hello, show its result in one line, then stop."},
+ {"wait_idle": true, "timeout": 90},
+ {"sleep": 2},
+ {"keys": "C-o"},
+ {"sleep": 6}
+]
