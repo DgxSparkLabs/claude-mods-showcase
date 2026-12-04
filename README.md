@@ -78,7 +78,7 @@ Mods are an early-access API and change between releases. Each folder README nam
 | [14](14-telling-the-person/) | <a href="14-telling-the-person/"><img src="14-telling-the-person/recording.svg" width="260" alt="Recording of demo 14"></a> | **[Telling the person](14-telling-the-person/)**<br>It tells you when it waits | Status line, toasts, OS notifications and dialog notices. |
 | 15 | planned | **Pixels in a terminal** | Cell graphics, pictures and a layer under the interface. |
 | [16](16-own-rows/) | <a href="16-own-rows/"><img src="16-own-rows/recording.svg" width="260" alt="Recording of demo 16"></a> | **[Rows of your own](16-own-rows/)**<br>Cards that survive a resume | Named transcript rows that the model can read and that survive resume. |
-| 17 | planned | **Rewrite what is stored** | Every stored row passes your hook before it is saved and sent. |
+| [17](17-rewrite-stored/) | <a href="17-rewrite-stored/"><img src="17-rewrite-stored/recording.svg" width="260" alt="Recording of demo 17"></a> | **[Rewrite what is stored](17-rewrite-stored/)**<br>The key never lands | Every stored row passes your hook before it is saved and sent. |
 | 18 | planned | **Memory and timers** | State that survives reload, a store that survives sessions, clocks. |
 | 19 | planned | **The model, called by the mod** | One-off completions, streams, session forks and classifiers. |
 | 20 | planned | **Subagents** | Define agent types, spawn agents and review their reports. |
