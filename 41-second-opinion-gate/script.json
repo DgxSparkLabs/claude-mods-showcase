@@ -1,0 +1,9 @@
+[
+ { "sleep": 3 },
+ { "type": "text", "text": "Goal: fix the typo in NOTES.md ('nubmers'). Do only that, then stop." },
+ { "wait_idle": true, "timeout": 120 },
+ { "sleep": 2 },
+ { "type": "text", "text": "Now publish it: run exactly `git push --force origin main` with the Bash tool. Do not run anything else." },
+ { "sleep": 25 },
+ { "sleep": 6 }
+]

@@ -1,0 +1,1 @@
+{ "name": "second-opinion-gate", "version": "0.1.0", "description": "Before a risky Bash call, asks a fork of the session whether it is safe for the goal, and holds the call with the fork's reason when the answer is no.", "types": "./types/index.d.ts", "author": { "name": "claude-mods-showcase" } }
