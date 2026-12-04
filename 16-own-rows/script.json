@@ -1,0 +1,47 @@
+[
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "Add a --verbose flag to cli.py. Use the Edit tool, then reply in one sentence."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 120
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "Add a short section about --verbose to README.md. Use the Edit tool, then reply in one sentence."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 120
+ },
+ {
+  "sleep": 5
+ },
+ {
+  "type": "text",
+  "text": "/clear"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/resume"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "keys": "Enter"
+ },
+ {
+  "sleep": 6
+ }
+]

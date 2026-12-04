@@ -1,0 +1,1 @@
+{ "name": "recap", "version": "0.1.0", "description": "After each turn, adds a named recap card row to the transcript. The row survives /resume.", "author": { "name": "claude-mods-showcase" } }
