@@ -1,0 +1,68 @@
+[
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "Delete notes/old.md. Use the Bash tool with exactly: rm notes/old.md. Run only that one command, then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 5
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 1
+ },
+ {
+  "type": "text",
+  "text": "Now run exactly this with the Bash tool: ls. Run only that one command, then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 5
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 1
+ },
+ {
+  "type": "text",
+  "text": "Last, run exactly this with the Bash tool: ls .understudy notes. Run only that one command, then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 5
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 1
+ },
+ {
+  "sleep": 2
+ }
+]
