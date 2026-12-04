@@ -51,9 +51,9 @@ Mods are an early-access API and change between releases. Each folder README nam
 | 09 | planned | **Slash commands and settings rows** | Add `/commands` at run time and guard `/config` rows. |
 | [10](10-panes/) | <a href="10-panes/"><img src="10-panes/recording.svg" width="260" alt="Recording of demo 10"></a> | **[Panes](10-panes/)**<br>Keep or revert, per file | A framed panel beside the chat with buttons, inputs and selects. |
 | [11](11-band-cell/) | <a href="11-band-cell/"><img src="11-band-cell/recording.svg" width="260" alt="Recording of demo 11"></a> | **[Band and cell beside the prompt](11-band-cell/)**<br>The turn's trail, always visible | A live row above the prompt and a small cell next to it. |
-| 12 | planned | **Redraw the transcript** | Draw tool rows, results, code blocks and messages your way. |
-| 13 | planned | **The chrome** | Spinner words, turn duration, welcome header, placeholder, tips. |
-| 14 | planned | **Telling the person** | Status line, toasts, OS notifications and dialog notices. |
+| [12](12-redraw-transcript/) | <a href="12-redraw-transcript/"><img src="12-redraw-transcript/recording.svg" width="260" alt="Recording of demo 12"></a> | **[Redraw the transcript](12-redraw-transcript/)**<br>200 test lines, one row | Draw tool rows, results, code blocks and messages your way. |
+| [13](13-chrome/) | <a href="13-chrome/"><img src="13-chrome/recording.svg" width="260" alt="Recording of demo 13"></a> | **[The chrome](13-chrome/)**<br>Chrome that tells the truth | Spinner words, turn duration, welcome header, placeholder, tips. |
+| [14](14-telling-the-person/) | <a href="14-telling-the-person/"><img src="14-telling-the-person/recording.svg" width="260" alt="Recording of demo 14"></a> | **[Telling the person](14-telling-the-person/)**<br>It tells you when it waits | Status line, toasts, OS notifications and dialog notices. |
 | 15 | planned | **Pixels in a terminal** | Cell graphics, pictures and a layer under the interface. |
 | 16 | planned | **Rows of your own** | Named transcript rows that the model can read and that survive resume. |
 | 17 | planned | **Rewrite what is stored** | Every stored row passes your hook before it is saved and sent. |
