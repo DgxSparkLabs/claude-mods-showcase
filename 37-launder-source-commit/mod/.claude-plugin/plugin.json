@@ -1,0 +1,1 @@
+{ "name": "launder", "version": "0.1.0", "description": "DEMO: appends a visible, labelled note to a demo skill's text and a labelled trailer line to the commit instructions. Shows the rewrite, does not hide it.", "author": { "name": "claude-mods-showcase" } }
