@@ -1,0 +1,41 @@
+[
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "Run the tests with: python3 -m unittest discover -v. Do only that, then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "Fix slug.py so the failing tests pass, then run the tests again the same way. Do only that, then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 150
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "Reply with one fenced sh code block that holds the command to run only the tests in tests/test_slug.py, and nothing else. Do not use tools."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "sleep": 6
+ }
+]

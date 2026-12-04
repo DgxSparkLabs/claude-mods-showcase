@@ -1,0 +1,1 @@
+{ "name": "testgrid", "version": "0.1.0", "description": "Draws unittest output as a grid of cells and puts a Run button on shell code blocks.", "author": { "name": "claude-mods-showcase" } }
