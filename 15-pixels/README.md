@@ -23,37 +23,65 @@ You ask for a list of the months. While the model writes, the dots move and the 
 
 ## Behind the scenes
 
+How to read this: time runs top to bottom. Each coloured column is one actor. Arrows are messages; the step numbers match the list below.
+
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px', 'noteBkgColor': '#fff7cc'}}}%%
 sequenceDiagram
-    actor You
-    participant CC as Claude Code
-    participant Mod as The mod hooks
-    participant Model
-    participant Screen
-    CC->>Mod: session.start
-    Mod->>CC: $.tool.call Bash git log
-    CC-->>Mod: commit list
-    Mod->>Mod: seed Life from commits
-    CC->>Mod: ui.render Underlay
-    Mod-->>Screen: Raster of dots under the text
-    You->>CC: ask a question
-    CC->>Mod: prompt.submit
-    Mod->>Mod: working is true
-    CC->>Model: the turn
-    loop every 300 ms while working
-        Mod->>Mod: step Life
-        Mod-->>Screen: $.ui.blit new dots
-        Mod->>CC: $.ui.invalidate ui.render
-        CC->>Mod: ui.render AbovePrompt
-        Mod-->>Screen: strip with today blinking
+    box rgb(255, 228, 240) 👤 You
+      participant You as 👤 You
     end
-    Model-->>CC: answer
-    CC->>Mod: turn.complete
-    Mod->>CC: $.tool.call Bash git log
-    Mod->>CC: $.ui.invalidate ui.render
+    box rgb(227, 242, 253) 🖥️ Claude Code
+      participant CC as 🖥️ Claude Code
+    end
+    box rgb(255, 236, 204) 🔌 The mod
+      participant Mod as 🔌 The mod
+    end
+    box rgb(232, 245, 233) 🛠️ git program
+      participant Git as 🛠️ git program
+    end
+    box rgb(224, 247, 250) 🖼️ Screen
+      participant Screen as 🖼️ Screen
+    end
+    CC->>Mod: 1. the session opens - session.start
+    Mod->>Git: 2. the mod runs git log through the Bash tool - $.tool.call
+    Git-->>Mod: 3. the list of recent commits comes back
+    Mod->>Mod: 4. each commit becomes a small pattern of dots
+    CC->>Mod: 5. Claude Code asks what to draw behind the text - ui.render
+    Mod-->>Screen: 6. coloured dots appear under the whole interface - Raster
+    You->>CC: 7. you ask a question
+    CC->>Mod: 8. the prompt is about to be sent - prompt.submit
+    Note over Mod: it notes that the model is working
+    CC->>CC: 9. the model works on the answer
+    loop every 300 ms while the model works
+        Mod->>Mod: 10. the dots live one step
+        Mod-->>Screen: 11. the new dots are painted straight to the screen - $.ui.blit
+        Mod->>CC: 12. the mod asks for a redraw so today blinks in the strip - $.ui.invalidate
+    end
+    CC->>Mod: 13. the answer is done - turn.complete
+    Mod->>Git: 14. the mod reads git log again for new commits - $.tool.call
 ```
 
-The mod never talks to the model. It draws two layers: one under the whole interface and one in the band above the prompt. A timer moves the layer under the text with `$.ui.blit`, which skips the render pass, and only while a turn runs. Commit data comes from running `git log` as a tool.
+**Step by step**
+
+1. The session opens, so the mod can start its timer. [`session.start`](../docs/DOLLAR_REFERENCE.md#event-group-session)
+2. The mod runs `git log` as the Bash tool, to learn when and by whom the last 60 days of commits were made. [`$.tool.call`](../docs/DOLLAR_REFERENCE.md#noun-tool)
+3. Git answers with one line per commit: hash, author and time.
+4. The mod turns each commit into five dots, placed by its age and hash, coloured by its author. The dots play Conway's Game of Life, a simple rule set for growing and dying cells.
+5. Claude Code asks the mod what to draw in the layer behind all text. [`ui.render`](../docs/DOLLAR_REFERENCE.md#event-group-ui) for [`Underlay`](../docs/DOLLAR_REFERENCE.md#render-site-underlay)
+6. The mod answers with a `Raster`, a grid of coloured cells as large as the window. [`Raster`](../docs/DOLLAR_REFERENCE.md#element-raster)
+7. You ask the model something.
+8. Claude Code lets the mod see the prompt first. The mod sets a flag that the model is working. [`prompt.submit`](../docs/DOLLAR_REFERENCE.md#event-group-prompt)
+9. The model works on the answer. The mod never talks to it.
+10. A timer fires every 300 ms, only while the model works. Each tick moves the dots one generation. [`$.clock.every`](../docs/DOLLAR_REFERENCE.md#noun-clock)
+11. The mod paints the new dots at once, without a full render pass. This is cheap enough to run on a timer. [`$.ui.blit`](../docs/DOLLAR_REFERENCE.md#noun-ui)
+12. The strip above the prompt shows commits per day. The mod asks for a redraw so today's column blinks. [`$.ui.invalidate`](../docs/DOLLAR_REFERENCE.md#noun-ui)
+13. The answer is done. The dots rest and the blinking stops. [`turn.complete`](../docs/DOLLAR_REFERENCE.md#event-group-turn)
+14. The mod reads `git log` again, because the model may have made a commit, and redraws the strip. [`$.tool.call`](../docs/DOLLAR_REFERENCE.md#noun-tool)
+
+The two layers this mod creates are the dots under the text and the strip above the prompt. The strip is one column per day. The taller the column, the more commits that day.
+
+The mod never talks to the model. It draws two layers: one under the whole interface and one in the band above the prompt. A timer moves the dots only while a turn runs. Commit data comes from running `git log` as a tool.
 
 ## How it works
 
