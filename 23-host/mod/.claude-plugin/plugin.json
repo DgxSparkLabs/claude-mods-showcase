@@ -1,0 +1,1 @@
+{ "name": "qr-host", "version": "0.1.0", "description": "/qr reads the repository's remote with $.process.run, encodes it as a QR code with a WebAssembly module, and draws it as a Raster. No model call.", "author": { "name": "claude-mods-showcase" } }

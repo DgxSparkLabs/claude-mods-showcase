@@ -1,0 +1,1705 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="808" viewBox="0 0 940 808" role="img" aria-label="console2svg output">
+<style>
+.c2.c { font-family: "JetBrains Mono","Cascadia Mono","Segoe UI Mono","Noto Sans Mono","SFMono-Regular",Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace; font-size: 14px; }
+.c2 text { white-space: pre; dominant-baseline: alphabetic; }
+.c2 .q { shape-rendering: crispEdges; }
+.c2 .c2b { animation: c2b 1s step-start infinite; }
+
+.c2 .aa{fill:#FFFF00;font-weight:bold}
+.c2 .ab{fill:#FEFEFE;font-weight:bold}
+.c2 .ac{fill:#d4d4d4}
+.c2 .ad{fill:#949494}
+.c2 .ae{fill:#AFD7FF}
+.c2 .af{fill:#9F9F9F}
+.c2 .ag{fill:#FFD700}
+.c2 .ah{fill:#D2FFFF;font-weight:bold}
+.c2 .ai{fill:#FFFFFF}
+.c2 .aj{fill:#D78787}
+.c2 .ak{fill:#FFAF87}
+.c2 .al{fill:#00AFD7}
+.c2 .am{fill:#3b8eea}
+@keyframes c2b { 50% { visibility: hidden; } }
+</style><defs><pattern id="c2-redacted-stripe" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 0h8v8H0z" fill="#1e1e1e"/><path d="M-2,2 L2,-2 M0,8 L8,0 M6,10 L10,6" stroke="#d4d4d4" stroke-width="2" opacity="0.3"/></pattern></defs><defs>
+<linearGradient id="c2bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1a1d2e"/><stop offset="100%" stop-color="#252840"/></linearGradient>
+</defs>
+<rect width="940" height="808" fill="url(#c2bg)"/>
+<rect width="940" height="808" fill="#1e1e1e"/>
+<defs>
+<g id="c2r0" class="c2 c" xml:space="preserve">
+<rect width="924" height="18" id="c2e0" fill="#1e1e1e"/>
+</g>
+<g id="c2r1" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<path d="M0 8.5H924V9.5H0Z" id="c2e1" fill="#FFD700"/>
+</g>
+<g id="c2r2" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="aa" x="8.4" y="14" textLength="75.6">Accessing</text>
+<text class="aa" x="92.4" y="14" textLength="84">workspace:</text>
+</g>
+<g id="c2r3" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="ab" x="8.4" y="14" textLength="151.2">/tmp/demo-2367lnu5</text>
+</g>
+<g id="c2r4" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="ac" x="8.4" y="14" textLength="890.4">Quick safety check: Is this a project you created or one you trust? (Like your own code, a well-known open</text>
+</g>
+<g id="c2r5" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="ac" x="8.4" y="14" textLength="848.4">source project, or work from your team). If not, take a moment to review what&apos;s in this folder first.</text>
+</g>
+<g id="c2r6" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="ac" x="8.4" y="14" textLength="512.4">Claude Code&apos;ll be able to read, edit, and execute files here.</text>
+</g>
+<g id="c2r7" class="c2 c"><use href="#c2r0"/>
+<g xml:space="preserve" transform="translate(8.4)">
+<rect width="117.6" height="18" id="c2e2" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<a href="https://code.claude.com/docs/en/security" target="_blank" rel="noopener noreferrer"><text class="ad" y="14" textLength="117.6">Security guide</text></a>
+</g>
+</g>
+<g id="c2r8" class="c2 c"><use href="#c2r0"/>
+<g xml:space="preserve" transform="translate(8.4)">
+<rect width="84" height="18" id="c2e3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<text class="ae" y="14" textLength="8.4">❯</text>
+<text class="ae" x="16.8" y="14" textLength="25.2">No,</text>
+<text class="ae" x="50.4" y="14" textLength="33.6">exit</text>
+</g>
+</g>
+<g id="c2r9" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="ac" x="25.2" y="14" textLength="201.6">Yes, I trust this folder</text>
+</g>
+<g id="c2r10" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="ad" x="8.4" y="14" textLength="42">Enter</text>
+<text class="ad" x="58.8" y="14" textLength="16.8">to</text>
+<text class="ad" x="84" y="14" textLength="58.8">confirm</text>
+<text class="ad" x="151.2" y="14" textLength="8.4">·</text>
+<text class="ad" x="168" y="14" textLength="25.2">Esc</text>
+<text class="ad" x="201.6" y="14" textLength="16.8">to</text>
+<text class="ad" x="226.8" y="14" textLength="50.4">cancel</text>
+</g>
+<g id="c2r11" class="c2 c"><use href="#c2r8"/>
+<g xml:space="preserve" transform="translate(8.4)">
+<use href="#c2e3"/>
+<text class="ac" x="16.8" y="14" textLength="67.2">No, exit</text>
+</g>
+</g>
+<g id="c2r12" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="ae" x="8.4" y="14" textLength="8.4">❯</text>
+<text class="ae" x="25.2" y="14" textLength="201.6">Yes, I trust this folder</text>
+</g>
+<g id="c2r13" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<rect class="q" x="16.8" width="50.4" height="18" id="c2e4" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<text class="ab" x="92.4" y="14" textLength="92.4">Claude Code</text>
+<text class="ad" x="193.2" y="14" textLength="67.2">v2.1.336</text>
+<rect class="q" x="16.8" width="8.4" height="9" id="c2e5" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="50.4" width="8.4" height="9" id="c2e6" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="12.6" width="4.2" height="18" id="c2e7" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="25.2" width="25.2" height="18" id="c2e8" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="58.8" width="8.4" height="18" id="c2e9" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="16.8" y="9" width="4.2" height="9" id="c2e10" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="50.4" y="9" width="4.2" height="9" id="c2e11" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke"/>
+</g>
+<g id="c2r14" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<rect class="q" x="16.8" width="42" height="18" id="c2e12" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<text class="ad" x="92.4" y="14" textLength="201.6">Haiku 5.5 · Claude Ultra</text>
+<rect class="q" x="4.2" width="12.6" height="9" id="c2e13" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="67.2" width="8.4" height="9" id="c2e14" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="16.8" width="50.4" height="18" id="c2e15" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="12.6" y="9" width="4.2" height="9" id="c2e16" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke"/>
+</g>
+<g id="c2r15" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="ad" x="92.4" y="14" textLength="151.2">/tmp/demo-2367lnu5</text>
+<rect class="q" x="12.6" width="4.2" height="9" id="c2e17" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="21" width="4.2" height="9" id="c2e18" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="54.6" width="4.2" height="9" id="c2e19" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="63" width="4.2" height="9" id="c2e20" fill="#D78787" stroke="#D78787" stroke-width="2" vector-effect="non-scaling-stroke"/>
+</g>
+<g id="c2r16" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="ad" x="756" y="14" textLength="151.2">◐ medium · /effort</text>
+</g>
+<g id="c2r17" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<path d="M0 8.5H924V9.5H0Z" id="c2e21" fill="#808080"/>
+</g>
+<g id="c2r18" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="ac" y="14" textLength="16.8">❯ </text>
+<text class="af" x="16.8" y="14" textLength="277.2">Try &quot;write a test for &lt;filepath&gt;&quot;</text>
+</g>
+<g id="c2r19" class="c2 c"><use href="#c2r0"/>
+<g xml:space="preserve" transform="translate(16.8)">
+<rect width="126" height="18" id="c2e22" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<text class="ag" y="14" textLength="126">⏵⏵ auto mode on</text>
+</g>
+</g>
+<g id="c2r20" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="ag" x="16.8" y="14" textLength="126">⏵⏵ auto mode on</text>
+<text class="ad" x="151.2" y="14" textLength="268.8">(shift+tab to cycle) · ← 1 agent</text>
+</g>
+<g id="c2r21" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="ae" x="16.8" y="14" textLength="25.2">❯ /</text>
+<text class="ah" x="42" y="14" textLength="16.8">qr</text>
+<text class="ah" x="268.8" y="14" textLength="16.8">QR</text>
+<text class="ae" x="294" y="14" textLength="604.8">code of this repository&apos;s remote (or of the URL you type), no model call</text>
+</g>
+<g id="c2r22" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="ad" x="33.6" y="14" textLength="268.8">/mobile                     Show</text>
+<text class="ab" x="310.8" y="14" textLength="16.8">QR</text>
+<text class="ad" x="336" y="14" textLength="319.2">code to download the Claude mobile app</text>
+</g>
+<g id="c2r23" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="ac" y="14" textLength="16.8">❯ </text>
+<text class="ae" x="16.8" y="14" textLength="25.2">/qr</text>
+</g>
+<g id="c2r24" class="c2 c"><use href="#c2r20"/>
+<g xml:space="preserve" transform="translate(319.2)">
+<rect width="100.8" height="18" id="c2e23" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke"/>
+</g>
+</g>
+<g id="c2r25" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<rect class="q" width="924" height="18" id="c2e24" fill="#3A3A3A" stroke="#3A3A3A" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<text class="ad" y="14" textLength="8.4">❯</text>
+<text class="ai" x="16.8" y="14" textLength="25.2">/qr</text>
+</g>
+<g id="c2r26" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="aj" y="14" textLength="8.4">✽</text>
+<text class="aj" x="16.8" y="14" textLength="33.6">Imag</text>
+<text class="ak" x="50.4" y="14" textLength="25.2">ini</text>
+<text class="aj" x="75.6" y="14" textLength="25.2">ng…</text>
+</g>
+<g id="c2r27" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="ad" x="67.2" y="14" textLength="840">tmux focus-events off · add &apos;set -g focus-events on&apos; to ~/.tmux.conf and reattach for focus tracking</text>
+</g>
+<g id="c2r28" class="c2 c"><use href="#c2r23"/>
+<g xml:space="preserve">
+<rect width="42" height="18" id="c2e25" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<text class="ad" y="14" textLength="16.8">❯ </text>
+</g>
+</g>
+<g id="c2r29" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="ag" x="16.8" y="14" textLength="126">⏵⏵ auto mode on</text>
+<text class="ad" x="151.2" y="14" textLength="428.4">(shift+tab to cycle) · esc to interrupt · ← 1 agent</text>
+</g>
+<g id="c2r30" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<rect class="q" x="588" width="336" height="18" id="c2e26" fill="#262626" stroke="#262626" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<text class="ad" x="907.2" y="14" textLength="8.4">✕</text>
+<path d="M591.7 0H592.7V18H591.7Z" id="c2e27" fill="#AFD7FF"/>
+</g>
+<g id="c2r31" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e4"/>
+<use href="#c2e26"/>
+<text class="ab" x="92.4" y="14" textLength="92.4">Claude Code</text>
+<text class="ad" x="193.2" y="14" textLength="67.2">v2.1.336</text>
+<text class="al" x="596.4" y="14" textLength="327.6">https://github.com/octocat/Hello-World.</text>
+<use href="#c2e5"/>
+<use href="#c2e6"/>
+<use href="#c2e7"/>
+<use href="#c2e8"/>
+<use href="#c2e9"/>
+<use href="#c2e10"/>
+<use href="#c2e11"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r32" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e12"/>
+<use href="#c2e26"/>
+<text class="ad" x="92.4" y="14" textLength="201.6">Haiku 5.5 · Claude Ultra</text>
+<text class="al" x="596.4" y="14" textLength="25.2">git</text>
+<use href="#c2e13"/>
+<use href="#c2e14"/>
+<use href="#c2e15"/>
+<use href="#c2e16"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r33" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e26"/>
+<text class="ad" x="92.4" y="14" textLength="151.2">/tmp/demo-2367lnu5</text>
+<text class="ad" x="596.4" y="14" textLength="285.6">version 3, 29x29 modules, 15 check</text>
+<use href="#c2e17"/>
+<use href="#c2e18"/>
+<use href="#c2e19"/>
+<use href="#c2e20"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r34" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e26"/>
+<text class="ad" x="596.4" y="14" textLength="310.8">bytes by WebAssembly, 51 ms, 0 tokens</text>
+<use href="#c2e27"/>
+</g>
+<g id="c2r35" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<rect class="q" x="588" width="8.4" height="18" id="c2e28" fill="#262626" stroke="#262626" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="596.4" width="294" height="18" id="c2e29" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="890.4" width="33.6" height="18" id="c2e30" fill="#262626" stroke="#262626" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="596.4" width="294" height="9" id="c2e31" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r36" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<rect class="q" width="50.4" height="18" id="c2e32" fill="#3A3A3A" stroke="#3A3A3A" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e28"/>
+<rect class="q" x="596.4" width="25.2" height="18" id="c2e33" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="621.6" width="58.8" height="18" id="c2e34" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="680.4" width="8.4" height="18" id="c2e35" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="688.8" width="25.2" height="18" id="c2e36" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="714" width="8.4" height="18" id="c2e37" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="722.4" width="8.4" height="18" id="c2e38" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="730.8" width="8.4" height="18" id="c2e39" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="739.2" width="42" height="18" id="c2e40" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="781.2" width="25.2" height="18" id="c2e41" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="806.4" width="58.8" height="18" id="c2e42" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="865.2" width="25.2" height="18" id="c2e43" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e30"/>
+<text class="ad" y="14" textLength="8.4">❯</text>
+<text class="ai" x="16.8" y="14" textLength="25.2">/qr</text>
+<use href="#c2e31"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r37" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e28"/>
+<use href="#c2e33"/>
+<rect class="q" x="621.6" width="8.4" height="18" id="c2e44" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="630" width="8.4" height="18" id="c2e45" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="638.4" width="25.2" height="18" id="c2e46" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="663.6" width="8.4" height="18" id="c2e47" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="672" width="8.4" height="18" id="c2e48" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e35"/>
+<rect class="q" x="688.8" width="8.4" height="18" id="c2e49" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="697.2" width="8.4" height="18" id="c2e50" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="705.6" width="16.8" height="18" id="c2e51" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="722.4" width="33.6" height="18" id="c2e52" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="756" width="25.2" height="18" id="c2e53" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="781.2" width="8.4" height="18" id="c2e54" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="789.6" width="8.4" height="18" id="c2e55" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="798" width="8.4" height="18" id="c2e56" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="806.4" width="8.4" height="18" id="c2e57" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="814.8" width="8.4" height="18" id="c2e58" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="823.2" width="25.2" height="18" id="c2e59" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="848.4" width="8.4" height="18" id="c2e60" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="856.8" width="8.4" height="18" id="c2e61" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e43"/>
+<use href="#c2e30"/>
+<text class="ad" x="16.8" y="14" textLength="25.2">⎿  </text>
+<text class="ac" x="42" y="14" textLength="159.6">qr-host: QR code of</text>
+<a href="https://github.com/octocat/Hello-World.git" target="_blank" rel="noopener noreferrer"><text class="am" x="210" y="14" textLength="352.8">https://github.com/octocat/Hello-World.git</text></a>
+<text class="ac" x="562.8" y="14" textLength="8.4">:</text>
+<rect class="q" x="621.6" width="8.4" height="9" id="c2e62" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="672" width="8.4" height="9" id="c2e63" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="688.8" width="25.2" height="9" id="c2e64" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="730.8" width="8.4" height="9" id="c2e65" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="764.4" width="8.4" height="9" id="c2e66" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="781.2" width="16.8" height="9" id="c2e67" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="806.4" width="8.4" height="9" id="c2e68" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="856.8" width="8.4" height="9" id="c2e69" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="596.4" width="25.2" height="9" id="c2e70" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="630" width="42" height="9" id="c2e71" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="680.4" width="8.4" height="9" id="c2e72" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="714" width="16.8" height="9" id="c2e73" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="739.2" width="25.2" height="9" id="c2e74" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="772.8" width="8.4" height="9" id="c2e75" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="798" width="8.4" height="9" id="c2e76" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="814.8" width="42" height="9" id="c2e77" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="865.2" width="25.2" height="9" id="c2e78" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r38" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e28"/>
+<use href="#c2e33"/>
+<use href="#c2e44"/>
+<use href="#c2e45"/>
+<use href="#c2e46"/>
+<use href="#c2e47"/>
+<use href="#c2e48"/>
+<rect class="q" x="680.4" width="50.4" height="18" id="c2e79" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="730.8" width="33.6" height="18" id="c2e80" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="764.4" width="8.4" height="18" id="c2e81" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="772.8" width="8.4" height="18" id="c2e82" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e41"/>
+<use href="#c2e57"/>
+<use href="#c2e58"/>
+<use href="#c2e59"/>
+<use href="#c2e60"/>
+<use href="#c2e61"/>
+<use href="#c2e43"/>
+<use href="#c2e30"/>
+<text class="ac" x="42" y="14" textLength="361.2">version 3, 29 by 29 modules. No model call.</text>
+<use href="#c2e62"/>
+<rect class="q" x="638.4" width="25.2" height="9" id="c2e83" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e63"/>
+<rect class="q" x="688.8" width="16.8" height="9" id="c2e84" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="714" width="8.4" height="9" id="c2e85" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="730.8" width="25.2" height="9" id="c2e86" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="772.8" width="8.4" height="9" id="c2e87" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="789.6" width="8.4" height="9" id="c2e88" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e68"/>
+<rect class="q" x="823.2" width="25.2" height="9" id="c2e89" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e69"/>
+<use href="#c2e70"/>
+<rect class="q" x="630" width="8.4" height="9" id="c2e90" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="663.6" width="8.4" height="9" id="c2e91" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e72"/>
+<rect class="q" x="705.6" width="8.4" height="9" id="c2e92" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="722.4" width="8.4" height="9" id="c2e93" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="756" width="16.8" height="9" id="c2e94" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="781.2" width="8.4" height="9" id="c2e95" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e76"/>
+<rect class="q" x="814.8" width="8.4" height="9" id="c2e96" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="848.4" width="8.4" height="9" id="c2e97" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e78"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r39" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e28"/>
+<use href="#c2e33"/>
+<use href="#c2e34"/>
+<use href="#c2e35"/>
+<use href="#c2e49"/>
+<use href="#c2e50"/>
+<rect class="q" x="705.6" width="8.4" height="18" id="c2e98" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e37"/>
+<use href="#c2e38"/>
+<use href="#c2e39"/>
+<rect class="q" x="739.2" width="8.4" height="18" id="c2e99" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="747.6" width="8.4" height="18" id="c2e100" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="756" width="8.4" height="18" id="c2e101" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e81"/>
+<use href="#c2e82"/>
+<use href="#c2e54"/>
+<use href="#c2e55"/>
+<use href="#c2e56"/>
+<use href="#c2e42"/>
+<use href="#c2e43"/>
+<use href="#c2e30"/>
+<use href="#c2e62"/>
+<use href="#c2e63"/>
+<rect class="q" x="688.8" width="8.4" height="9" id="c2e102" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="714" width="25.2" height="9" id="c2e103" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="756" width="33.6" height="9" id="c2e104" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e68"/>
+<use href="#c2e69"/>
+<use href="#c2e70"/>
+<use href="#c2e71"/>
+<use href="#c2e72"/>
+<rect class="q" x="697.2" width="16.8" height="9" id="c2e105" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="739.2" width="16.8" height="9" id="c2e106" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="789.6" width="16.8" height="9" id="c2e107" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e77"/>
+<use href="#c2e78"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r40" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e28"/>
+<use href="#c2e33"/>
+<rect class="q" x="621.6" width="16.8" height="18" id="c2e108" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="638.4" width="16.8" height="18" id="c2e109" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="655.2" width="25.2" height="18" id="c2e110" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="680.4" width="33.6" height="18" id="c2e111" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="714" width="8.4" height="18" id="c2e112" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="722.4" width="16.8" height="18" id="c2e113" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="739.2" width="16.8" height="18" id="c2e114" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="756" width="8.4" height="18" id="c2e115" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="764.4" width="8.4" height="18" id="c2e116" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="772.8" width="8.4" height="18" id="c2e117" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="781.2" width="16.8" height="18" id="c2e118" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="798" width="16.8" height="18" id="c2e119" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="814.8" width="8.4" height="18" id="c2e120" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="823.2" width="8.4" height="18" id="c2e121" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="831.6" width="33.6" height="18" id="c2e122" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e43"/>
+<use href="#c2e30"/>
+<rect class="q" x="697.2" width="8.4" height="9" id="c2e123" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="722.4" width="8.4" height="9" id="c2e124" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="764.4" width="25.2" height="9" id="c2e125" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="596.4" width="100.8" height="9" id="c2e126" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="705.6" width="16.8" height="9" id="c2e127" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="730.8" width="33.6" height="9" id="c2e128" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="789.6" width="100.8" height="9" id="c2e129" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r41" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e28"/>
+<rect class="q" x="596.4" width="42" height="18" id="c2e130" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="638.4" width="16.8" height="18" id="c2e131" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="655.2" width="16.8" height="18" id="c2e132" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="672" width="25.2" height="18" id="c2e133" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="697.2" width="16.8" height="18" id="c2e134" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="714" width="42" height="18" id="c2e135" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e115"/>
+<use href="#c2e116"/>
+<rect class="q" x="772.8" width="16.8" height="18" id="c2e136" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e55"/>
+<use href="#c2e56"/>
+<rect class="q" x="806.4" width="16.8" height="18" id="c2e137" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="823.2" width="33.6" height="18" id="c2e138" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e61"/>
+<use href="#c2e43"/>
+<use href="#c2e30"/>
+<rect class="q" x="638.4" width="16.8" height="9" id="c2e139" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="697.2" width="16.8" height="9" id="c2e140" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e124"/>
+<rect class="q" x="739.2" width="25.2" height="9" id="c2e141" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e87"/>
+<rect class="q" x="798" width="67.2" height="9" id="c2e142" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="596.4" width="42" height="9" id="c2e143" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="655.2" width="42" height="9" id="c2e144" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="714" width="8.4" height="9" id="c2e145" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="730.8" width="8.4" height="9" id="c2e146" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="764.4" width="8.4" height="9" id="c2e147" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="781.2" width="16.8" height="9" id="c2e148" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e78"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r42" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e28"/>
+<use href="#c2e33"/>
+<use href="#c2e44"/>
+<use href="#c2e45"/>
+<rect class="q" x="638.4" width="8.4" height="18" id="c2e149" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="646.8" width="8.4" height="18" id="c2e150" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="655.2" width="33.6" height="18" id="c2e151" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="688.8" width="16.8" height="18" id="c2e152" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e98"/>
+<use href="#c2e37"/>
+<use href="#c2e38"/>
+<rect class="q" x="730.8" width="25.2" height="18" id="c2e153" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="756" width="16.8" height="18" id="c2e154" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e136"/>
+<rect class="q" x="789.6" width="16.8" height="18" id="c2e155" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="806.4" width="42" height="18" id="c2e156" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="848.4" width="8.4" height="18" id="c2e157" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="856.8" width="33.6" height="18" id="c2e158" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e30"/>
+<rect class="q" x="630" width="16.8" height="9" id="c2e159" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="663.6" width="8.4" height="9" id="c2e160" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="680.4" width="8.4" height="9" id="c2e161" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="705.6" width="16.8" height="9" id="c2e162" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="764.4" width="33.6" height="9" id="c2e163" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="806.4" width="33.6" height="9" id="c2e164" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="848.4" width="16.8" height="9" id="c2e165" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="596.4" width="33.6" height="9" id="c2e166" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="646.8" width="16.8" height="9" id="c2e167" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="672" width="8.4" height="9" id="c2e168" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="688.8" width="16.8" height="9" id="c2e169" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="722.4" width="42" height="9" id="c2e170" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e76"/>
+<rect class="q" x="840" width="8.4" height="9" id="c2e171" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e78"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r43" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e28"/>
+<use href="#c2e130"/>
+<use href="#c2e46"/>
+<use href="#c2e47"/>
+<use href="#c2e48"/>
+<use href="#c2e79"/>
+<rect class="q" x="730.8" width="25.2" height="18" id="c2e172" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e115"/>
+<rect class="q" x="764.4" width="16.8" height="18" id="c2e173" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e54"/>
+<rect class="q" x="789.6" width="33.6" height="18" id="c2e174" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e121"/>
+<rect class="q" x="831.6" width="16.8" height="18" id="c2e175" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e60"/>
+<use href="#c2e61"/>
+<use href="#c2e43"/>
+<use href="#c2e30"/>
+<use href="#c2e83"/>
+<rect class="q" x="730.8" width="16.8" height="9" id="c2e176" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="756" width="8.4" height="9" id="c2e177" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="806.4" width="58.8" height="9" id="c2e178" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e143"/>
+<rect class="q" x="663.6" width="67.2" height="9" id="c2e179" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="747.6" width="8.4" height="9" id="c2e180" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="764.4" width="42" height="9" id="c2e181" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e78"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r44" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e28"/>
+<use href="#c2e33"/>
+<use href="#c2e108"/>
+<rect class="q" x="638.4" width="33.6" height="18" id="c2e182" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="672" width="16.8" height="18" id="c2e183" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="688.8" width="8.4" height="18" id="c2e184" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="697.2" width="8.4" height="18" id="c2e185" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="705.6" width="8.4" height="18" id="c2e186" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e112"/>
+<rect class="q" x="722.4" width="25.2" height="18" id="c2e187" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="747.6" width="8.4" height="18" id="c2e188" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e115"/>
+<use href="#c2e173"/>
+<use href="#c2e54"/>
+<use href="#c2e55"/>
+<use href="#c2e119"/>
+<use href="#c2e120"/>
+<rect class="q" x="823.2" width="25.2" height="18" id="c2e189" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e157"/>
+<use href="#c2e158"/>
+<use href="#c2e30"/>
+<use href="#c2e159"/>
+<rect class="q" x="655.2" width="8.4" height="9" id="c2e190" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e161"/>
+<use href="#c2e124"/>
+<rect class="q" x="739.2" width="16.8" height="9" id="c2e191" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e66"/>
+<rect class="q" x="781.2" width="25.2" height="9" id="c2e192" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e165"/>
+<use href="#c2e166"/>
+<rect class="q" x="646.8" width="8.4" height="9" id="c2e193" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="663.6" width="16.8" height="9" id="c2e194" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="688.8" width="33.6" height="9" id="c2e195" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e146"/>
+<rect class="q" x="756" width="8.4" height="9" id="c2e196" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e75"/>
+<rect class="q" x="806.4" width="42" height="9" id="c2e197" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e78"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r45" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e28"/>
+<use href="#c2e130"/>
+<use href="#c2e149"/>
+<use href="#c2e150"/>
+<use href="#c2e110"/>
+<rect class="q" x="680.4" width="16.8" height="18" id="c2e198" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="697.2" width="33.6" height="18" id="c2e199" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="730.8" width="16.8" height="18" id="c2e200" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e188"/>
+<rect class="q" x="756" width="16.8" height="18" id="c2e201" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e82"/>
+<use href="#c2e54"/>
+<use href="#c2e55"/>
+<rect class="q" x="798" width="42" height="18" id="c2e202" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="840" width="8.4" height="18" id="c2e203" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e60"/>
+<use href="#c2e61"/>
+<use href="#c2e43"/>
+<use href="#c2e30"/>
+<use href="#c2e62"/>
+<rect class="q" x="646.8" width="8.4" height="9" id="c2e204" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e160"/>
+<rect class="q" x="680.4" width="25.2" height="9" id="c2e205" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e124"/>
+<use href="#c2e191"/>
+<rect class="q" x="764.4" width="16.8" height="9" id="c2e206" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e88"/>
+<use href="#c2e164"/>
+<use href="#c2e165"/>
+<use href="#c2e70"/>
+<rect class="q" x="630" width="16.8" height="9" id="c2e207" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="655.2" width="8.4" height="9" id="c2e208" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e168"/>
+<use href="#c2e127"/>
+<use href="#c2e146"/>
+<use href="#c2e196"/>
+<use href="#c2e95"/>
+<use href="#c2e76"/>
+<use href="#c2e171"/>
+<use href="#c2e78"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r46" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e28"/>
+<use href="#c2e33"/>
+<use href="#c2e108"/>
+<use href="#c2e109"/>
+<rect class="q" x="655.2" width="8.4" height="18" id="c2e209" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e47"/>
+<use href="#c2e183"/>
+<use href="#c2e152"/>
+<use href="#c2e98"/>
+<use href="#c2e37"/>
+<use href="#c2e38"/>
+<use href="#c2e200"/>
+<use href="#c2e188"/>
+<rect class="q" x="756" width="33.6" height="18" id="c2e210" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="789.6" width="50.4" height="18" id="c2e211" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="840" width="16.8" height="18" id="c2e212" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e61"/>
+<use href="#c2e43"/>
+<use href="#c2e30"/>
+<rect class="q" x="646.8" width="16.8" height="9" id="c2e213" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e84"/>
+<use href="#c2e85"/>
+<rect class="q" x="739.2" width="8.4" height="9" id="c2e214" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e206"/>
+<rect class="q" x="789.6" width="16.8" height="9" id="c2e215" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="814.8" width="16.8" height="9" id="c2e216" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e165"/>
+<rect class="q" x="596.4" width="50.4" height="9" id="c2e217" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="663.6" width="25.2" height="9" id="c2e218" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e92"/>
+<rect class="q" x="722.4" width="16.8" height="9" id="c2e219" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="747.6" width="16.8" height="9" id="c2e220" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e95"/>
+<rect class="q" x="806.4" width="8.4" height="9" id="c2e221" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="831.6" width="16.8" height="9" id="c2e222" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e78"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r47" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e28"/>
+<use href="#c2e33"/>
+<use href="#c2e34"/>
+<rect class="q" x="680.4" width="25.2" height="18" id="c2e223" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e98"/>
+<rect class="q" x="714" width="25.2" height="18" id="c2e224" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="739.2" width="33.6" height="18" id="c2e225" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e117"/>
+<use href="#c2e118"/>
+<use href="#c2e56"/>
+<use href="#c2e57"/>
+<use href="#c2e58"/>
+<use href="#c2e59"/>
+<use href="#c2e60"/>
+<use href="#c2e61"/>
+<use href="#c2e43"/>
+<use href="#c2e30"/>
+<use href="#c2e102"/>
+<use href="#c2e65"/>
+<rect class="q" x="747.6" width="50.4" height="9" id="c2e226" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="823.2" width="8.4" height="9" id="c2e227" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e69"/>
+<rect class="q" x="596.4" width="92.4" height="9" id="c2e228" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="697.2" width="33.6" height="9" id="c2e229" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="739.2" width="8.4" height="9" id="c2e230" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="798" width="25.2" height="9" id="c2e231" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="831.6" width="25.2" height="9" id="c2e232" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e78"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r48" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e28"/>
+<use href="#c2e33"/>
+<use href="#c2e44"/>
+<use href="#c2e45"/>
+<use href="#c2e46"/>
+<use href="#c2e47"/>
+<use href="#c2e48"/>
+<use href="#c2e35"/>
+<use href="#c2e49"/>
+<use href="#c2e50"/>
+<use href="#c2e51"/>
+<rect class="q" x="722.4" width="8.4" height="18" id="c2e233" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e172"/>
+<use href="#c2e115"/>
+<use href="#c2e116"/>
+<use href="#c2e117"/>
+<rect class="q" x="781.2" width="58.8" height="18" id="c2e234" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e212"/>
+<use href="#c2e61"/>
+<use href="#c2e43"/>
+<use href="#c2e30"/>
+<use href="#c2e62"/>
+<use href="#c2e63"/>
+<use href="#c2e102"/>
+<use href="#c2e124"/>
+<rect class="q" x="747.6" width="8.4" height="9" id="c2e235" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e66"/>
+<use href="#c2e67"/>
+<use href="#c2e227"/>
+<rect class="q" x="848.4" width="8.4" height="9" id="c2e236" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e70"/>
+<use href="#c2e71"/>
+<use href="#c2e72"/>
+<rect class="q" x="697.2" width="25.2" height="9" id="c2e237" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="730.8" width="16.8" height="9" id="c2e238" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e196"/>
+<use href="#c2e75"/>
+<use href="#c2e231"/>
+<use href="#c2e222"/>
+<rect class="q" x="856.8" width="33.6" height="9" id="c2e239" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r49" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e28"/>
+<use href="#c2e33"/>
+<use href="#c2e44"/>
+<use href="#c2e45"/>
+<use href="#c2e46"/>
+<use href="#c2e47"/>
+<use href="#c2e48"/>
+<use href="#c2e111"/>
+<rect class="q" x="714" width="92.4" height="18" id="c2e240" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="806.4" width="25.2" height="18" id="c2e241" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e122"/>
+<use href="#c2e43"/>
+<use href="#c2e30"/>
+<use href="#c2e62"/>
+<use href="#c2e83"/>
+<use href="#c2e63"/>
+<use href="#c2e123"/>
+<use href="#c2e124"/>
+<use href="#c2e141"/>
+<use href="#c2e87"/>
+<rect class="q" x="798" width="8.4" height="9" id="c2e242" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e69"/>
+<use href="#c2e70"/>
+<use href="#c2e90"/>
+<use href="#c2e91"/>
+<rect class="q" x="680.4" width="16.8" height="9" id="c2e243" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e127"/>
+<use href="#c2e146"/>
+<use href="#c2e147"/>
+<use href="#c2e148"/>
+<rect class="q" x="806.4" width="50.4" height="9" id="c2e244" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e78"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r50" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e28"/>
+<use href="#c2e33"/>
+<use href="#c2e34"/>
+<use href="#c2e35"/>
+<use href="#c2e36"/>
+<use href="#c2e37"/>
+<rect class="q" x="722.4" width="16.8" height="18" id="c2e245" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="739.2" width="8.4" height="18" id="c2e246" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e188"/>
+<use href="#c2e115"/>
+<use href="#c2e116"/>
+<use href="#c2e136"/>
+<use href="#c2e211"/>
+<rect class="q" x="840" width="8.4" height="18" id="c2e247" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e157"/>
+<use href="#c2e158"/>
+<use href="#c2e30"/>
+<use href="#c2e62"/>
+<use href="#c2e63"/>
+<use href="#c2e102"/>
+<use href="#c2e85"/>
+<use href="#c2e65"/>
+<use href="#c2e235"/>
+<use href="#c2e206"/>
+<rect class="q" x="789.6" width="25.2" height="9" id="c2e248" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="823.2" width="16.8" height="9" id="c2e249" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e165"/>
+<use href="#c2e70"/>
+<use href="#c2e71"/>
+<use href="#c2e72"/>
+<use href="#c2e105"/>
+<use href="#c2e93"/>
+<use href="#c2e230"/>
+<use href="#c2e196"/>
+<use href="#c2e95"/>
+<use href="#c2e96"/>
+<use href="#c2e171"/>
+<use href="#c2e78"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r51" class="c2 c"><use href="#c2r0"/>
+<g xml:space="preserve" transform="translate(588)">
+<rect width="8.4" height="18" id="c2e250" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" width="8.4" height="18" id="c2e251" fill="#262626" stroke="#262626" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<path d="M3.7 0H4.7V18H3.7Z" id="c2e252" fill="#AFD7FF"/>
+</g>
+</g>
+<g id="c2r52" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e26"/>
+<text class="ad" x="596.4" y="14" textLength="302.4">Scan it from the screen. Esc closes.</text>
+<use href="#c2e27"/>
+</g>
+<g id="c2r53" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e26"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r54" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e26"/>
+<text class="ad" x="16.8" y="14" textLength="554.4">tmux focus-events off · add &apos;set -g focus-events on&apos; to ~/.tmux.c…</text>
+<use href="#c2e27"/>
+</g>
+<g id="c2r55" class="c2 c"><use href="#c2r28"/>
+<g xml:space="preserve">
+<rect width="16.8" height="18" id="c2e253" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<text class="ac" y="14" textLength="16.8">❯ </text>
+</g>
+</g>
+<g id="c2r56" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e32"/>
+<text class="ad" y="14" textLength="8.4">❯</text>
+<text class="ai" x="16.8" y="14" textLength="25.2">/qr</text>
+</g>
+<g id="c2r57" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="ad" x="16.8" y="14" textLength="25.2">⎿  </text>
+<text class="ac" x="42" y="14" textLength="159.6">qr-host: QR code of</text>
+<a href="https://github.com/octocat/Hello-World.git" target="_blank" rel="noopener noreferrer"><text class="am" x="210" y="14" textLength="352.8">https://github.com/octocat/Hello-World.git</text></a>
+<text class="ac" x="562.8" y="14" textLength="327.6">: version 3, 29 by 29 modules. No model</text>
+</g>
+<g id="c2r58" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="ac" x="42" y="14" textLength="42">call.</text>
+</g>
+<g id="c2r59" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="ac" y="14" textLength="16.8">❯ </text>
+<text class="ae" x="16.8" y="14" textLength="25.2">/qr</text>
+<text class="ac" x="50.4" y="14" textLength="201.6">https://example.org/docs</text>
+</g>
+<g id="c2r60" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e24"/>
+<text class="ad" y="14" textLength="8.4">❯</text>
+<text class="ai" x="16.8" y="14" textLength="235.2">/qr https://example.org/docs</text>
+</g>
+<g id="c2r61" class="c2 c"><use href="#c2r0"/>
+<g xml:space="preserve">
+<rect width="109.2" height="18" id="c2e254" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<text class="aj" y="14" textLength="8.4">*</text>
+<text class="aj" x="16.8" y="14" textLength="58.8">Billowi</text>
+<text class="ak" x="75.6" y="14" textLength="25.2">ng…</text>
+</g>
+</g>
+<g id="c2r62" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<text class="ad" x="16.8" y="14" textLength="487.2">⎿  Tip: Use /color and /rename to tell your sessions apart</text>
+</g>
+<g id="c2r63" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<rect class="q" width="260.4" height="18" id="c2e255" fill="#3A3A3A" stroke="#3A3A3A" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<use href="#c2e28"/>
+<use href="#c2e33"/>
+<use href="#c2e108"/>
+<use href="#c2e109"/>
+<use href="#c2e110"/>
+<use href="#c2e111"/>
+<use href="#c2e112"/>
+<use href="#c2e113"/>
+<use href="#c2e114"/>
+<use href="#c2e115"/>
+<use href="#c2e116"/>
+<use href="#c2e117"/>
+<use href="#c2e118"/>
+<use href="#c2e119"/>
+<use href="#c2e120"/>
+<use href="#c2e121"/>
+<use href="#c2e122"/>
+<use href="#c2e43"/>
+<use href="#c2e30"/>
+<text class="ad" y="14" textLength="8.4">❯</text>
+<text class="ai" x="16.8" y="14" textLength="235.2">/qr https://example.org/docs</text>
+<use href="#c2e123"/>
+<use href="#c2e124"/>
+<use href="#c2e125"/>
+<use href="#c2e126"/>
+<use href="#c2e127"/>
+<use href="#c2e128"/>
+<use href="#c2e129"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r64" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e28"/>
+<use href="#c2e130"/>
+<use href="#c2e131"/>
+<use href="#c2e132"/>
+<use href="#c2e133"/>
+<use href="#c2e134"/>
+<use href="#c2e135"/>
+<use href="#c2e115"/>
+<use href="#c2e116"/>
+<use href="#c2e136"/>
+<use href="#c2e55"/>
+<use href="#c2e56"/>
+<use href="#c2e137"/>
+<use href="#c2e138"/>
+<use href="#c2e61"/>
+<use href="#c2e43"/>
+<use href="#c2e30"/>
+<text class="ad" x="16.8" y="14" textLength="25.2">⎿  </text>
+<text class="ac" x="42" y="14" textLength="159.6">qr-host: QR code of</text>
+<a href="https://example.org/docs" target="_blank" rel="noopener noreferrer"><text class="am" x="210" y="14" textLength="201.6">https://example.org/docs</text></a>
+<text class="ac" x="411.6" y="14" textLength="176.4">: version 2, 25 by 25</text>
+<use href="#c2e139"/>
+<use href="#c2e140"/>
+<use href="#c2e124"/>
+<use href="#c2e141"/>
+<use href="#c2e87"/>
+<use href="#c2e142"/>
+<use href="#c2e143"/>
+<use href="#c2e144"/>
+<use href="#c2e145"/>
+<use href="#c2e146"/>
+<use href="#c2e147"/>
+<use href="#c2e148"/>
+<use href="#c2e78"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r65" class="c2 c" xml:space="preserve">
+<use href="#c2e0"/>
+<use href="#c2e28"/>
+<use href="#c2e33"/>
+<use href="#c2e44"/>
+<use href="#c2e45"/>
+<use href="#c2e149"/>
+<use href="#c2e150"/>
+<use href="#c2e151"/>
+<use href="#c2e152"/>
+<use href="#c2e98"/>
+<use href="#c2e37"/>
+<use href="#c2e38"/>
+<use href="#c2e153"/>
+<use href="#c2e154"/>
+<use href="#c2e136"/>
+<text class="ac" x="42" y="14" textLength="193.2">modules. No model call.</text>
+<use href="#c2e159"/>
+<use href="#c2e160"/>
+<use href="#c2e161"/>
+<use href="#c2e162"/>
+<use href="#c2e125"/>
+<use href="#c2e166"/>
+<use href="#c2e167"/>
+<use href="#c2e168"/>
+<use href="#c2e169"/>
+<use href="#c2e170"/>
+<use href="#c2e27"/>
+</g>
+<g id="c2r66" class="c2 c"><use href="#c2r65"/>
+<g xml:space="preserve" transform="translate(789.6)">
+<rect width="134.4" height="18" id="c2e256" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" width="16.8" height="18" id="c2e257" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="16.8" width="42" height="18" id="c2e258" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="58.8" width="8.4" height="18" id="c2e259" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="67.2" width="33.6" height="18" id="c2e260" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="100.8" width="33.6" height="18" id="c2e261" fill="#262626" stroke="#262626" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" width="8.4" height="9" id="c2e262" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="16.8" width="33.6" height="9" id="c2e263" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="58.8" width="16.8" height="9" id="c2e264" fill="#000000" stroke="#000000" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="8.4" width="8.4" height="9" id="c2e265" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="50.4" width="8.4" height="9" id="c2e266" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="q" x="75.6" width="25.2" height="9" id="c2e267" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+</g>
+</g>
+</defs>
+<g transform="translate(8 8)">
+<g>
+<use href="#c2r0" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r30" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r30" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="18" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.075661" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r1" y="18" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.075661;0.129236" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="18" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.129236;0.244543" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r13" y="18" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.244543;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r31" y="18" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r13" y="18" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r31" y="18" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="36" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.075661" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r2" y="36" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.075661;0.129236" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="36" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.129236;0.244543" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r14" y="36" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.244543;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r32" y="36" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r14" y="36" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r32" y="36" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="54" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.244543" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r15" y="54" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.244543;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r33" y="54" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r15" y="54" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r33" y="54" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="72" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.075661" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r3" y="72" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.075661;0.129236" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="72" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.129236;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r34" y="72" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="72" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r34" y="72" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="90" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r35" y="90" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="90" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r35" y="90" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="108" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.075661" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r4" y="108" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.075661;0.129236" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="108" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.129236;0.59221" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r25" y="108" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.59221;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r36" y="108" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r56" y="108" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r36" y="108" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="126" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.075661" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r5" y="126" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.075661;0.129236" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="126" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.129236;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r37" y="126" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r57" y="126" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r37" y="126" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="144" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r38" y="144" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r58" y="144" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r38" y="144" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="162" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.075661" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r6" y="162" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.075661;0.129236" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="162" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.129236;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r39" y="162" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="162" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r39" y="162" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="180" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r40" y="180" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="180" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.98794" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r60" y="180" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.98794;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r63" y="180" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="198" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.075661" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r7" y="198" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.075661;0.129236" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="198" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.129236;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r41" y="198" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="198" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r64" y="198" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="216" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r42" y="216" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="216" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r65" y="216" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.993041;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r66" y="216" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="234" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.075661" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r8" y="234" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.075661;0.104001" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r11" y="234" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.104001;0.129236" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="234" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.129236;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r43" y="234" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="234" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r43" y="234" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="252" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.075661" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r9" y="252" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.075661;0.104001" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r12" y="252" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.104001;0.129236" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="252" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.129236;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r44" y="252" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="252" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r44" y="252" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="270" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r45" y="270" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="270" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r45" y="270" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="288" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.075661" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r10" y="288" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.075661;0.129236" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="288" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.129236;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r46" y="288" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="288" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r46" y="288" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="306" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r47" y="306" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="306" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r47" y="306" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="324" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r48" y="324" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="324" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r48" y="324" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="342" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r49" y="342" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="342" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r49" y="342" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="360" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r50" y="360" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="360" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r50" y="360" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="378" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r51" y="378" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607727;0.607762" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r35" y="378" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="378" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r35" y="378" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="396" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607762" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r35" y="396" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="396" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r35" y="396" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="414" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607762" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r52" y="414" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="414" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r52" y="414" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="432" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607762" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="432" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="432" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="432" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="450" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607762" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="450" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="450" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="450" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="468" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607762" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="468" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="468" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="468" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="486" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607762" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="486" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="486" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="486" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="504" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607762" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="504" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="504" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="504" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="522" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607762" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="522" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="522" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="522" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="540" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607762" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="540" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="540" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="540" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="558" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607762" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="558" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="558" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="558" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="576" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607762" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="576" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="576" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="576" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="594" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607762" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="594" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="594" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="594" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="612" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607762" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="612" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="612" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="612" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="630" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607762" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="630" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="630" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="630" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="648" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607762" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="648" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="648" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="648" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="666" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.607762" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="666" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="666" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.98794" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r61" y="666" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.98794;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="666" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="684" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.568702" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r21" y="684" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.568702;0.59221" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r26" y="684" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.59221;0.607762" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="684" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="684" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.98794" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r62" y="684" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.98794;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="684" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="702" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.244543" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r16" y="702" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.244543;0.568702" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r22" y="702" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.568702;0.59221" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r27" y="702" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.59221;0.607762" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r54" y="702" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.795318" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r27" y="702" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.795318;0.864841" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="702" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.864841;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r53" y="702" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="720" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.244543" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r17" y="720" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.244543" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="738" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.244543" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r18" y="738" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.244543;0.568702" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r23" y="738" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.568702;0.59221" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r28" y="738" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.59221;0.607762" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r55" y="738" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.96821" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r59" y="738" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.96821;0.98794" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r28" y="738" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.98794;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r55" y="738" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="756" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.244543" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r17" y="756" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.244543" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r0" y="774" display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.244543" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r19" y="774" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.244543;0.273332" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r20" y="774" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.273332;0.568702" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r24" y="774" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.568702;0.59221" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r29" y="774" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.59221;0.607762" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r20" y="774" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.96821" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r24" y="774" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.96821;0.98794" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r29" y="774" display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.98794;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<use href="#c2r20" y="774" display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+</use>
+<g display="none">
+<animate attributeName="display" values="inline;none" keyTimes="0;0.075661" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+<rect class="u" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
+</g>
+<g display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.244543;0.568702" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+<rect class="u" x="16.8" y="738" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
+</g>
+<g display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.568702;0.59221" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+<rect class="u" x="42" y="738" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
+</g>
+<g display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.59221;0.607727" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+<rect class="u" x="16.8" y="738" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
+</g>
+<g display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.607762;0.96821" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+<rect class="u" x="16.8" y="738" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
+</g>
+<g display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.96821;0.98794" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+<rect class="u" x="252" y="738" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
+</g>
+<g display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.98794;0.993041" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+<rect class="u" x="16.8" y="738" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
+</g>
+<g display="none">
+<animate attributeName="display" values="none;inline" keyTimes="0;0.993093" dur="28.956s" calcMode="discrete" repeatCount="indefinite"/>
+<rect class="u" x="16.8" y="738" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
+</g>
+</g>
+</g>
+</svg>

@@ -1,0 +1,10 @@
+[
+ {"pane2": "git remote add origin https://github.com/octocat/Hello-World.git"},
+ {"sleep": 3},
+ {"type": "text", "text": "/qr"},
+ {"sleep": 6},
+ {"keys": "Escape"},
+ {"sleep": 2},
+ {"type": "text", "text": "/qr https://example.org/docs"},
+ {"sleep": 6}
+]
