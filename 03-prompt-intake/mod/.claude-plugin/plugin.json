@@ -1,0 +1,1 @@
+{ "name": "ask-before-guessing", "version": "0.1.0", "description": "Holds a vague prompt at prompt.submit, asks one question in the engine dialog, and sends the prompt rewritten with the answer." }

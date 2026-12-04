@@ -1,0 +1,11 @@
+[
+  {"sleep": 3},
+  {"type": "text", "text": "make parse.py better"},
+  {"sleep": 4},
+  {"keys": "Enter"},
+  {"wait_idle": true, "timeout": 180},
+  {"sleep": 2},
+  {"type": "text", "text": "add a test for parse.py"},
+  {"wait_idle": true, "timeout": 180},
+  {"sleep": 2}
+]
