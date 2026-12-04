@@ -17,7 +17,7 @@ def A(x1, y1, x2, y2, c=ORANGE, dash=''):
 def H(y, n, title):
     o.append('<circle cx="46" cy="%d" r="15" fill="%s"/>' % (y - 6, ORANGE))
     T(46, y - 1, str(n), 16, '#0f1420', bold=True, anchor='middle'); T(72, y, title, 22, TX, bold=True)
-W, HT = 1200, 1730
+W, HT = 1200, 1800
 T(30, 44, 'How a Claude Code mod works', 30, TX, bold=True)
 T(30, 70, 'A mod is a small TypeScript module that runs inside Claude Code. Two directions, one chain, three shelves of memory.', 16, DIM)
 
@@ -27,10 +27,13 @@ B(40, y0 + 24, 300, 190, BLUE); T(56, y0 + 52, 'Claude Code (the engine)', 17, T
 for i, t in enumerate(['prompts, tool calls, results', 'permission asks, the screen', 'the session and its files']): T(56, y0 + 82 + 22 * i, t, 14)
 B(860, y0 + 24, 300, 190, GREEN); T(876, y0 + 52, 'Your mod (one module)', 17, TX, bold=True)
 T(876, y0 + 82, 'a function that runs in the', 14); T(876, y0 + 104, 'same process as the session', 14)
-T(876, y0 + 134, 'register(on, options) { ... }', 14, DIM, MONO)
+T(876, y0 + 136, 'export const register =', 13, TX, MONO)
+T(876, y0 + 155, '  (on, options) => { ... }', 13, TX, MONO)
+T(876, y0 + 178, 'options: the settings a person gave it', 12, DIM)
 A(350, y0 + 80, 850, y0 + 80, ORANGE)
 T(600, y0 + 62, 'hooks: Claude Code calls the mod', 16, ORANGE, bold=True, anchor='middle')
-T(600, y0 + 106, 'on(event, matcher?, hook)', 15, TX, MONO, anchor='middle')
+T(600, y0 + 104, 'on(event, matcher?, hook)', 15, TX, MONO, anchor='middle')
+T(600, y0 + 124, "e.g. on('tool.call', { tool: 'Bash' }, hook): the matcher picks which ones", 12, DIM, anchor='middle')
 A(850, y0 + 168, 350, y0 + 168, BLUE)
 T(600, y0 + 150, '$: the mod calls Claude Code', 16, BLUE, bold=True, anchor='middle')
 T(600, y0 + 196, '$.state  $.store  $.ui  $.session  ...', 15, TX, MONO, anchor='middle')
@@ -43,7 +46,7 @@ for i, x in enumerate(cx):
     B(x, y1 + 44, 200, 74, GREEN); T(x + 12, y1 + 70, names[i], 16, TX, bold=True)
     T(x + 12, y1 + 96, 'hook($, e, next)', 14, DIM, MONO)
     if i < 2: A(x + 202, y1 + 81, cx[i + 1] - 2, y1 + 81)
-    T(x + 100, y1 + 138, ['outermost', 'next', 'next'][i], 13, ORANGE, anchor='middle')
+    T(x + 100, y1 + 138, ['runs first', 'then', 'then'][i], 13, ORANGE, anchor='middle')
 A(742, y1 + 81, 808, y1 + 81)
 B(810, y1 + 44, 350, 74, BLUE); T(824, y1 + 70, "The engine's own behaviour", 16, TX, bold=True); T(824, y1 + 96, 'what Claude Code does with no mod', 14, DIM)
 T(300, y1 + 36, 'next(e) hands e on, and the answer comes back up the chain', 14, ORANGE, anchor='start')
@@ -70,10 +73,10 @@ B(702, y2 + 148, 110, 34, GREEN, fill='#0b0f18', rx=6); T(757, y2 + 170, '[ Keep
 T(830, y2 + 170, 'Text, Button, Input ...', 12, DIM)
 
 # 4 memory
-y3 = 1020; H(y3, 4, 'Memory: three shelves, three lifetimes')
+y3 = 1036; H(y3, 4, 'Memory: three shelves, three lifetimes')
 shelves = [('module variables', 'let n = 0', 'lost on every reload', GREY, RED),
-           ('$.state', '$.state.get / set', 'survives hot reload, per session', BLUE, ORANGE),
-           ('$.store', '$.store.get / set', 'survives across sessions', GREEN, GREEN)]
+           ('$.state', '$.state.get / set, or atom()', 'survives a hot reload, per session', BLUE, ORANGE),
+           ('$.store', '$.store.get / set / delete / keys', 'survives across sessions, on disk', GREEN, GREEN)]
 for i, (t, code, life, c, lc) in enumerate(shelves):
     x = 40 + i * 380; B(x, y3 + 24, 360, 110, c); T(x + 14, y3 + 52, t, 17, TX, bold=True)
     T(x + 14, y3 + 78, code, 14, DIM, MONO); T(x + 14, y3 + 112, life, 15, lc, bold=True)
@@ -85,19 +88,20 @@ o.append('<rect x="342" y="%d" width="400" height="6" rx="3" fill="%s"/>' % (y3 
 o.append('<rect x="742" y="%d" width="416" height="6" rx="3" fill="%s"/>' % (y3 + 178, GREEN))
 
 # 5 files
-y4 = 1260; H(y4, 5, 'Files: a mod is a plugin folder')
-B(40, y4 + 24, 540, 196, BLUE)
-tree = [('my-mod/', ''), ('  .claude-plugin/plugin.json', 'name and version'), ('  hooks/hooks.json', 'points at the module'),
-        ('  hooks/register.tsx', 'the module: on(...) calls'), ('  types/index.d.ts', 'types for $.state (optional)')]
+y4 = 1276; H(y4, 5, 'Files: a mod is a plugin folder')
+B(40, y4 + 24, 540, 250, BLUE)
+tree = [('my-mod/', ''), ('  .claude-plugin/plugin.json', 'name, version, settings'), ('  hooks/hooks.json', '{"modules": ["./register.tsx"]}'),
+        ('  hooks/register.tsx', 'the module: on(...) calls'), ('  types/index.d.ts', 'types for $.state (optional)'),
+        ('  tsconfig.json', 'editor settings (optional)'), ('  .claude-plugin/types/', 'Claude Code writes it on load')]
 for i, (f, n) in enumerate(tree):
     T(56, y4 + 54 + 28 * i, f, 14, TX, MONO); T(310, y4 + 54 + 28 * i, n, 13, DIM)
-B(620, y4 + 24, 540, 196, GREEN); T(636, y4 + 52, 'How it loads', 17, TX, bold=True)
+B(620, y4 + 24, 540, 250, GREEN); T(636, y4 + 52, 'How it loads', 17, TX, bold=True)
 T(636, y4 + 82, 'claude --plugin-dir ./my-mod', 15, TX, MONO)
-for i, l in enumerate(['Claude Code reads the folder and runs register.', 'Save a file: the module reloads by itself (hot reload).', 'Timers stop and register runs again;', '$.state stays, module variables are lost.']):
+for i, l in enumerate(['Claude Code reads the folder and runs register.', 'Check it first: claude plugin validate ./my-mod', 'Save a file: the module reloads by itself (hot reload).', 'Timers stop and register runs again;', '$.state stays, module variables are lost.', 'Types: .claude-plugin/types/ (git ignores it).']):
     T(636, y4 + 114 + 24 * i, l, 14, DIM)
 
 # 6 trust
-y5 = 1520; H(y5, 6, 'Trust: installing a mod is full trust')
+y5 = 1590; H(y5, 6, 'Trust: installing a mod is full trust')
 B(40, y5 + 24, 1120, 150, RED)
 for i, l in enumerate(['A mod runs inside the session process, in the same process as Claude Code.', 'It sees, and can rewrite, your prompts, tool calls, results and the screen.',
                        'So install only mods you have read or trust, the same as running a program.']):

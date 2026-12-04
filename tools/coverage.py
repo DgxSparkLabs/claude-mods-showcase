@@ -136,6 +136,9 @@ def map_texts():
         k = re.search(r'data-index="(\w+)"', m.group(1))
         if k:
             index.setdefault(k.group(1), []).append(t)
+        k = re.search(r'data-noun="(\w+)"', m.group(1))
+        if k:
+            index.setdefault("noun:" + k.group(1), []).append(t)
     return out, index
 
 
@@ -169,10 +172,18 @@ def check(found, caps, maptext):
     for name in found["classic"]:
         if not on_map(caps.get("classic_map", ""), texts):
             problems.append("missing from the map: classic %s" % name)
-    for g in ("elements", "spots"):
+    # Every name must be written in the picture itself, in a text the map marks for its group.
+    for g in ("elements", "spots", "events", "classic"):
         for name in found[g]:
-            if not any(re.search(r"\b" + name + r"\b", t) for t in index.get(g, [])):
+            if not any(re.search(r"(?<![\w.])" + re.escape(name) + r"(?![\w.])", t) for t in index.get(g, [])):
                 problems.append("missing from the map by name: %s %s" % (g, name))
+    for name in found["nouns"]:
+        if "$." + name not in index.get("nouns", []):
+            problems.append("missing from the map by name: noun $.%s" % name)
+    for name in found["methods"]:
+        noun, m = name.split(".", 1)
+        if m not in " ".join(index.get("noun:" + noun, [])).split():
+            problems.append("missing from the map by name: method $.%s (in the $.%s box)" % (name, noun))
     return problems
 
 

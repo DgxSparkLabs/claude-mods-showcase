@@ -22,11 +22,15 @@ Demo 01 moves a file when the model runs `rm`. Run it only in a scratch folder, 
 
 ![What a Claude Code mod can do](docs/capability-map.svg)
 
-Every event, `$` call and screen spot of Claude Code 2.1.336 is on this map. The full list is in [docs/ALL_INTERFACES.md](docs/ALL_INTERFACES.md), checked by `python3 tools/coverage.py`. For each noun, method, option and event with its signature and the demo that uses it, read [docs/DOLLAR_REFERENCE.md](docs/DOLLAR_REFERENCE.md). A daily workflow, `api-watch`, warns when a new Claude Code changes the API.
+How to read the map: it has four bands. Band 1 is the screen, with each spot where it appears in a session. Band 2 lists the moments a mod hears, in the order of a turn. Band 3 lists what a mod can call on `$`, and band 4 the blocks it draws with. Orange numbers are the demo folders that use an item, and a camera means the [gallery](docs/gallery/) has a before/after picture. A1 marks what the advanced showcase uses.
+
+The map shows every item of Claude Code 2.1.336 by name: 64 events, 35 classic hook events, 24 nouns on `$`, 117 methods, 30 screen spots and 14 building blocks. `python3 tools/coverage.py` reads the picture and fails if a name is missing. The full list is in [docs/ALL_INTERFACES.md](docs/ALL_INTERFACES.md). For each noun, method, option and event with its signature and the demo that uses it, read [docs/DOLLAR_REFERENCE.md](docs/DOLLAR_REFERENCE.md). A daily workflow, `api-watch`, warns when a new Claude Code changes the API.
 
 ## How a mod works
 
 ![How a Claude Code mod works](docs/how-mods-work.svg)
+
+How to read it: go through the six numbered parts from top to bottom. Orange arrows are hooks (Claude Code calls the mod). Blue arrows are `$` calls (the mod calls Claude Code). The text below says the same in words.
 
 A mod is a plugin folder. Its module registers hooks. It talks to the engine in two directions. Claude Code calls the mod through hooks, written `on(event, matcher?, hook)`. The mod calls Claude Code through `$`.
 
@@ -83,7 +87,7 @@ After the numbered demos come advanced showcases that combine them. The first is
 
 The [gallery](docs/gallery/) shows each screen spot and building block as a picture, with a page for each.
 
-Status: 24 of 25 demos are built. Demo 24 (desktop look and sound) is described only.
+Status: 24 of 25 demos are built. Demo 24 (look and sound) is described only, with no recording and no folder: it needs the desktop app.
 
 ## Who it is for
 
@@ -119,7 +123,7 @@ Mods are an early-access API and change between releases. Each folder README nam
 | [21](21-compaction/) | <a href="21-compaction/"><img src="21-compaction/recording.svg" width="260" alt="Recording of demo 21"></a> | **[Compaction and the conversation](21-compaction/)**<br>Pin it, compact, still verbatim | Decide what a compaction keeps; compact, resume or branch from code. |
 | [22](22-model-request/) | <a href="22-model-request/"><img src="22-model-request/recording.svg" width="260" alt="Recording of demo 22"></a> | **[The model request itself](22-model-request/)**<br>Record once, replay free | See and answer each request of a turn; start, step, end, abort. |
 | [23](23-host/) | <a href="23-host/"><img src="23-host/recording.svg" width="260" alt="Recording of demo 23"></a> | **[The host](23-host/)**<br>A QR code, computed in WebAssembly | Files, processes, network and WebAssembly, with no model and no tokens. |
-| 24 | planned | **Look and sound** | A color theme, a moving backdrop, a shader, ambient sound (desktop, mobile). |
+| 24 | described only, no recording: needs the desktop app | **Look and sound** | A color theme, a moving backdrop, a shader, ambient sound (desktop, mobile). |
 | [25](25-version-control/) | <a href="25-version-control/"><img src="25-version-control/recording.svg" width="260" alt="Recording of demo 25"></a> | **[Version control, any system](25-version-control/)**<br>Isolation without Git | Isolated working copies for agents outside Git; custom diff and status. |
 | [A1](https://github.com/DgxSparkLabs/claude-selfcompact) | own repository | **[Self-compaction with a note to self](https://github.com/DgxSparkLabs/claude-selfcompact)**<br>Let the agent choose when to forget | The agent compacts its own context and wakes itself with a note. |
 
