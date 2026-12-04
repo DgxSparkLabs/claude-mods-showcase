@@ -6,6 +6,9 @@ let tick = 0
 let typed = ''
 let picked = 'haiku'
 let pressed = 0
+let counter = 0
+let extra = ''
+const after = (ms: number, f: () => unknown) => setTimeout(f, ms)
 const MAG = 'magenta'
 const NONE = 0x01000000
 const PANE = 'blk'
@@ -36,7 +39,7 @@ const DIFF = ['@@ -1,3 +1,3 @@', ' function greet(name) {', '-  return "hi " + n
 // Top-level, so it can take `$`: lets a script change what is shown by writing a name into .gallery-show.
 async function poll($: any): Promise<void> {
   tick++
-  if (BLOCKS.includes(shown)) $.ui.invalidate('ui.render')
+  if (BLOCKS.includes(shown) || shown === 'ui.invalidate') { if (shown === 'ui.invalidate' && tick % 2 === 0) counter++; $.ui.invalidate('ui.render') }
 }
 
 export const register: Register = on => {
@@ -62,6 +65,52 @@ export const register: Register = on => {
       await $.ui.open({ id: PANE, title: name, focus: true, closeOnEscape: true, rows: name === 'Markdown' ? 13 : 9 })
       return { text: `AFTER: ${name} is drawn in the pane. Look for the label with the arrow.` }
     }
+    if (name === 'ui.ask') void $.ui.ask('ui.ask: which colour should the mod use? ◀', { header: 'ui.ask', options: ['Red', 'Green', 'Blue'] }).then((a: string) => $.ui.log('ui.ask: the dialog resolved to "' + a + '"')).catch(() => $.ui.log('ui.ask: dismissed'))
+    if (name === 'ui.close') {
+      await $.ui.open({ id: PANE, title: 'ui.close', rows: 5 })
+      after(6000, async () => { await $.ui.close({ id: PANE }); $.ui.log('ui.close: the mod closed its pane ◀ (it was open a moment ago)') })
+    }
+    if (name === 'ui.scroll') {
+      await $.ui.open({ id: PANE, title: 'ui.scroll', rows: 6, focus: true })
+      after(4000, async () => { const r = await $.ui.scroll({ in: PANE, to: 'end' }); $.ui.log('ui.scroll: scrolled the pane to its end, result ' + JSON.stringify(r)) })
+    }
+    if (name === 'ui.focus') {
+      await $.ui.open({ id: PANE, title: 'ui.focus', rows: 6, focus: true, closeOnEscape: true })
+      after(4000, async () => { const r = await $.ui.focus({ requestId: PANE, key: 'third' }); $.ui.log('ui.focus: moved the focus ring to the third button, result ' + JSON.stringify(r)) })
+    }
+    if (name === 'ui.invalidate') { counter = 0; await $.ui.open({ id: PANE, title: 'ui.invalidate', rows: 5 }) }
+    if (name === 'ui.panes') {
+      await $.ui.open({ id: 'second', title: 'second pane', rows: 3 })
+      await $.ui.open({ id: PANE, title: 'ui.panes', rows: 8 })
+      const list = await $.ui.panes()
+      extra = list.map((p: any) => `${p.id}  "${p.title}"  shown=${p.isShown} focused=${p.isFocused} placed=${p.isPlaced}`).join('\n')
+    }
+    if (name === 'ui.resolve') await $.ui.open({ id: PANE, title: 'ui.resolve', rows: 8 })
+    if (name === 'ui.render') await $.ui.open({ id: PANE, title: 'ui.render', rows: 12 })
+    if (name === 'ui.copy') after(1500, async () => {
+      const text = 'copied-by-ui.copy-7421'
+      const r = await $.ui.copy({ text })
+      $.ui.log('ui.copy: text "' + text + '" handed to the clipboard, result ' + JSON.stringify(r) + ' ◀')
+    })
+    if (name === 'ui.cancelNotify') after(1500, async () => {
+      const a = await $.ui.notify('ui.cancelNotify: build finished', { title: 'gallery', key: 'gal' })
+      $.ui.log('ui.notify raised key "gal": ' + JSON.stringify(a))
+      const b = await $.ui.cancelNotify('gal')
+      $.ui.log('ui.cancelNotify took back key "gal": ' + JSON.stringify(b) + ' ◀ (isSent false = no host here to take it back; a terminal has none)')
+    })
+    if (name === 'prompt.fill') after(1500, async () => { const r = await $.prompt.fill({ text: 'prompt.fill: a mod wrote this draft into the box ◀' }); $.ui.log('prompt.fill: ' + JSON.stringify({ isFilled: r.isFilled })) })
+    if (name === 'prompt.paint') after(1500, async () => {
+      const text = 'paint the word bug and the word fix in colour'
+      await $.prompt.fill({ text })
+      await $.clock.sleep(600)
+      const box = await $.prompt.read()
+      const at = (w: string) => text.indexOf(w)
+      const rp = await $.prompt.paint({ text: box.text, decorations: [{ start: at('bug'), end: at('bug') + 3, color: 'red', bold: true }, { start: at('fix'), end: at('fix') + 3, color: 'green', underline: true }, { start: text.length, end: text.length, virtualText: '  ◀ painted by $.prompt.paint', dimColor: true }] })
+      $.ui.log('prompt.paint: ' + JSON.stringify({ isPainted: rp.isPainted }))
+    })
+    if (name === 'prompt.suggest') after(1500, async () => { await $.prompt.suggest({ text: 'run the tests you just wrote ◀ (a mod suggested this)' }) })
+    if (name === 'session.append') after(1500, () => $.session.append({ message: { type: 'system', name: 'blocks.note', content: [{ type: 'text', text: 'session.append: a mod added this named row ◀' }], data: { n: 1 } } }))
+    if (name === 'command.register') await $.command.register({ name: 'gallery-hello', description: 'command.register: a command a mod added just now ◀' })
     if (name === 'ui.toast') $.ui.toast('ui.toast: mod box ◀', { timeoutMs: 9000 })
     if (name === 'ui.status') $.ui.status('ui.status: this line is pinned under the prompt by a mod ◀')
     if (name === 'ui.log') { $.ui.log('ui.log: a mod added this line to the transcript'); $.ui.log('ui.log: like a system notice, dim, never sent to the model') }
@@ -74,6 +123,7 @@ export const register: Register = on => {
     }
     return { text: `AFTER: ${name} ran. Look for the magenta part.` }
   })
+
 
   // The pane draws the one block named by /show, with a label with an arrow beside it.
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
@@ -89,6 +139,45 @@ export const register: Register = on => {
         <Box><Raster key="live" columns={24} rows={3} cells={field(24, 3, 0)} />{tag('Raster, repainted by $.ui.blit')}</Box>
         <Text dimColor>$.ui.blit swaps the cells 2 times a second, no render pass.</Text>
       </Box>)
+    if (shown === 'ui.close') return <Text bold color={MAG}>ui.close: this pane is open; the mod closes it in a few seconds</Text>
+    if (shown === 'ui.scroll') return (
+      <Box flexDirection="column">
+        {Array.from({ length: 30 }, (_, i) => <Text key={'l' + i} color={i === 29 ? MAG : undefined} bold={i === 29}>{i === 29 ? 'line 30 ◀ the end, brought into view by $.ui.scroll' : 'line ' + (i + 1)}</Text>)}
+      </Box>)
+    if (shown === 'ui.focus') return (
+      <Box flexDirection="column">
+        <Button key="first" label="first button" onPress={() => {}} />
+        <Button key="second" label="second button" onPress={() => {}} />
+        <Button key="third" label="third button ◀ focus moved here by $.ui.focus" onPress={() => {}} />
+      </Box>)
+    if (shown === 'ui.invalidate') return (
+      <Box flexDirection="column">
+        <Text bold color={MAG}>redrawn by $.ui.invalidate ◀ count: {counter}</Text>
+        <Text dimColor>the hook's text changes each time the engine is asked to redraw</Text>
+      </Box>)
+    if (shown === 'ui.panes') return (
+      <Box flexDirection="column">
+        <Text bold color={MAG}>EFFECT: $.ui.panes() returned this list ◀</Text>
+        {extra.split('\n').map((l, i) => <Text key={'p' + i}>{l}</Text>)}
+      </Box>)
+    if (shown === 'ui.resolve') return (
+      <Box flexDirection="column">
+        <Text bold color={MAG}>EFFECT: $.ui.resolve(e) returned these building blocks ◀</Text>
+        <Text>{Object.keys($.ui.resolve(e) as any).join(' ')}</Text>
+      </Box>)
+    if (shown === 'ui.render') {
+      let tree = ''
+      try {
+        const t: any = await ($.ui as any).render({ plugin: 'blocks', component: 'card', props: { text: 'hello' } })
+        const walk = (n: any, d: number): string => n && typeof n === 'object' ? '  '.repeat(d) + (n.type ?? '?') + (n.props && typeof n.props.children === 'string' ? ' "' + n.props.children + '"' : '') + '\n' + (Array.isArray(n.children) ? n.children.map((c: any) => walk(c, d + 1)).join('') : '') : '  '.repeat(d) + JSON.stringify(n) + '\n'
+        tree = walk(t, 0)
+      } catch (err: any) { tree = 'error: ' + String(err?.message ?? err) }
+      return (
+        <Box flexDirection="column">
+          <Text bold color={MAG}>EFFECT: $.ui.render(card) returned this tree ◀</Text>
+          {tree.split('\n').slice(0, 9).map((l, i) => <Text key={'t' + i}>{l}</Text>)}
+        </Box>)
+    }
     if (shown === 'Box') {
       const styles = ['round', 'double', 'bold', 'single']
       const colors = ['magenta', 'cyan', 'yellow', 'green']
@@ -179,6 +268,16 @@ export const register: Register = on => {
         <Text dimColor>24 x 3 cells, each [char, fg, bg]; redrawn by the hook every 0.7 s</Text>
       </Box>)
     return <Text>nothing</Text>
+  })
+
+  on('ui.render', { plugin: 'blocks', component: 'card' }, async ($, e) => {
+    const { Box, Text } = $.ui.resolve(e)
+    return <Box borderStyle="round"><Text bold>card: {String((e.props as any).text)}</Text></Box>
+  })
+
+  on('ui.render', { plugin: 'blocks', component: 'note' }, async ($, e) => {
+    const { Box, Text } = $.ui.resolve(e)
+    return <Box borderStyle="round" borderColor={MAG} paddingX={1}><Text bold color={MAG}>{String((e.props as any).text)}</Text></Box>
   })
 
   // Placed: a row put at the end of the transcript with $.ui.place.

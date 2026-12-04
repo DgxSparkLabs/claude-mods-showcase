@@ -1,0 +1,25 @@
+[
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/show before"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/show ui.scroll"
+ },
+ {
+  "sleep": 7
+ },
+ {
+  "mark": "after"
+ },
+ {
+  "sleep": 4
+ }
+]

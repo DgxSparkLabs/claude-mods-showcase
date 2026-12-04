@@ -132,7 +132,6 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
 
 - <a id="ref-dollar-ui-notice"></a>[↩](ALL_INTERFACES.md#dollar-ui-notice) `$.ui.notice(tool_use_id: string, text: string | undefined): void`  
   Shows `text` as one line with the dialog open for `tool_use_id`, or removes the line when `text` is undefined. Demo: examples: [01](../01-tool-call/README.md#how-it-works).  
-  <a href="./gallery/ui.notice/"><img src="./gallery/ui.notice/after.svg" width="300" alt="ui.notice after"></a>  
   - `tool_use_id: string` - the call whose open dialog gets the line
   - `text: string | undefined` - the line to show; undefined removes it
   ```ts

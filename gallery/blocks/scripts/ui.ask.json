@@ -1,0 +1,31 @@
+[
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/show before"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/show ui.ask"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "mark": "after"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "keys": "Down Enter"
+ },
+ {
+  "sleep": 3
+ }
+]

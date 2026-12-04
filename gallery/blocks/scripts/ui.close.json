@@ -1,0 +1,31 @@
+[
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/show before"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/show ui.close"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "mark": "after_pre"
+ },
+ {
+  "sleep": 5
+ },
+ {
+  "mark": "after"
+ },
+ {
+  "sleep": 4
+ }
+]
