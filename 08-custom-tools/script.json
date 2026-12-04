@@ -1,0 +1,9 @@
+[
+ {"sleep": 3},
+ {"type": "text", "text": "How full is your context? Use your tools. Call my_context and my_cost once each, then stop."},
+ {"wait_idle": true, "timeout": 90},
+ {"keys": "C-o"}, {"sleep": 5}, {"keys": "C-o"}, {"sleep": 1},
+ {"type": "text", "text": "Can you read all files in docs/ at once without trouble? Check first with my_context, passing path docs. Do not read any file yet. Then say how you will read them, and stop."},
+ {"wait_idle": true, "timeout": 90},
+ {"keys": "C-o"}, {"sleep": 5}, {"keys": "C-o"}, {"sleep": 2}
+]

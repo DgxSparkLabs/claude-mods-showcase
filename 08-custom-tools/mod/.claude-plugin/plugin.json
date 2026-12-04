@@ -1,0 +1,1 @@
+{ "name": "mirror", "version": "0.1.0", "description": "Gives the model two tools that read the session itself: my_context (how full the window is) and my_cost (what the session cost so far)." }
