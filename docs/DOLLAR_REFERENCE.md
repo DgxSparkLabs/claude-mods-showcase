@@ -149,6 +149,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
 
 - <a id="ref-dollar-ui-blit"></a>[↩](ALL_INTERFACES.md#dollar-ui-blit) `$.ui.blit(args: UiBlitArgs): Promise<UiBlitResult>`  
   Repaints a mounted `Raster` this plugin's own render hook drew with new cells, or swaps a keyed `Image` it drew to a new source; no redraw. Demo: examples: [15](../15-pixels/mod/hooks/register.tsx#L118).  
+  <a href="./gallery/ui.blit/"><img src="./gallery/ui.blit/after.svg" width="300" alt="ui.blit after"></a>  
   - `args: UiBlitArgs` - `requestId` (the site), `key`, and `cells` (RasterProps) or `source` (ImageSource); `columns`, `rows` (the mounted size)
     - one of:
       - variant 1: `RasterBlitArgs`
@@ -204,6 +205,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
 
 - <a id="ref-dollar-ui-log"></a>[↩](ALL_INTERFACES.md#dollar-ui-log) `$.ui.log(text: string, options?: UiLogOptions): void`  
   Appends one line to the transcript, drawn like a system notice (dim; not sent to the model), or with `{ to: "debug" }` to the debug log alone. Demo: examples: [14](../14-telling-the-person/mod/hooks/register.tsx#L33).  
+  <a href="./gallery/ui.log/"><img src="./gallery/ui.log/after.svg" width="300" alt="ui.log after"></a>  
   - `text: string` - the line's text, of any length: the terminal draws its first 2000 characters, a remote surface 10000
   - `options?: UiLogOptions` - `to`: `transcript` (the default) or `debug`
     - `to?: UiLogSink` - Where the line goes (UiLogSink); `transcript` when left out.
@@ -225,6 +227,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
 
 - <a id="ref-dollar-ui-toast"></a>[↩](ALL_INTERFACES.md#dollar-ui-toast) `$.ui.toast(text: string | undefined, options?: ToastOptions): void`  
   Shows `text` for a few seconds under the plugin's name: a small box on the stack of plugin toasts over the transcript's top right corner. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L66), [10](../10-panes/mod/hooks/register.tsx#L83), [12](../12-redraw-transcript/mod/hooks/register.tsx#L84), [14](../14-telling-the-person/mod/hooks/register.tsx#L39), [20](../20-subagents/mod/hooks/register.tsx#L54), [21](../21-compaction/mod/hooks/register.tsx#L23).  
+  <a href="./gallery/ui.toast/"><img src="./gallery/ui.toast/after.svg" width="300" alt="ui.toast after"></a>  
   - `text: string | undefined` - the line to show, its first 2000 characters drawn (10000 remotely); an unpaired surrogate half in it is drawn as U+FFFD. Or `undefined` to remove the `key`'s line
   - `options?: ToastOptions` - `timeoutMs`: how long it stays (default 4000); `place`, `key` and `priority`: a line on the bar (ToastOptions)
     - `timeoutMs?: number` - How long the line stays, in milliseconds; default 4000.
@@ -264,6 +267,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
 
 - <a id="ref-dollar-ui-status"></a>[↩](ALL_INTERFACES.md#dollar-ui-status) `$.ui.status(text: string | undefined): void`  
   Pins `text` as this plugin's status line under the prompt, beside the engine's own pinned notices, until the next call replaces it. Demo: examples: [03](../03-prompt-intake/mod/hooks/register.tsx#L12), [05](../05-prompt-box/mod/hooks/register.tsx#L56), [07](../07-mentions-reminders/mod/hooks/register.tsx#L20), [14](../14-telling-the-person/mod/hooks/register.tsx#L34), [17](../17-rewrite-stored/mod/hooks/register.tsx#L24), [20](../20-subagents/mod/hooks/register.tsx#L22).  
+  <a href="./gallery/ui.status/"><img src="./gallery/ui.status/after.svg" width="300" alt="ui.status after"></a>  
   - `text: string | undefined` - the line to keep on screen, its first 2000 characters drawn (10000 remotely); undefined clears it
   ```ts
   $.ui.status("thinking..."); return next(e)
@@ -271,6 +275,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
 
 - <a id="ref-dollar-ui-open"></a>[↩](ALL_INTERFACES.md#dollar-ui-open) `$.ui.open(pane: PaneOpenArgs): Promise<UiOpenResult>`  
   Opens a pane, a framed region the surface places and this plugin draws by hooking `ui.render` for `{ component: "Pane" }`; says if it is drawn. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L24), [10](../10-panes/mod/hooks/register.tsx#L33), [19](../19-model-calls/mod/hooks/register.tsx#L32), [23](../23-host/mod/hooks/register.tsx#L172), [25](../25-version-control/mod/hooks/register.tsx#L83).  
+  <a href="./gallery/ui.open/"><img src="./gallery/ui.open/after.svg" width="300" alt="ui.open after"></a>  
   - `pane: PaneOpenArgs` - `id` (1-64 of letters, digits, `_`, `-`), `title`, `focus`, `closeOnEscape` and `holdToasts` (a dialog), `backgroundColor` (what is painted under its body), `rows` / `columns` wanted, `placement` (the seat asked for: `"widget"`, its small form on the desktop app, or `"full"`, the whole window on the surface where the person asked); `wait`, for its close
     - `id: string` - Names the pane: 1-64 of letters, digits, `_` and `-`.
     - `title?: string` - The pane's tab while more than one pane is open (with one, no title is drawn short of the full seat), and the `title` its hook sees; the id when omitted.
@@ -314,6 +319,7 @@ Display: a line with an open dialog, a redraw or a repaint, a log line, panes th
 
 - <a id="ref-dollar-ui-place"></a>[↩](ALL_INTERFACES.md#dollar-ui-place) `$.ui.place(args: UiPlaceArgs): Promise<UiPlaceResult>`  
   Places one row at the transcript's end, which scrolls with the conversation and draws what `ui.render` answers for `Placed`. Demo: examples: [16](../16-own-rows/README.md#how-it-works).  
+  <a href="./gallery/ui.place/"><img src="./gallery/ui.place/after.svg" width="300" alt="ui.place after"></a>  
   - `args: UiPlaceArgs`
     - `id: string` - Names the row among this plugin's: 1 to 64 of letters, digits, `_` and `-`, as a pane's id.
   - returns `Promise<UiPlaceResult>`
