@@ -3971,6 +3971,11 @@ The settings hooks are events too, under `classic.`: `on("classic.PreToolUse", m
 ### Render site `AskUserQuestion`
 
 <a id="ref-askuserquestion"></a>[↩](ALL_INTERFACES.md#askuserquestion)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/AskUserQuestion/"><img src="./gallery/AskUserQuestion/before.svg" width="400" alt="AskUserQuestion before"></a> | <a href="./gallery/AskUserQuestion/"><img src="./gallery/AskUserQuestion/after.svg" width="400" alt="AskUserQuestion after"></a> |
+
 The dialog the AskUserQuestion tool opens. Demo: examples: [03](../03-prompt-intake/README.md#how-it-works).
 
 **4 props of `e.props`**
@@ -3983,6 +3988,11 @@ The dialog the AskUserQuestion tool opens. Demo: examples: [03](../03-prompt-int
 ### Render site `Ask`
 
 <a id="ref-ask"></a>[↩](ALL_INTERFACES.md#ask)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/Ask/"><img src="./gallery/Ask/before.svg" width="400" alt="Ask before"></a> | <a href="./gallery/Ask/"><img src="./gallery/Ask/after.svg" width="400" alt="Ask after"></a> |
+
 A tool's permission prompt, on the terminal alone: a plugin explains the ask, the engine keeps the consent. `requestId` is `"site:ask:"` and the id. Demo: examples: [02](../02-permission-verdicts/README.md#how-it-works).
 
 **5 props of `e.props`**
@@ -4001,6 +4011,11 @@ Raised on the terminal surface only.
 ### Render site `UserMessage`
 
 <a id="ref-usermessage"></a>[↩](ALL_INTERFACES.md#usermessage)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/UserMessage/"><img src="./gallery/UserMessage/before.svg" width="400" alt="UserMessage before"></a> | <a href="./gallery/UserMessage/"><img src="./gallery/UserMessage/after.svg" width="400" alt="UserMessage after"></a> |
+
 A user-role transcript row: the person's prompt (`> ...`), a background task's notification, or a message another agent, teammate or session sent. Demo: examples: [12](../12-redraw-transcript/README.md#how-it-works).
 
 **6 props of `e.props`**
@@ -4057,6 +4072,11 @@ A user-role transcript row: the person's prompt (`> ...`), a background task's n
 ### Render site `AssistantMessage`
 
 <a id="ref-assistantmessage"></a>[↩](ALL_INTERFACES.md#assistantmessage)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/AssistantMessage/"><img src="./gallery/AssistantMessage/before.svg" width="400" alt="AssistantMessage before"></a> | <a href="./gallery/AssistantMessage/"><img src="./gallery/AssistantMessage/after.svg" width="400" alt="AssistantMessage after"></a> |
+
 One block of an assistant reply in the transcript: its text, or a summary of the text the model wrote between two tool calls. Demo: examples: [12](../12-redraw-transcript/README.md#how-it-works).
 
 **4 props of `e.props`**
@@ -4069,6 +4089,11 @@ One block of an assistant reply in the transcript: its text, or a summary of the
 ### Render site `CodeBlock`
 
 <a id="ref-codeblock"></a>[↩](ALL_INTERFACES.md#codeblock)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/CodeBlock/"><img src="./gallery/CodeBlock/before.svg" width="400" alt="CodeBlock before"></a> | <a href="./gallery/CodeBlock/"><img src="./gallery/CodeBlock/after.svg" width="400" alt="CodeBlock after"></a> |
+
 One top-level fenced block of an assistant reply, in the terminal: read from the stream in its preview, and on the finished row from the text the `AssistantMessage` hooks passed on. None in a list, a quote or a tool's rows. Demo: examples: [12](../12-redraw-transcript/mod/hooks/register.tsx#L74).
 
 **3 props of `e.props`**
@@ -4080,6 +4105,11 @@ One top-level fenced block of an assistant reply, in the terminal: read from the
 ### Render site `ToolUse`
 
 <a id="ref-tooluse"></a>[↩](ALL_INTERFACES.md#tooluse)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/ToolUse/"><img src="./gallery/ToolUse/before.svg" width="400" alt="ToolUse before"></a> | <a href="./gallery/ToolUse/"><img src="./gallery/ToolUse/after.svg" width="400" alt="ToolUse after"></a> |
+
 A tool call's row in the transcript (`Bash(ls -la)` and its result); the call was decided by `tool.call`, so a rewrite here changes the row alone. Demo: examples: [12](../12-redraw-transcript/mod/hooks/register.tsx#L58).
 
 **9 props of `e.props`**
@@ -4097,6 +4127,11 @@ A tool call's row in the transcript (`Bash(ls -la)` and its result); the call wa
 ### Render site `ToolResult`
 
 <a id="ref-toolresult"></a>[↩](ALL_INTERFACES.md#toolresult)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/ToolResult/"><img src="./gallery/ToolResult/before.svg" width="400" alt="ToolResult before"></a> | <a href="./gallery/ToolResult/"><img src="./gallery/ToolResult/after.svg" width="400" alt="ToolResult after"></a> |
+
 The result block drawn under a standalone tool row in the transcript, which the tool's own result renderer draws from `output`. Demo: examples: [12](../12-redraw-transcript/mod/hooks/register.tsx#L67).
 
 **6 props of `e.props`**
@@ -4111,6 +4146,11 @@ The result block drawn under a standalone tool row in the transcript, which the 
 ### Render site `ToolGroup`
 
 <a id="ref-toolgroup"></a>[↩](ALL_INTERFACES.md#toolgroup)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/ToolGroup/"><img src="./gallery/ToolGroup/before.svg" width="400" alt="ToolGroup before"></a> | <a href="./gallery/ToolGroup/"><img src="./gallery/ToolGroup/after.svg" width="400" alt="ToolGroup after"></a> |
+
 A run of tool calls the transcript folds into one count line (`Read 3 files, ran 2 shell commands`): reads, searches, listings. Demo: examples: [12](../12-redraw-transcript/mod/hooks/register.tsx#L52).
 
 **5 props of `e.props`**
@@ -4131,6 +4171,11 @@ A run of tool calls the transcript folds into one count line (`Read 3 files, ran
 ### Render site `ToolProgress`
 
 <a id="ref-toolprogress"></a>[↩](ALL_INTERFACES.md#toolprogress)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/ToolProgress/"><img src="./gallery/ToolProgress/before.svg" width="400" alt="ToolProgress before"></a> | <a href="./gallery/ToolProgress/"><img src="./gallery/ToolProgress/after.svg" width="400" alt="ToolProgress after"></a> |
+
 One row of the live tool-progress region under a running tool call; today the run-in-background pill. One instance per row. Demo: examples: [12](../12-redraw-transcript/README.md#how-it-works).
 
 **3 props of `e.props`**
@@ -4142,6 +4187,11 @@ One row of the live tool-progress region under a running tool call; today the ru
 ### Render site `CommandOutput`
 
 <a id="ref-commandoutput"></a>[↩](ALL_INTERFACES.md#commandoutput)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/CommandOutput/"><img src="./gallery/CommandOutput/before.svg" width="400" alt="CommandOutput before"></a> | <a href="./gallery/CommandOutput/"><img src="./gallery/CommandOutput/after.svg" width="400" alt="CommandOutput after"></a> |
+
 The output row a slash command printed in the transcript, under its echo (`/cost`'s lines, the `text` a `command.run` hook answered). Demo: examples: [09](../09-commands-settings/README.md#how-it-works).
 
 **5 props of `e.props`**
@@ -4155,6 +4205,11 @@ The output row a slash command printed in the transcript, under its echo (`/cost
 ### Render site `Spinner`
 
 <a id="ref-spinner"></a>[↩](ALL_INTERFACES.md#spinner)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/Spinner/"><img src="./gallery/Spinner/before.svg" width="400" alt="Spinner before"></a> | <a href="./gallery/Spinner/"><img src="./gallery/Spinner/after.svg" width="400" alt="Spinner after"></a> |
+
 The line that animates while a turn runs (`Sauteing... (12s, 300 tokens)`); on the desktop, the row that carries the turn's mark. Demo: examples: [13](../13-chrome/mod/hooks/register.tsx#L46).
 
 **4 props of `e.props`**
@@ -4167,6 +4222,11 @@ The line that animates while a turn runs (`Sauteing... (12s, 300 tokens)`); on t
 ### Render site `TurnDuration`
 
 <a id="ref-turnduration"></a>[↩](ALL_INTERFACES.md#turnduration)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/TurnDuration/"><img src="./gallery/TurnDuration/before.svg" width="400" alt="TurnDuration before"></a> | <a href="./gallery/TurnDuration/"><img src="./gallery/TurnDuration/after.svg" width="400" alt="TurnDuration after"></a> |
+
 The line that closes a turn in the transcript (`Baked for 3s`); a remote surface draws its own footer. Demo: examples: [13](../13-chrome/mod/hooks/register.tsx#L69).
 
 **5 props of `e.props`**
@@ -4185,6 +4245,7 @@ The line that closes a turn in the transcript (`Baked for 3s`); a remote surface
 ### Render site `InfoNotice`
 
 <a id="ref-infonotice"></a>[↩](ALL_INTERFACES.md#infonotice)
+
 One dim status line under the logo (the model source, an experiment enrollment, a settings hint), with a trailing `/command`. Demo: examples: [13](../13-chrome/README.md#how-it-works).
 
 **3 props of `e.props`**
@@ -4196,6 +4257,11 @@ One dim status line under the logo (the model source, an experiment enrollment, 
 ### Render site `Welcome`
 
 <a id="ref-welcome"></a>[↩](ALL_INTERFACES.md#welcome)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/Welcome/"><img src="./gallery/Welcome/before.svg" width="400" alt="Welcome before"></a> | <a href="./gallery/Welcome/"><img src="./gallery/Welcome/after.svg" width="400" alt="Welcome after"></a> |
+
 The terminal's welcome logo: the mascot, and the version, model, plan and folder lines. One instance per header: `requestId` is `"site:welcome"` in the session's own, `"site:welcome:copy"` where `isLive` is false. Demo: examples: [13](../13-chrome/mod/hooks/register.tsx#L82).
 
 **6 props of `e.props`**
@@ -4215,6 +4281,11 @@ Raised on the terminal surface only.
 ### Render site `SessionMode`
 
 <a id="ref-sessionmode"></a>[↩](ALL_INTERFACES.md#sessionmode)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/SessionMode/"><img src="./gallery/SessionMode/before.svg" width="400" alt="SessionMode before"></a> | <a href="./gallery/SessionMode/"><img src="./gallery/SessionMode/after.svg" width="400" alt="SessionMode after"></a> |
+
 The dim mode labels at the right of the prompt footer (`focus`, `memory paused`), joined by ` & `. One instance. Demo: examples: [13](../13-chrome/README.md#how-it-works).
 
 **1 props of `e.props`**
@@ -4224,6 +4295,11 @@ The dim mode labels at the right of the prompt footer (`focus`, `memory paused`)
 ### Render site `PromptHint`
 
 <a id="ref-prompthint"></a>[↩](ALL_INTERFACES.md#prompthint)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/PromptHint/"><img src="./gallery/PromptHint/before.svg" width="400" alt="PromptHint before"></a> | <a href="./gallery/PromptHint/"><img src="./gallery/PromptHint/after.svg" width="400" alt="PromptHint after"></a> |
+
 The dim hint line under the prompt (`? for shortcuts`, `esc to interrupt`, the pills beside them). One instance. Demo: examples: [13](../13-chrome/mod/hooks/register.tsx#L104).
 
 **4 props of `e.props`**
@@ -4236,6 +4312,11 @@ The dim hint line under the prompt (`? for shortcuts`, `esc to interrupt`, the p
 ### Render site `StatusLine`
 
 <a id="ref-statusline"></a>[↩](ALL_INTERFACES.md#statusline)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/StatusLine/"><img src="./gallery/StatusLine/before.svg" width="400" alt="StatusLine before"></a> | <a href="./gallery/StatusLine/"><img src="./gallery/StatusLine/after.svg" width="400" alt="StatusLine after"></a> |
+
 The status line under the prompt, above the hint line, asked whether or not the person's settings name a `statusLine` command. One instance. Demo: examples: [14](../14-telling-the-person/mod/hooks/register.tsx#L53).
 
 **5 props of `e.props`**
@@ -4249,6 +4330,11 @@ The status line under the prompt, above the hint line, asked whether or not the 
 ### Render site `Placeholder`
 
 <a id="ref-placeholder"></a>[↩](ALL_INTERFACES.md#placeholder)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/Placeholder/"><img src="./gallery/Placeholder/before.svg" width="400" alt="Placeholder before"></a> | <a href="./gallery/Placeholder/"><img src="./gallery/Placeholder/after.svg" width="400" alt="Placeholder after"></a> |
+
 The dim example in a new session's empty prompt box. One instance, which a hook that names no `component` does not hear. Demo: examples: [13](../13-chrome/mod/hooks/register.tsx#L75).
 
 **3 props of `e.props`**
@@ -4265,6 +4351,11 @@ Raised on the terminal surface only.
 ### Render site `AbovePrompt`
 
 <a id="ref-aboveprompt"></a>[↩](ALL_INTERFACES.md#aboveprompt)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/AbovePrompt/"><img src="./gallery/AbovePrompt/before.svg" width="400" alt="AbovePrompt before"></a> | <a href="./gallery/AbovePrompt/"><img src="./gallery/AbovePrompt/after.svg" width="400" alt="AbovePrompt after"></a> |
+
 The band directly above the prompt input, where the surveys draw; of its own the engine draws a `[-]` beside the tree, an `n more` row under it. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L31), [04](../04-turns-from-outside/mod/hooks/register.tsx#L55), [11](../11-band-cell/mod/hooks/register.tsx#L65), [15](../15-pixels/mod/hooks/register.tsx#L151), [18](../18-memory-timers/mod/hooks/register.tsx#L50), [19](../19-model-calls/mod/hooks/register.tsx#L53), [22](../22-model-request/mod/hooks/register.tsx#L75).
 
 **7 props of `e.props`**
@@ -4284,6 +4375,11 @@ The band directly above the prompt input, where the surveys draw; of its own the
 ### Render site `AbovePromptList`
 
 <a id="ref-abovepromptlist"></a>[↩](ALL_INTERFACES.md#abovepromptlist)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/AbovePromptList/"><img src="./gallery/AbovePromptList/before.svg" width="400" alt="AbovePromptList before"></a> | <a href="./gallery/AbovePromptList/"><img src="./gallery/AbovePromptList/after.svg" width="400" alt="AbovePromptList after"></a> |
+
 The band's arrangement once its rows settled, heard by a hook naming it or a bare `on("*")`; what settles is the whole band. Demo: examples: [11](../11-band-cell/README.md#how-it-works).
 
 **8 props of `e.props`**
@@ -4304,6 +4400,11 @@ The band's arrangement once its rows settled, heard by a hook naming it or a bar
 ### Render site `BesidePrompt`
 
 <a id="ref-besideprompt"></a>[↩](ALL_INTERFACES.md#besideprompt)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/BesidePrompt/"><img src="./gallery/BesidePrompt/before.svg" width="400" alt="BesidePrompt before"></a> | <a href="./gallery/BesidePrompt/"><img src="./gallery/BesidePrompt/after.svg" width="400" alt="BesidePrompt after"></a> |
+
 The room to the right of the prompt, for a small thing: a meter, a status glyph, a sprite. Gone while anything asks the person something. Demo: examples: [11](../11-band-cell/mod/hooks/register.tsx#L80).
 
 **5 props of `e.props`**
@@ -4319,6 +4420,11 @@ The room to the right of the prompt, for a small thing: a meter, a status glyph,
 ### Render site `BesidePromptList`
 
 <a id="ref-besidepromptlist"></a>[↩](ALL_INTERFACES.md#besidepromptlist)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/BesidePromptList/"><img src="./gallery/BesidePromptList/before.svg" width="400" alt="BesidePromptList before"></a> | <a href="./gallery/BesidePromptList/"><img src="./gallery/BesidePromptList/after.svg" width="400" alt="BesidePromptList after"></a> |
+
 The order of the cells beside the prompt, left to right, heard by a hook naming it or a bare `on("*")`. Demo: examples: [11](../11-band-cell/README.md#how-it-works).
 
 **1 props of `e.props`**
@@ -4328,6 +4434,11 @@ The order of the cells beside the prompt, left to right, heard by a hook naming 
 ### Render site `AgentRow`
 
 <a id="ref-agentrow"></a>[↩](ALL_INTERFACES.md#agentrow)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/AgentRow/"><img src="./gallery/AgentRow/before.svg" width="400" alt="AgentRow before"></a> | <a href="./gallery/AgentRow/"><img src="./gallery/AgentRow/after.svg" width="400" alt="AgentRow after"></a> |
+
 One agent's row in the at-a-glance agent list (the terminal's, under the prompt; the desktop's, in the session rail's Background tasks; VS Code's running subagents): a subagent's or a teammate's, `requestId` its `id`. Demo: examples: [20](../20-subagents/README.md#how-it-works).
 
 **26 props of `e.props`**
@@ -4375,6 +4486,11 @@ One agent's row in the at-a-glance agent list (the terminal's, under the prompt;
 ### Render site `CommandRow`
 
 <a id="ref-commandrow"></a>[↩](ALL_INTERFACES.md#commandrow)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/CommandRow/"><img src="./gallery/CommandRow/before.svg" width="400" alt="CommandRow before"></a> | <a href="./gallery/CommandRow/"><img src="./gallery/CommandRow/after.svg" width="400" alt="CommandRow after"></a> |
+
 A command's row in the slash menu: the label drawn where its name stands, so a color or a badge is what the tree draws. `requestId` opens with `"site:command-row:"`, one for each row. Demo: examples: [09](../09-commands-settings/mod/hooks/register.tsx#L48).
 
 **4 props of `e.props`**
@@ -4387,6 +4503,7 @@ A command's row in the slash menu: the label drawn where its name stands, so a c
 ### Render site `ContextMenu`
 
 <a id="ref-contextmenu"></a>[↩](ALL_INTERFACES.md#contextmenu)
+
 The menu the person opens on something in the transcript (a right-click in the desktop app): the rows a plugin adds to it. The engine draws none. Demo: examples: 24 (planned).
 
 **4 props of `e.props`**
@@ -4407,6 +4524,11 @@ The menu the person opens on something in the transcript (a right-click in the d
 ### Render site `Pane`
 
 <a id="ref-pane"></a>[↩](ALL_INTERFACES.md#pane)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/Pane/"><img src="./gallery/Pane/before.svg" width="400" alt="Pane before"></a> | <a href="./gallery/Pane/"><img src="./gallery/Pane/after.svg" width="400" alt="Pane after"></a> |
+
 The framed region a plugin opened with `$.ui.open({ id })`: one instance per id (`requestId`), its body the hook's tree, one shown, the rest tabs. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L42), [10](../10-panes/mod/hooks/register.tsx#L60), [19](../19-model-calls/mod/hooks/register.tsx#L67), [23](../23-host/mod/hooks/register.tsx#L176), [25](../25-version-control/mod/hooks/register.tsx#L87).
 
 **8 props of `e.props`**
@@ -4427,6 +4549,11 @@ The framed region a plugin opened with `$.ui.open({ id })`: one instance per id 
 ### Render site `Placed`
 
 <a id="ref-placed"></a>[↩](ALL_INTERFACES.md#placed)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/Placed/"><img src="./gallery/Placed/before.svg" width="400" alt="Placed before"></a> | <a href="./gallery/Placed/"><img src="./gallery/Placed/after.svg" width="400" alt="Placed after"></a> |
+
 A row a plugin placed in the transcript (`$.ui.place`): empty until a hook draws it, in the row's place in the conversation. Demo: examples: [16](../16-own-rows/README.md#how-it-works).
 
 **3 props of `e.props`**
@@ -4438,6 +4565,7 @@ A row a plugin placed in the transcript (`$.ui.place`): empty until a hook draws
 ### Render site `Backdrop`
 
 <a id="ref-backdrop"></a>[↩](ALL_INTERFACES.md#backdrop)
+
 The session's backdrop (`$.theme.set`), drawn behind the conversation by the desktop and mobile apps alone: empty until a hook draws it. Demo: examples: 24 (planned).
 
 **4 props of `e.props`**
@@ -4453,6 +4581,11 @@ The session's backdrop (`$.theme.set`), drawn behind the conversation by the des
 ### Render site `Underlay`
 
 <a id="ref-underlay"></a>[↩](ALL_INTERFACES.md#underlay)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/Underlay/"><img src="./gallery/Underlay/before.svg" width="400" alt="Underlay before"></a> | <a href="./gallery/Underlay/"><img src="./gallery/Underlay/after.svg" width="400" alt="Underlay after"></a> |
+
 A layer over the whole window that lies under the interface, takes no input, and is gone while anything asks the person. Demo: examples: [15](../15-pixels/mod/hooks/register.tsx#L139).
 
 **4 props of `e.props`**
@@ -4467,6 +4600,11 @@ A layer over the whole window that lies under the interface, takes no input, and
 ### Render site `UnderlayList`
 
 <a id="ref-underlaylist"></a>[↩](ALL_INTERFACES.md#underlaylist)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/UnderlayList/"><img src="./gallery/UnderlayList/before.svg" width="400" alt="UnderlayList before"></a> | <a href="./gallery/UnderlayList/"><img src="./gallery/UnderlayList/after.svg" width="400" alt="UnderlayList after"></a> |
+
 The order of the underlay's layers, first on top, heard by a hook naming it or a bare `on("*")`: each cell is the first layer's that painted it. Demo: examples: [15](../15-pixels/README.md#how-it-works).
 
 **1 props of `e.props`**
@@ -4480,6 +4618,11 @@ The tags a render hook draws with: `const { Box, Text } = $.ui.resolve(e)`. Each
 ### Element `<Box>`
 
 <a id="ref-box"></a>[↩](ALL_INTERFACES.md#box)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/Box/"><img src="./gallery/Box/before.svg" width="400" alt="Box before"></a> | <a href="./gallery/Box/"><img src="./gallery/Box/after.svg" width="400" alt="Box after"></a> |
+
 A container with layout. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L38), [04](../04-turns-from-outside/mod/hooks/register.tsx#L60), [06](../06-engine-words/mod/hooks/register.tsx#L51), [10](../10-panes/mod/hooks/register.tsx#L66), [11](../11-band-cell/mod/hooks/register.tsx#L70), [12](../12-redraw-transcript/mod/hooks/register.tsx#L36), [13](../13-chrome/mod/hooks/register.tsx#L86), [14](../14-telling-the-person/mod/hooks/register.tsx#L56), [15](../15-pixels/mod/hooks/register.tsx#L145), [16](../16-own-rows/mod/hooks/register.tsx#L52), [18](../18-memory-timers/mod/hooks/register.tsx#L56), [19](../19-model-calls/mod/hooks/register.tsx#L73), [22](../22-model-request/mod/hooks/register.tsx#L82), [23](../23-host/mod/hooks/register.tsx#L181), [25](../25-version-control/mod/hooks/register.tsx#L100).
 
 **`BoxProps` props**
@@ -4543,6 +4686,11 @@ A container with layout. Carried by: terminal, desktop, mobile, vscode. Demo: ex
 ### Element `<Text>`
 
 <a id="ref-text"></a>[↩](ALL_INTERFACES.md#text)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/Text/"><img src="./gallery/Text/before.svg" width="400" alt="Text before"></a> | <a href="./gallery/Text/"><img src="./gallery/Text/after.svg" width="400" alt="Text after"></a> |
+
 A run of text. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [02](../02-permission-verdicts/mod/hooks/register.tsx#L39), [04](../04-turns-from-outside/mod/hooks/register.tsx#L61), [06](../06-engine-words/mod/hooks/register.tsx#L52), [09](../09-commands-settings/mod/hooks/register.tsx#L51), [10](../10-panes/mod/hooks/register.tsx#L67), [11](../11-band-cell/mod/hooks/register.tsx#L71), [12](../12-redraw-transcript/mod/hooks/register.tsx#L37), [13](../13-chrome/mod/hooks/register.tsx#L87), [14](../14-telling-the-person/mod/hooks/register.tsx#L56), [15](../15-pixels/mod/hooks/register.tsx#L156), [16](../16-own-rows/mod/hooks/register.tsx#L53), [18](../18-memory-timers/mod/hooks/register.tsx#L57), [19](../19-model-calls/mod/hooks/register.tsx#L60), [22](../22-model-request/mod/hooks/register.tsx#L83), [23](../23-host/mod/hooks/register.tsx#L178), [25](../25-version-control/mod/hooks/register.tsx#L101).
 
 **`TextProps` props**
@@ -4576,6 +4724,11 @@ A run of text. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [0
 ### Element `<Button>`
 
 <a id="ref-button"></a>[↩](ALL_INTERFACES.md#button)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/Button/"><img src="./gallery/Button/before.svg" width="400" alt="Button before"></a> | <a href="./gallery/Button/"><img src="./gallery/Button/after.svg" width="400" alt="Button after"></a> |
+
 A pressable button. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [06](../06-engine-words/mod/hooks/register.tsx#L57), [10](../10-panes/mod/hooks/register.tsx#L74), [12](../12-redraw-transcript/mod/hooks/register.tsx#L81), [25](../25-version-control/mod/hooks/register.tsx#L105).
 
 **`ButtonProps` props**
@@ -4604,6 +4757,11 @@ A pressable button. Carried by: terminal, desktop, mobile, vscode. Demo: example
 ### Element `<Input>`
 
 <a id="ref-input"></a>[↩](ALL_INTERFACES.md#input)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/Input/"><img src="./gallery/Input/before.svg" width="400" alt="Input before"></a> | <a href="./gallery/Input/"><img src="./gallery/Input/after.svg" width="400" alt="Input after"></a> |
+
 A text field. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [10](../10-panes/README.md#how-it-works).
 
 **`InputProps` props**
@@ -4639,6 +4797,11 @@ A text field. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [10
 ### Element `<Select>`
 
 <a id="ref-select"></a>[↩](ALL_INTERFACES.md#select)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/Select/"><img src="./gallery/Select/before.svg" width="400" alt="Select before"></a> | <a href="./gallery/Select/"><img src="./gallery/Select/after.svg" width="400" alt="Select after"></a> |
+
 A choice list. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [10](../10-panes/README.md#how-it-works).
 
 **`SelectProps` props**
@@ -4661,6 +4824,11 @@ A choice list. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [1
 ### Element `<Link>`
 
 <a id="ref-link"></a>[↩](ALL_INTERFACES.md#link)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/Link/"><img src="./gallery/Link/before.svg" width="400" alt="Link before"></a> | <a href="./gallery/Link/"><img src="./gallery/Link/after.svg" width="400" alt="Link after"></a> |
+
 A link. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [12](../12-redraw-transcript/README.md#how-it-works).
 
 **`LinkProps` props**
@@ -4671,6 +4839,11 @@ A link. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [12](../1
 ### Element `<Code>`
 
 <a id="ref-code"></a>[↩](ALL_INTERFACES.md#code)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/Code/"><img src="./gallery/Code/before.svg" width="400" alt="Code before"></a> | <a href="./gallery/Code/"><img src="./gallery/Code/after.svg" width="400" alt="Code after"></a> |
+
 A code view. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [12](../12-redraw-transcript/mod/hooks/register.tsx#L74).
 
 **`CodeProps` props**
@@ -4685,6 +4858,11 @@ A code view. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [12]
 ### Element `<Markdown>`
 
 <a id="ref-markdown"></a>[↩](ALL_INTERFACES.md#markdown)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/Markdown/"><img src="./gallery/Markdown/before.svg" width="400" alt="Markdown before"></a> | <a href="./gallery/Markdown/"><img src="./gallery/Markdown/after.svg" width="400" alt="Markdown after"></a> |
+
 Rendered markdown. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [12](../12-redraw-transcript/README.md#how-it-works).
 
 **`MarkdownProps` props**
@@ -4698,6 +4876,11 @@ Rendered markdown. Carried by: terminal, desktop, mobile, vscode. Demo: examples
 ### Element `<Progress>`
 
 <a id="ref-progress"></a>[↩](ALL_INTERFACES.md#progress)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/Progress/"><img src="./gallery/Progress/before.svg" width="400" alt="Progress before"></a> | <a href="./gallery/Progress/"><img src="./gallery/Progress/after.svg" width="400" alt="Progress after"></a> |
+
 A progress bar. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [11](../11-band-cell/README.md#how-it-works).
 
 **`ProgressProps` props**
@@ -4711,6 +4894,11 @@ A progress bar. Carried by: terminal, desktop, mobile, vscode. Demo: examples: [
 ### Element `<Client>`
 
 <a id="ref-client"></a>[↩](ALL_INTERFACES.md#client)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/Client/"><img src="./gallery/Client/before.svg" width="400" alt="Client before"></a> | <a href="./gallery/Client/"><img src="./gallery/Client/after.svg" width="400" alt="Client after"></a> |
+
 A region one of the plugin's surface modules draws (ClientModule), named by `module`: a string literal, the module's path relative to this file. Carried by: terminal, desktop. Demo: examples: [15](../15-pixels/README.md#how-it-works).
 
 **`ClientProps` props**
@@ -4726,6 +4914,11 @@ A region one of the plugin's surface modules draws (ClientModule), named by `mod
 ### Element `<Raster>`
 
 <a id="ref-raster"></a>[↩](ALL_INTERFACES.md#raster)
+
+| Before | After |
+|---|---|
+| <a href="./gallery/Raster/"><img src="./gallery/Raster/before.svg" width="400" alt="Raster before"></a> | <a href="./gallery/Raster/"><img src="./gallery/Raster/after.svg" width="400" alt="Raster after"></a> |
+
 Cell graphics (terminal). Carried by: terminal. Demo: examples: [12](../12-redraw-transcript/mod/hooks/register.tsx#L38), [15](../15-pixels/mod/hooks/register.tsx#L146), [23](../23-host/mod/hooks/register.tsx#L184).
 
 **`RasterProps` props**
@@ -4738,6 +4931,7 @@ Cell graphics (terminal). Carried by: terminal. Demo: examples: [12](../12-redra
 ### Element `<Image>`
 
 <a id="ref-image"></a>[↩](ALL_INTERFACES.md#image)
+
 A picture (terminal). Carried by: terminal. Demo: examples: [15](../15-pixels/README.md#how-it-works).
 
 **`ImageProps` props**
@@ -4774,6 +4968,7 @@ A picture (terminal). Carried by: terminal. Demo: examples: [15](../15-pixels/RE
 ### Element `<Svg>`
 
 <a id="ref-svg"></a>[↩](ALL_INTERFACES.md#svg)
+
 An SVG drawing (desktop, mobile). Carried by: desktop, mobile, vscode. Demo: examples: 24 (planned).
 
 **`SvgProps` props**
@@ -4787,6 +4982,7 @@ An SVG drawing (desktop, mobile). Carried by: desktop, mobile, vscode. Demo: exa
 ### Element `<Shader>`
 
 <a id="ref-shader"></a>[↩](ALL_INTERFACES.md#shader)
+
 A GPU shader (desktop, mobile). Carried by: desktop, mobile. Demo: examples: 24 (planned).
 
 **`ShaderProps` props**

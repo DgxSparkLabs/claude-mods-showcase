@@ -245,10 +245,31 @@ def ref_id(name):
     return pre + "".join(c if c.isalnum() else "-" for c in name.lower().lstrip("$.<").rstrip(">")).strip("-")
 
 
+def gallery_key(name):
+    """Folder name under docs/gallery for an item: 'Box', 'ToolUse', '$.ui.blit' -> 'ui.blit'."""
+    return name[2:] if name.startswith("$.") else name
+
+
+def picture(name, rel, width=200, both=False):
+    """HTML for the item's gallery stills (after, or before + after), or '' when it has none."""
+    k = gallery_key(name)
+    d = os.path.join(ROOT, "docs", "gallery", k)
+    if not os.path.isfile(os.path.join(d, "after.svg")):
+        return ""
+    href = "%s/gallery/%s/" % (rel, k)
+    img = '<a href="%s"><img src="%s%s.svg" width="%d" alt="%s %s"></a>'
+    if both and os.path.isfile(os.path.join(d, "before.svg")):
+        return "| Before | After |\n|---|---|\n| %s | %s |" % (img % (href, href, "before", width, k, "before"),
+                                                             img % (href, href, "after", width, k, "after"))
+    return img % (href, href, "after", width, k, "after")
+
+
 def table(rows):
     out = ["| Name (click: its full entry in the `$` reference) | What it does | Examples (click: the line of code that uses it) |", "|---|---|---|"]
     for name, line, demos in rows:
-        out.append('| <a id="%s"></a>[`%s`](DOLLAR_REFERENCE.md#ref-%s) | %s | %s |' % (ref_id(name), name, ref_id(name), esc(line), demo_links(demos, name)))
+        pic = picture(name, ".")
+        cell = '<a id="%s"></a>[`%s`](DOLLAR_REFERENCE.md#ref-%s)%s' % (ref_id(name), name, ref_id(name), ("<br>" + pic) if pic else "")
+        out.append("| %s | %s | %s |" % (cell, esc(line), demo_links(demos, name)))
     return out
 
 

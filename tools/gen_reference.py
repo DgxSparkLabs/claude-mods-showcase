@@ -159,6 +159,9 @@ def main():
             if ent["calls"] > 1:
                 desc += " (%d call forms; the first is shown.)" % ent["calls"]
             body.append("  %sDemo: %s.  " % (desc + " " if desc else "", demo))
+            pic = cov.picture("$.%s.%s" % (noun, m["name"]), ".", 300)
+            if pic:
+                body.append("  " + pic + "  ")
             if ty and ty["k"] == "fn":
                 body += render_entries(ent["children"], 2, api.param_docs(dd),
                                        " ".join(api.tag_text(dd, "returns").split()))
@@ -225,7 +228,8 @@ def main():
         desc = api.sentences(api.clean_doc(m.get("doc"))["text"], 2, 300) or R.caps["spots"][spot]["line"]
         body = render_entries(sh.type_children(ty, frozenset(), 1), 0)
         body += example_block(m.get("doc"), 0)
-        sites_md += ["### Render site %s" % code(spot), "", anchor(spot).strip(), "%s Demo: %s." % (desc, R.demos("spots", spot)), ""]
+        pic = cov.picture(spot, ".", 400, both=True)
+        sites_md += ["### Render site %s" % code(spot), "", anchor(spot).strip(), ""] + ([pic, ""] if pic else []) + [ "%s Demo: %s." % (desc, R.demos("spots", spot)), ""]
         sites_md += details("%d props of %s" % (len(sh.members_of(ty, frozenset(), 1) or []), code("e.props")), body or ["No props."])
 
     # ---------------- part 4: elements
@@ -242,7 +246,8 @@ def main():
         props = ty["args"][0] if ty["k"] == "ref" and ty["args"] else None
         desc = api.sentences(api.clean_doc(first[name].get("doc"))["text"], 1, 240) or R.caps["elements"][name]["line"]
         body = render_entries(sh.type_children(props, frozenset(), 1), 0) if props else []
-        elements_md += ["### Element %s" % code("<%s>" % name), "", anchor(name).strip(),
+        pic = cov.picture(name, ".", 400, both=True)
+        elements_md += ["### Element %s" % code("<%s>" % name), "", anchor(name).strip(), ""] + ([pic, ""] if pic else []) + [
                         "%s Carried by: %s. Demo: %s." % (desc, ", ".join(carried[name]), R.demos("elements", name)), ""]
         elements_md += details("%s props" % code(api.show(props, 40) if props else "-"), body or ["No props."])
 
