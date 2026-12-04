@@ -1,0 +1,1 @@
+{ "name": "draft-reader", "version": "0.1.0", "description": "Paints secrets in the draft, adds typeahead rows for open TODOs after #, and suggests the next TODO as the next prompt.", "author": { "name": "claude-mods-showcase" } }

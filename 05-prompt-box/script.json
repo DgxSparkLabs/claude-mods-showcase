@@ -1,0 +1,181 @@
+[
+ {
+  "sleep": 3
+ },
+ {
+  "keys": "m"
+ },
+ {
+  "keys": "y"
+ },
+ {
+  "keys": "Space"
+ },
+ {
+  "keys": "k"
+ },
+ {
+  "keys": "e"
+ },
+ {
+  "keys": "y"
+ },
+ {
+  "keys": "Space"
+ },
+ {
+  "keys": "i"
+ },
+ {
+  "keys": "s"
+ },
+ {
+  "keys": "Space"
+ },
+ {
+  "keys": "s"
+ },
+ {
+  "keys": "k"
+ },
+ {
+  "keys": "-"
+ },
+ {
+  "keys": "t"
+ },
+ {
+  "keys": "e"
+ },
+ {
+  "keys": "s"
+ },
+ {
+  "keys": "t"
+ },
+ {
+  "keys": "-"
+ },
+ {
+  "keys": "0"
+ },
+ {
+  "keys": "0"
+ },
+ {
+  "keys": "0"
+ },
+ {
+  "keys": "0"
+ },
+ {
+  "keys": "A"
+ },
+ {
+  "keys": "A"
+ },
+ {
+  "keys": "A"
+ },
+ {
+  "keys": "A"
+ },
+ {
+  "keys": ","
+ },
+ {
+  "keys": "Space"
+ },
+ {
+  "keys": "j"
+ },
+ {
+  "keys": "u"
+ },
+ {
+  "keys": "s"
+ },
+ {
+  "keys": "t"
+ },
+ {
+  "keys": "Space"
+ },
+ {
+  "keys": "s"
+ },
+ {
+  "keys": "a"
+ },
+ {
+  "keys": "y"
+ },
+ {
+  "keys": "Space"
+ },
+ {
+  "keys": "o"
+ },
+ {
+  "keys": "k"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "keys": "Enter"
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "keys": "f"
+ },
+ {
+  "keys": "i"
+ },
+ {
+  "keys": "x"
+ },
+ {
+  "keys": "Space"
+ },
+ {
+  "keys": "#"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "keys": "Down"
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "keys": "Tab"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "keys": "Enter"
+ },
+ {
+  "wait_idle": true,
+  "timeout": 120
+ },
+ {
+  "sleep": 5
+ },
+ {
+  "keys": "Tab"
+ },
+ {
+  "sleep": 3
+ }
+]
