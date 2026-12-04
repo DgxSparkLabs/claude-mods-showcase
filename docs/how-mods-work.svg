@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1730" width="1200" height="1730" role="img" aria-label="How a Claude Code mod works: hooks, the chain, drawing, memory, files and trust"><title>How a Claude Code mod works</title><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffb454"/></marker></defs><rect x="0" y="0" width="1200" height="1730" fill="#0f1420"/>
+<text x="30" y="44" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="30" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">How a Claude Code mod works</text>
+<text x="30" y="70" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">A mod is a small TypeScript module that runs inside Claude Code. Two directions, one chain, three shelves of memory.</text>
+<circle cx="46" cy="112" r="15" fill="#ffb454"/>
+<text x="46" y="117" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#0f1420" font-weight="700" text-anchor="middle" xml:space="preserve" style="white-space:pre">1</text>
+<text x="72" y="118" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="22" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Two directions: the engine calls the mod, the mod calls the engine</text>
+<rect x="40" y="142" width="300" height="190" rx="8" fill="#1a2233" stroke="#5ec8ff" stroke-width="1.5"/>
+<text x="56" y="170" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="17" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Claude Code (the engine)</text>
+<text x="56" y="200" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">prompts, tool calls, results</text>
+<text x="56" y="222" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">permission asks, the screen</text>
+<text x="56" y="244" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">the session and its files</text>
+<rect x="860" y="142" width="300" height="190" rx="8" fill="#1a2233" stroke="#9be37f" stroke-width="1.5"/>
+<text x="876" y="170" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="17" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Your mod (one module)</text>
+<text x="876" y="200" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">a function that runs in the</text>
+<text x="876" y="222" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">same process as the session</text>
+<text x="876" y="252" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">register($) { ... }</text>
+<line x1="350" y1="198" x2="850" y2="198" stroke="#ffb454" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="600" y="180" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#ffb454" font-weight="700" text-anchor="middle" xml:space="preserve" style="white-space:pre">hooks: Claude Code calls the mod</text>
+<text x="600" y="224" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#e8edf7" text-anchor="middle" xml:space="preserve" style="white-space:pre">on(event, matcher?, hook)</text>
+<line x1="850" y1="286" x2="350" y2="286" stroke="#5ec8ff" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="600" y="268" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#5ec8ff" font-weight="700" text-anchor="middle" xml:space="preserve" style="white-space:pre">$: the mod calls Claude Code</text>
+<text x="600" y="314" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#e8edf7" text-anchor="middle" xml:space="preserve" style="white-space:pre">$.state  $.store  $.ui  $.session  ...</text>
+<circle cx="46" cy="386" r="15" fill="#ffb454"/>
+<text x="46" y="391" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#0f1420" font-weight="700" text-anchor="middle" xml:space="preserve" style="white-space:pre">2</text>
+<text x="72" y="392" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="22" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">A hook is a link in a chain: ($, e, next)</text>
+<text x="40" y="428" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">event e in</text>
+<rect x="40" y="436" width="200" height="74" rx="8" fill="#1a2233" stroke="#9be37f" stroke-width="1.5"/>
+<text x="52" y="462" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Mod A</text>
+<text x="52" y="488" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">hook($, e, next)</text>
+<line x1="242" y1="473" x2="288" y2="473" stroke="#ffb454" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="140" y="530" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#ffb454" text-anchor="middle" xml:space="preserve" style="white-space:pre">loads first = runs first</text>
+<rect x="290" y="436" width="200" height="74" rx="8" fill="#1a2233" stroke="#9be37f" stroke-width="1.5"/>
+<text x="302" y="462" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Mod B</text>
+<text x="302" y="488" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">hook($, e, next)</text>
+<line x1="492" y1="473" x2="538" y2="473" stroke="#ffb454" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="390" y="530" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#ffb454" text-anchor="middle" xml:space="preserve" style="white-space:pre">loads second</text>
+<rect x="540" y="436" width="200" height="74" rx="8" fill="#1a2233" stroke="#9be37f" stroke-width="1.5"/>
+<text x="552" y="462" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Mod C</text>
+<text x="552" y="488" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">hook($, e, next)</text>
+<text x="640" y="530" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#ffb454" text-anchor="middle" xml:space="preserve" style="white-space:pre">loads third</text>
+<line x1="742" y1="473" x2="808" y2="473" stroke="#ffb454" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="810" y="436" width="350" height="74" rx="8" fill="#1a2233" stroke="#5ec8ff" stroke-width="1.5"/>
+<text x="824" y="462" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">The engine's own behaviour</text>
+<text x="824" y="488" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">what Claude Code does with no mod</text>
+<text x="300" y="428" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#ffb454" text-anchor="start" xml:space="preserve" style="white-space:pre">next(e) hands e on, and the answer comes back up the chain</text>
+<text x="40" y="554" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Load order decides who runs first. What a hook does with next gives three powers:</text>
+<rect x="40" y="570" width="360" height="150" rx="8" fill="#1a2233" stroke="#9be37f" stroke-width="1.5"/>
+<text x="54" y="597" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="17" fill="#9be37f" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Watch</text>
+<text x="54" y="624" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">const r = await next(e)</text>
+<text x="54" y="643" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">log(e, r)</text>
+<text x="54" y="662" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">return r</text>
+<text x="54" y="688" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">Look at it. Change nothing.</text>
+<rect x="420" y="570" width="360" height="150" rx="8" fill="#1a2233" stroke="#ffb454" stroke-width="1.5"/>
+<text x="434" y="597" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="17" fill="#ffb454" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Change</text>
+<text x="434" y="624" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">next({ ...e, x })</text>
+<text x="434" y="643" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">// or edit the result</text>
+<text x="434" y="662" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">return changed</text>
+<text x="434" y="688" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">Pass on a different e,</text>
+<text x="434" y="705" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">or return a different result.</text>
+<rect x="800" y="570" width="360" height="150" rx="8" fill="#1a2233" stroke="#ff7b72" stroke-width="1.5"/>
+<text x="814" y="597" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="17" fill="#ff7b72" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Replace</text>
+<text x="814" y="624" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">// never call next</text>
+<text x="814" y="643" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">return myAnswer</text>
+<text x="814" y="688" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">Answer in place of the engine;</text>
+<text x="814" y="705" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">later mods never see it.</text>
+<circle cx="46" cy="764" r="15" fill="#ffb454"/>
+<text x="46" y="769" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#0f1420" font-weight="700" text-anchor="middle" xml:space="preserve" style="white-space:pre">3</text>
+<text x="72" y="770" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="22" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Drawing: a ui.render hook returns building blocks for a screen spot</text>
+<rect x="40" y="794" width="480" height="196" rx="8" fill="#1a2233" stroke="#9be37f" stroke-width="1.5"/>
+<text x="56" y="820" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">ui.render hook</text>
+<text x="56" y="846" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">on("ui.render", { kind: "Pane" },</text>
+<text x="56" y="865" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">  async ($, e, next) =&gt; {</text>
+<text x="56" y="884" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">    const { Box, Text, Button } = $.ui.resolve(e)</text>
+<text x="56" y="903" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">    return &lt;Box&gt;&lt;Text&gt;Hello&lt;/Text&gt;</text>
+<text x="56" y="922" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">      &lt;Button&gt;Keep&lt;/Button&gt;&lt;/Box&gt;</text>
+<text x="56" y="941" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">  })</text>
+<line x1="530" y1="890" x2="640" y2="890" stroke="#ffb454" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="585" y="878" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#ffb454" text-anchor="middle" xml:space="preserve" style="white-space:pre">a tree</text>
+<rect x="650" y="794" width="510" height="196" rx="8" fill="#0b0f18" stroke="#d9a0ff" stroke-width="1.5"/>
+<text x="666" y="820" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">A spot on the screen (pane, band, message, ...)</text>
+<rect x="690" y="840" width="430" height="124" rx="6" fill="#1a2233" stroke="#5ec8ff" stroke-width="1.5"/>
+<text x="702" y="862" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#5ec8ff" text-anchor="start" xml:space="preserve" style="white-space:pre">Box</text>
+<text x="702" y="896" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Hello</text>
+<rect x="702" y="918" width="110" height="34" rx="6" fill="#0b0f18" stroke="#9be37f" stroke-width="1.5"/>
+<text x="757" y="940" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#e8edf7" text-anchor="middle" xml:space="preserve" style="white-space:pre">[ Keep ]</text>
+<text x="830" y="940" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">Text, Button, Input ...</text>
+<circle cx="46" cy="1014" r="15" fill="#ffb454"/>
+<text x="46" y="1019" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#0f1420" font-weight="700" text-anchor="middle" xml:space="preserve" style="white-space:pre">4</text>
+<text x="72" y="1020" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="22" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Memory: three shelves, three lifetimes</text>
+<rect x="40" y="1044" width="360" height="110" rx="8" fill="#1a2233" stroke="#3b4a66" stroke-width="1.5"/>
+<text x="54" y="1072" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="17" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">module variables</text>
+<text x="54" y="1098" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">let n = 0</text>
+<text x="54" y="1132" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#ff7b72" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">lost on every reload</text>
+<rect x="420" y="1044" width="360" height="110" rx="8" fill="#1a2233" stroke="#5ec8ff" stroke-width="1.5"/>
+<text x="434" y="1072" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="17" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">$.state</text>
+<text x="434" y="1098" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">$.state.get / set</text>
+<text x="434" y="1132" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#ffb454" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">survives hot reload, per session</text>
+<rect x="800" y="1044" width="360" height="110" rx="8" fill="#1a2233" stroke="#9be37f" stroke-width="1.5"/>
+<text x="814" y="1072" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="17" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">$.store</text>
+<text x="814" y="1098" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">$.store.get / set</text>
+<text x="814" y="1132" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#9be37f" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">survives across sessions</text>
+<text x="40" y="1184" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">Left to right: the further right, the longer it lives. Pick the shelf by how long the value must last.</text>
+<rect x="40" y="1196" width="1120" height="10" rx="5" fill="#0b0f18" stroke="#3b4a66" stroke-width="1"/>
+<rect x="42" y="1198" width="300" height="6" rx="3" fill="#ff7b72"/>
+<rect x="342" y="1198" width="400" height="6" rx="3" fill="#ffb454"/>
+<rect x="742" y="1198" width="416" height="6" rx="3" fill="#9be37f"/>
+<circle cx="46" cy="1254" r="15" fill="#ffb454"/>
+<text x="46" y="1259" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#0f1420" font-weight="700" text-anchor="middle" xml:space="preserve" style="white-space:pre">5</text>
+<text x="72" y="1260" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="22" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Files: a mod is a plugin folder</text>
+<rect x="40" y="1284" width="540" height="196" rx="8" fill="#1a2233" stroke="#5ec8ff" stroke-width="1.5"/>
+<text x="56" y="1314" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">my-mod/</text>
+<text x="310" y="1314" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre"></text>
+<text x="56" y="1342" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">  .claude-plugin/plugin.json</text>
+<text x="310" y="1342" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">name and version</text>
+<text x="56" y="1370" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">  hooks/hooks.json</text>
+<text x="310" y="1370" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">points at the module</text>
+<text x="56" y="1398" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">  hooks/register.tsx</text>
+<text x="310" y="1398" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">the module: on(...) calls</text>
+<text x="56" y="1426" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">  types/index.d.ts</text>
+<text x="310" y="1426" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">types for $.state (optional)</text>
+<rect x="620" y="1284" width="540" height="196" rx="8" fill="#1a2233" stroke="#9be37f" stroke-width="1.5"/>
+<text x="636" y="1312" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="17" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">How it loads</text>
+<text x="636" y="1342" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">claude --plugin-dir ./my-mod</text>
+<text x="636" y="1374" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">Claude Code reads the folder and runs register.</text>
+<text x="636" y="1398" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">Save a file: the module reloads by itself (hot reload).</text>
+<text x="636" y="1422" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">Timers stop and register runs again;</text>
+<text x="636" y="1446" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#9fb0cc" text-anchor="start" xml:space="preserve" style="white-space:pre">$.state stays, module variables are lost.</text>
+<circle cx="46" cy="1514" r="15" fill="#ffb454"/>
+<text x="46" y="1519" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#0f1420" font-weight="700" text-anchor="middle" xml:space="preserve" style="white-space:pre">6</text>
+<text x="72" y="1520" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="22" fill="#e8edf7" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Trust: installing a mod is full trust</text>
+<rect x="40" y="1544" width="1120" height="150" rx="8" fill="#1a2233" stroke="#ff7b72" stroke-width="1.5"/>
+<text x="60" y="1576" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">A mod runs inside the session process, in the same process as Claude Code.</text>
+<text x="60" y="1602" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">It sees, and can rewrite, your prompts, tool calls, results and the screen.</text>
+<text x="60" y="1628" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#e8edf7" text-anchor="start" xml:space="preserve" style="white-space:pre">So install only mods you have read or trust, the same as running a program.</text>
+<text x="60" y="1670" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#ffb454" font-weight="700" text-anchor="start" xml:space="preserve" style="white-space:pre">Early access: hook and $ names change between Claude Code versions. Check the version of each demo.</text>
+</svg>
