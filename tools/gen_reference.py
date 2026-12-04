@@ -121,7 +121,8 @@ def anchor(name):
 
 
 def details(summary, body):
-    return ["<details>", "<summary>%s</summary>" % summary, ""] + body + ["", "</details>", ""]
+    # Not collapsed: a link into a closed <details> lands in the wrong place on GitHub (his call 06:5x).
+    return ["**%s**" % summary, ""] + body + [""]
 
 
 def main():
