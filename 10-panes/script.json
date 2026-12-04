@@ -1,0 +1,67 @@
+[
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "!git add -A && git commit -qm base"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "Rename the function load to read_config in all files of this folder. Use the Edit tool for every change, and do not touch config.json. Then say done and stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 120
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "/files"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "keys": "2"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "keys": "r"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "keys": "4"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "keys": "r"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "keys": "Escape"
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "!git diff --stat"
+ },
+ {
+  "sleep": 5
+ }
+]

@@ -1,0 +1,1 @@
+{ "name": "keepfiles", "version": "0.1.0", "description": "Lists the files the model changed in a pane, with Keep and Revert per file.", "types": "./types/index.d.ts", "author": { "name": "claude-mods-showcase" } }

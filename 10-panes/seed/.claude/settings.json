@@ -1,0 +1,1 @@
+{"permissions":{"allow":["Read","Edit","Write","Bash(git:*)"]},"env":{"GIT_AUTHOR_NAME":"Demo","GIT_AUTHOR_EMAIL":"demo","GIT_COMMITTER_NAME":"Demo","GIT_COMMITTER_EMAIL":"demo"}}
