@@ -82,7 +82,7 @@ Mods are an early-access API and change between releases. Each folder README nam
 | [18](18-memory-timers/) | <a href="18-memory-timers/"><img src="18-memory-timers/recording.svg" width="260" alt="Recording of demo 18"></a> | **[Memory and timers](18-memory-timers/)**<br>Reload forgets, state remembers | State that survives reload, a store that survives sessions, clocks. |
 | 19 | planned | **The model, called by the mod** | One-off completions, streams, session forks and classifiers. |
 | 20 | planned | **Subagents** | Define agent types, spawn agents and review their reports. |
-| 21 | planned | **Compaction and the conversation** | Decide what a compaction keeps; compact, resume or branch from code. |
+| [21](21-compaction/) | <a href="21-compaction/"><img src="21-compaction/recording.svg" width="260" alt="Recording of demo 21"></a> | **[Compaction and the conversation](21-compaction/)**<br>Pin it, compact, still verbatim | Decide what a compaction keeps; compact, resume or branch from code. |
 | 22 | planned | **The model request itself** | See and answer each request of a turn; start, step, end, abort. |
 | 23 | planned | **The host** | Files, processes, network and WebAssembly, with no model and no tokens. |
 | 24 | planned | **Look and sound** | A color theme, a moving backdrop, a shader, ambient sound (desktop, mobile). |
