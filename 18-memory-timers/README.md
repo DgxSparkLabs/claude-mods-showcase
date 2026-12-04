@@ -24,21 +24,20 @@ A band above the prompt counts tool calls in three places at once: `module varia
 How to read this: time runs top to bottom. Each coloured column is one actor. Arrows are messages; the step numbers match the list below.
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px', 'noteBkgColor': '#fff7cc'}}}%%
 sequenceDiagram
-    box rgb(255, 228, 240) 👤 You
+    box rgba(233, 30, 99, 0.18) 👤 You
       participant You as 👤 You
     end
-    box rgb(227, 242, 253) 🖥️ Claude Code
+    box rgba(33, 150, 243, 0.18) 🖥️ Claude Code
       participant CC as 🖥️ Claude Code
     end
-    box rgb(255, 236, 204) 🔌 The mod
+    box rgba(255, 152, 0, 0.18) 🔌 The mod
       participant Mod as 🔌 The mod
     end
-    box rgb(232, 245, 233) 💾 Host memory
+    box rgba(76, 175, 80, 0.18) 💾 Host memory
       participant Host as 💾 Host memory
     end
-    box rgb(232, 245, 233) 💾 Store file
+    box rgba(76, 175, 80, 0.18) 💾 Store file
       participant Disk as 💾 Store file
     end
     CC->>Mod: 1. the session opens - session.start

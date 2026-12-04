@@ -27,21 +27,20 @@ A folder called `inbox/` is watched by the mod. Nobody types anything in the mai
 How to read this: time runs top to bottom. Each coloured column is one actor. Arrows are messages; the step numbers match the list below.
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px', 'noteBkgColor': '#fff7cc'}}}%%
 sequenceDiagram
-    box rgb(227, 242, 253) Session A
+    box rgba(33, 150, 243, 0.18) Session A
         participant A as 🖥️ Session A
     end
-    box rgb(255, 236, 204) The mod
+    box rgba(255, 152, 0, 0.18) The mod
         participant M as 🔌 The mod
     end
-    box rgb(232, 245, 233) Folders inbox and .drop
+    box rgba(76, 175, 80, 0.18) Folders inbox and .drop
         participant Di as 💾 Folders inbox and .drop
     end
-    box rgb(225, 245, 254) Session B
+    box rgba(3, 169, 244, 0.18) Session B
         participant B as 💬 Session B
     end
-    box rgb(237, 231, 246) Model
+    box rgba(156, 39, 176, 0.18) Model
         participant Mo as 🧠 Model
     end
     A->>M: 1. the session opens - session.start

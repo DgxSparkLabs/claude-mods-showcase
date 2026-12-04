@@ -31,21 +31,20 @@ Known limits:
 How to read this: time runs top to bottom. Each coloured column is one actor. Arrows are messages; the step numbers match the list below.
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px', 'noteBkgColor': '#fff7cc'}}}%%
 sequenceDiagram
-    box rgb(255, 228, 240) You
+    box rgba(233, 30, 99, 0.18) You
         participant You as 👤 You
     end
-    box rgb(227, 242, 253) Claude Code
+    box rgba(33, 150, 243, 0.18) Claude Code
         participant CC as 🖥️ Claude Code
     end
-    box rgb(255, 236, 204) The mod
+    box rgba(255, 152, 0, 0.18) The mod
         participant Mod as 🔌 The mod
     end
-    box rgb(232, 245, 233) Tools
+    box rgba(76, 175, 80, 0.18) Tools
         participant Tool as 🛠️ Read Edit Write Bash
     end
-    box rgb(224, 247, 250) Screen
+    box rgba(0, 188, 212, 0.18) Screen
         participant Screen as 🖼️ Screen
     end
     You->>CC: 1. you send a prompt
