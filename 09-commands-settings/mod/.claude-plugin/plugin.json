@@ -1,0 +1,9 @@
+{
+  "name": "make",
+  "version": "0.1.0",
+  "description": "Turns the targets of a Makefile into slash commands that run at no token cost, with a quiet-mode row in /config.",
+  "author": { "name": "claude-mods-showcase" },
+  "userConfig": {
+    "quiet": { "type": "boolean", "title": "quiet", "description": "Print only what the build prints", "default": false }
+  }
+}

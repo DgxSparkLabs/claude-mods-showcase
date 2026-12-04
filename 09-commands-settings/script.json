@@ -1,0 +1,77 @@
+[
+ {
+  "sleep": 3
+ },
+ {
+  "keys": "/ m a k e"
+ },
+ {
+  "sleep": 5
+ },
+ {
+  "keys": "C-u"
+ },
+ {
+  "type": "text",
+  "text": "/make-test"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/make-lint"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/config"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "keys": "q u i e t"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "keys": "Escape Escape Escape"
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "/config make.quiet=true"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "/make-test"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "/make-build"
+ },
+ {
+  "sleep": 1
+ },
+ {
+  "keys": "/ c o n f i g Space m a k e . q u i e t = f a l s e Enter"
+ },
+ {
+  "sleep": 4
+ },
+ {
+  "sleep": 14
+ }
+]
