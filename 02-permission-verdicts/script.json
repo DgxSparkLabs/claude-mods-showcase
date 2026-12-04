@@ -1,0 +1,42 @@
+[
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "Add a one-line docstring to every function in util.py. Use one Edit call per function."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 180
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "Now add type hints to the signatures only. Do not touch the docstrings. One Edit call per function."
+ },
+ {
+  "sleep": 20
+ },
+ {
+  "keys": "1"
+ },
+ {
+  "sleep": 7
+ },
+ {
+  "keys": "1"
+ },
+ {
+  "sleep": 10
+ },
+ {
+  "wait_idle": true,
+  "timeout": 120
+ },
+ {
+  "sleep": 3
+ }
+]

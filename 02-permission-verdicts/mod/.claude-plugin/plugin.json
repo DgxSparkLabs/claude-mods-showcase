@@ -1,0 +1,1 @@
+{ "name": "edit-allowance", "version": "0.1.0", "description": "Gives the session an allowance of 40 changed lines. Edits inside it run without a prompt; past it, the permission prompt appears with a line saying why.", "author": { "name": "claude-mods-showcase" }, "types": "./types/index.d.ts" }
