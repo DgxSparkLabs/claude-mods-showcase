@@ -25,33 +25,66 @@ After each turn the recording presses `ctrl+o` for a few seconds, so the tool re
 
 ## Behind the scenes
 
+How to read this: time runs top to bottom. Each coloured column is one actor. Arrows are messages; the step numbers match the list below.
+
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px', 'noteBkgColor': '#fff7cc'}}}%%
 sequenceDiagram
-    actor You
-    participant CC as Claude Code
-    participant Mod as The mod hooks
-    participant Model
-    participant Tool as Bash tool
-    participant Disk
-    You->>CC: ask to delete notes/old.md
-    CC->>Model: run the prompt
-    Model->>CC: Bash call rm notes/old.md
-    CC->>Mod: tool.call for Bash
-    alt command is a plain rm
-        Mod->>Disk: $.process.run moves file to .understudy
-        Mod-->>CC: result caught by understudy, next not called
-    else command is a plain ls
-        Mod->>Tool: next with command ls -logA
-        Tool-->>Mod: real result
-        Mod-->>CC: result plus footer line
-    else any other command
-        Mod->>Tool: next with e unchanged
-        Tool-->>CC: real result
+    box rgb(255, 228, 240) You
+        participant U as 👤 You
     end
-    CC->>Model: tool result
+    box rgb(227, 242, 253) Claude Code
+        participant CC as 🖥️ Claude Code
+    end
+    box rgb(237, 231, 246) Model
+        participant Mo as 🧠 Model
+    end
+    box rgb(255, 236, 204) The mod
+        participant M as 🔌 The mod
+    end
+    box rgb(232, 245, 233) Bash tool
+        participant T as 🛠️ Bash tool
+    end
+    box rgb(232, 245, 233) Folder .understudy
+        participant F as 💾 Folder .understudy
+    end
+    U->>CC: 1. you ask to delete notes/old.md
+    CC->>Mo: 2. Claude Code passes your request on
+    Mo->>CC: 3. the model asks to run rm notes/old.md
+    CC->>M: 4. the mod sees the call before it runs - tool.call
+    alt the command is a plain rm
+        M->>F: 5. the mod moves the file instead of deleting it - $.process.run
+        M-->>CC: 6. the mod answers for the tool, so rm never runs - result
+    else the command is a plain ls
+        M->>T: 7. the mod runs ls with extra flags - next
+        T-->>M: 8. the real listing comes back
+        M-->>CC: 9. the mod adds a footer line and hands it on - result
+    else any other command
+        M->>T: 10. the mod lets it run as it is - next
+        T-->>CC: 11. the real result goes straight back
+    end
+    CC->>Mo: 12. the model reads the result
+    Note over M: it answers a delete itself and only edits an ls
 ```
 
-The mod sits at the tool call, between the model and the tool. For a delete it answers in place, so the tool never runs. For `ls` it runs the tool through `next` with a new input and edits the result before the model reads it.
+**Step by step**
+
+1. You ask the model to delete `notes/old.md`. This is the only thing you type.
+2. Claude Code sends your request to the model.
+3. The model decides to run the shell command `rm notes/old.md`.
+4. Before the command runs, Claude Code shows it to the mod. The mod can answer, change or pass it. [`tool.call`](../docs/DOLLAR_REFERENCE.md#event-group-tool)
+5. If it is a plain `rm`, the mod moves the file into `.understudy/` with a shell command. Nothing is deleted. [`$.process.run`](../docs/DOLLAR_REFERENCE.md#noun-process)
+6. The mod returns its own result, "caught by understudy". The real tool is never started, and the model thinks the job is done. [`result`](../docs/DOLLAR_REFERENCE.md#event-group-tool)
+7. If it is a plain `ls`, the mod starts the real tool, but with the flags `-logA` added. [`next`](../docs/DOLLAR_REFERENCE.md#how-to-read-this)
+8. The tool returns the long listing to the mod, not to the model.
+9. The mod adds a footer line that says what it changed, then sends the result on. [`result`](../docs/DOLLAR_REFERENCE.md#event-group-tool)
+10. Any other command is passed on with no change. [`next`](../docs/DOLLAR_REFERENCE.md#how-to-read-this)
+11. The tool result goes back to Claude Code as normal.
+12. The model reads the result, and the footer if there is one.
+
+The mod adds no tools and no commands. It uses one hook that runs on every Bash call. The `.understudy/` folder is where the mod parks files it did not delete.
+
+The mod sits between the model and the tool. For a delete it answers in place, so the tool never runs. For `ls` it runs the tool itself with a new command and edits the result before the model reads it. If the mod fails, it blocks the call instead of letting it through.
 
 ## How it works
 
