@@ -1,0 +1,1 @@
+Demo project. Nobody types in this folder; the mod submits a prompt after 20 s idle.

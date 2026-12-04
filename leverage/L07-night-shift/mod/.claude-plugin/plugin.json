@@ -1,0 +1,1 @@
+{ "name": "night-shift", "version": "0.1.0", "description": "DEMO: submits a visible, harmless prompt to itself after 20 s of idle. Shows that a mod can act with nobody typing.", "types": "./types/index.d.ts" }
