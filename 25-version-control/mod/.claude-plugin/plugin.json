@@ -1,0 +1,1 @@
+{ "name": "snap", "version": "0.1.0", "description": "Version control for a folder that is not Git: isolated copies for subagents, a status per copy, and a pane that lists them.", "author": { "name": "claude-mods-showcase" } }

@@ -1,0 +1,38 @@
+[
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "Start two subagents at the same time with the Agent tool, both with isolation set to worktree. Subagent one: use Edit to put the line 'SPRING FAIR 2027' at the top of a.txt, then stop. Subagent two: only read b.txt with Read and say what it holds, change nothing. Then stop."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 150
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 5
+ },
+ {
+  "keys": "C-o"
+ },
+ {
+  "sleep": 2
+ },
+ {
+  "type": "text",
+  "text": "/copies"
+ },
+ {
+  "sleep": 6
+ },
+ {
+  "keys": "r"
+ },
+ {
+  "sleep": 5
+ }
+]
