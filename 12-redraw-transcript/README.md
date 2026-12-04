@@ -28,63 +28,35 @@ Known limits:
 
 ## Behind the scenes
 
-How to read this: time runs top to bottom. Each coloured column is one actor. Arrows are messages; the step numbers match the list below.
-
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px', 'noteBkgColor': '#fff7cc'}}}%%
 sequenceDiagram
-    box rgb(255, 228, 240) You
-        participant You as 👤 You
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Tool as Bash
+    participant Screen
+    You->>CC: run the unittest command
+    CC->>Tool: Bash runs the tests
+    Tool-->>CC: verbose test output
+    CC->>Mod: ui.render ToolGroup
+    Mod->>CC: next with isExpanded true
+    CC->>Mod: ui.render ToolUse
+    alt output has test lines
+        Mod-->>Screen: Raster grid and failed names
+    else no test lines
+        Mod->>CC: next e default row
     end
-    box rgb(227, 242, 253) Claude Code
-        participant CC as 🖥️ Claude Code
-    end
-    box rgb(255, 236, 204) The mod
-        participant Mod as 🔌 The mod
-    end
-    box rgb(232, 245, 233) Tool
-        participant Tool as 🛠️ Bash
-    end
-    box rgb(224, 247, 250) Screen
-        participant Screen as 🖼️ Screen
-    end
-    You->>CC: 1. you ask for the tests to run
-    CC->>Tool: 2. Bash runs the tests
-    Tool-->>CC: 3. long test output
-    CC->>Mod: 4. draw the folded group of tool calls - ui.render
-    Mod->>CC: 5. unfold it - isExpanded true
-    CC->>Mod: 6. draw the Bash row - ui.render
-    Mod-->>Screen: 7. a grid of green and red squares
-    CC->>Mod: 8. draw the result under the row - ui.render
-    Mod-->>Screen: 9. nothing, the grid already shows it
-    Note over CC: The model answers with a code block holding a shell command
-    CC->>Mod: 10. draw the code block - ui.render
-    Mod-->>Screen: 11. a framed block with a Run button
-    You->>Mod: 12. you press r
-    Mod->>CC: 13. run the command with Bash - $.tool.call
-    Mod-->>You: 14. a toast says Ran it - $.ui.toast
+    CC->>Mod: ui.render ToolResult
+    Mod-->>Screen: empty Box so no second copy
+    Note over CC: model answers with an sh block
+    CC->>Mod: ui.render CodeBlock
+    Mod-->>Screen: framed block with Run button
+    You->>Mod: press r
+    Mod->>CC: $.tool.call Bash
+    Mod-->>You: $.ui.toast Ran it
 ```
 
-**Step by step**
-
-1. You ask the model to run the tests.
-2. The model runs them with the `Bash` tool, as normal.
-3. The tool returns many lines of output. The mod does not change them. The model reads the normal text.
-4. To draw a folded group of tool calls, Claude Code asks the mod. `ui.render` ([ToolGroup](../docs/DOLLAR_REFERENCE.md#render-site-toolgroup))
-5. The mod asks Claude Code to draw the group open, so each Bash call is its own row.
-6. For the Bash row, Claude Code asks the mod again. `ui.render` ([ToolUse](../docs/DOLLAR_REFERENCE.md#render-site-tooluse))
-7. If the output has test lines, the mod draws one square per test, green for pass and red for fail, with the failed names. Otherwise it keeps the normal row. `$.ui.resolve` ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
-8. Claude Code asks the mod what to draw for the result. `ui.render` ([ToolResult](../docs/DOLLAR_REFERENCE.md#render-site-toolresult))
-9. The mod draws an empty box, so the text is not shown twice.
-10. Later the model answers with a `sh` code block. Claude Code asks the mod to draw it. `ui.render` ([CodeBlock](../docs/DOLLAR_REFERENCE.md#render-site-codeblock))
-11. The mod draws the block in a frame, with a Run button. `<Button>` ([reference](../docs/DOLLAR_REFERENCE.md#element-button))
-12. You press `r`.
-13. The mod runs the block's command through the Bash tool. `$.tool.call` ([reference](../docs/DOLLAR_REFERENCE.md#noun-tool))
-14. A short message says "Ran it". `$.ui.toast` ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
-
-What the mod creates: the colour grid replaces the test lines, and `ctrl+o` still shows the raw output. The Run button turns a shell code block into a one-key command.
-
-This mod works only when the screen is drawn. The tests run as usual and the model reads the normal text. For each piece of the transcript, the mod gets a draw request and returns a different picture: a row of coloured squares in place of the lines.
+This mod works only at draw time. The tests run as usual and the model reads the normal text. The mod receives the render request for each piece of the transcript and returns a different tree, a row of colored squares in place of the lines. The raw output is untouched, so `ctrl+o` still shows it.
 
 ## How it works
 

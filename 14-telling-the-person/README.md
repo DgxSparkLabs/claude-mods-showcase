@@ -29,62 +29,38 @@ Known limits:
 
 ## Behind the scenes
 
-How to read this: time runs top to bottom. Each coloured column is one actor. Arrows are messages; the step numbers match the list below.
-
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px', 'noteBkgColor': '#fff7cc'}}}%%
 sequenceDiagram
-    box rgb(255, 228, 240) You
-        participant You as 👤 You
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Screen
+    participant OS as Desktop
+    Note over Mod: session.start
+    Mod->>CC: $.clock.every 1000 tick
+    CC->>Mod: session.state busy
+    Mod-->>Screen: $.ui.status working
+    CC->>Mod: session.state waiting
+    Mod->>Mod: note reason and start time
+    loop every second
+        Mod-->>Screen: $.ui.status and StatusLine
+        Mod-->>Screen: $.ui.log every 10 s
     end
-    box rgb(227, 242, 253) Claude Code
-        participant CC as 🖥️ Claude Code
+    opt waiting 30 s
+        Mod->>OS: $.ui.notify
+        Mod-->>Screen: $.ui.toast
     end
-    box rgb(255, 236, 204) The mod
-        participant Mod as 🔌 The mod
+    You->>CC: answer
+    CC->>Mod: session.state busy
+    opt notification was sent
+        Mod->>OS: $.ui.cancelNotify
+        Mod-->>Screen: $.ui.toast taken back
     end
-    box rgb(224, 247, 250) Screen and desktop
-        participant Screen as 🖼️ Screen
-        participant OS as 🖼️ Desktop
-    end
-    Mod->>CC: 1. start a one-second timer - $.clock.every
-    CC->>Mod: 2. Claude Code is working - session.state
-    Mod-->>Screen: 3. status line says working
-    CC->>Mod: 4. Claude Code waits for you - session.state
-    Note over Mod: The mod keeps the reason and the start time
-    Mod-->>Screen: 5. every second the line shows the wait - $.ui.status
-    Mod-->>Screen: 6. every 10 seconds a log line - $.ui.log
-    Note over Mod: The timer, not an event, decides when 30 seconds have passed
-    Mod->>OS: 7. after 30 seconds a desktop notification - $.ui.notify
-    Mod-->>Screen: 8. a toast says it was raised - $.ui.toast
-    You->>CC: 9. you answer
-    CC->>Mod: 10. Claude Code is working again - session.state
-    Mod->>OS: 11. take the notification back - $.ui.cancelNotify
-    Mod-->>Screen: 12. a toast says it was taken back
-    CC->>Mod: 13. context use was measured - session.measure
-    Mod-->>Screen: 14. a toast at each 2 percent step
+    CC->>Mod: session.measure
+    Mod-->>Screen: toast each 2 points of context
 ```
 
-**Step by step**
-
-1. When the session opens, the mod asks for a timer that fires every second. `$.clock.every` ([reference](../docs/DOLLAR_REFERENCE.md#noun-clock))
-2. Claude Code tells the mod its state changed to busy. `session.state` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-session))
-3. The mod shows "working" with a clock in the pinned status line. `$.ui.status` ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
-4. Claude Code tells the mod it waits for you, for example for a permission. The mod keeps the reason and the time.
-5. Each second the mod redraws the line "waiting on you: reason, time". It also draws the `StatusLine` row, which stays visible under a permission dialog. `ui.render` ([StatusLine](../docs/DOLLAR_REFERENCE.md#render-site-statusline))
-6. Every 10 seconds the mod writes a log line in the transcript. `$.ui.log` ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
-7. After 30 seconds of waiting, the mod raises a desktop notification, once. `$.ui.notify` ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
-8. A toast on the screen says the notification was raised. `$.ui.toast` ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
-9. You answer the question.
-10. Claude Code tells the mod it is busy again. `session.state`
-11. The mod removes the desktop notification, because it is no longer needed. `$.ui.cancelNotify` ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
-12. A toast says "notification taken back".
-13. Claude Code measures how full the context is. `session.measure` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-session))
-14. Each time the use passes another 2 points, the mod shows a toast.
-
-What the mod creates: nothing new to type. It adds a status line, log lines, toasts and one desktop notification, all about the same fact: Claude is waiting on you.
-
-The mod keeps a tiny state, busy, waiting or idle, and a one-second timer that redraws it. The same line goes to three places: the pinned status, the `StatusLine` row, and the log. The notification is raised once and taken back when you answer.
+The mod keeps a tiny state machine fed by `session.state` and a one-second timer that redraws it. The timer, not an event, decides when 30 seconds have passed. The same line goes to three places: the pinned status, the `StatusLine` row, and the log. The notification is raised once and taken back when you answer.
 
 ## How it works
 

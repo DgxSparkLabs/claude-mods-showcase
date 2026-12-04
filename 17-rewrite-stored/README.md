@@ -23,53 +23,31 @@ Then the recording searches every saved transcript for the key. The count of lin
 
 ## Behind the scenes
 
-How to read this: time runs top to bottom. Each coloured column is one actor. Arrows are messages; the step numbers match the list below.
-
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px', 'noteBkgColor': '#fff7cc'}}}%%
 sequenceDiagram
-    box rgb(255, 228, 240) You
-        participant You as 👤 You
+    actor You
+    participant CC as Claude Code
+    participant Mod as The mod hooks
+    participant Tool as Read
+    participant Disk as Transcript
+    participant Model
+    You->>CC: show me .env
+    CC->>Tool: Read .env
+    Tool-->>CC: text with the key
+    CC->>Mod: session.append tool result row
+    Mod->>Mod: clean masks DEMO-KEY and key shapes
+    alt a key was found
+        Mod-->>You: $.ui.status secret never lands
+    else nothing found
+        Mod->>Mod: row unchanged
     end
-    box rgb(227, 242, 253) Claude Code
-        participant CC as 🖥️ Claude Code
-    end
-    box rgb(255, 236, 204) The mod
-        participant Mod as 🔌 The mod
-    end
-    box rgb(232, 245, 233) Tool and file
-        participant Tool as 🛠️ Read
-        participant Disk as 💾 Transcript
-    end
-    box rgb(237, 231, 246) Model
-        participant Model as 🧠 Model
-    end
-    You->>CC: 1. you ask to see the file dot env
-    CC->>Tool: 2. the Read tool opens it
-    Tool-->>CC: 3. the text, with a secret key in it
-    CC->>Mod: 4. Claude Code is about to store the result row - session.append
-    Note over Mod: The mod looks for key shapes and replaces them with a mask
-    Mod-->>You: 5. a status line says a key was masked - $.ui.status
-    Mod->>CC: 6. hand the row back with the key masked
-    CC->>Disk: 7. store the masked row
-    CC->>Model: 8. the next request has the masked text
-    Note over Mod: Every other row passes the same hook, and is unchanged when it holds no key
+    Mod->>CC: next with the masked row
+    CC->>Disk: store the masked row
+    CC->>Model: next request has the masked form
+    Note over Mod: other rows pass the same hook
 ```
 
-**Step by step**
-
-1. You ask to see `.env`, a file that holds a secret key.
-2. The model uses the `Read` tool. The tool reads the real file.
-3. The tool returns the real text, key included. You may see it on screen while the tool runs.
-4. Before Claude Code stores any row of the conversation, it offers the row to the mod. `session.append` ([reference](../docs/DOLLAR_REFERENCE.md#event-group-session))
-5. The mod finds the key and shows a status line "secret never lands". `$.ui.status` ([reference](../docs/DOLLAR_REFERENCE.md#noun-ui))
-6. The mod gives back a changed copy of the row. The key reads `[MASKED-SECRET]`. A row without a key goes back unchanged.
-7. Claude Code stores the changed copy in the transcript file. The real key is never written.
-8. The next request to the model holds the masked text too. The model never sees the key.
-
-What the mod creates: nothing to type. The mask `[MASKED-SECRET]` is the text that replaces a key. Only the key shapes listed in the code are masked.
-
-The mod sits on the path where the conversation is written. Every row passes it before it is stored, and the mod returns a changed copy. Because the stored row is the changed one, the transcript file, the model and the next request all see the masked text.
+The mod sits on the write path of the conversation. Every row goes through `session.append` before it is stored, and the mod returns a changed copy. Because the stored row is the changed one, the transcript file, the model and the next request all see the masked text. The screen showed the real text only while the tool ran.
 
 ## How it works
 
