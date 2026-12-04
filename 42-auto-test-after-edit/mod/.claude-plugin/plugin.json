@@ -1,0 +1,1 @@
+{ "name": "autotest", "version": "0.1.0", "description": "After every Edit or Write of a source file, runs the project's test command, shows a green or red chip with the count above the prompt, and hands the model a short red summary as a note.", "types": "./types/index.d.ts", "author": { "name": "claude-mods-showcase" } }

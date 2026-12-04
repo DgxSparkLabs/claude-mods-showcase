@@ -1,0 +1,6 @@
+[
+  {"sleep": 3},
+  {"type": "text", "text": "Rename the function total_price to order_total in pricing.py, using the Edit tool on pricing.py only, as your first edit. Do not run any tests and do not edit other files yet. After each edit a note from autotest tells you what broke. When it reports failing tests, fix the callers with the Edit tool, one file per edit, until the note says all tests pass. Then stop."},
+  {"wait_idle": true, "timeout": 150},
+  {"sleep": 4}
+]
