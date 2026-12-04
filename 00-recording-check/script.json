@@ -1,0 +1,8 @@
+[
+  {"sleep": 3},
+  {"type": "text", "text": "/rc-pane"},
+  {"sleep": 3},
+  {"type": "text", "text": "Say hello in five words."},
+  {"wait_idle": true},
+  {"sleep": 2}
+]

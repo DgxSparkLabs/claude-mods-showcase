@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Records a scripted Claude Code session in tmux to <feature>/recording.svg (console2svg).
+Usage: record.py FEATURE_DIR [--model haiku] [--cols 110] [--rows 32] [--fps 5] [--keep]
+FEATURE_DIR holds: mod/ (the plugin), script.json (steps), seed/ (optional files copied into the demo folder).
+Steps: {"type": "text", "text": "..."} types a line and presses Enter | {"keys": "Down Enter"} tmux key names |
+{"wait_idle": true} | {"sleep": 2.5} | {"pane2": "shell cmd"} runs a command in the demo folder in a hidden second tmux window."""
+import argparse, json, os, re, shutil, subprocess, sys, tempfile, time, uuid
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+C2S = shutil.which('console2svg') or os.path.expanduser('~/.local/bin/console2svg')
+
+def sh(*a, **k): return subprocess.run(a, capture_output=True, text=True, **k)
+
+class Run:
+    def __init__(s, feature, model, cols, rows):
+        s.feature, s.cols, s.rows = Path(feature).resolve(), cols, rows
+        s.name = f'showcase-{os.getpid()}-{uuid.uuid4().hex[:4]}'  # unique: never collides, and we kill only this one
+        s.dir = Path(tempfile.mkdtemp(prefix='demo-', dir='/tmp'))
+        sh('git', 'init', '-q', str(s.dir))
+        seed = s.feature / 'seed'
+        if seed.is_dir(): shutil.copytree(seed, s.dir, dirs_exist_ok=True)
+        s.cast = Path(tempfile.mkdtemp(prefix='cast-')) / 'run.cast'
+        mflag = f'--model {model}' if model else ''
+        cmd = f'DISABLE_AUTOUPDATER=1 claude {mflag} --plugin-dir {s.feature / "mod"}'
+        sh('tmux', 'new-session', '-d', '-s', s.name, '-x', str(cols), '-y', str(rows), '-c', str(s.dir), 'sleep 1; ' + cmd)
+        sh('tmux', 'pipe-pane', '-t', f'={s.name}:', f'python3 {HERE / "pipe.py"} {s.cast} {cols} {rows}')
+        s.trust_and_wait()
+
+    def screen(s): return sh('tmux', 'capture-pane', '-t', f'={s.name}:0', '-p').stdout
+    def keys(s, *k): sh('tmux', 'send-keys', '-t', f'={s.name}:0', *k)
+
+    def input_box(s, sc=None):  # the prompt line with the arrow, once the UI has drawn the input box
+        return [l for l in (sc or s.screen()).splitlines() if l.strip().startswith('❯') or l.strip().startswith('>') and '│' in l]
+
+    def trust_and_wait(s):
+        for _ in range(90):
+            sc = s.screen()
+            if 'trust this folder' in sc.lower() and 'No, exit' in sc:
+                # Down can be dropped and Enter then hits "No, exit": press Down until the cursor is on Yes.
+                for _ in range(6):
+                    if any(l.strip().startswith('❯') and 'Yes, I trust' in l for l in s.screen().splitlines()): break
+                    s.keys('Down'); time.sleep(.7)
+                s.keys('Enter'); time.sleep(2); continue
+            if s.input_box(sc) and s.stable(1.5): return  # start race: only type once the input box is drawn and the screen stopped changing
+            time.sleep(1)
+        raise RuntimeError('claude did not reach the prompt:\n' + s.screen())
+
+    def stable(s, secs):  # the pane did not change for secs
+        a = s.screen(); end = time.time() + secs
+        while time.time() < end:
+            time.sleep(.3)
+            if s.screen() != a: return False
+        return True
+
+    def idle(s):
+        sc = s.screen()
+        return bool(s.input_box(sc)) and 'esc to interrupt' not in sc and 'Esc to interrupt' not in sc
+
+    def wait_idle(s, timeout=120):
+        end = time.time() + timeout
+        while time.time() < end:
+            if s.idle() and s.stable(2.5) and s.idle(): return True  # text typed mid-turn merges into the turn, so wait first
+            time.sleep(1)
+        return False
+
+    def type(s, text):
+        if not s.wait_idle(): raise RuntimeError('never idle before typing')
+        s.keys('-l', text); time.sleep(.5); s.keys('Enter')
+
+    def step(s, st):
+        if 'type' in st or 'text' in st:
+            s.type(st['text'] if 'text' in st else st['type'])
+        elif 'keys' in st:
+            for k in st['keys'].split(): s.keys(k); time.sleep(.4)
+        elif st.get('wait_idle'): s.wait_idle(st.get('timeout', 120)); time.sleep(1)  # a turn needs a moment to start before idle can be judged
+        elif 'sleep' in st: time.sleep(float(st['sleep']))
+        elif 'pane2' in st: sh('tmux', 'new-window', '-d', '-t', f'={s.name}:', '-c', str(s.dir), st['pane2'])
+        else: raise ValueError(f'unknown step {st}')
+
+    def close(s): sh('tmux', 'kill-session', '-t', f'={s.name}')  # exact name only
+
+def render(cast, out, fps):
+    time.sleep(1.5)  # let pipe.py flush the last bytes
+    if not cast.exists() or cast.stat().st_size < 200: raise RuntimeError('recording empty')
+    r = sh(C2S, 'capture', '--in', str(cast), '-v', '--fps', str(fps), '--timing', 'realtime', '-o', str(out))
+    if r.returncode: raise RuntimeError('console2svg failed: ' + (r.stderr or r.stdout)[-300:])
+
+def main():
+    p = argparse.ArgumentParser(); p.add_argument('feature'); p.add_argument('--model', default='haiku')
+    p.add_argument('--cols', type=int, default=110); p.add_argument('--rows', type=int, default=32); p.add_argument('--fps', type=int, default=5)
+    a = p.parse_args()
+    steps = json.loads((Path(a.feature) / 'script.json').read_text())
+    r = Run(a.feature, a.model, a.cols, a.rows)
+    try:
+        for st in steps: r.step(st)
+        time.sleep(1.5)
+    finally:
+        final = r.screen(); r.close()
+    render(r.cast, Path(a.feature).resolve() / 'recording.svg', a.fps)
+    print('recorded', Path(a.feature).resolve() / 'recording.svg'); print('final screen:\n' + final)
+
+main()
