@@ -27,7 +27,7 @@
 </g>
 <g id="c2r2" class="c2 c" xml:space="preserve">
 <use href="#c2e0"/>
-<text class="ab" y="14" textLength="932.4">Started 20:40, Claude Code 2.1.337, model haiku. Each row = 3 or 4 real `claude -p` sessions, 3 rows at a time.</text>
+<text class="ab" y="14" textLength="932.4">Started 21:14, Claude Code 2.1.337, model haiku. Each row = 3 or 4 real `claude -p` sessions, 3 rows at a time.</text>
 </g>
 <g id="c2r3" class="c2 c" xml:space="preserve">
 <use href="#c2e0"/>
@@ -104,7 +104,7 @@
 <text class="aa" x="310.8" y="14" textLength="50.4">100000</text>
 <text class="ac" x="445.2" y="14" textLength="310.8">| 100000          | no compaction   |</text>
 <text class="ad" x="764.4" y="14" textLength="109.2">no compaction</text>
-<text class="ac" x="898.8" y="14" textLength="168">| no compaction    |</text>
+<text class="ac" x="898.8" y="14" textLength="168">| compacted        |</text>
 <text class="ad" x="1075.2" y="14" textLength="16.8">❌</text>
 <text class="ad" x="1100.4" y="14" textLength="58.8">IGNORED</text>
 </g>
@@ -330,7 +330,7 @@
 <use href="#c2e0"/>
 <text class="ac" y="14" textLength="302.4">31  language                       |</text>
 <text class="aa" x="310.8" y="14" textLength="50.4">french</text>
-<text class="ac" x="445.2" y="14" textLength="310.8">| french          | Hello there, g… |</text>
+<text class="ac" x="445.2" y="14" textLength="310.8">| french          | Hello!          |</text>
 <text class="ae" x="764.4" y="14" textLength="75.6">Bonjour !</text>
 <text class="ac" x="898.8" y="14" textLength="168">| Bonjour !        |</text>
 <text class="ae" x="1075.2" y="14" textLength="16.8">✅</text>
@@ -340,7 +340,7 @@
 <use href="#c2e0"/>
 <text class="ac" y="14" textLength="302.4">32  alwaysThinkingEnabled          |</text>
 <text class="aa" x="310.8" y="14" textLength="42">false</text>
-<text class="ac" x="445.2" y="14" textLength="621.6">| false           | 18 think tok    | 49 think tok    | 66 think tok     |</text>
+<text class="ac" x="445.2" y="14" textLength="621.6">| false           | 46 think tok    | 28 think tok    | 42 think tok     |</text>
 <text class="af" x="1075.2" y="14" textLength="92.4">➖ CAN&apos;T SEE</text>
 </g>
 <g id="c2r38" class="c2 c" xml:space="preserve">
@@ -411,7 +411,7 @@
 <use href="#c2e0"/>
 <text class="ac" y="14" textLength="302.4">40  claudeMd                       |</text>
 <text class="aa" x="310.8" y="14" textLength="126">The organizati…</text>
-<text class="ac" x="445.2" y="14" textLength="621.6">| The organizati… | (empty)         | (empty)         | (empty)          |</text>
+<text class="ac" x="445.2" y="14" textLength="621.6">| The organizati… | NONE            | (empty)         | NONE             |</text>
 <text class="af" x="1075.2" y="14" textLength="92.4">➖ CAN&apos;T SEE</text>
 </g>
 <g id="c2r46" class="c2 c" xml:space="preserve">
@@ -439,9 +439,9 @@
 <use href="#c2e0"/>
 <text class="ac" y="14" textLength="302.4">44  includeGitInstructions         |</text>
 <text class="aa" x="310.8" y="14" textLength="42">false</text>
-<text class="ac" x="445.2" y="14" textLength="310.8">| false           | 24,075 tokens   |</text>
-<text class="ae" x="764.4" y="14" textLength="109.2">23,470 tokens</text>
-<text class="ac" x="898.8" y="14" textLength="168">| 23,470 tokens    |</text>
+<text class="ac" x="445.2" y="14" textLength="310.8">| false           | 24,077 tokens   |</text>
+<text class="ae" x="764.4" y="14" textLength="109.2">23,468 tokens</text>
+<text class="ac" x="898.8" y="14" textLength="168">| 23,474 tokens    |</text>
 <text class="ae" x="1075.2" y="14" textLength="16.8">✅</text>
 <text class="ae" x="1100.4" y="14" textLength="42">WORKS</text>
 </g>
@@ -480,414 +480,406 @@
 <g transform="translate(8 8)">
 <g>
 <use href="#c2r0" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.019363" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.020207" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r1" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.019363" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.020207" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="18" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.019363" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.020207" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r2" y="18" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.019363" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.020207" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="36" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.019363" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.020207" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r3" y="36" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.019363" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.020207" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="54" display="inline"/>
 <use href="#c2r0" y="72" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.019363" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.020207" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r4" y="72" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.019363" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.020207" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="90" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.019363" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.020207" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r5" y="90" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.019363" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.020207" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="108" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.151722" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.160472" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r6" y="108" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.151722" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.160472" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="126" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.154204" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.164973" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r7" y="126" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.154204" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.164973" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="144" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.155178" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.184042" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r8" y="144" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.155178" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.184042" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="162" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.287538" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.324308" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r9" y="162" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.287538" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.324308" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="180" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.287538" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.32431" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r10" y="180" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.287538" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.32431" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="198" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.287538" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.329457" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r11" y="198" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.287538" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.329457" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="216" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.419898" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.469723" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r12" y="216" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.419898" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.469723" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="234" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.452988" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.469728" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r13" y="234" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.452988" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.469728" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="252" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.486077" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.469728" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r14" y="252" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.486077" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.469728" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="270" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.486082" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.469728" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r15" y="270" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.486082" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.469728" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="288" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.501102" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.469728" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r16" y="288" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.501102" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.469728" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="306" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.534192" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.469728" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r17" y="306" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.534192" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.469728" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="324" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.556125" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.504794" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r18" y="324" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.556125" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.504794" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="342" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.584924" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.539861" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r19" y="342" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.584924" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.539861" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="360" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.618013" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.574927" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r20" y="360" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.618013" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.574927" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="378" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.64458" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.609994" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r21" y="378" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.64458" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.609994" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="396" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.67767" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.64506" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r22" y="396" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.67767" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.64506" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="414" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.71076" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.680126" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r23" y="414" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.71076" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.680126" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="432" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.743849" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.715193" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r24" y="432" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.743849" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.715193" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="450" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.764239" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.750259" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r25" y="450" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.764239" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.750259" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="468" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.797329" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.785325" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r26" y="468" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.797329" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.785325" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="486" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.797329" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.785325" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r27" y="486" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.797329" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.785325" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="504" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.797329" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r28" y="504" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.797329" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="522" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r29" y="522" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="540" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r30" y="540" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="558" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r31" y="558" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="576" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r32" y="576" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="594" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r33" y="594" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="612" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r34" y="612" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="630" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r35" y="630" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="648" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r36" y="648" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="666" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r37" y="666" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="684" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r38" y="684" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="702" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r39" y="702" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="720" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r40" y="720" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="738" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r41" y="738" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="756" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r42" y="756" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="774" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r43" y="774" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="792" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r44" y="792" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="810" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r45" y="810" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="828" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r46" y="828" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="846" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r47" y="846" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="864" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r48" y="864" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="882" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r49" y="882" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="900" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r50" y="900" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="918" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r51" y="918" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="936" display="inline"/>
 <use href="#c2r0" y="954" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r52" y="954" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="972" display="inline"/>
 <use href="#c2r0" y="990" display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r53" y="990" display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 </use>
 <use href="#c2r0" y="1008" display="inline"/>
 <use href="#c2r0" y="1026" display="inline"/>
 <g display="none">
-<animate attributeName="display" values="inline;none" keyTimes="0;0.019363" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="inline;none" keyTimes="0;0.020207" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 <rect class="u" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
 </g>
 <g display="none">
-<animate attributeName="display" values="none;inline;none" keyTimes="0;0.019363;0.151722" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.020207;0.160472" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 <rect class="u" y="108" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
 </g>
 <g display="none">
-<animate attributeName="display" values="none;inline;none" keyTimes="0;0.151722;0.154204" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.160472;0.164973" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 <rect class="u" y="126" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
 </g>
 <g display="none">
-<animate attributeName="display" values="none;inline;none" keyTimes="0;0.154204;0.155178" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.164973;0.184042" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 <rect class="u" y="144" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
 </g>
 <g display="none">
-<animate attributeName="display" values="none;inline;none" keyTimes="0;0.155178;0.287538" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.184042;0.324308" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 <rect class="u" y="162" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
 </g>
 <g display="none">
-<animate attributeName="display" values="none;inline;none" keyTimes="0;0.287538;0.419898" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.324308;0.32431" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
+<rect class="u" y="180" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
+</g>
+<g display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.32431;0.329457" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
+<rect class="u" y="198" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
+</g>
+<g display="none">
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.329457;0.469723" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 <rect class="u" y="216" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
 </g>
 <g display="none">
-<animate attributeName="display" values="none;inline;none" keyTimes="0;0.419898;0.452988" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.469723;0.469728" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 <rect class="u" y="234" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
 </g>
 <g display="none">
-<animate attributeName="display" values="none;inline;none" keyTimes="0;0.452988;0.486077" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
-<rect class="u" y="252" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
-</g>
-<g display="none">
-<animate attributeName="display" values="none;inline;none" keyTimes="0;0.486077;0.486082" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
-<rect class="u" y="270" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
-</g>
-<g display="none">
-<animate attributeName="display" values="none;inline;none" keyTimes="0;0.486082;0.501102" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
-<rect class="u" y="288" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
-</g>
-<g display="none">
-<animate attributeName="display" values="none;inline;none" keyTimes="0;0.501102;0.534192" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
-<rect class="u" y="306" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
-</g>
-<g display="none">
-<animate attributeName="display" values="none;inline;none" keyTimes="0;0.534192;0.556125" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.469728;0.504794" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 <rect class="u" y="324" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
 </g>
 <g display="none">
-<animate attributeName="display" values="none;inline;none" keyTimes="0;0.556125;0.584924" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.504794;0.539861" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 <rect class="u" y="342" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
 </g>
 <g display="none">
-<animate attributeName="display" values="none;inline;none" keyTimes="0;0.584924;0.618013" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.539861;0.574927" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 <rect class="u" y="360" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
 </g>
 <g display="none">
-<animate attributeName="display" values="none;inline;none" keyTimes="0;0.618013;0.64458" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.574927;0.609994" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 <rect class="u" y="378" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
 </g>
 <g display="none">
-<animate attributeName="display" values="none;inline;none" keyTimes="0;0.64458;0.67767" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.609994;0.64506" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 <rect class="u" y="396" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
 </g>
 <g display="none">
-<animate attributeName="display" values="none;inline;none" keyTimes="0;0.67767;0.71076" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.64506;0.680126" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 <rect class="u" y="414" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
 </g>
 <g display="none">
-<animate attributeName="display" values="none;inline;none" keyTimes="0;0.71076;0.743849" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.680126;0.715193" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 <rect class="u" y="432" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
 </g>
 <g display="none">
-<animate attributeName="display" values="none;inline;none" keyTimes="0;0.743849;0.764239" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.715193;0.750259" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 <rect class="u" y="450" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
 </g>
 <g display="none">
-<animate attributeName="display" values="none;inline;none" keyTimes="0;0.764239;0.797329" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.750259;0.785325" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 <rect class="u" y="468" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
 </g>
 <g display="none">
-<animate attributeName="display" values="none;inline;none" keyTimes="0;0.797329;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
-<rect class="u" y="522" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
+<animate attributeName="display" values="none;inline;none" keyTimes="0;0.785325;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
+<rect class="u" y="504" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
 </g>
 <g display="none">
-<animate attributeName="display" values="none;inline" keyTimes="0;0.798152" dur="60.441s" calcMode="discrete" repeatCount="indefinite"/>
+<animate attributeName="display" values="none;inline" keyTimes="0;0.786095" dur="57.035s" calcMode="discrete" repeatCount="indefinite"/>
 <rect class="u" y="1008" width="8.4" height="18" fill="#d4d4d4" opacity="0.65"/>
 </g>
 </g>
