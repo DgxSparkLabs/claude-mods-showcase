@@ -10,10 +10,12 @@ The API source of truth is the plugin-authoring skill that ships with Claude Cod
 
 ## A demo is done only when all of these exist
 
+Before you build a demo, look at two or three existing demos for inspiration: their mod, script.json, README and recording. Follow their shape.
+
 1. `NN-name/mod/` with `.claude-plugin/plugin.json`, `hooks/hooks.json` and the hooks module. `claude plugin validate NN-name/mod` passes.
 2. `NN-name/script.json` (and `seed/` if the demo needs files). The steps a recorded session types and waits for.
 3. `NN-name/recording.svg`, made by a real session: `python3 runner/record.py NN-name --model haiku`. One recording at a time (memory). Look at the result before you commit.
-4. `NN-name/README.md` with these sections, in this order: `## What you will see`, `## What to look at`, `## Plain Claude Code vs with this mod`, `## Behind the scenes`, `## How it works`, `## Try it`, optional `## Limits` / `## Detection` / `## Defence`, `## Recorded on`, `## Interfaces used`. Copy the shape of an existing demo, for example `20-subagents/README.md`.
+4. `NN-name/README.md` with these sections, in this order: `## What you will see`, `## What to look at`, `## Plain Claude Code vs with this mod`, `## Behind the scenes`, `## How it works`, `## Try it`, optional `## Limits` / `## Detection` / `## Defence`, `## Recorded on`, `## Interfaces used`. Copy the shape of an existing demo's README.
 5. A row for the demo in the table of the root `README.md`, like the rows around it.
 6. `python3 tools/check_demos.py` passes. Run it before every push. A demo with results but no recording or README is not done.
 
