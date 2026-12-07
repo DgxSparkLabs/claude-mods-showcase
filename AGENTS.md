@@ -2,6 +2,8 @@
 
 Read this file before you change anything here.
 
+A rule here that says "prefer" is a default, not a law. Depart from it when following it would show the reader less, and say why in one line in the commit or on the page.
+
 ## What this repository is
 
 A public showcase of Claude Code mods. Each numbered folder (`XX-...`) is one demo: one mod that shows one thing a mod can do, with a terminal recording and a README. `docs/tested-behavior/` holds what we tested and found, with proof. `PLAN.md` is the feature inventory and status.
