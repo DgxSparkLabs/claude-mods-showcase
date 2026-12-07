@@ -1,6 +1,8 @@
 # Giving information to agents (main agent and helper)
 
-![Main agent vs helper, row by row](img/ways.png)
+![Every way, main agent vs helper, with what the mod invokes](img/all-ways.png)
+
+![The comparison run, row by row](img/ways.png)
 
 ## Question
 
