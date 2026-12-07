@@ -36,7 +36,6 @@ Prefer markdown tables for tables and comparisons, and mermaid diagrams for flow
 
 - Work on a branch, not `master`. Commit only your own paths: `git commit -m "..." -- <paths>`.
 - Before any push, scan for secrets: `gitleaks git . --redact`. Do not commit credentials, a copy of `.credentials.json`, tokens or keys. Shred temporary credential copies.
-- Do not rewrite published history.
 
 ## Writing
 
