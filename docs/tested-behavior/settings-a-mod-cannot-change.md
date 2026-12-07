@@ -39,6 +39,27 @@ Compaction rows, as proof lines (MOD vs FILE):
 | fires: window 100000 (about 85k tokens read) | `session.compact events = 0` | `session.compact events = 1 (trigger ['auto'])` |
 | fires: autoCompactEnabled false | `session.compact events = 1` (compacted anyway) | `session.compact events = 0` |
 
+The code every row runs. Only `PATCH` changes between rows (the value in the Patched value column of 44 RESULTS.md):
+
+```ts
+// 44-settings-reach/mod/hooks/register.ts:27-33
+on('settings.read', async ($: any, e: any, next: any) => {
+  const r = await next(e)
+  if (!r || !('value' in r) || !r.value || !Object.keys(PATCH).length) return r
+  const value: any = { ...r.value, ...PATCH }
+  if (PATCH.env) value.env = { ...(r.value.env ?? {}), ...PATCH.env }
+  return { value }
+})
+```
+```json
+// PATCH for the autoCompactWindow row (WORKS-vs-NO EFFECT is decided by the engine, not by this code)
+{"autoCompactWindow": 100000}
+```
+```json
+// PATCH for the language row (WORKS)
+{"language": "french"}
+```
+
 ## Conclusion
 
 A mod cannot move the compaction window, turn auto-compaction off, or change its threshold through `settings.read`. It also cannot change the model, permissions, MCP servers or environment. It can change what is read late: skills, tools, plugins, hooks, output style, language, attribution.

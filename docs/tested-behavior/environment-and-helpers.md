@@ -27,6 +27,18 @@ A variable set with `$.env.set` would reach the main agent's Bash and not a help
 | `$.env.set` | main | value printed | `WAYS_MARKER=MARKER-ENV-30` 2 times in the main transcript |
 | `export` before `claude -p` | helper | value printed | helper echo: `WAYS_MARKER=MARKER-PROC-ENV` (2 times in its transcript) |
 
+Code behind the rows:
+
+```ts
+// 46-helper-input-ways/mod/hooks/register.tsx:22-24 and 23   ($.env.set runs once at session start)
+on('session.start', async ($, e, next) => {
+  if ((await getMode($)) === 'P') { const r = await $.env.set('WAYS_MARKER', 'MARKER-ENV-30'); await log($, `ENV-SET ${JSON.stringify(r)}`) }
+```
+```sh
+# control, not mod code: 46-helper-input-ways run (shell)
+export WAYS_MARKER=MARKER-PROC-ENV; claude -p --model haiku --dangerously-skip-permissions --plugin-dir 46-helper-input-ways/mod "..."
+```
+
 ## Conclusion
 
 A process variable reaches a helper's Bash. `$.env.set` reached it in 3 of 4 runs and failed in the first run. We do not know why. Do not rely on `$.env.set` for a helper until a repeat explains it. Use a variable exported before start when you need it to be sure.

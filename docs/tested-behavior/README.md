@@ -12,6 +12,8 @@ Every page has the same layout:
 6. Edge cases and surprises
 7. How to rerun
 
+Every result shows the exact code the mod executed, with file:line.
+
 Rules for every claim:
 
 - A claim cites its proof: a line in a RESULTS.md file or a log line.
