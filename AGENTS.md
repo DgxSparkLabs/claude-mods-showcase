@@ -59,6 +59,8 @@ Mark each claim as **tested** (with proof) or **documented only** (from the type
 
 Before you write that something "doesn't work", run it at least three times. We once had a single failed run flip on the rerun.
 
+When runs disagree, "inconsistent" is not a result. Find out why: compare the runs (code version, timing, inputs), try to make the odd result happen on purpose, and write down the cause. If you can't find it, say what you checked and what would settle it.
+
 When a result is about a helper (a subagent), say how the mod reached it. Calls take the helper's `agentId`. Events inside a helper carry `e.agentId`; the main agent's events don't.
 
 Pages in `docs/tested-behavior/` prefer this order: the question, what we expected, how we tested, what happened, the conclusion, surprises, and how to rerun. Add each new page to the folder's README.
