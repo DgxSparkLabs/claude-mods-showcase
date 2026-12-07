@@ -4,7 +4,7 @@ Read this file before you change anything here.
 
 ## What this repository is
 
-A public showcase of Claude Code mods. Each numbered folder (`01-...` to `46-...`) is one demo: one mod that shows one thing a mod can do, with a terminal recording and a README. `docs/tested-behavior/` holds what we tested and found, with proof. `PLAN.md` is the feature inventory and status.
+A public showcase of Claude Code mods. Each numbered folder (`XX-...`) is one demo: one mod that shows one thing a mod can do, with a terminal recording and a README. `docs/tested-behavior/` holds what we tested and found, with proof. `PLAN.md` is the feature inventory and status.
 
 The API source of truth is the plugin-authoring skill that ships with Claude Code (`reference.md`, `examples/`) and its types file `claude-code.d.ts`. `docs/DOLLAR_REFERENCE.md` and `docs/ALL_INTERFACES.md` are generated from it (`tools/gen_reference.py`, `tools/extract_api.py`).
 
@@ -23,7 +23,7 @@ A test harness that cannot be recorded (for example a headless check of many set
 
 - A demo that measures something keeps `RESULTS.md` and a `run.sh` that reruns it. Each result has a verbatim proof line (a log line or a transcript quote), the model, the Claude Code version and the number of runs.
 - Label every claim: **tested** (with its proof) or **documented only** (types file line, not run).
-- A "does not work" or "does not reach" result needs at least 3 runs before a page states it. A rerun once flipped such a result (environment variables and helpers, 46).
+- A "does not work" or "does not reach" result needs at least 3 runs before a page states it. A rerun once flipped such a result.
 - Every result shows the exact code the mod executed, as a code block, with `file:line`. Tables show it too, in a code column. Saying where and how is not enough.
 - `docs/tested-behavior/` pages use this layout: Question, What we expected, How we tested, What happened, Conclusion, Edge cases and surprises, How to rerun. Text plus at least one table or diagram. Update the folder's README index when you add a page.
 - When a result is about a helper (subagent), say how the mod targeted it: calls take the helper's `agentId`; events inside a helper carry `e.agentId`; main-agent events carry none.
