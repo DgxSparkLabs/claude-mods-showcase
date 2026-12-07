@@ -1,0 +1,1 @@
+{ "name": "ways", "version": "0.1.0", "description": "Probes which input channels of a mod reach a helper agent: each hook logs the loop it fired for (main or helper:<id>) and may add a marker word." }
