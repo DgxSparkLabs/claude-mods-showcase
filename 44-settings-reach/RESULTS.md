@@ -1,5 +1,15 @@
 # Results: which settings can a plugin change through `settings.read`?
 
+## In short
+
+- A mod can change Claude Code's settings while a session runs, and it can read its change back. That does not mean Claude Code uses it.
+- Of 46 settings tested, Claude Code followed the mod's change for 12, ignored it for 22, and 12 could not be checked without a screen.
+- Followed: for example the answer style (`outputStyle`), automatic memory, the sandbox, hooks.
+- Ignored: for example the model, environment variables, permissions, and every compaction setting (when compaction starts, on/off, the threshold).
+- If your mod needs an ignored setting, ask the person to set it in their `settings.json`: the same value there works.
+
+The details and the proof for each setting follow.
+
 - Claude Code version: **2.1.337 (Claude Code)**
 - Date: **2026-12-07** (model `haiku` for every session except the rows whose key is the model itself, which use the account default)
 - Keys: 141 settings keys in the schema Claude Code points to (schemastore.org, `claude-code-settings.json`), plus the engine-only key `autoCompactWindow` and `env.*` variables. **46 behaviours were tested with real sessions**; 107 schema keys have no headless observable and are listed with the reason.

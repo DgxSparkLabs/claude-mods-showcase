@@ -1,5 +1,14 @@
 # 45 Subagent hint: results
 
+## In short
+
+- A mod can make a helper agent use a tool even when the helper's task never mentions that tool.
+- What works (3 of 3 runs each): add the order to the helper's task when it starts, or send the helper a message.
+- What mostly fails (0 to 2 of 3 runs): a line added after each tool result. Helpers called it "an unrelated instruction" and ignored it.
+- So the place of the order matters more than how firmly it is worded.
+
+The details and the proof for each wording and each way follow.
+
 Claude Code 2.1.337, model haiku, run on 2026-12-07.
 
 ## What the demo shows

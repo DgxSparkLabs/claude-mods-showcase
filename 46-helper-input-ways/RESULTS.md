@@ -1,5 +1,13 @@
 # 46 Helper input ways: which channels of a mod reach a helper agent
 
+## In short
+
+- Most ways a mod gives an agent information reach a helper agent too: changing a tool's result, adding a line after a tool result, hiding a tool, rewriting a stored history row.
+- Two reach only the main agent: rewriting the person's prompt, and the project notes and date at the start.
+- Changing a tool's description reaches every agent at once; a mod cannot aim it at one helper.
+- An environment variable set by the mod reached the helper in 3 of 4 runs.
+- Each row below names the way, the result, and the verbatim proof.
+
 Claude Code 2.1.337, model haiku, one helper per run, the same 3-file task as demo 45 (the run prompt adds "In your first Bash call also run: echo WAYS_MARKER=$WAYS_MARKER"). Command: `WAYS_MODE=P|O|R sh 46-helper-input-ways/run.sh`. Each hook logs the loop it fired for (`main` or `helper:<id>`, from `e.agentId`) and some add a marker word, which is then searched for in the helper's own transcript. One run per row (P covers rows 10, 13, 15, 19, 21, 24, 25, 27, 30 in one run; O row 18; R row 11).
 
 | row | way | verdict | proof (verbatim) |
