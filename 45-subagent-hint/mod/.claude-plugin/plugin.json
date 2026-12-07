@@ -1,0 +1,1 @@
+{ "name": "hinter", "version": "0.1.0", "description": "Logs which agent takes each step, adds a report_progress tool, and gives a helper agent one line of input mid-task. The input is not an order." }
