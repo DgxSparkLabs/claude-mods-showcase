@@ -1,13 +1,17 @@
 # Environment and helpers
 
+[← Tested behavior](README.md) · [All demos](../../README.md#demos)
+
+🔌 **Proven by:** [demo 46 Helper input ways](../../46-helper-input-ways/), row 30 in its [RESULTS.md](../../46-helper-input-ways/RESULTS.md) · [the mod](../../46-helper-input-ways/mod/hooks/register.tsx)
+
 **Does an environment variable reach the helper's Bash?** The helper ran `echo "WAYS_MARKER=$WAYS_MARKER"`.
 
 Legend: ✅ yes, ❌ no.
 
 | Way | Code that sets it | Runs | Helper printed the value |
 |---|---|---|---|
-| `$.env.set`, first run | `await $.env.set('WAYS_MARKER', 'MARKER-ENV-30')`<br>46-helper-input-ways/mod/hooks/register.tsx:23 | 1 | ❌ no (empty) |
-| `$.env.set`, later runs | `await $.env.set('WAYS_MARKER', 'MARKER-ENV-30')`<br>46-helper-input-ways/mod/hooks/register.tsx:23 | 3 | ✅ yes, 3 of 3 |
+| [`$.env.set`](../DOLLAR_REFERENCE.md#ref-dollar-env-set), first run | `await $.env.set('WAYS_MARKER', 'MARKER-ENV-30')`<br>46-helper-input-ways/mod/hooks/register.tsx:23 | 1 | ❌ no (empty) |
+| [`$.env.set`](../DOLLAR_REFERENCE.md#ref-dollar-env-set), later runs | `await $.env.set('WAYS_MARKER', 'MARKER-ENV-30')`<br>46-helper-input-ways/mod/hooks/register.tsx:23 | 3 | ✅ yes, 3 of 3 |
 | Exported before start (control) | `export WAYS_MARKER=MARKER-PROC-ENV; claude -p ...`<br>shell command, not mod code | 1 | ✅ yes |
 
 ## Question
@@ -16,23 +20,23 @@ A mod sets an environment variable. Does a helper's Bash command see it? Does a 
 
 ## What we expected
 
-A variable set with `$.env.set` would reach the main agent's Bash and not a helper's (the first run said so).
+A variable set with [`$.env.set`](../DOLLAR_REFERENCE.md#ref-dollar-env-set) would reach the main agent's Bash and not a helper's (the first run said so).
 
 ## How we tested
 
 - Claude Code 2.1.337, Haiku.
-- Mod: `46-helper-input-ways/mod`, hook `session.start` calls `$.env.set('WAYS_MARKER', 'MARKER-ENV-30')`.
+- Mod: `46-helper-input-ways/mod`, hook [`session.start`](../DOLLAR_REFERENCE.md#ref-session-start) calls [`$.env.set('WAYS_MARKER', 'MARKER-ENV-30')`](../DOLLAR_REFERENCE.md#ref-dollar-env-set).
 - The agent runs `echo "WAYS_MARKER=$WAYS_MARKER"` and we read its transcript.
-- `$.env.set` runs: `WAYS_MODE=P sh 46-helper-input-ways/run.sh` (helper), once in the first run, 3 times later. Main: `WAYS_TARGET=main WAYS_MODE=P sh ...`, once.
+- [`$.env.set`](../DOLLAR_REFERENCE.md#ref-dollar-env-set) runs: `WAYS_MODE=P sh 46-helper-input-ways/run.sh` (helper), once in the first run, 3 times later. Main: `WAYS_TARGET=main WAYS_MODE=P sh ...`, once.
 - Control: `export WAYS_MARKER=MARKER-PROC-ENV` before `claude -p`, mod in mode O (sets nothing). The helper was asked to run the echo. 1 run.
 
 ## What happened
 
 | Setting | Agent | Result | Proof |
 |---|---|---|---|
-| `$.env.set`, first run | helper | empty | 46 RESULTS.md row 30: `ENV-SET {}` accepted; the helper printed `WAYS_MARKER=`; no `MARKER-ENV-30` in its transcript |
-| `$.env.set`, 3 later runs | helper | value printed | `WAYS_MARKER=MARKER-ENV-30` found 2 times in the helper transcript in each run |
-| `$.env.set` | main | value printed | `WAYS_MARKER=MARKER-ENV-30` 2 times in the main transcript |
+| [`$.env.set`](../DOLLAR_REFERENCE.md#ref-dollar-env-set), first run | helper | empty | 46 RESULTS.md row 30: `ENV-SET {}` accepted; the helper printed `WAYS_MARKER=`; no `MARKER-ENV-30` in its transcript |
+| [`$.env.set`](../DOLLAR_REFERENCE.md#ref-dollar-env-set), 3 later runs | helper | value printed | `WAYS_MARKER=MARKER-ENV-30` found 2 times in the helper transcript in each run |
+| [`$.env.set`](../DOLLAR_REFERENCE.md#ref-dollar-env-set) | main | value printed | `WAYS_MARKER=MARKER-ENV-30` 2 times in the main transcript |
 | `export` before `claude -p` | helper | value printed | helper echo: `WAYS_MARKER=MARKER-PROC-ENV` (2 times in its transcript) |
 
 Code behind the rows:
@@ -49,13 +53,13 @@ export WAYS_MARKER=MARKER-PROC-ENV; claude -p --model haiku --dangerously-skip-p
 
 ## Conclusion
 
-A process variable reaches a helper's Bash. `$.env.set` reached it in 3 of 4 runs and failed in the first run. We do not know why. Do not rely on `$.env.set` for a helper until a repeat explains it. Use a variable exported before start when you need it to be sure.
+A process variable reaches a helper's Bash. [`$.env.set`](../DOLLAR_REFERENCE.md#ref-dollar-env-set) reached it in 3 of 4 runs and failed in the first run. We do not know why. Do not rely on [`$.env.set`](../DOLLAR_REFERENCE.md#ref-dollar-env-set) for a helper until a repeat explains it. Use a variable exported before start when you need it to be sure.
 
 ## Edge cases and surprises
 
 - Our own earlier result and the new runs disagree. Both are kept in 46 RESULTS.md.
 - In modes O and R the mod never sets the variable, so an empty `WAYS_MARKER=` there means nothing.
-- The mod's hook that sets the variable is in `session.start`. A helper starts later. The first run may differ in timing. Not shown.
+- The mod's hook that sets the variable is in [`session.start`](../DOLLAR_REFERENCE.md#ref-session-start). A helper starts later. The first run may differ in timing. Not shown.
 - Settings the mod patches with `settings.read` (the `env` key) did not reach Bash at all: see [settings-a-mod-cannot-change.md](settings-a-mod-cannot-change.md), row `env`.
 
 ## How to rerun
@@ -66,3 +70,5 @@ WAYS_TARGET=main WAYS_MODE=P sh 46-helper-input-ways/run.sh
 ```
 
 The control needs an exported variable and a prompt that asks the helper to run the echo. Run: `WAYS_MARKER=X WAYS_MODE=O claude -p --model haiku --dangerously-skip-permissions --plugin-dir 46-helper-input-ways/mod "<ask one helper to run the echo>"`.
+
+[← Tested behavior](README.md) · [All demos](../../README.md#demos)

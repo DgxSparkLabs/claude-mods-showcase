@@ -1,5 +1,9 @@
 # Settings a mod cannot change
 
+[← Tested behavior](README.md) · [All demos](../../README.md#demos)
+
+🔌 **Proven by:** [demo 44 Settings reach](../../44-settings-reach/) · [all 46 rows: 44 RESULTS.md](../../44-settings-reach/RESULTS.md) · [the mod](../../44-settings-reach/mod/hooks/register.ts)
+
 **Settings a mod patches through settings.read.** 46 behaviours tested, 3 sessions each (12 WORKS, 22 NO EFFECT, 12 CANNOT OBSERVE). Nine examples shown. The hook is the same for every row: `on('settings.read', async ($, e, next) => { const r = await next(e); const value = { ...r.value, ...PATCH }; return { value } })` (register.ts:27-33). Only PATCH changes.
 
 Legend: ✅ works, ❌ no effect, ➖ cannot observe.
@@ -33,7 +37,7 @@ The same value in the patch would act the same as in the user's `settings.json`.
   - MOD: a mod whose `settings.read` hook returns `{ value: { ...r.value, ...patch } }`.
   - FILE: the same value in the session's own `settings.json`. It proves we can see the effect.
   - PROC (env keys): a real process variable.
-- We read the effect from what the mod cannot fake: the stream-json `init` line, tool results, a file a command wrote, or the engine's own `$.session.usage` numbers.
+- We read the effect from what the mod cannot fake: the stream-json `init` line, tool results, a file a command wrote, or the engine's own [`$.session.usage`](../DOLLAR_REFERENCE.md#ref-dollar-session-usage) numbers.
 - Commands: `python3 44-settings-reach/verify.py --only '<key>'` for one row; `python3 44-settings-reach/verify.py` for all.
 
 ## What happened
@@ -80,7 +84,7 @@ A mod cannot move the compaction window, turn auto-compaction off, or change its
 
 ## Edge cases and surprises
 
-- The mod sees its own patch when it reads back (`$.settings.read()`). That is not proof of effect. Three rows say the patch is there and the engine ignores it.
+- The mod sees its own patch when it reads back ([`$.settings.read()`](../DOLLAR_REFERENCE.md#ref-dollar-settings-read)). That is not proof of effect. Three rows say the patch is there and the engine ignores it.
 - Pattern, not proven: keys that work are read late; keys that do not work are read at startup. These runs do not show the cause.
 - `env.CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` could not be observed by the breakdown number: it ignores the percent in every arm, including a real process variable. Only the "fires" row can show it.
 - `attribution` and `language` depend on what the model writes. Model-dependent.
@@ -94,3 +98,5 @@ cd 44-settings-reach
 python3 verify.py --only 'autoCompactWindow'
 python3 verify.py
 ```
+
+[← Tested behavior](README.md) · [All demos](../../README.md#demos)

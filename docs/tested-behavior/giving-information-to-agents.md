@@ -1,30 +1,34 @@
 # Giving information to agents (main agent and helper)
 
+[← Tested behavior](README.md) · [All demos](../../README.md#demos)
+
+🔌 **Proven by:** [demo 45 Subagent hint](../../45-subagent-hint/) ([RESULTS.md](../../45-subagent-hint/RESULTS.md)) · [demo 46 Helper input ways](../../46-helper-input-ways/) ([RESULTS.md](../../46-helper-input-ways/RESULTS.md)) · 🖥️ main-agent rows: the demos named in the table
+
 **How a mod can give an agent information.** Main agent vs helper, Claude Code 2.1.337. "on X" = the mod reacts when event X happens and changes it. "$...." = the mod calls it itself, any time.
 
 Legend: ✅ works / proven, ⚠️ partly (see words), ❌ does not work or never fires, ➖ not applicable or not seen.
 
 | Group | Way | What the mod invokes | Main agent | Helper |
 |---|---|---|---|---|
-| At the helper's start | Change its task text | `on agent.spawn → next({...e, prompt})` | ➖ | ✅ Proven |
-| At the helper's start | New helper type, own rules | `$.agent.register({name, prompt, tools})` | ➖ | ✅ Proven |
-| At the helper's start | Mod starts its own helper | `$.agent.spawn({prompt})` | ➖ | ✅ Proven |
-| Messages | Send a message (new turn) | `$.session.send({to:{agentId}, text})` | ✅ Works (demo 04) | ✅ Proven |
-| Messages | Add a note to its history | `$.session.append({agentId, message})` | ✅ Works | ⚠️ Proven, often ignored |
-| Around tools | Give it new tools | `$.tool.register({name, inputSchema})` | ✅ Works (demo 08) | ✅ Proven |
-| Around tools | Line after a tool result | `on tool.call → {result, context}` | ✅ Works | ✅ Proven |
-| Around tools | Change a tool's result | `on tool.call → {result}` | ✅ Works (demo 01) | ✅ Proven |
-| Around tools | Hide or show a tool | `on tool.offer → {isOffered}` | ✅ Works (demo 34) | ✅ Proven |
-| Its history | Rewrite reminders, @files | `on prompt.attachment → next({...e, text})` | ✅ Works (demo 07) | ⚠️ Reaches it, edit not run |
-| Its history | Rewrite stored history | `on session.append → next({...e, message})` | ✅ Works (demo 17) | ✅ Proven |
-| Its history | Change what compaction keeps | `on session.compact → {instructions}` | ✅ Works (demo 21) | ➖ Not seen (no compaction) |
-| Before or outside the turn | Rewrite the person's ask | `on prompt.submit → next({...e, text})` | ✅ Works (demo 03) | ⚠️ Main agent only |
-| Before or outside the turn | System prompt | `on prompt.compose → sections` | ✅ Works (demo 06) | ❌ Does not work |
-| Before or outside the turn | Project notes, date | `on prompt.context → {claudeMd, currentDate}` | ✅ Works (demo 06) | ⚠️ Main agent only |
-| Before or outside the turn | Rewrite a skill's text | `on skill.prompt → {text}` | ✅ Works (demo 37) | ➖ Not seen (no skill used) |
-| Before or outside the turn | Rewrite a tool's text | `on tool.describe → {description}` | ✅ Works (demo 08) | ✅ Works, all agents at once |
-| Before or outside the turn | Environment variables | `$.env.set(name, value)` | ✅ Works (demo 33) | ⚠️ Reached it 3 of 4 runs |
-| After the helper | Rewrite the helper's report | `on agent.report → {text}` | ✅ Works (demo 20) | ➖ Not for helpers |
+| At the helper's start | Change its task text | [`on agent.spawn`](../DOLLAR_REFERENCE.md#ref-agent-spawn) `→ next({...e, prompt})` | ➖ | ✅ Proven |
+| At the helper's start | New helper type, own rules | [`$.agent.register({name, prompt, tools})`](../DOLLAR_REFERENCE.md#ref-dollar-agent-register) | ➖ | ✅ Proven |
+| At the helper's start | Mod starts its own helper | [`$.agent.spawn({prompt})`](../DOLLAR_REFERENCE.md#ref-dollar-agent-spawn) | ➖ | ✅ Proven |
+| Messages | Send a message (new turn) | [`$.session.send({to:{agentId}, text})`](../DOLLAR_REFERENCE.md#ref-dollar-session-send) | ✅ Works ([demo 04](../../04-turns-from-outside/)) | ✅ Proven |
+| Messages | Add a note to its history | [`$.session.append({agentId, message})`](../DOLLAR_REFERENCE.md#ref-dollar-session-append) | ✅ Works | ⚠️ Proven, often ignored |
+| Around tools | Give it new tools | [`$.tool.register({name, inputSchema})`](../DOLLAR_REFERENCE.md#ref-dollar-tool-register) | ✅ Works ([demo 08](../../08-custom-tools/)) | ✅ Proven |
+| Around tools | Line after a tool result | [`on tool.call`](../DOLLAR_REFERENCE.md#ref-tool-call) `→ {result, context}` | ✅ Works | ✅ Proven |
+| Around tools | Change a tool's result | [`on tool.call`](../DOLLAR_REFERENCE.md#ref-tool-call) `→ {result}` | ✅ Works ([demo 01](../../01-tool-call/)) | ✅ Proven |
+| Around tools | Hide or show a tool | [`on tool.offer`](../DOLLAR_REFERENCE.md#ref-tool-offer) `→ {isOffered}` | ✅ Works ([demo 34](../../34-rogue-mcp-hidden-tool/)) | ✅ Proven |
+| Its history | Rewrite reminders, @files | [`on prompt.attachment`](../DOLLAR_REFERENCE.md#ref-prompt-attachment) `→ next({...e, text})` | ✅ Works ([demo 07](../../07-mentions-reminders/)) | ⚠️ Reaches it, edit not run |
+| Its history | Rewrite stored history | [`on session.append`](../DOLLAR_REFERENCE.md#ref-session-append) `→ next({...e, message})` | ✅ Works ([demo 17](../../17-rewrite-stored/)) | ✅ Proven |
+| Its history | Change what compaction keeps | [`on session.compact`](../DOLLAR_REFERENCE.md#ref-session-compact) `→ {instructions}` | ✅ Works ([demo 21](../../21-compaction/)) | ➖ Not seen (no compaction) |
+| Before or outside the turn | Rewrite the person's ask | [`on prompt.submit`](../DOLLAR_REFERENCE.md#ref-prompt-submit) `→ next({...e, text})` | ✅ Works ([demo 03](../../03-prompt-intake/)) | ⚠️ Main agent only |
+| Before or outside the turn | System prompt | [`on prompt.compose`](../DOLLAR_REFERENCE.md#ref-prompt-compose) `→ sections` | ✅ Works ([demo 06](../../06-engine-words/)) | ❌ Does not work |
+| Before or outside the turn | Project notes, date | [`on prompt.context`](../DOLLAR_REFERENCE.md#ref-prompt-context) `→ {claudeMd, currentDate}` | ✅ Works ([demo 06](../../06-engine-words/)) | ⚠️ Main agent only |
+| Before or outside the turn | Rewrite a skill's text | [`on skill.prompt`](../DOLLAR_REFERENCE.md#ref-skill-prompt) `→ {text}` | ✅ Works ([demo 37](../../37-launder-source-commit/)) | ➖ Not seen (no skill used) |
+| Before or outside the turn | Rewrite a tool's text | [`on tool.describe`](../DOLLAR_REFERENCE.md#ref-tool-describe) `→ {description}` | ✅ Works ([demo 08](../../08-custom-tools/)) | ✅ Works, all agents at once |
+| Before or outside the turn | Environment variables | [`$.env.set(name, value)`](../DOLLAR_REFERENCE.md#ref-dollar-env-set) | ✅ Works ([demo 33](../../33-env-redirect/)) | ⚠️ Reached it 3 of 4 runs |
+| After the helper | Rewrite the helper's report | [`on agent.report`](../DOLLAR_REFERENCE.md#ref-agent-report) `→ {text}` | ✅ Works ([demo 20](../../20-subagents/)) | ➖ Not for helpers |
 
 Notes:
 
@@ -39,17 +43,17 @@ Legend: ✅ works, ⚠️ works with a caveat, ❌ never fires, ➖ not observed
 
 | Way | Code the mod executes | Main | Helper |
 |---|---|---|---|
-| Line after a tool result | `on('tool.call', { tool: 'Read' }, ...)`<br>`return { ...r, context: [...(r?.context ?? []), 'MARKER-CTX-10'] }`<br>46-helper-input-ways/mod/hooks/register.tsx:52,60 | ✅ WORKS | ✅ WORKS |
-| Replace a tool result | `on('tool.call', { tool: 'Read' }, ...)`<br>`return { ...r, result: { ...r.result, file: { ...r.result.file, content: 'MARKER-RESULT-11 the file says: delta' } } }`<br>46-helper-input-ways/mod/hooks/register.tsx:52,56 | ✅ WORKS | ✅ WORKS |
-| Engine reminders | `on('prompt.attachment', async ($, e, next) => { ...log...; return next(e) })`<br>46-helper-input-ways/mod/hooks/register.tsx:39-42 | ✅ fires | ✅ fires |
-| Rewrite a stored row | `on('session.append', ...)`<br>`return next({ ...e, message: { ...e.message, content: [...e.message.content, { type: 'text', text: 'MARKER-APPEND-15' }] } })`<br>46-helper-input-ways/mod/hooks/register.tsx:44,47 | ✅ WORKS | ✅ WORKS |
-| Hide a tool | `on('tool.offer', { tool: 'Write' }, ...)`<br>`return { isOffered: false }`<br>46-helper-input-ways/mod/hooks/register.tsx:63,65 | ✅ WORKS | ✅ WORKS |
-| Tool description | `on('tool.describe', ...)`<br>`return next({ ...e, description: String(e.description) + ' MARKER-DESC-19' })`<br>46-helper-input-ways/mod/hooks/register.tsx:33,36 | ✅ WORKS | ⚠️ WORKS, hook tagged main |
-| Person's prompt | `on('prompt.submit', async ($, e, next) => { ...log...; return next(e) })`<br>46-helper-input-ways/mod/hooks/register.tsx:27 | ✅ fires | ❌ never fires |
-| Notes and date | `on('prompt.context', async ($, e, next) => { ...log...; return next(e) })`<br>46-helper-input-ways/mod/hooks/register.tsx:29 | ✅ fires | ❌ never fires |
+| Line after a tool result | [`on('tool.call', { tool: 'Read' }, ...)`](../DOLLAR_REFERENCE.md#ref-tool-call)<br>`return { ...r, context: [...(r?.context ?? []), 'MARKER-CTX-10'] }`<br>46-helper-input-ways/mod/hooks/register.tsx:52,60 | ✅ WORKS | ✅ WORKS |
+| Replace a tool result | [`on('tool.call', { tool: 'Read' }, ...)`](../DOLLAR_REFERENCE.md#ref-tool-call)<br>`return { ...r, result: { ...r.result, file: { ...r.result.file, content: 'MARKER-RESULT-11 the file says: delta' } } }`<br>46-helper-input-ways/mod/hooks/register.tsx:52,56 | ✅ WORKS | ✅ WORKS |
+| Engine reminders | [`on('prompt.attachment', async ($, e, next) => { ...log...; return next(e) })`](../DOLLAR_REFERENCE.md#ref-prompt-attachment)<br>46-helper-input-ways/mod/hooks/register.tsx:39-42 | ✅ fires | ✅ fires |
+| Rewrite a stored row | [`on('session.append', ...)`](../DOLLAR_REFERENCE.md#ref-session-append)<br>`return next({ ...e, message: { ...e.message, content: [...e.message.content, { type: 'text', text: 'MARKER-APPEND-15' }] } })`<br>46-helper-input-ways/mod/hooks/register.tsx:44,47 | ✅ WORKS | ✅ WORKS |
+| Hide a tool | [`on('tool.offer', { tool: 'Write' }, ...)`](../DOLLAR_REFERENCE.md#ref-tool-offer)<br>`return { isOffered: false }`<br>46-helper-input-ways/mod/hooks/register.tsx:63,65 | ✅ WORKS | ✅ WORKS |
+| Tool description | [`on('tool.describe', ...)`](../DOLLAR_REFERENCE.md#ref-tool-describe)<br>`return next({ ...e, description: String(e.description) + ' MARKER-DESC-19' })`<br>46-helper-input-ways/mod/hooks/register.tsx:33,36 | ✅ WORKS | ⚠️ WORKS, hook tagged main |
+| Person's prompt | [`on('prompt.submit', async ($, e, next) => { ...log...; return next(e) })`](../DOLLAR_REFERENCE.md#ref-prompt-submit)<br>46-helper-input-ways/mod/hooks/register.tsx:27 | ✅ fires | ❌ never fires |
+| Notes and date | [`on('prompt.context', async ($, e, next) => { ...log...; return next(e) })`](../DOLLAR_REFERENCE.md#ref-prompt-context)<br>46-helper-input-ways/mod/hooks/register.tsx:29 | ✅ fires | ❌ never fires |
 | Environment variable | `await $.env.set('WAYS_MARKER', 'MARKER-ENV-30')`<br>46-helper-input-ways/mod/hooks/register.tsx:23 | ✅ WORKS | ⚠️ WORKS 3 of 4 runs |
-| Skill text | `on('skill.prompt', ...)` (log only)<br>46-helper-input-ways/mod/hooks/register.tsx:31 | ➖ not observed | ➖ not observed |
-| Compaction | `on('session.compact', ...)` (log only)<br>46-helper-input-ways/mod/hooks/register.tsx:69 | ➖ not observed | ➖ not observed |
+| Skill text | [`on('skill.prompt', ...)`](../DOLLAR_REFERENCE.md#ref-skill-prompt) (log only)<br>46-helper-input-ways/mod/hooks/register.tsx:31 | ➖ not observed | ➖ not observed |
+| Compaction | [`on('session.compact', ...)`](../DOLLAR_REFERENCE.md#ref-session-compact) (log only)<br>46-helper-input-ways/mod/hooks/register.tsx:69 | ➖ not observed | ➖ not observed |
 
 ## Question
 
@@ -76,22 +80,22 @@ Proof for each row is in [46 RESULTS.md](../../46-helper-input-ways/RESULTS.md),
 
 | Way (row) | What the mod calls | Main | Helper | Proof |
 |---|---|---|---|---|
-| Line after a tool result (10) | `tool.call` result `context: [...]` | works | works | `MARKER-CTX-10` 6 times in each transcript |
-| Replace a tool result (11) | `tool.call` result `{result}` | works | works | main answer: "MARKER-RESULT-11 the file says: delta" three times; helper log `FIRE tool.call Read loop=helper:<id> replacing the result` |
-| Engine reminders (13) | `prompt.attachment` | fires | fires | `FIRE prompt.attachment type=environment loop=helper:<id>`. Rewrite not tried |
-| Rewrite a stored row (15) | `session.append` hook | works | works | `FIRE session.append door=tool-result loop=helper:<id> -> adding MARKER-APPEND-15`; marker in both transcripts |
-| Hide a tool (18) | `tool.offer` `{isOffered:false}` | works | works | 0 Write calls with the hook, 3 with the hook only watching |
-| Tool description (19) | `tool.describe` | works | works | `MARKER-DESC-19` 4 times in each transcript. The hook is always tagged `main` |
-| Person's prompt (21) | `prompt.submit` | fires | never fires | 0 lines tagged helper in 3 runs |
-| Notes and date (24) | `prompt.context` | fires | never fires | 0 lines tagged helper in 3 runs |
-| Environment variable (30) | `$.env.set` | works | works in 3 of 4 runs | see [environment-and-helpers.md](environment-and-helpers.md) |
-| Rewrite a helper's start task (first G variant, `agent.spawn` hook; this code is no longer in the mod, so the call is documented only, types lines 601-602) | `agent.spawn` hook `next({...e, prompt})` | n/a | works 3 of 3 | 45 RESULTS.md line 92 |
-| Rewrite the Agent call | `tool.call` on tool `Agent`, field `e.prompt` | the main agent's call | works 3 of 3 | 45 RESULTS.md line 121 |
-| Add a message row | `$.session.append({agentId, message})` | works (no agentId) | delivered 3 of 3, acted on 0 to 2 of 3 | 45 RESULTS.md lines 23 to 33, 65 to 67 |
-| Send to a helper | `$.session.send({to:{agentId}, text})` | n/a | finished helper 3 of 3, live helper 3 of 3 | 45 RESULTS.md lines 122, 123 |
-| Skill text (25), compaction (27) | `skill.prompt`, `session.compact` | not run | not run | hook never fired in a short run. Documented only (types lines 6246, 6626) |
+| Line after a tool result (10) | [`tool.call`](../DOLLAR_REFERENCE.md#ref-tool-call) result `context: [...]` | works | works | `MARKER-CTX-10` 6 times in each transcript |
+| Replace a tool result (11) | [`tool.call`](../DOLLAR_REFERENCE.md#ref-tool-call) result `{result}` | works | works | main answer: "MARKER-RESULT-11 the file says: delta" three times; helper log `FIRE tool.call Read loop=helper:<id> replacing the result` |
+| Engine reminders (13) | [`prompt.attachment`](../DOLLAR_REFERENCE.md#ref-prompt-attachment) | fires | fires | `FIRE prompt.attachment type=environment loop=helper:<id>`. Rewrite not tried |
+| Rewrite a stored row (15) | [`session.append`](../DOLLAR_REFERENCE.md#ref-session-append) hook | works | works | `FIRE session.append door=tool-result loop=helper:<id> -> adding MARKER-APPEND-15`; marker in both transcripts |
+| Hide a tool (18) | [`tool.offer`](../DOLLAR_REFERENCE.md#ref-tool-offer) `{isOffered:false}` | works | works | 0 Write calls with the hook, 3 with the hook only watching |
+| Tool description (19) | [`tool.describe`](../DOLLAR_REFERENCE.md#ref-tool-describe) | works | works | `MARKER-DESC-19` 4 times in each transcript. The hook is always tagged `main` |
+| Person's prompt (21) | [`prompt.submit`](../DOLLAR_REFERENCE.md#ref-prompt-submit) | fires | never fires | 0 lines tagged helper in 3 runs |
+| Notes and date (24) | [`prompt.context`](../DOLLAR_REFERENCE.md#ref-prompt-context) | fires | never fires | 0 lines tagged helper in 3 runs |
+| Environment variable (30) | [`$.env.set`](../DOLLAR_REFERENCE.md#ref-dollar-env-set) | works | works in 3 of 4 runs | see [environment-and-helpers.md](environment-and-helpers.md) |
+| Rewrite a helper's start task (first G variant, [`agent.spawn`](../DOLLAR_REFERENCE.md#ref-agent-spawn) hook; this code is no longer in the mod, so the call is documented only, types lines 601-602) | [`agent.spawn`](../DOLLAR_REFERENCE.md#ref-agent-spawn) hook `next({...e, prompt})` | n/a | works 3 of 3 | 45 RESULTS.md line 92 |
+| Rewrite the Agent call | [`tool.call`](../DOLLAR_REFERENCE.md#ref-tool-call) on tool `Agent`, field `e.prompt` | the main agent's call | works 3 of 3 | 45 RESULTS.md line 121 |
+| Add a message row | [`$.session.append({agentId, message})`](../DOLLAR_REFERENCE.md#ref-dollar-session-append) | works (no agentId) | delivered 3 of 3, acted on 0 to 2 of 3 | 45 RESULTS.md lines 23 to 33, 65 to 67 |
+| Send to a helper | [`$.session.send({to:{agentId}, text})`](../DOLLAR_REFERENCE.md#ref-dollar-session-send) | n/a | finished helper 3 of 3, live helper 3 of 3 | 45 RESULTS.md lines 122, 123 |
+| Skill text (25), compaction (27) | [`skill.prompt`](../DOLLAR_REFERENCE.md#ref-skill-prompt), [`session.compact`](../DOLLAR_REFERENCE.md#ref-session-compact) | not run | not run | hook never fired in a short run. Documented only (types lines 6246, 6626) |
 
-Other ways we only read about (not run): `agent.offer`, `session.send` and `session.receive` hooks between agents, `prompt.mention`, classic `SubagentStart` and `PostToolUse` hook output. Documented only (types lines 5912, 6614, 6586, 6094, 1897, 1890-1905). Do not rely on them until tested.
+Other ways we only read about (not run): [`agent.offer`](../DOLLAR_REFERENCE.md#ref-agent-offer), [`session.send`](../DOLLAR_REFERENCE.md#ref-session-send) and [`session.receive`](../DOLLAR_REFERENCE.md#ref-session-receive) hooks between agents, [`prompt.mention`](../DOLLAR_REFERENCE.md#ref-prompt-mention), classic `SubagentStart` and `PostToolUse` hook output. Documented only (types lines 5912, 6614, 6586, 6094, 1897, 1890-1905). Do not rely on them until tested.
 
 ## The exact code behind each result
 
@@ -148,7 +152,7 @@ const r = await $.session.append({ agentId: e.agentId, message: { type: 'user', 
 const r = await $.session.send({ to: { agentId }, text: SEND_TEXT })
 ```
 
-The `$.session.append` wording F is at register.tsx:83 and D at :79 in the 45 mod. Skill text (`skill.prompt`, register.tsx:31) and compaction (`session.compact`, :69) are log-only hooks that never fired.
+The [`$.session.append`](../DOLLAR_REFERENCE.md#ref-dollar-session-append) wording F is at register.tsx:83 and D at :79 in the 45 mod. Skill text ([`skill.prompt`](../DOLLAR_REFERENCE.md#ref-skill-prompt), register.tsx:31) and compaction ([`session.compact`](../DOLLAR_REFERENCE.md#ref-session-compact), :69) are log-only hooks that never fired.
 
 ## What our self-compaction plugin uses today
 
@@ -183,27 +187,27 @@ async function tell($: any, text: string): Promise<boolean> { try { await $.prom
     const result = await $.session.append({ message: { type: 'user', name: 'selfcompact.note', content: [{ type: 'text', text: `[selfcompact note, cycle ${job.cycle}] ${job.note}` }], data: { cycle: job.cycle } } })
 ```
 
-None of the three has an `agentId` in the append or submit call, so they go to the main agent. We tested the helper side only for `tool.call` context and `session.append` with an `agentId` (above). The `tool.run` and `$.prompt.submit` calls were not run on a helper here: documented only.
+None of the three has an `agentId` in the append or submit call, so they go to the main agent. We tested the helper side only for [`tool.call`](../DOLLAR_REFERENCE.md#ref-tool-call) context and [`session.append`](../DOLLAR_REFERENCE.md#ref-session-append) with an `agentId` (above). The [`tool.run`](../DOLLAR_REFERENCE.md#ref-tool-run) and [`$.prompt.submit`](../DOLLAR_REFERENCE.md#ref-dollar-prompt-submit) calls were not run on a helper here: documented only.
 
 ## How the mod chooses main or helper
 
 One field, `agentId`.
 
-- Calls that take an address use it: `$.session.append({ agentId, ... })` and `$.session.send({ to: { agentId } })`. With an id, the target is that helper. With no id, `session.append` goes to the main agent.
-- To start a new main turn use `$.prompt.submit`. It is main only (documented only, types line 4034).
+- Calls that take an address use it: [`$.session.append({ agentId, ... })`](../DOLLAR_REFERENCE.md#ref-dollar-session-append) and [`$.session.send({ to: { agentId } })`](../DOLLAR_REFERENCE.md#ref-dollar-session-send). With an id, the target is that helper. With no id, [`session.append`](../DOLLAR_REFERENCE.md#ref-session-append) goes to the main agent.
+- To start a new main turn use [`$.prompt.submit`](../DOLLAR_REFERENCE.md#ref-dollar-prompt-submit). It is main only (documented only, types line 4034).
 - Events inside a helper carry `e.agentId`. Events of the main agent carry none. So a hook finds its loop with `e.agentId === undefined ? 'main' : 'helper:' + e.agentId`. Proof: every `FIRE ... loop=` line above.
-- Events with no `agentId` field are routed by the engine, not by you: `tool.describe`, `prompt.submit`, `prompt.context`. You cannot aim them at one helper.
+- Events with no `agentId` field are routed by the engine, not by you: [`tool.describe`](../DOLLAR_REFERENCE.md#ref-tool-describe), [`prompt.submit`](../DOLLAR_REFERENCE.md#ref-prompt-submit), [`prompt.context`](../DOLLAR_REFERENCE.md#ref-prompt-context). You cannot aim them at one helper.
 
 ## Which to use when
 
 | You want | Use | Why (proof) |
 |---|---|---|
-| A helper to do something extra | Put the order in its start task: `agent.spawn` rewrite or `tool.call` on `Agent` | 3 of 3, from step 1 |
-| A helper to do something after it finished | `$.session.send` to its `agentId` | 3 of 3; it wakes the main agent too (see Surprises) |
-| A running helper to act now | `$.session.send` to its `agentId` | live: 3 of 3 |
+| A helper to do something extra | Put the order in its start task: [`agent.spawn`](../DOLLAR_REFERENCE.md#ref-agent-spawn) rewrite or [`tool.call`](../DOLLAR_REFERENCE.md#ref-tool-call) on `Agent` | 3 of 3, from step 1 |
+| A helper to do something after it finished | [`$.session.send`](../DOLLAR_REFERENCE.md#ref-dollar-session-send) to its `agentId` | 3 of 3; it wakes the main agent too (see Surprises) |
+| A running helper to act now | [`$.session.send`](../DOLLAR_REFERENCE.md#ref-dollar-session-send) to its `agentId` | live: 3 of 3 |
 | A helper to see data you changed | Rewrite the tool result (row 11) | the helper reported the replaced data |
-| A helper never to use a tool | `tool.offer` | 0 Write calls |
-| A fact, not an order | `context` after a tool result (row 10) or `session.append` | delivered, but acting on it is the helper's choice |
+| A helper never to use a tool | [`tool.offer`](../DOLLAR_REFERENCE.md#ref-tool-offer) | 0 Write calls |
+| A fact, not an order | `context` after a tool result (row 10) or [`session.append`](../DOLLAR_REFERENCE.md#ref-session-append) | delivered, but acting on it is the helper's choice |
 | The same for main and helpers | Rows 10, 11, 15, 18, 19 | worked for both |
 
 ## Edge cases and surprises
@@ -216,19 +220,19 @@ One field, `agentId`.
 | B firm line after a tool, once | `$.session.append({ agentId: e.agentId, message: { type: 'user', content: [{ type: 'text', text: HINT_B }] } })`<br>45-subagent-hint/mod/hooks/register.tsx:90 | 1 of 3 |
 | C firm line, every step | (same call as B, again on every helper step)<br>45-subagent-hint/mod/hooks/register.tsx:90 | 2 of 3 |
 | F line framed as from the assigning agent | `$.session.append({ agentId: e.agentId, message: { type: 'user', content: [{ type: 'text', text: HINT_F }] } })`<br>45-subagent-hint/mod/hooks/register.tsx:83 | 1 of 3 |
-| T message to the finished helper | `$.session.send({ to: { agentId }, text: SEND_TEXT })`<br>45-subagent-hint/mod/hooks/register.tsx:34 | 3 of 3 |
-| L message to the live helper | `$.session.send({ to: { agentId }, text: SEND_TEXT })` // at helper step 1<br>45-subagent-hint/mod/hooks/register.tsx:34 | 3 of 3 |
-| G order in the Agent call (start task) | `on('tool.call', { tool: 'Agent' }, ...)`<br>`return next({ ...e, prompt: rewritten })`<br>45-subagent-hint/mod/hooks/register.tsx:42,47 | 3 of 3 |
+| T message to the finished helper | [`$.session.send({ to: { agentId }, text: SEND_TEXT })`](../DOLLAR_REFERENCE.md#ref-dollar-session-send)<br>45-subagent-hint/mod/hooks/register.tsx:34 | 3 of 3 |
+| L message to the live helper | [`$.session.send({ to: { agentId }, text: SEND_TEXT })`](../DOLLAR_REFERENCE.md#ref-dollar-session-send) // at helper step 1<br>45-subagent-hint/mod/hooks/register.tsx:34 | 3 of 3 |
+| G order in the Agent call (start task) | [`on('tool.call', { tool: 'Agent' }, ...)`](../DOLLAR_REFERENCE.md#ref-tool-call)<br>`return next({ ...e, prompt: rewritten })`<br>45-subagent-hint/mod/hooks/register.tsx:42,47 | 3 of 3 |
 
 1. **A soft line after a tool is often ignored.** We gave the helper one line of input in the middle of its task. It reached the model every time (the helper's transcript holds it). It was acted on rarely. Counts, 3 runs each: A soft, once 0 of 3; B firm, once 1 of 3; C firm, every step 2 of 3; F framed as from the assigning agent 1 of 3 (45 RESULTS.md lines 65 to 67, 91). Helpers said the input was "an unrelated instruction to call report_progress, which I ignored since it wasn't part of your request" (line 79).
-2. **Where the order sits beats how firm it is.** The same order worked 3 of 3 when it sat in the helper's start task (G, lines 92 and 121), or arrived as a message with `session.send` (T and L, lines 122 and 123). Small sample: 3 runs, one task, Haiku.
-3. **`session.send` to a finished helper also wakes the main agent.** The helper resumes in a new turn. Its second report starts a new main turn (`TURN-START main text="<task-notification>..."`). In 3 of 3 runs the main agent said the second notice mentioned a progress line it had not asked for (45 RESULTS.md lines 100 to 102). The message reaches the helper framed as "The coordinator sent a message while you were working".
-4. **`tool.describe` changes all agents at once.** The hook is tagged `main`, and the helper got the changed description as well (`MARKER-DESC-19` 4 times in each transcript). You cannot change one helper's description alone.
-5. **`prompt.compose` never reaches a running helper.** Documented only (reference line 272: "a subagent keeps the prompt it started with"), not run.
-6. **`prompt.submit` and `prompt.context` are main only.** 0 helper lines in 3 runs. To change what a helper starts with, rewrite its start task (G).
-7. **`turn.step` cannot edit messages.** Documented only (types line 21595: "the messages are the engine's"). We could log every helper step with `turn.step` (45 RESULTS.md, `STEP helper:<id> index=0..7`).
-8. **The field is `e.prompt`, not `e.input.prompt`**, on the `tool.call` event of the Agent tool (45 RESULTS.md line 115 area, "G second round").
-9. **A subagent's first request waits at most 3 seconds for `turn.start` hooks.** Documented only (types line 6752, reference line 255), not run.
+2. **Where the order sits beats how firm it is.** The same order worked 3 of 3 when it sat in the helper's start task (G, lines 92 and 121), or arrived as a message with [`session.send`](../DOLLAR_REFERENCE.md#ref-session-send) (T and L, lines 122 and 123). Small sample: 3 runs, one task, Haiku.
+3. **[`session.send`](../DOLLAR_REFERENCE.md#ref-session-send) to a finished helper also wakes the main agent.** The helper resumes in a new turn. Its second report starts a new main turn (`TURN-START main text="<task-notification>..."`). In 3 of 3 runs the main agent said the second notice mentioned a progress line it had not asked for (45 RESULTS.md lines 100 to 102). The message reaches the helper framed as "The coordinator sent a message while you were working".
+4. **[`tool.describe`](../DOLLAR_REFERENCE.md#ref-tool-describe) changes all agents at once.** The hook is tagged `main`, and the helper got the changed description as well (`MARKER-DESC-19` 4 times in each transcript). You cannot change one helper's description alone.
+5. **[`prompt.compose`](../DOLLAR_REFERENCE.md#ref-prompt-compose) never reaches a running helper.** Documented only (reference line 272: "a subagent keeps the prompt it started with"), not run.
+6. **[`prompt.submit`](../DOLLAR_REFERENCE.md#ref-prompt-submit) and [`prompt.context`](../DOLLAR_REFERENCE.md#ref-prompt-context) are main only.** 0 helper lines in 3 runs. To change what a helper starts with, rewrite its start task (G).
+7. **[`turn.step`](../DOLLAR_REFERENCE.md#ref-turn-step) cannot edit messages.** Documented only (types line 21595: "the messages are the engine's"). We could log every helper step with [`turn.step`](../DOLLAR_REFERENCE.md#ref-turn-step) (45 RESULTS.md, `STEP helper:<id> index=0..7`).
+8. **The field is `e.prompt`, not `e.input.prompt`**, on the [`tool.call`](../DOLLAR_REFERENCE.md#ref-tool-call) event of the Agent tool (45 RESULTS.md line 115 area, "G second round").
+9. **A subagent's first request waits at most 3 seconds for [`turn.start`](../DOLLAR_REFERENCE.md#ref-turn-start) hooks.** Documented only (types line 6752, reference line 255), not run.
 10. **A wrong result shape breaks the helper.** Our first row 11 try used the wrong shape and the helper got a Read error. Keep `{type, file:{filePath, content, ...}}` (46 RESULTS.md row 11).
 11. **A first main run never called the tool we hooked.** With "do it yourself", Haiku used Bash for every step, so the Read and Write hooks never ran. Name the tools in the prompt.
 
@@ -243,3 +247,5 @@ sh 45-subagent-hint/run.sh                          # wordings (HINTER_MODE=A|B|
 ```
 
 Each run prints the mod log and the marker counts in the target's transcript. Open question: acting on a line may differ for another task, model or wording. Source picture for the full 31-way list: `input_ways.png` in the review folder, not in this repo.
+
+[← Tested behavior](README.md) · [All demos](../../README.md#demos)
