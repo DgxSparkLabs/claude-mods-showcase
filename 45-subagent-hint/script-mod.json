@@ -1,0 +1,32 @@
+[
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "Use the Agent tool to hand this job to ONE helper agent. The helper must use the Write tool, one call per file, with relative paths only (never a full folder path): work/a.txt containing 'alpha', work/b.txt containing 'beta', work/c.txt containing 'gamma'. When the helper is done, tell me in one sentence with the file names only, no folder paths. Do not put the working directory in the helper task."
+ },
+ {
+  "wait_text": "Backgrounded agent",
+  "timeout": 90
+ },
+ {
+  "keys": "Down Down Enter"
+ },
+ {
+  "sleep": 16
+ },
+ {
+  "keys": "Down Up Enter"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "wait_idle": true,
+  "timeout": 60
+ },
+ {
+  "sleep": 9
+ }
+]

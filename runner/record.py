@@ -108,9 +108,9 @@ def render(cast, out, fps):
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument('feature'); p.add_argument('--model', default='haiku')
-    p.add_argument('--claude-args', default='', help='extra flags for claude, e.g. --permission-mode default'); p.add_argument('--env', action='append', default=[]); p.add_argument('--cmd', default='', help='run this shell command in the pane instead of claude (e.g. bash demo.sh); script.json then needs no prompt steps'); p.add_argument('--max-gap', type=float, default=0, help='cut every wait between screen updates to this many seconds (0 = real time)'); p.add_argument('--slow-first', type=int, default=0, help='with --max-gap: keep this many first long waits'); p.add_argument('--hold', type=float, default=0, help='with --max-gap: seconds the last screen stays'); p.add_argument('--cols', type=int, default=110); p.add_argument('--rows', type=int, default=32); p.add_argument('--fps', type=int, default=5)
+    p.add_argument('--claude-args', default='', help='extra flags for claude, e.g. --permission-mode default'); p.add_argument('--env', action='append', default=[]); p.add_argument('--cmd', default='', help='run this shell command in the pane instead of claude (e.g. bash demo.sh); script.json then needs no prompt steps'); p.add_argument('--max-gap', type=float, default=0, help='cut every wait between screen updates to this many seconds (0 = real time)'); p.add_argument('--slow-first', type=int, default=0, help='with --max-gap: keep this many first long waits'); p.add_argument('--hold', type=float, default=0, help='with --max-gap: seconds the last screen stays'); p.add_argument('--script', default='script.json', help='steps file inside FEATURE_DIR'); p.add_argument('--out', default='recording.svg', help='output svg name inside FEATURE_DIR'); p.add_argument('--cols', type=int, default=110); p.add_argument('--rows', type=int, default=32); p.add_argument('--fps', type=int, default=5)
     a = p.parse_args()
-    steps = json.loads((Path(a.feature) / 'script.json').read_text())
+    steps = json.loads((Path(a.feature) / a.script).read_text())
     r = Run(a.feature, a.model, a.cols, a.rows, a.env, a.claude_args, a.cmd)
     try:
         for st in steps: r.step(st)
@@ -118,7 +118,7 @@ def main():
     finally:
         final = r.screen(); r.close()
     if a.max_gap: squeeze(r.cast, a.max_gap, a.slow_first, a.hold)
-    render(r.cast, Path(a.feature).resolve() / 'recording.svg', a.fps)
-    print('recorded', Path(a.feature).resolve() / 'recording.svg'); print('final screen:\n' + final)
+    render(r.cast, Path(a.feature).resolve() / a.out, a.fps)
+    print('recorded', Path(a.feature).resolve() / a.out); print('final screen:\n' + final)
 
 main()
