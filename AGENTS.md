@@ -20,6 +20,8 @@ For the API itself, trust the plugin-authoring skill that ships with Claude Code
 
 Start by opening two or three existing demos. Look at the mod, `script.json`, the README and the recording, and follow the same shape.
 
+Match their style too, not only their sections: the previous/next navigation line, a link from every API name to its anchor in `docs/DOLLAR_REFERENCE.md`, the Behind-the-scenes diagram, and the same icons. The same goes for pages in `docs/tested-behavior/`: link each result to the demo that proves it.
+
 A demo is done when it has all six:
 
 1. **The mod**, in `XX-name/mod/`. `claude plugin validate XX-name/mod` passes.
