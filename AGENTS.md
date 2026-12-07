@@ -29,12 +29,12 @@ A test harness that cannot be recorded (for example a headless check of many set
 - Label every claim: **tested** (with its proof) or **documented only** (types file line, not run).
 - A "does not work" or "does not reach" result needs at least 3 runs before a page states it. A rerun once flipped such a result.
 - Every result shows the exact code the mod executed, as a code block, with `file:line`. Tables show it too, in a code column. Saying where and how is not enough.
-- `docs/tested-behavior/` pages use this layout: Question, What we expected, How we tested, What happened, Conclusion, Edge cases and surprises, How to rerun. Text plus at least one table or diagram. Update the folder's README index when you add a page.
+- `docs/tested-behavior/` pages prefer this layout: Question, What we expected, How we tested, What happened, Conclusion, Edge cases and surprises, How to rerun. Text plus at least one table or diagram. Update the folder's README index when you add a page.
 - When a result is about a helper (subagent), say how the mod targeted it: calls take the helper's `agentId`; events inside a helper carry `e.agentId`; main-agent events carry none.
 
 ## Tables and diagrams
 
-Prefer markdown tables and mermaid diagrams over picture files. Use a picture or an animation when markdown cannot show the thing, for example a terminal recording (recording.svg).
+Prefer markdown tables and mermaid diagrams over picture files. Prefer a picture or an animation when markdown cannot show the thing, for example a terminal recording (recording.svg).
 
 ## Git
 
