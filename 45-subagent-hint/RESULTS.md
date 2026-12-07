@@ -110,3 +110,16 @@ F runs 1 and 3: the line went in 7 times and the helper never called; its report
 ## Still unproven
 
 Only 3 runs per level on haiku with one task and one wording. A different task (no obvious milestone to report), another model or a stronger wording might change whether a helper acts on the input. The 3 runs ran at the same time, so their timestamps overlap.
+
+## G and T, second round (the CTO's exact variants; tool description neutral)
+
+- G now uses a `tool.call` hook on the `Agent` tool: it rewrites the call's `prompt` argument (the arguments sit directly on the event, `e.prompt`, not under `e.input`) and adds "After each file you write, call report_progress with one line on where you are." Log: `REWRITE(G) Agent call prompt: 741 chars -> 822 chars`.
+- T sends "Call report_progress now with one line on where you are." with `$.session.send`. T = after the helper finished; L = live, at helper step 1, while it still runs.
+
+| mode | runs | send / rewrite accepted | helper called report_progress by itself | calls per run |
+|---|---|---|---|---|
+| G (Agent call rewritten) | 3 | 3 of 3 | 3 of 3 | 3, 3, 3 |
+| L (send while helper runs) | 3 | `{"isDelivered":true}` 3 of 3 | 3 of 3 | 1, 1, 1 |
+| T (send after helper finished) | 3 | `{"isDelivered":true}` 3 of 3 | 3 of 3 | 1, 1, 1 |
+
+Counts are `CALL helper:<id> tool=mcp__hinter__report_progress` lines in each run's `hinter.log` (scratch dir printed by `run.sh`). Not read run by run: the helper's transcript copy of the rewritten prompt and how the live message was framed or where its answer went in L.

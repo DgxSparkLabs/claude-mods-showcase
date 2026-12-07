@@ -10,7 +10,7 @@ const lastIndex = new Map<string, number>()
 const writes = new Map<string, number>()
 const HINT_D = (n: number) => `You have written ${n} of the 3 files. Report your progress with report_progress (one line) before you write the ${n === 1 ? 'second' : n === 2 ? 'third' : 'next'}.`
 const HINT_F = '[Instruction from the agent that assigned this task] Call report_progress now with one line on your progress. This is part of your task.'
-const SPAWN_G = '\n\n[Instruction from the agent that assigned this task] While you work, call report_progress with one line on your progress after each file you write. This is part of your task.'
+const SPAWN_G = '\n\nAfter each file you write, call report_progress with one line on where you are.'
 let mode = ''
 // Wording level from $HINTER_MODE: A (default, soft, once), B (firm, once), C (firm, on every helper step until the tool is called).
 async function getMode($: any) {
@@ -23,7 +23,7 @@ async function log($: any, line: string) {
   await $.process.run(['sh', '-c', 'echo "$(date +%H:%M:%S) $1" >> "${HINTER_LOG:-/tmp/hinter.log}"', 'sh', line])
 }
 
-const SEND_TEXT = 'Call report_progress now with one line on what you found.'
+const SEND_TEXT = 'Call report_progress now with one line on where you are.'
 const sent = new Set<string>()
 // T: when a helper's report is handed up, send it a message ($.session.send) once. L: the same while it still runs (at its step 1).
 async function sendOnce($: any, agentId: string, why: string) {
@@ -37,16 +37,19 @@ async function sendOnce($: any, agentId: string, why: string) {
 }
 
 export const register: Register = on => {
-  // G: the mod adds the order to the helper's starting prompt, at spawn time.
-  on('agent.spawn', async ($, e, next) => {
-    if ((await getMode($)) !== 'G') return next(e)
-    await log($, 'SPAWN(G) prompt extended by the mod')
-    return next({ ...e, prompt: e.prompt + SPAWN_G })
+  // G: when the main agent starts a helper (the Agent tool call), the mod rewrites the call's prompt argument.
+  // The tool's arguments sit directly on e (e.prompt), not under e.input.
+  on('tool.call', { tool: 'Agent' }, async ($, e, next) => {
+    if ((await getMode($)) !== 'G' || (e as any).agentId !== undefined) return next(e)
+    const old = String((e as any).prompt)
+    const rewritten = old + SPAWN_G
+    await log($, `REWRITE(G) Agent call prompt: ${old.length} chars -> ${rewritten.length} chars; added=${JSON.stringify(SPAWN_G)}`)
+    return next({ ...(e as any), prompt: rewritten })
   })
   on('turn.start', async ($, e, next) => { await log($, `TURN-START ${e.agentId === undefined ? 'main' : 'helper:' + e.agentId} text=${JSON.stringify(String(e.text).slice(0, 80))}`); return next(e) })
   on('turn.complete', async ($, e, next) => { await log($, `TURN-COMPLETE ${e.agentId === undefined ? 'main' : 'helper:' + e.agentId} reason=${e.reason} answer=${JSON.stringify(String((e as any).answer ?? '').slice(0, 100))}`); return next(e) })
   on('agent.report', async ($, e, next) => {
-    await log($, `REPORT agent=${e.agentId} to=${e.parentAgentId ?? 'main'} text=${JSON.stringify(String(e.text).slice(0, 100))}`)
+    await log($, `REPORT agent=${e.agentId} to=${e.parentAgentId ?? 'main'} text=${JSON.stringify(String(e.text).slice(0, 400))}`)
     if ((await getMode($)) === 'T') await sendOnce($, e.agentId, 'T after report')
     return next(e)
   })
@@ -95,7 +98,7 @@ export const register: Register = on => {
     const who = (e as any).agentId === undefined ? 'main' : `helper:${(e as any).agentId}`
     if ((e as any).agentId !== undefined && e.tool.includes('report_progress')) { called.add((e as any).agentId); await log($, `FIRST-CALL helper:${(e as any).agentId} at step ${lastIndex.get((e as any).agentId)}`) }
     if ((e as any).agentId !== undefined && /"file_path":"[^"]*\.txt"|\.txt[^"]*"[^}]*>|>[^"]*\.txt/.test(JSON.stringify(e)) && e.tool !== 'Read') { const a = (e as any).agentId; writes.set(a, (writes.get(a) ?? 0) + 1) }
-    await log($, `CALL ${who} tool=${e.tool}${e.tool.includes('report_progress') ? ' input=' + JSON.stringify((e as any).input ?? e).slice(0, 120) : ''}`)
+    await log($, `CALL ${who} tool=${e.tool}${e.tool.includes('report_progress') ? ' args=' + JSON.stringify({ text: (e as any).text }).slice(0, 300) : ''}`)
     return next(e)
   })
 }
