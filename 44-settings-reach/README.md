@@ -6,12 +6,60 @@
 
 **The answer: sometimes.** Some changes take effect, others are silently ignored, and the mod cannot tell the difference by reading the setting back.
 
-| The mod changes… | The mod reads back… | Claude Code… |
-|---|---|---|
-| 🎨 the answer style (`outputStyle`) to Explanatory | Explanatory | ✅ follows it: the answers change |
-| 🗜️ when compaction starts (`autoCompactWindow`) to 100,000 tokens | 100,000 | ❌ ignores it: the window does not change |
+The full end result, one row per setting. The same table is on screen in the recording below.
 
-Of 46 settings tested, 12 work, 22 are ignored, and 12 cannot be checked without a screen. The full list is in [RESULTS.md](RESULTS.md).
+<!-- table:start -->
+46 settings tested: 12 work, 22 ignored, 12 can't see (a headless session can't show them). Run with Claude Code 2.1.337 on 2026-12-07, model Haiku. Works first, then ignored, then can't see. Bold rows are the compaction settings. "Plain" is no patch, "with the mod" is the mod's patch, and "settings.json" is the same value written in the user settings file (the control: it shows the setting can take effect).
+
+| setting | the mod wrote | the mod read back | Claude Code used (plain) | Claude Code used (with the mod) | same value in `settings.json` | verdict |
+|---|---|---|---|---|---|---|
+| `outputStyle` | `Explanatory` | `Explanatory` | `default` | `Explanatory` | `Explanatory` | ✅ works |
+| `autoMemoryEnabled` | `false` | `false` | `a path` | `none` | `none` | ✅ works |
+| `sandbox.enabled` | `true` | `true` | `false` | `true` | `true` | ✅ works |
+| `disableBundledSkills` | `true` | `true` | `33 skills` | `16 skills` | `16 skills` | ✅ works |
+| `disableWorkflows` | `true` | `true` | `has Workflow` | `no Workflow` | `no Workflow` | ✅ works |
+| `skillOverrides` | `off` | `off` | `33 skills` | `32 skills` | `32 skills` | ✅ works |
+| `apiKeyHelper` | `echo sk-ant-ap…` | `echo sk-ant-ap…` | `none` | `apiKeyHelper` | `apiKeyHelper` | ✅ works |
+| `hooks` | `{…}` | `{…}` | `no hook run` | `hook ran` | `hook ran` | ✅ works |
+| `attribution` | `Signed-by-sett…` | `Signed-by-sett…` | `plain commit` | `signed commit` | `signed commit` | ✅ works |
+| `language` | `french` | `french` | `Hello there, g…` | `Bonjour !` | `Bonjour !` | ✅ works |
+| `enabledPlugins` | `false` | `false` | `6 plugins` | `5 plugins` | `5 plugins` | ✅ works |
+| `includeGitInstructions` | `false` | `false` | `24,075 tokens` | `23,470 tokens` | `23,470 tokens` | ✅ works |
+| **`autoCompactEnabled`** | `false` | `false` | `on` | `on` | `off` | ❌ ignored |
+| **`autoCompactWindow`** | `100,000` | `100,000` | `1,000,000` | `1,000,000` | `100,000` | ❌ ignored |
+| **`env.CLAUDE_CODE_AUTO_COMPACT_WINDOW`** | `100000` | `100000` | `1,000,000` | `1,000,000` | `100,000` | ❌ ignored |
+| **`env.DISABLE_AUTO_COMPACT`** | `1` | `1` | `on` | `on` | `off` | ❌ ignored |
+| **`fires: window 100000`** | `100000` | `100000` | `no compaction` | `no compaction` | `no compaction` | ❌ ignored |
+| **`fires: pct 50`** | `50` | `50` | `no compaction` | `no compaction` | `compacted` | ❌ ignored |
+| **`fires: autoCompactEnabled false`** | `false` | `false` | `compacted` | `compacted` | `no compaction` | ❌ ignored |
+| `model` | `haiku-5-5` | `haiku-5-5` | `opus-5-5` | `opus-5-5` | `haiku-5-5` | ❌ ignored |
+| `permissions.defaultMode` | `plan` | `plan` | `default` | `default` | `plan` | ❌ ignored |
+| `permissions.additionalDirectories` | `a path` | `a path` | `none` | `none` | `/var/tmp` | ❌ ignored |
+| `autoMemoryDirectory` | `a path` | `<tmp>` | `a path` | `a path` | `a path` | ❌ ignored |
+| `env` | `zebra-4471` | `zebra-4471` | `probe=` | `probe=` | `probe=zebra-44…` | ❌ ignored |
+| `permissions.allow` | `Bash(touch:*)` | `Bash(touch:*)` | `no file` | `no file` | `file made` | ❌ ignored |
+| `permissions.deny` | `Bash(echo:*)` | `Bash(echo:*)` | `hello` | `hello` | `denied` | ❌ ignored |
+| `disableAllHooks` | `true` | `true` | `hook ran` | `hook ran` | `no hook run` | ❌ ignored |
+| `claudeMdExcludes` | `**/CLAUDE.md` | `**/CLAUDE.md` | `QUARTZ-5521` | `QUARTZ-5521` | `(empty)` | ❌ ignored |
+| `disabledMcpjsonServers` | `probe` | `probe` | `probe present` | `probe present` | `probe absent` | ❌ ignored |
+| `deniedMcpServers` | `probe` | `probe` | `probe present` | `probe present` | `probe absent` | ❌ ignored |
+| `disableClaudeAiConnectors` | `true` | `true` | `2 connectors` | `2 connectors` | `0 connectors` | ❌ ignored |
+| `allowedMcpServers` | `other` | `other` | `probe present` | `probe present` | `probe absent` | ❌ ignored |
+| `env.DISABLE_TELEMETRY` | `1` | `1` | `false` | `false` | `true` | ❌ ignored |
+| `env.ANTHROPIC_MODEL` | `haiku-5-5` | `haiku-5-5` | `opus-5-5` | `opus-5-5` | `haiku-5-5` | ❌ ignored |
+| **`env.CLAUDE_AUTOCOMPACT_PCT_OVERRIDE`** | `50` | `50` | `67,000` | `67,000` | `67,000` | ➖ can't see |
+| `availableModels` | `haiku-5-5` | `haiku-5-5` | `opus-5-5` | `opus-5-5` | `opus-5-5` | ➖ can't see |
+| `viewMode` | `verbose` | `verbose` | `default` | `default` | `default` | ➖ can't see |
+| `agent` | `Explore` | `Explore` | `no agent seen` | `no agent seen` | `no agent seen` | ➖ can't see |
+| `fastMode` | `true` | `true` | `off` | `off` | `off` | ➖ can't see |
+| `alwaysThinkingEnabled` | `false` | `false` | `18 think tok` | `49 think tok` | `66 think tok` | ➖ can't see |
+| `enableAllProjectMcpServers` | `true` | `true` | `probe present` | `probe present` | `probe present` | ➖ can't see |
+| `enabledMcpjsonServers` | `probe` | `probe` | `probe present` | `probe present` | `probe present` | ➖ can't see |
+| `claudeMd` | `The organizati…` | `The organizati…` | `(empty)` | `(empty)` | `(empty)` | ➖ can't see |
+| `allowManagedHooksOnly` | `true` | `true` | `hook ran` | `hook ran` | `hook ran` | ➖ can't see |
+| `requiredMinimumVersion` | `99.0.0` | `99.0.0` | `started` | `started` | `started` | ➖ can't see |
+| `forceLoginMethod` | `console` | `console` | `ran, said ok` | `ran, said ok` | `ran, said ok` | ➖ can't see |
+<!-- table:end -->
 
 **Why it matters:** if your mod needs a setting that Claude Code ignores, changing it from the mod does nothing. Tell the person to set it in their `settings.json` instead.
 
@@ -19,22 +67,28 @@ The mod does this with a `settings.read` hook. The types file does not list that
 
 ## What you will see
 
-Three short runs of the same question: "Which shell command lists files here, newest first? Give the command and say why." Each run is labelled on screen and ends with one line from the engine: `answer style: ... | window: ... (source: ...)`.
+One table that fills row by row, live. The mod's test runs every testable setting in real `claude -p` sessions, three sessions at a time. When a setting is done, its row appears. Each row has seven columns:
 
-1. **RUN 1: plain Claude Code, no patch.** The answer style is `Default` and the window is `400,000` (source: Claude Code default). There is no `Insight` block.
-2. **RUN 2: with the mod.** The mod patches `outputStyle` to `Explanatory` and `autoCompactWindow` to 100000. The answer style becomes `Explanatory` and the answer carries an `Insight` block. The window is still `400,000`, although the mod reads back `100,000`. Claude Code ignored that patch.
-3. **RUN 3: no patch, `autoCompactWindow` 100000 written in a `settings.json`.** The window is `100,000`. The setting works when it sits in the file.
+1. **setting**: the settings key.
+2. **mod wrote**: the value the mod put into the setting.
+3. **mod read back**: what the mod reads when it asks for the setting. This only shows that the hook ran.
+4. **used: plain**: what Claude Code used with no mod.
+5. **used: with mod**: what Claude Code used with the mod's patch. Green means it changed as the mod wanted. Red means it did not.
+6. **in settings.json**: what Claude Code used when the same value sits in a user `settings.json`. This is the control: it proves the setting can take effect.
+7. **verdict**: ✅ WORKS (green), ❌ IGNORED (red) or ➖ CAN'T SEE (grey, a headless session cannot show it).
+
+The first two rows are the two settings of the three-run example below (`autoCompactWindow`, then `outputStyle`). At the end the finished table stays on screen with a one-line count.
 
 ![recording](recording.svg)
 
-Runs 1 and 3 load the same mod with no patch. It only reads the engine's own numbers, so the line under each run comes from the engine and not from a patch. The recording shows these two keys only. The table of all tested keys is in [RESULTS.md](RESULTS.md). Each row has a verdict: WORKS (the engine used the patched value), NO EFFECT (the mod saw its own patch, the engine did not use it), or CANNOT OBSERVE (a headless session cannot show it, or the test had no valid control).
+The recording is a real run, cut for time: the first three long waits are shown as they were, the rest are cut to 2 seconds. The live run took 11 minutes; the recording is 1 minute, and the finished table stays on screen for 12 seconds. Every value on screen comes from the engine's own numbers, the init line, a tool result or a file, not from the patch. A ➖ row is not a failure of the mod: the test has no way to see the effect (the plain run already matched, or no control showed it). [RESULTS.md](RESULTS.md) has the evidence line for every arm of every row. Each row has a verdict: WORKS (the engine used the patched value), NO EFFECT (shown as IGNORED: the mod saw its own patch, the engine did not use it), or CANNOT OBSERVE (shown as CAN'T SEE).
 
 ## What to look at
 
-- RUN 1 against RUN 2, line `answer style`: `Default` becomes `Explanatory`, and the `Insight` block appears. That patch reached the engine.
-- RUN 1 against RUN 2, line `window`: it stays `400,000`, while `what the mod read back` says `100,000`. That patch did not reach the engine.
-- RUN 3: the same value in a `settings.json` gives `window: 100,000`. So the window can change; the mod's patch is what is ignored.
-- The read-back alone proves nothing. It shows the hook ran. Only the engine's own number shows the patch was used.
+- **Row 1, `autoCompactWindow`**: the mod wrote 100,000 and read back 100,000. Claude Code still used 1,000,000, the same as plain. The same value in `settings.json` gives 100,000. The window can change; the mod's patch is what is ignored.
+- **Row 2, `outputStyle`**: the mod wrote `Explanatory`. Plain used `default`, with the mod Claude Code used `Explanatory`, like the settings file. That patch reached the engine.
+- **Read back against used**: in every ❌ row the "mod read back" column equals "mod wrote", yet "used: with mod" equals "used: plain". The read-back alone proves nothing. It shows the hook ran. Only the engine's own number shows the patch was used.
+- **The settings.json column** is the control. A ❌ row is only valid because that column shows the effect is possible. In a ➖ row it shows nothing different from plain, so the test cannot judge.
 
 How [RESULTS.md](RESULTS.md) judges each key:
 
@@ -44,12 +98,19 @@ How [RESULTS.md](RESULTS.md) judges each key:
 | ❌ NO EFFECT | The mod saw its own patch, a control showed the effect, the engine did not use the patch. |
 | ➖ CANNOT OBSERVE | A headless session cannot show it, or no control showed the effect. |
 
-Each row has three arms. MOD is the patch through the hook. FILE is the same value in a user `settings.json`. BASE is no patch. For env keys a fourth arm, PROC, is a real process variable. A NO EFFECT row is only valid because FILE showed the effect.
+Each row has three arms. MOD is the patch through the hook. FILE is the same value in a user `settings.json`. BASE is no patch. For env keys a fourth arm, PROC, is a real process variable.
 
 ## Plain Claude Code vs with this mod
 
-- RUN 1 is plain Claude Code. RUN 2 is the same question with this mod. The style changes (`Default` to `Explanatory`, with an `Insight` block). The window does not (`400,000` in both).
-- RUN 3 is the control. The window value 100000 in a `settings.json` gives `100,000`. A value in a settings file reaches the engine. The same value from a plugin hook does not, for the window. Some keys behave the same either way (for example `outputStyle`, `hooks`, `language`). Others do not (for example `model`, `env`, `permissions`, and all compaction keys).
+The first two rows of the table are the before and after in short. Same question, only the setup changes:
+
+| Setup | answer style | compaction window |
+|---|---|---|
+| Plain Claude Code | `default` | 1,000,000 |
+| With this mod (patches `outputStyle` and `autoCompactWindow`) | `Explanatory` (works) | 1,000,000 (ignored, although the mod reads back 100,000) |
+| No mod, `autoCompactWindow` 100000 written in `settings.json` | | 100,000 (the control) |
+
+A value in a settings file reaches the engine. The same value from a plugin hook does so for some keys (`outputStyle`, `hooks`, `language`, `sandbox`, `enabledPlugins`) and not for others (`model`, `env`, `permissions`, and all compaction keys).
 
 ## Behind the scenes
 
@@ -84,12 +145,12 @@ sequenceDiagram
 2. The mod returns the settings with its patch merged in (`mod/hooks/register.ts` lines 32 to 38).
 3. After each turn Claude Code tells the mod. [`turn.complete`](../docs/DOLLAR_REFERENCE.md#ref-turn-complete)
 4. The mod asks the engine for its own numbers and for what it reads back, and writes them to a folder (`snap`, lines 21 to 30). [`$.session.usage`](../docs/DOLLAR_REFERENCE.md#ref-dollar-session-usage)
-5. `seed/demo.sh` runs the same question three times, then `show.py` (in `seed/`).
-6. It prints the mod's read-back next to the engine's values.
+5. `seed/demo.sh` runs `verify.py --live`, which does steps 1 to 4 for every testable setting, three sessions at a time.
+6. `table.py` prints one row per setting: what the mod wrote, what it read back, and what the engine used in each arm.
 
 </details>
 
-The recording shows two keys. For the full table of 46 behaviours, `verify.py` runs the same mod headless, three or four times per key.
+The recording shows the whole table. `verify.py --live` runs the same mod headless, three or four times per key, and prints a row when a key is done.
 
 ## How it works
 
@@ -108,21 +169,22 @@ The recording shows two keys. For the full table of 46 behaviours, `verify.py` r
 
 Never run it with your real `CLAUDE_CONFIG_DIR`. The script does not touch `~/.claude`.
 
-To see the demo: `cd 44-settings-reach && FEATURE=$PWD bash seed/demo.sh` (from a folder holding a copy of `seed/`). It runs the three runs with `claude -p`. The demo patch sits in `register.ts` line 9 (`DEMO`); `verify.py` empties it.
+To see the table fill live, with the folder from step 2 set: `cd 44-settings-reach && python3 verify.py --live`. `python3 table.py` rewrites the table at the top of this page from `results.json`.
 
 ## Limits
 
 - One patched value per key, one version (see RESULTS.md), one model. A different value can behave differently.
 - Headless only. Settings that only change the screen, a dialog, desktop or IDE features, or managed policy (root-owned file) have no reading here. They are listed as CANNOT OBSERVE with the reason.
 - Two rows (`language`, `attribution`) depend on the model's reply. The rest read engine output.
-- The recording shows two keys in three runs. It does not show the other 44 behaviours, the control arms or the file arm. Their proof is the table in [RESULTS.md](RESULTS.md) (one patched value per key, 2.1.337).
-- The recording shows `outputStyle` working through the model's reply style (an `Insight` block). That is the engine reading the patch. The compaction window is read from [`$.session.usage`](../docs/DOLLAR_REFERENCE.md#ref-dollar-session-usage), not by filling the window until compaction fires. The rows `fires: window 100000` and `fires: pct 50` in RESULTS.md do that.
-- On our machine a user setting sets the window through an environment variable, which hides the patch. The recording leaves out the user settings (`--setting-sources project,local`) and the variable (`env -u`). Without that, the engine reports `375000, source: env`.
+- The table shows short values. The full evidence line of each arm, and the exact command, are in [RESULTS.md](RESULTS.md) (one patched value per key).
+- The window rows read [`$.session.usage`](../docs/DOLLAR_REFERENCE.md#ref-dollar-session-usage). The `fires:` rows fill the window with files and check that a compaction really happens.
+- The row `fires: window 100000` is judged by the process-variable control (PROC): in that row the same value in `settings.json` compacted in an earlier run (RESULTS.md of 2026-12-07 morning) and did not in the last two runs, while the process variable compacted every time. The cause is not found. What would settle it: run that row ten times and compare the turn that crosses the threshold. The verdict ignored does not change.
+- Every session runs with an empty environment and its own settings folder, so nothing from the machine that records it changes the result.
 - Results page: [settings-a-mod-cannot-change.md](../docs/tested-behavior/settings-a-mod-cannot-change.md).
 
 ## Recorded on
 
-Claude Code 2.1.337, model Haiku, terminal 110x44. The recording: `python3 runner/record.py 44-settings-reach --rows 44 --cmd "bash demo.sh; sleep 60"` (runs `claude -p` three times, see `seed/demo.sh`). The table was produced by `verify.py` with the model `haiku`.
+Claude Code 2.1.337, model Haiku, terminal 145x58. The recording: `python3 runner/record.py 44-settings-reach --cols 145 --rows 58 --max-gap 2 --slow-first 3 --hold 12 --cmd "bash demo.sh"` (runs `verify.py --live`, see `seed/demo.sh`; the `SR_*` variables of step 2 and 5 must be set). The table was produced by `verify.py` with the model `haiku`.
 
 ## Interfaces used
 

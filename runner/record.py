@@ -85,6 +85,21 @@ class Run:
 
     def close(s): sh('tmux', 'kill-session', '-t', f'={s.name}')  # exact name only
 
+def squeeze(cast, max_gap, slow_first, hold):
+    """Long waits (a slow check printing a row every minute) are cut to max_gap seconds, except the first slow_first long waits, which stay (up to 8 s each). hold = seconds the last screen stays."""
+    lines = cast.read_text().splitlines()
+    out, t_new, t_old, kept = [lines[0]], 0.0, 0.0, 0
+    for ln in lines[1:]:
+        t, k, d = json.loads(ln)
+        gap = t - t_old; t_old = t
+        if gap > max_gap:
+            if kept < slow_first: kept += 1; gap = min(gap, 8.0)
+            else: gap = max_gap
+        t_new += gap
+        out.append(json.dumps([round(t_new, 4), k, d]))
+    if hold: out.append(json.dumps([round(t_new + hold, 4), 'o', '\x1b[0m']))
+    cast.write_text('\n'.join(out) + '\n')
+
 def render(cast, out, fps):
     time.sleep(1.5)  # let pipe.py flush the last bytes
     if not cast.exists() or cast.stat().st_size < 200: raise RuntimeError('recording empty')
@@ -93,7 +108,7 @@ def render(cast, out, fps):
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument('feature'); p.add_argument('--model', default='haiku')
-    p.add_argument('--claude-args', default='', help='extra flags for claude, e.g. --permission-mode default'); p.add_argument('--env', action='append', default=[]); p.add_argument('--cmd', default='', help='run this shell command in the pane instead of claude (e.g. bash demo.sh); script.json then needs no prompt steps'); p.add_argument('--cols', type=int, default=110); p.add_argument('--rows', type=int, default=32); p.add_argument('--fps', type=int, default=5)
+    p.add_argument('--claude-args', default='', help='extra flags for claude, e.g. --permission-mode default'); p.add_argument('--env', action='append', default=[]); p.add_argument('--cmd', default='', help='run this shell command in the pane instead of claude (e.g. bash demo.sh); script.json then needs no prompt steps'); p.add_argument('--max-gap', type=float, default=0, help='cut every wait between screen updates to this many seconds (0 = real time)'); p.add_argument('--slow-first', type=int, default=0, help='with --max-gap: keep this many first long waits'); p.add_argument('--hold', type=float, default=0, help='with --max-gap: seconds the last screen stays'); p.add_argument('--cols', type=int, default=110); p.add_argument('--rows', type=int, default=32); p.add_argument('--fps', type=int, default=5)
     a = p.parse_args()
     steps = json.loads((Path(a.feature) / 'script.json').read_text())
     r = Run(a.feature, a.model, a.cols, a.rows, a.env, a.claude_args, a.cmd)
@@ -102,6 +117,7 @@ def main():
         time.sleep(1.5)
     finally:
         final = r.screen(); r.close()
+    if a.max_gap: squeeze(r.cast, a.max_gap, a.slow_first, a.hold)
     render(r.cast, Path(a.feature).resolve() / 'recording.svg', a.fps)
     print('recorded', Path(a.feature).resolve() / 'recording.svg'); print('final screen:\n' + final)
 

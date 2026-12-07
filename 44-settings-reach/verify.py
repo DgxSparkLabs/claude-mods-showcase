@@ -217,12 +217,12 @@ def fired(r):
 FILL = "Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done."
 G = "firing"
 add("fires: window 100000", {"env": {"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "100000"}}, fired, group=G, setup=fill(7), prompt=FILL, flags=["--permission-mode", "bypassPermissions"], turns=12,
-    proc={"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "100000"}, note="About 85k tokens are read. With a 100000 window the engine should compact near 67k; with the default 1M window it never does.")
+    proc={"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "100000"}, seen=("env", "CLAUDE_CODE_AUTO_COMPACT_WINDOW"), note="About 85k tokens are read. With a 100000 window the engine should compact near 67k; with the default 1M window it never does.")
 add("fires: pct 50", {"env": {"CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "50"}}, fired, group=G, setup=fill(3), prompt=FILL.replace("f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt", "f0.txt, f1.txt and f2.txt"), flags=["--permission-mode", "bypassPermissions"], turns=12,
-    base={"env": {"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "100000"}}, proc={"CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "50"},
+    base={"env": {"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "100000"}}, proc={"CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "50"}, seen=("env", "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE"),
     note="Window 100000 in every arm (threshold 67000). About 60k tokens are read: a 50 percent override would compact at 50000, the default would not.")
 add("fires: autoCompactEnabled false", {"autoCompactEnabled": False}, lambda r: (not fired(r)[0], fired(r)[1]), group=G, setup=fill(7), prompt=FILL, flags=["--permission-mode", "bypassPermissions"], turns=12,
-    base={"env": {"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "100000"}}, note="Window 100000 in every arm; about 85k tokens are read. The effect is that NO compaction happens.")
+    base={"env": {"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "100000"}}, seen=("autoCompactEnabled",), note="Window 100000 in every arm; about 85k tokens are read. The effect is that NO compaction happens.")
 
 # ---- model and mode, read from the init line ---------------------------------------------------
 G = "init line"
@@ -372,6 +372,7 @@ def main():
     ap.add_argument("--only", action="append", default=[])
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--jobs", type=int, default=3)
+    ap.add_argument("--live", action="store_true", help="print the table row by row as each setting finishes (this is what the recording shows)")
     ap.add_argument("--out", default=os.path.join(HERE, "results.json"))
     a = ap.parse_args()
     cases = [c for c in CASES if not a.only or c.key in a.only]
@@ -381,15 +382,28 @@ def main():
         sys.exit("set SR_CRED_DIR to a folder that holds a copy of .credentials.json (a logged-in Claude Code)")
     ver = subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip()
     t0 = time.time()
+    if a.live:
+        import table
+        first = ("autoCompactWindow", "outputStyle")  # the two settings of the three-run story come first
+        cases = sorted(cases, key=lambda c: (c.key not in first, first.index(c.key) if c.key in first else 0))
+        print(table.live_header(ver, time.strftime("%H:%M"), len(cases)), flush=True)
+    out = []
     with cf.ThreadPoolExecutor(a.jobs) as ex:
-        out = list(ex.map(run_case, cases))
+        for o in ex.map(run_case, cases):  # in order: a row appears when it and all rows above it are done
+            out.append(o)
+            if a.live:
+                print(table.live_row(len(out), len(cases), o), flush=True)
+    if a.live:
+        print(f"\n{table.BOLD}{table.summary_line(out)}{table.OFF}  Took {round((time.time() - t0) / 60)} min.", flush=True)
     if a.only and os.path.exists(a.out):  # a partial rerun replaces only its own rows
         old = {c["key"]: c for c in json.load(open(a.out))["cases"]}
         old.update({c["key"]: c for c in out})
         out_all = [old[c.key] for c in CASES if c.key in old]
     else:
-        out_all = out
+        out_all = [o for c in CASES for o in out if o["key"] == c.key]
     json.dump({"claude_version": ver, "date": time.strftime("%Y-%m-%d"), "run_dir": RUN, "seconds": round(time.time() - t0), "cases": out_all}, open(a.out, "w"), indent=1)
+    if a.live:
+        return
     for o in out:
         print(f"{o['verdict']:<45} {o['key']}")
         for arm, d in o["arms"].items():

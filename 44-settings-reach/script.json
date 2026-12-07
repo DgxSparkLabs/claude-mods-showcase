@@ -1,4 +1,4 @@
 [
- {"wait_text": "DEMO-DONE", "timeout": 400},
- {"sleep": 4}
+ {"wait_text": "DEMO-DONE", "timeout": 2400},
+ {"sleep": 3}
 ]
