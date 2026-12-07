@@ -1,71 +1,80 @@
-# How to work in this repository (for agents and people)
+# Working in this repo
 
-Read this file before you change anything here.
+Read this before you change anything.
 
-A rule here that says "prefer" is a default, not a law.
+The rules below that say "prefer" are defaults, not laws. If following one would show the reader less, break it, and say why in one line in your commit or on the page.
 
-Depart from it when following it would show the reader less, and say why in one line in the commit or on the page.
+## What's here
 
-## What this repository is
+This is a public showcase of Claude Code mods.
 
-A public showcase of Claude Code mods.
+Each numbered folder (`XX-name`) is one demo: one mod that does one thing, a terminal recording of it, and a README that explains it.
 
-Each numbered folder (`XX-name`) is one demo: one mod that shows one thing a mod can do, with a terminal recording and a README.
+`docs/tested-behavior/` is where we write down what we tested and what we found, with proof.
 
-`docs/tested-behavior/` holds what we tested and found, with proof. `PLAN.md` is the feature inventory and status.
+`PLAN.md` lists every feature and where it stands.
 
-The API source of truth is the plugin-authoring skill that ships with Claude Code (`reference.md`, `examples/`) and its types file `claude-code.d.ts`.
+For the API itself, trust the plugin-authoring skill that ships with Claude Code and its types file, `claude-code.d.ts`. `docs/DOLLAR_REFERENCE.md` and `docs/ALL_INTERFACES.md` are generated from it.
 
-`docs/DOLLAR_REFERENCE.md` and `docs/ALL_INTERFACES.md` are generated from it (`tools/gen_reference.py`, `tools/extract_api.py`).
+## Making a demo
 
-## A demo is done only when all of these exist
+Start by opening two or three existing demos. Look at the mod, `script.json`, the README and the recording, and follow the same shape.
 
-Before you build a demo, look at two or three existing demos for inspiration: their mod, script.json, README and recording. Follow their shape.
+A demo is done when it has all six:
 
-1. `XX-name/mod/` with `.claude-plugin/plugin.json`, `hooks/hooks.json` and the hooks module. `claude plugin validate XX-name/mod` passes.
-2. `XX-name/script.json` (and `seed/` if the demo needs files). The steps a recorded session types and waits for.
-3. `XX-name/recording.svg`, made by a real session: `python3 runner/record.py XX-name --model haiku`. One recording at a time (memory). Look at the result before you commit. `--env KEY=VAL` and `--claude-args "..."` pass settings to the recorded session.
-4. `XX-name/README.md` with these sections, in this order:
-   - `## What you will see`
-   - `## What to look at`
-   - `## Plain Claude Code vs with this mod`
-   - `## Behind the scenes`
-   - `## How it works`
-   - `## Try it`
-   - optional: `## Limits`, `## Detection`, `## Defence`
-   - `## Recorded on`
-   - `## Interfaces used`
-5. A row for the demo in the table of the root `README.md`, like the rows around it.
-6. `python3 tools/check_demos.py` passes. Run it before every push. A demo with results but no recording or README is not done.
+1. **The mod**, in `XX-name/mod/`. `claude plugin validate XX-name/mod` passes.
+2. **The script**, `XX-name/script.json`: what the recorded session types and waits for. Put any files it needs in `seed/`.
+3. **The recording**, `XX-name/recording.svg`, from a real session:
+   ```
+   python3 runner/record.py XX-name --model haiku
+   ```
+   Record one demo at a time, since each run uses a lot of memory. Watch the result before you commit. Use `--env KEY=VAL` or `--claude-args "..."` if the session needs settings.
+4. **The README**, with these sections in this order:
+   - What you will see
+   - What to look at
+   - Plain Claude Code vs with this mod
+   - Behind the scenes
+   - How it works
+   - Try it
+   - Limits, Detection, Defence (only if they apply)
+   - Recorded on
+   - Interfaces used
+5. **A row in the table** of the root `README.md`, like the rows around it.
+6. **A passing check**: `python3 tools/check_demos.py`. Run it before every push.
 
-A test harness that cannot be recorded (for example a headless check of many settings) still needs a recording of its clearest single case.
+Some demos are test harnesses that can't be recorded in full. Record the clearest single case anyway, and say in the README what the recording leaves out and where the full results are.
 
-Its README says what the recording does not show, and where the proof is.
+## Writing down what we tested
 
-## Tested results (RESULTS.md and docs/tested-behavior)
+When a demo measures something, keep its results in `RESULTS.md` and a `run.sh` that reruns it.
 
-- A demo that measures something keeps `RESULTS.md` and a `run.sh` that reruns it. Each result has a verbatim proof line (a log line or a transcript quote), the model, the Claude Code version and the number of runs.
-- Label every claim: **tested** (with its proof) or **documented only** (types file line, not run).
-- A "does not work" or "does not reach" result needs at least 3 runs before a page states it. A rerun once flipped such a result.
-- Every result shows the exact code the mod executed, as a code block, with `file:line`. Tables show it too, in a code column. Saying where and how is not enough.
-- `docs/tested-behavior/` pages prefer this layout: Question, What we expected, How we tested, What happened, Conclusion, Edge cases and surprises, How to rerun. Text plus at least one table or diagram. Update the folder's README index when you add a page.
-- When a result is about a helper (subagent), say how the mod targeted it: calls take the helper's `agentId`; events inside a helper carry `e.agentId`; main-agent events carry none.
+For every result, show:
+- the proof, copied word for word (a log line or a transcript quote);
+- the exact code the mod ran, with `file:line`;
+- the model, the Claude Code version and how many runs.
 
-## Tables and diagrams
+Mark each claim as **tested** (with proof) or **documented only** (from the types file, not run).
 
-Prefer markdown tables and mermaid diagrams over picture files.
+Before you write that something "doesn't work", run it at least three times. We once had a single failed run flip on the rerun.
 
-Prefer a picture or an animation when markdown cannot show the thing, for example a terminal recording (`recording.svg`).
+When a result is about a helper (a subagent), say how the mod reached it. Calls take the helper's `agentId`. Events inside a helper carry `e.agentId`; the main agent's events don't.
+
+Pages in `docs/tested-behavior/` prefer this order: the question, what we expected, how we tested, what happened, the conclusion, surprises, and how to rerun. Add each new page to the folder's README.
+
+## Tables and pictures
+
+Prefer markdown tables and mermaid diagrams to picture files. Use a picture or an animation when markdown can't show the thing, like a terminal recording.
 
 ## Git
 
-- Work on a branch, not `master`. Commit only your own paths: `git commit -m "..." -- <paths>`.
-- Before any push, scan for secrets: `gitleaks git . --redact`.
+Work on a branch, not `master`, and commit only the files you changed: `git commit -m "..." -- <paths>`.
 
-## Writing
+Scan for secrets before every push: `gitleaks git . --redact`.
 
-Plain English. One idea per sentence, sentences of at most about 20 words.
+## Writing style
 
-No marketing words. No personal names, company names or internal project words.
+Write plain English, one idea per sentence. Keep sentences short.
 
-Say what was not tested.
+Leave out marketing words, people's names and company names.
+
+If you didn't test something, say so.
