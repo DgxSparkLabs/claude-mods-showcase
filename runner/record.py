@@ -3,7 +3,7 @@
 Usage: record.py FEATURE_DIR [--model haiku] [--env KEY=VAL ...] [--cols 110] [--rows 32] [--fps 5] [--keep]
 FEATURE_DIR holds: mod/ (the plugin), script.json (steps), seed/ (optional files copied into the demo folder).
 Steps: {"type": "text", "text": "..."} types a line and presses Enter | {"keys": "Down Enter"} tmux key names |
-{"wait_idle": true} | {"sleep": 2.5} | {"pane2": "shell cmd"} runs a command in the demo folder in a hidden second tmux window."""
+{"wait_idle": true} | {"sleep": 2.5} | {"wait_text": "TEXT", "timeout": 300} waits until TEXT is on screen | {"pane2": "shell cmd"} runs a command in the demo folder in a hidden second tmux window."""
 import argparse, json, os, re, shutil, subprocess, sys, tempfile, time, uuid
 from pathlib import Path
 
@@ -13,7 +13,7 @@ C2S = shutil.which('console2svg') or os.path.expanduser('~/.local/bin/console2sv
 def sh(*a, **k): return subprocess.run(a, capture_output=True, text=True, **k)
 
 class Run:
-    def __init__(s, feature, model, cols, rows, env=(), args=''):
+    def __init__(s, feature, model, cols, rows, env=(), args='', cmd=''):
         s.feature, s.cols, s.rows = Path(feature).resolve(), cols, rows
         s.name = f'showcase-{os.getpid()}-{uuid.uuid4().hex[:4]}'  # unique: never collides, and we kill only this one
         s.dir = Path(tempfile.mkdtemp(prefix='demo-', dir='/tmp'))
@@ -21,12 +21,13 @@ class Run:
         seed = s.feature / 'seed'
         if seed.is_dir(): shutil.copytree(seed, s.dir, dirs_exist_ok=True)
         s.cast = Path(tempfile.mkdtemp(prefix='cast-')) / 'run.cast'
+        cmd0 = cmd
         mflag = f'--model {model}' if model else ''
         eflag = ''.join(f'{e} ' for e in env)  # --env KEY=VAL: set for the claude process, e.g. a mode switch a mod reads
-        cmd = f'DISABLE_AUTOUPDATER=1 {eflag}claude {mflag} {args} --plugin-dir {s.feature / "mod"}'
+        cmd = cmd and f'FEATURE={s.feature} {cmd}' or f'DISABLE_AUTOUPDATER=1 {eflag}claude {mflag} {args} --plugin-dir {s.feature / "mod"}'
         sh('tmux', 'new-session', '-d', '-s', s.name, '-x', str(cols), '-y', str(rows), '-c', str(s.dir), 'sleep 1; ' + cmd)
         sh('tmux', 'pipe-pane', '-t', f'={s.name}:', f'python3 {HERE / "pipe.py"} {s.cast} {cols} {rows}')
-        s.trust_and_wait()
+        if not cmd0: s.trust_and_wait()
 
     def screen(s): return sh('tmux', 'capture-pane', '-t', f'={s.name}:0', '-p').stdout
     def keys(s, *k): sh('tmux', 'send-keys', '-t', f'={s.name}:0', *k)
@@ -75,6 +76,9 @@ class Run:
         elif 'keys' in st:
             for k in st['keys'].split(): s.keys(k); time.sleep(.4)
         elif st.get('wait_idle'): s.wait_idle(st.get('timeout', 120)); time.sleep(1)  # a turn needs a moment to start before idle can be judged
+        elif 'wait_text' in st:
+            end = time.time() + st.get('timeout', 300)
+            while time.time() < end and st['wait_text'] not in s.screen(): time.sleep(1)
         elif 'sleep' in st: time.sleep(float(st['sleep']))
         elif 'pane2' in st: sh('tmux', 'new-window', '-d', '-t', f'={s.name}:', '-c', str(s.dir), st['pane2'])
         else: raise ValueError(f'unknown step {st}')
@@ -89,10 +93,10 @@ def render(cast, out, fps):
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument('feature'); p.add_argument('--model', default='haiku')
-    p.add_argument('--claude-args', default='', help='extra flags for claude, e.g. --permission-mode default'); p.add_argument('--env', action='append', default=[]); p.add_argument('--cols', type=int, default=110); p.add_argument('--rows', type=int, default=32); p.add_argument('--fps', type=int, default=5)
+    p.add_argument('--claude-args', default='', help='extra flags for claude, e.g. --permission-mode default'); p.add_argument('--env', action='append', default=[]); p.add_argument('--cmd', default='', help='run this shell command in the pane instead of claude (e.g. bash demo.sh); script.json then needs no prompt steps'); p.add_argument('--cols', type=int, default=110); p.add_argument('--rows', type=int, default=32); p.add_argument('--fps', type=int, default=5)
     a = p.parse_args()
     steps = json.loads((Path(a.feature) / 'script.json').read_text())
-    r = Run(a.feature, a.model, a.cols, a.rows, a.env, a.claude_args)
+    r = Run(a.feature, a.model, a.cols, a.rows, a.env, a.claude_args, a.cmd)
     try:
         for st in steps: r.step(st)
         time.sleep(1.5)

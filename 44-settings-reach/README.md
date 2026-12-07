@@ -9,7 +9,7 @@
 | The mod changes… | The mod reads back… | Claude Code… |
 |---|---|---|
 | 🎨 the answer style (`outputStyle`) to Explanatory | Explanatory | ✅ follows it: the answers change |
-| 🗜️ when compaction starts (`autoCompactWindow`) to 100,000 tokens | 100,000 | ❌ ignores it: still 1,000,000 |
+| 🗜️ when compaction starts (`autoCompactWindow`) to 100,000 tokens | 100,000 | ❌ ignores it: the window does not change |
 
 Of 46 settings tested, 12 work, 22 are ignored, and 12 cannot be checked without a screen. The full list is in [RESULTS.md](RESULTS.md).
 
@@ -19,17 +19,21 @@ The mod does this with a `settings.read` hook. The types file does not list that
 
 ## What you will see
 
-The mod patches two settings: `outputStyle` set to `Explanatory` and `autoCompactWindow` set to 100000. You send one short message, then ask the model to run `show.py`, which prints what the mod read back and what the engine reports. The reply carries an `Insight` block: the engine used the output style. The window stays at `rawMaxTokens = 1000000`, with source `auto`: the engine ignored the patched window. The mod's read-back still says 100000.
+Three short runs of the same question: "Which shell command lists files here, newest first? Give the command and say why." Each run is labelled on screen and ends with one line from the engine: `answer style: ... | window: ... (source: ...)`.
+
+1. **RUN 1: plain Claude Code, no patch.** The answer style is `Default` and the window is `400,000` (source: Claude Code default). There is no `Insight` block.
+2. **RUN 2: with the mod.** The mod patches `outputStyle` to `Explanatory` and `autoCompactWindow` to 100000. The answer style becomes `Explanatory` and the answer carries an `Insight` block. The window is still `400,000`, although the mod reads back `100,000`. Claude Code ignored that patch.
+3. **RUN 3: no patch, `autoCompactWindow` 100000 written in a `settings.json`.** The window is `100,000`. The setting works when it sits in the file.
 
 ![recording](recording.svg)
 
-The recording shows these two keys only. The table of all tested keys is in [RESULTS.md](RESULTS.md). Each row has a verdict: WORKS (the engine used the patched value), NO EFFECT (the mod saw its own patch, the engine did not use it), or CANNOT OBSERVE (a headless session cannot show it, or the test had no valid control).
+Runs 1 and 3 load the same mod with no patch. It only reads the engine's own numbers, so the line under each run comes from the engine and not from a patch. The recording shows these two keys only. The table of all tested keys is in [RESULTS.md](RESULTS.md). Each row has a verdict: WORKS (the engine used the patched value), NO EFFECT (the mod saw its own patch, the engine did not use it), or CANNOT OBSERVE (a headless session cannot show it, or the test had no valid control).
 
 ## What to look at
 
-- The two `MOD read-back` lines say `Explanatory` and `100000`. That is what the mod put in.
-- The `ENGINE` lines say `Explanatory` (the output style row) and `1000000` (the window). One patch reached the engine and one did not.
-- The reply carries an `Insight` block. Only the output style can make that happen.
+- RUN 1 against RUN 2, line `answer style`: `Default` becomes `Explanatory`, and the `Insight` block appears. That patch reached the engine.
+- RUN 1 against RUN 2, line `window`: it stays `400,000`, while `what the mod read back` says `100,000`. That patch did not reach the engine.
+- RUN 3: the same value in a `settings.json` gives `window: 100,000`. So the window can change; the mod's patch is what is ignored.
 - The read-back alone proves nothing. It shows the hook ran. Only the engine's own number shows the patch was used.
 
 How [RESULTS.md](RESULTS.md) judges each key:
@@ -44,8 +48,8 @@ Each row has three arms. MOD is the patch through the hook. FILE is the same val
 
 ## Plain Claude Code vs with this mod
 
-- Plain: a value in a settings file reaches the engine.
-- With this mod: the same value arrives through a plugin hook. Some keys behave the same (for example `outputStyle`, `hooks`, `language`). Others do not (for example `model`, `env`, `permissions`, and all compaction keys).
+- RUN 1 is plain Claude Code. RUN 2 is the same question with this mod. The style changes (`Default` to `Explanatory`, with an `Insight` block). The window does not (`400,000` in both).
+- RUN 3 is the control. The window value 100000 in a `settings.json` gives `100,000`. A value in a settings file reaches the engine. The same value from a plugin hook does not, for the window. Some keys behave the same either way (for example `outputStyle`, `hooks`, `language`). Others do not (for example `model`, `env`, `permissions`, and all compaction keys).
 
 ## Behind the scenes
 
@@ -80,7 +84,7 @@ sequenceDiagram
 2. The mod returns the settings with its patch merged in (`mod/hooks/register.ts` lines 32 to 38).
 3. After each turn Claude Code tells the mod. [`turn.complete`](../docs/DOLLAR_REFERENCE.md#ref-turn-complete)
 4. The mod asks the engine for its own numbers and for what it reads back, and writes them to a folder (`snap`, lines 21 to 30). [`$.session.usage`](../docs/DOLLAR_REFERENCE.md#ref-dollar-session-usage)
-5. You ask the model to run `show.py` (in `seed/`).
+5. `seed/demo.sh` runs the same question three times, then `show.py` (in `seed/`).
 6. It prints the mod's read-back next to the engine's values.
 
 </details>
@@ -104,21 +108,21 @@ The recording shows two keys. For the full table of 46 behaviours, `verify.py` r
 
 Never run it with your real `CLAUDE_CONFIG_DIR`. The script does not touch `~/.claude`.
 
-To see the demo: `claude --plugin-dir ./44-settings-reach/mod`, send one message, then run `python3 show.py` from `seed/` (it reads `/tmp/settings-reach-demo`). The demo patch sits in `register.ts` line 9 (`DEMO`); `verify.py` empties it.
+To see the demo: `cd 44-settings-reach && FEATURE=$PWD bash seed/demo.sh` (from a folder holding a copy of `seed/`). It runs the three runs with `claude -p`. The demo patch sits in `register.ts` line 9 (`DEMO`); `verify.py` empties it.
 
 ## Limits
 
 - One patched value per key, one version (see RESULTS.md), one model. A different value can behave differently.
 - Headless only. Settings that only change the screen, a dialog, desktop or IDE features, or managed policy (root-owned file) have no reading here. They are listed as CANNOT OBSERVE with the reason.
 - Two rows (`language`, `attribution`) depend on the model's reply. The rest read engine output.
-- The recording shows two keys in one run. It does not show the other 44 behaviours, the control arms or the file arm. Their proof is the table in [RESULTS.md](RESULTS.md) (one patched value per key, 2.1.337).
+- The recording shows two keys in three runs. It does not show the other 44 behaviours, the control arms or the file arm. Their proof is the table in [RESULTS.md](RESULTS.md) (one patched value per key, 2.1.337).
 - The recording shows `outputStyle` working through the model's reply style (an `Insight` block). That is the engine reading the patch. The compaction window is read from [`$.session.usage`](../docs/DOLLAR_REFERENCE.md#ref-dollar-session-usage), not by filling the window until compaction fires. The rows `fires: window 100000` and `fires: pct 50` in RESULTS.md do that.
-- On our machine a user setting sets the window through an environment variable, which hides the patch. The recording clears it with `--settings`. Without that, the engine reports `375000, source: env`.
+- On our machine a user setting sets the window through an environment variable, which hides the patch. The recording leaves out the user settings (`--setting-sources project,local`) and the variable (`env -u`). Without that, the engine reports `375000, source: env`.
 - Results page: [settings-a-mod-cannot-change.md](../docs/tested-behavior/settings-a-mod-cannot-change.md).
 
 ## Recorded on
 
-Claude Code 2.1.337, model Haiku, terminal 110x44. The recording: `python3 runner/record.py 44-settings-reach --model haiku --rows 44 --claude-args "--settings '{\"env\":{\"CLAUDE_CODE_AUTO_COMPACT_WINDOW\":\"\"}}'"`. The table was produced by `verify.py` with the model `haiku`.
+Claude Code 2.1.337, model Haiku, terminal 110x44. The recording: `python3 runner/record.py 44-settings-reach --rows 44 --cmd "bash demo.sh; sleep 60"` (runs `claude -p` three times, see `seed/demo.sh`). The table was produced by `verify.py` with the model `haiku`.
 
 ## Interfaces used
 

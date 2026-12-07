@@ -1,10 +1,11 @@
-"""Prints, from the mod's newest snapshot, what the mod read back and what the engine reports."""
-import glob, json
-f = sorted(glob.glob('/tmp/settings-reach-demo/*-turn.json'))[-1]
-d = json.load(open(f))
+"""Usage: show.py LOGDIR. Prints one line from the newest snapshot the meter wrote in LOGDIR.
+The numbers come from the engine itself ($.session.usage and $.config.list), not from the patch."""
+import glob, json, sys
+d = json.load(open(sorted(glob.glob(sys.argv[1] + '/*-turn.json'))[-1]))
 see, use = d.get('modSees', {}), d.get('usage', {})
-print('MOD read-back   outputStyle      =', see.get('outputStyle'))
-print('MOD read-back   autoCompactWindow =', see.get('autoCompactWindow'))
-rows = [r for r in d.get('configRows', []) if 'utput' in str(r.get('key', '')) + str(r.get('label', ''))]
-print('ENGINE config   output style row  =', [(r.get('label'), r.get('value')) for r in rows])
-print('ENGINE usage    rawMaxTokens      =', use.get('rawMaxTokens'), '(source:', str(use.get('autocompactSource')) + ', threshold:', str(use.get('autoCompactThreshold')) + ')')
+rows = [r for r in d.get('configRows', []) if r.get('key') == 'outputStyle']
+style = str(rows[0].get('value') if rows else '?').replace('default', 'Default')
+src = {'experiment': 'Claude Code default', 'auto': 'Claude Code default'}.get(str(use.get('autocompactSource')), str(use.get('autocompactSource')))
+print(f"  answer style: {style} | window: {use.get('rawMaxTokens'):,} (source: {src})")
+if sys.argv[2:] == ['readback']:
+    print(f"  what the mod read back: outputStyle={see.get('outputStyle')}, autoCompactWindow={see.get('autoCompactWindow'):,}")
