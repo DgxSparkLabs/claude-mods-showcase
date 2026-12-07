@@ -1,8 +1,21 @@
-# 44 Settings reach: "Which settings can a mod really change?"
+# 44 Settings reach: "Change a setting from a mod. Does Claude Code listen?"
 
 [← 43 Big-read guard](../43-big-read-guard/) · [All demos](../README.md#demos) · [45 Subagent hint →](../45-subagent-hint/)
 
-A mod's `settings.read` hook (an engine hook that the types file does not list, so it has no reference entry) can patch Claude Code's settings. This demo checks, key by key, whether the engine uses the patch. The answer is in [RESULTS.md](RESULTS.md).
+**The question:** a mod can change Claude Code's settings while a session runs. Does Claude Code actually follow the changed setting?
+
+**The answer: sometimes.** Some changes take effect, others are silently ignored, and the mod cannot tell the difference by reading the setting back.
+
+| The mod changes… | The mod reads back… | Claude Code… |
+|---|---|---|
+| 🎨 the answer style (`outputStyle`) to Explanatory | Explanatory | ✅ follows it: the answers change |
+| 🗜️ when compaction starts (`autoCompactWindow`) to 100,000 tokens | 100,000 | ❌ ignores it: still 1,000,000 |
+
+Of 46 settings tested, 12 work, 22 are ignored, and 12 cannot be checked without a screen. The full list is in [RESULTS.md](RESULTS.md).
+
+**Why it matters:** if your mod needs a setting that Claude Code ignores, changing it from the mod does nothing. Tell the person to set it in their `settings.json` instead.
+
+The mod does this with a `settings.read` hook. The types file does not list that hook, so it has no reference entry.
 
 ## What you will see
 
