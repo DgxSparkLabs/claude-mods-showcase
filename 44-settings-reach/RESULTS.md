@@ -226,5 +226,5 @@ Each reason is a class, not a guess per key: if a reader finds a headless readin
 
 ## Raw evidence
 
-`results.json` holds, per row and arm, the command line, the observation and the session folder (stream-json output in `out.jsonl`, the mod's log in `log/`). Session folders live in the run directory `<tmp>` on the machine that ran it; they are not committed.
+`results.json` holds, per row and arm, the command line, the observation and the session folder name. A run deletes its session folders when it ends (rerun with `--keep` to keep the stream-json output `out.jsonl` and the mod's log `log/`); they are never committed.
 

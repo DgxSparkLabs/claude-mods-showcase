@@ -24,6 +24,7 @@ import argparse, concurrent.futures as cf, json, os, re, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 MOD = os.path.join(HERE, "mod")
 CRED_DIR = os.environ.get("SR_CRED_DIR", "")
+KEEP = "--keep" in sys.argv  # keep every session folder (out.jsonl, log/) for debugging
 RUN = tempfile.mkdtemp(prefix="settings-reach-", dir=os.environ.get("SR_TMP") or None)
 CFG_BASE = os.environ.get("SR_CFG_BASE") or CRED_DIR or RUN
 os.makedirs(CFG_BASE, exist_ok=True)
@@ -35,7 +36,7 @@ class Run:
     """One finished session and what could be read from it."""
     def __init__(self):
         self.init, self.tools, self.text, self.result, self.logs, self.cmd, self.rc, self.err = {}, [], "", {}, [], "", None, ""
-        self.w = self.proj = ""
+        self.w = self.proj = self.cfg = ""
 
     @property
     def last(self):  # the newest engine snapshot the mod logged
@@ -71,7 +72,7 @@ def session(case, arm):
     r = Run()
     w = tempfile.mkdtemp(prefix=f"{re.sub('[^A-Za-z0-9]', '_', case.label)}-{arm}-", dir=RUN)
     proj, log, cfg = os.path.join(w, "proj"), os.path.join(w, "log"), tempfile.mkdtemp(prefix="cfg-", dir=CFG_BASE)
-    os.makedirs(proj); os.makedirs(log); r.w, r.proj = w, proj
+    os.makedirs(proj); os.makedirs(log); r.w, r.proj, r.cfg = w, proj, cfg
     ctx = {"w": w, "proj": proj}
     patch = case.patch(ctx) if callable(case.patch) else case.patch
     settings = dict(case.base(ctx) if callable(case.base) else case.base)
@@ -359,9 +360,16 @@ def verdict(case, runs):
 def run_case(case):
     arms = ["BASE", "MOD", "FILE"] + (["PROC"] if case.proc else [])
     runs = {}
-    for a in arms:
-        runs[a] = session(case, a)
-    v, res = verdict(case, runs)
+    try:
+        for a in arms:
+            runs[a] = session(case, a)
+        v, res = verdict(case, runs)
+    finally:  # each session's own folders (the working folder and its config dir) go once the verdict has read them, unless --keep
+        if not KEEP:
+            for r in runs.values():
+                for d in (r.w, r.cfg):
+                    if d:
+                        shutil.rmtree(d, ignore_errors=True)
     seen = None
     if case.seen:
         seen = runs["MOD"].modsees(*case.seen)
@@ -373,6 +381,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", action="append", default=[])
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--keep", action="store_true", help="keep each session's folder (out.jsonl, log/) and config dir; by default they are deleted when the row's verdict is made")
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--live", action="store_true", help="print the table row by row as each setting finishes (this is what the recording shows)")
     ap.add_argument("--out", default=os.path.join(HERE, "results.json"))
@@ -404,13 +413,15 @@ def main():
     else:
         out_all = [o for c in CASES for o in out if o["key"] == c.key]
     json.dump({"claude_version": ver, "date": time.strftime("%Y-%m-%d"), "run_dir": RUN, "seconds": round(time.time() - t0), "cases": out_all}, open(a.out, "w"), indent=1)
+    if not KEEP:
+        shutil.rmtree(RUN, ignore_errors=True)
     if a.live:
         return
     for o in out:
         print(f"{o['verdict']:<45} {o['key']}")
         for arm, d in o["arms"].items():
             print(f"    {arm:<5} effect={d['effect']!s:<5} {d['evidence']}")
-    print("run dir:", RUN)
+    print("run dir:", RUN if KEEP else "(session folders deleted; rerun with --keep to keep them)")
 
 
 if __name__ == "__main__":

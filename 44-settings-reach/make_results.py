@@ -86,7 +86,7 @@ for k in rest:
     w(f"| `{k['key']}` | {k['type']} | {verify.classify(k['key'], k['description'])} | {cell(k['description'], 110)} |")
 w("")
 w("## Raw evidence\n")
-w("`results.json` holds, per row and arm, the command line, the observation and the session folder (stream-json output in `out.jsonl`, the mod's log in `log/`). Session folders live in the run directory `" + R["run_dir"] + "` on the machine that ran it; they are not committed.\n")
+w("`results.json` holds, per row and arm, the command line, the observation and the session folder name. A run deletes its session folders when it ends (rerun with `--keep` to keep the stream-json output `out.jsonl` and the mod's log `log/`); they are never committed.\n")
 open(os.path.join(HERE, "RESULTS.md"), "w").write("\n".join(out) + "\n")
 print("wrote RESULTS.md", cnt, len(rest))
 import table; table.update_readme()
