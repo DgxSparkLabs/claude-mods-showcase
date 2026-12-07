@@ -1,0 +1,10 @@
+[
+ {"pane2": "rm -f /tmp/hinter.log"},
+ {"sleep": 3},
+ {"type": "text", "text": "Use the Agent tool to delegate this to ONE helper agent: write work/a.txt containing 'alpha', work/b.txt containing 'beta' and work/c.txt containing 'gamma', one file per call, then report. After the helper reports, give me one sentence."},
+ {"wait_idle": true, "timeout": 150},
+ {"sleep": 3},
+ {"type": "text", "text": "Run exactly this with the Bash tool and show me the output: grep -E 'REWRITE|CALL main|CALL helper' /tmp/hinter.log | cut -c1-120"},
+ {"wait_idle": true, "timeout": 90},
+ {"sleep": 4}
+]

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Records a scripted Claude Code session in tmux to <feature>/recording.svg (console2svg).
-Usage: record.py FEATURE_DIR [--model haiku] [--cols 110] [--rows 32] [--fps 5] [--keep]
+Usage: record.py FEATURE_DIR [--model haiku] [--env KEY=VAL ...] [--cols 110] [--rows 32] [--fps 5] [--keep]
 FEATURE_DIR holds: mod/ (the plugin), script.json (steps), seed/ (optional files copied into the demo folder).
 Steps: {"type": "text", "text": "..."} types a line and presses Enter | {"keys": "Down Enter"} tmux key names |
 {"wait_idle": true} | {"sleep": 2.5} | {"pane2": "shell cmd"} runs a command in the demo folder in a hidden second tmux window."""
@@ -13,7 +13,7 @@ C2S = shutil.which('console2svg') or os.path.expanduser('~/.local/bin/console2sv
 def sh(*a, **k): return subprocess.run(a, capture_output=True, text=True, **k)
 
 class Run:
-    def __init__(s, feature, model, cols, rows):
+    def __init__(s, feature, model, cols, rows, env=(), args=''):
         s.feature, s.cols, s.rows = Path(feature).resolve(), cols, rows
         s.name = f'showcase-{os.getpid()}-{uuid.uuid4().hex[:4]}'  # unique: never collides, and we kill only this one
         s.dir = Path(tempfile.mkdtemp(prefix='demo-', dir='/tmp'))
@@ -22,7 +22,8 @@ class Run:
         if seed.is_dir(): shutil.copytree(seed, s.dir, dirs_exist_ok=True)
         s.cast = Path(tempfile.mkdtemp(prefix='cast-')) / 'run.cast'
         mflag = f'--model {model}' if model else ''
-        cmd = f'DISABLE_AUTOUPDATER=1 claude {mflag} --plugin-dir {s.feature / "mod"}'
+        eflag = ''.join(f'{e} ' for e in env)  # --env KEY=VAL: set for the claude process, e.g. a mode switch a mod reads
+        cmd = f'DISABLE_AUTOUPDATER=1 {eflag}claude {mflag} {args} --plugin-dir {s.feature / "mod"}'
         sh('tmux', 'new-session', '-d', '-s', s.name, '-x', str(cols), '-y', str(rows), '-c', str(s.dir), 'sleep 1; ' + cmd)
         sh('tmux', 'pipe-pane', '-t', f'={s.name}:', f'python3 {HERE / "pipe.py"} {s.cast} {cols} {rows}')
         s.trust_and_wait()
@@ -88,10 +89,10 @@ def render(cast, out, fps):
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument('feature'); p.add_argument('--model', default='haiku')
-    p.add_argument('--cols', type=int, default=110); p.add_argument('--rows', type=int, default=32); p.add_argument('--fps', type=int, default=5)
+    p.add_argument('--claude-args', default='', help='extra flags for claude, e.g. --permission-mode default'); p.add_argument('--env', action='append', default=[]); p.add_argument('--cols', type=int, default=110); p.add_argument('--rows', type=int, default=32); p.add_argument('--fps', type=int, default=5)
     a = p.parse_args()
     steps = json.loads((Path(a.feature) / 'script.json').read_text())
-    r = Run(a.feature, a.model, a.cols, a.rows)
+    r = Run(a.feature, a.model, a.cols, a.rows, a.env, a.claude_args)
     try:
         for st in steps: r.step(st)
         time.sleep(1.5)

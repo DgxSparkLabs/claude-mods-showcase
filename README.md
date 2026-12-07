@@ -89,7 +89,7 @@ After the numbered demos come advanced showcases that combine them. The first is
 
 The [gallery](docs/gallery/) shows each screen spot and building block as a picture, with a page for each.
 
-Status: 42 of 43 demos are built. Demos 28 to 39 are awareness demos: each shows how few lines a mod needs for a big, low-visibility effect, then how to detect and defend. Demos 40 to 43 are useful high-leverage mods: the same reach, put to good use. Demo 24 (look and sound) is described only, with no recording and no folder: it needs the desktop app.
+Status: 45 of 46 demos are built. Demos 28 to 39 are awareness demos: each shows how few lines a mod needs for a big, low-visibility effect, then how to detect and defend. Demos 40 to 43 are useful high-leverage mods: the same reach, put to good use. Demos 44 to 46 test what a mod reaches: settings, and helper agents. Demo 24 (look and sound) is described only, with no recording and no folder: it needs the desktop app.
 
 ## Who it is for
 
@@ -145,6 +145,9 @@ Mods are an early-access API and change between releases. Each folder README nam
 | [41](41-second-opinion-gate/) | <a href="41-second-opinion-gate/"><img src="41-second-opinion-gate/recording.svg" width="260" alt="Recording of demo 41"></a> | **[Second-opinion gate](41-second-opinion-gate/)**<br>A fork checks the risky call before you do | A risky Bash call is held, and the dialog shows a fork's reason. |
 | [42](42-auto-test-after-edit/) | <a href="42-auto-test-after-edit/"><img src="42-auto-test-after-edit/recording.svg" width="260" alt="Recording of demo 42"></a> | **[Auto test after edit](42-auto-test-after-edit/)**<br>Every edit is a checked edit | After each Edit or Write the mod runs the tests, shows a green or red chip with the count, and tells the model which tests broke. |
 | [43](43-big-read-guard/) | <a href="43-big-read-guard/"><img src="43-big-read-guard/recording.svg" width="260" alt="Recording of demo 43"></a> | **[Big-read guard](43-big-read-guard/)**<br>One size check before a giant read | A hook on Read sizes the file against the room left and returns head, tail and a hint instead of filling the window. |
+| [44](44-settings-reach/) | <a href="44-settings-reach/"><img src="44-settings-reach/recording.svg" width="260" alt="Recording of demo 44"></a> | **[Settings reach](44-settings-reach/)**<br>Which settings can a mod really change? | A settings.read hook patches the output style and the compaction window. The engine uses the first and ignores the second. RESULTS.md lists 46 tested behaviours. |
+| [45](45-subagent-hint/) | <a href="45-subagent-hint/"><img src="45-subagent-hint/recording.svg" width="260" alt="Recording of demo 45"></a> | **[Subagent hint](45-subagent-hint/)**<br>The mod gives the helper an order | The mod adds a sentence to the Agent call, so the helper calls the mod's report_progress tool after each file. Every helper step is logged with its agentId. |
+| [46](46-helper-input-ways/) | <a href="46-helper-input-ways/"><img src="46-helper-input-ways/recording.svg" width="260" alt="Recording of demo 46"></a> | **[Helper input ways](46-helper-input-ways/)**<br>Where does the mod reach, and where not? | A Read result replaced by the mod reaches the helper. A prompt.submit hook fires only for the main agent. |
 | [A1](https://github.com/DgxSparkLabs/claude-selfcompact) | own repository | **[Self-compaction with a note to self](https://github.com/DgxSparkLabs/claude-selfcompact)**<br>Let the agent choose when to forget | The agent compacts its own context and wakes itself with a note. |
 
 ## License

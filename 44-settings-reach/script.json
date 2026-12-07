@@ -1,0 +1,10 @@
+[
+ {"pane2": "rm -rf /tmp/settings-reach-demo; mkdir -p /tmp/settings-reach-demo"},
+ {"sleep": 3},
+ {"type": "text", "text": "Reply with the single word ok. Do not use tools."},
+ {"wait_idle": true, "timeout": 90},
+ {"sleep": 2},
+ {"type": "text", "text": "Run exactly this with the Bash tool and show me the output unchanged: python3 show.py"},
+ {"wait_idle": true, "timeout": 90},
+ {"sleep": 4}
+]

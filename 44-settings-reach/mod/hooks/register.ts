@@ -5,11 +5,16 @@ import type { Register } from 'claude-code'
 // verify.py copies this mod to a temp folder and replaces the two markers.
 const PATCH: Record<string, any> = /*PATCH*/ {} /*END*/
 const LOG: string = /*LOG*/ '' /*END*/
+// The recorded demo (runner/record.py) has no verify.py: these two markers hold a demo patch and a log folder. verify.py sets both to empty.
+const DEMO: Record<string, any> = /*DEMO*/ { outputStyle: 'Explanatory', autoCompactWindow: 100000 } /*END*/
+const DEMO_LOG: string = /*DEMOLOG*/ '/tmp/settings-reach-demo' /*END*/
+const ACTIVE: Record<string, any> = Object.keys(PATCH).length ? PATCH : DEMO
+const OUT: string = LOG || DEMO_LOG
 
 let n = 0
 async function log($: any, kind: string, data: any) {
-  if (!LOG) return
-  try { await $.fs.write(`${LOG}/${String(n++).padStart(3, '0')}-${kind}.json`, JSON.stringify({ kind, ...data }, null, 1)) } catch { /* logging must never break the session */ }
+  if (!OUT) return
+  try { await $.fs.write(`${OUT}/${String(n++).padStart(3, '0')}-${kind}.json`, JSON.stringify({ kind, ...data }, null, 1)) } catch { /* logging must never break the session */ }
 }
 
 // What the ENGINE says, read through its own noun calls. None of these read PATCH.
@@ -26,9 +31,9 @@ async function snap($: any) {
 export const register: Register = on => {
   on('settings.read', async ($: any, e: any, next: any) => {
     const r = await next(e)
-    if (!r || !('value' in r) || !r.value || !Object.keys(PATCH).length) return r
-    const value: any = { ...r.value, ...PATCH }
-    if (PATCH.env) value.env = { ...(r.value.env ?? {}), ...PATCH.env }
+    if (!r || !('value' in r) || !r.value || !Object.keys(ACTIVE).length) return r
+    const value: any = { ...r.value, ...ACTIVE }
+    if (ACTIVE.env) value.env = { ...(r.value.env ?? {}), ...ACTIVE.env }
     return { value }
   })
   on('session.start', async ($: any, e: any, next: any) => { await log($, 'start', await snap($)); return next(e) })

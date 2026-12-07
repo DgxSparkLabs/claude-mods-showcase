@@ -1,15 +1,20 @@
-# 44 Settings reach: "Which settings can a plugin really change?"
+# 44 Settings reach: "Which settings can a mod really change?"
 
-[← 43 Big-read guard](../43-big-read-guard/) · [All demos](../README.md#demos)
+[← 43 Big-read guard](../43-big-read-guard/) · [All demos](../README.md#demos) · [45 Subagent hint →](../45-subagent-hint/)
 
 A mod's `settings.read` hook can patch Claude Code's settings. This demo checks, key by key, whether the engine uses the patch. The answer is in [RESULTS.md](RESULTS.md).
 
 ## What you will see
 
-A table with one row per tested setting. Each row has a verdict: WORKS (the engine used the patched value), NO EFFECT (the mod saw its own patch, the engine did not use it), or CANNOT OBSERVE (a headless session cannot show it, or the test had no valid control). Compaction rows come first: the compact window, auto-compaction and the threshold.
+The mod patches two settings: `outputStyle` set to `Explanatory` and `autoCompactWindow` set to 100000. You send one short message, then ask the model to run `show.py`, which prints what the mod read back and what the engine reports. The reply carries an `Insight` block: the engine used the output style. The window stays at `rawMaxTokens = 1000000`, with source `auto`: the engine ignored the patched window. The mod's read-back still says 100000.
+
+![recording](recording.svg)
+
+The recording shows these two keys only. The table of all tested keys is in [RESULTS.md](RESULTS.md). Each row has a verdict: WORKS (the engine used the patched value), NO EFFECT (the mod saw its own patch, the engine did not use it), or CANNOT OBSERVE (a headless session cannot show it, or the test had no valid control).
 
 ## What to look at
 
+- In the recording: the two `MOD read-back` lines say Explanatory and 100000. The `ENGINE` lines say Explanatory (the output style row) and 1000000 (the window). One patch reached the engine and one did not.
 - The "MOD" column: what the engine itself reported, from the `init` line, a tool result, a file or `$.session.usage`.
 - The "Control arms" column: the same value in a user `settings.json` (and, for env keys, a real process variable). A NO EFFECT row is only valid because a control showed the effect.
 - The "mod read-back" column: what `$.settings.read()` showed inside the mod. It proves the hook ran. It does not prove the engine used it.
@@ -23,16 +28,30 @@ A table with one row per tested setting. Each row has a verdict: WORKS (the engi
 
 ```mermaid
 sequenceDiagram
-    participant V as verify.py
-    participant CC as Claude Code (claude -p)
+    participant You as You
+    participant CC as Claude Code
     participant Mod as settings-reach mod
-    V->>CC: start a session with the mod, patch fixed in the module
-    CC->>Mod: settings.read
-    Mod-->>CC: { value: { ...r.value, ...patch } }
-    Mod->>CC: $.session.usage, $.config.list, $.settings.read (logged to a file)
-    CC-->>V: stream-json init line, tool results, reply
-    V->>V: compare BASE, MOD, FILE (and PROC) arms
+    CC->>Mod: 1. settings.read
+    Mod-->>CC: 2. { value: { ...r.value, ...patch } }
+    CC->>Mod: 3. turn.complete
+    Mod->>CC: 4. $.session.usage, $.config.list, $.settings.read (written to a log file)
+    You->>CC: 5. you ask for show.py
+    CC-->>You: 6. the read-back and the engine's numbers
 ```
+
+<details>
+<summary>Step by step</summary>
+
+1. Claude Code reads its settings and asks the mod. `settings.read`
+2. The mod returns the settings with its patch merged in (`mod/hooks/register.ts` lines 32 to 38).
+3. After each turn Claude Code tells the mod. [`turn.complete`](../docs/DOLLAR_REFERENCE.md#ref-turn-complete)
+4. The mod asks the engine for its own numbers and for what it reads back, and writes them to a folder (`snap`, lines 21 to 30). [`$.session.usage`](../docs/DOLLAR_REFERENCE.md#ref-dollar-session-usage)
+5. You ask the model to run `show.py` (in `seed/`).
+6. It prints the mod's read-back next to the engine's values.
+
+</details>
+
+For the full table, `verify.py` runs the same mod headless, three or four times per key.
 
 ## How it works
 
@@ -51,16 +70,21 @@ sequenceDiagram
 
 Never run it with your real `CLAUDE_CONFIG_DIR`. The script does not touch `~/.claude`.
 
+To see the demo: `claude --plugin-dir ./44-settings-reach/mod`, send one message, then run `python3 show.py` from `seed/` (it reads `/tmp/settings-reach-demo`). The demo patch sits in `register.ts` line 9 (`DEMO`); `verify.py` empties it.
+
 ## Limits
 
 - One patched value per key, one version (see RESULTS.md), one model. A different value can behave differently.
 - Headless only. Settings that only change the screen, a dialog, desktop or IDE features, or managed policy (root-owned file) have no reading here. They are listed as CANNOT OBSERVE with the reason.
 - Two rows (`language`, `attribution`) depend on the model's reply. The rest read engine output.
-- No recording: this demo is a test harness, not a screen demo.
+- The recording shows two keys in one run. It does not show the other 44 behaviours, the control arms or the file arm. Their proof is the table in [RESULTS.md](RESULTS.md) (one patched value per key, 2.1.337).
+- The recording shows `outputStyle` working through the model's reply style (an `Insight` block). That is the engine reading the patch. The compaction window is read from `$.session.usage`, not by filling the window until compaction fires. The rows `fires: window 100000` and `fires: pct 50` in RESULTS.md do that.
+- On our machine a user setting sets the window through an environment variable, which hides the patch. The recording clears it with `--settings`. Without that, the engine reports `375000, source: env`.
+- Results page: [settings-a-mod-cannot-change.md](../docs/tested-behavior/settings-a-mod-cannot-change.md).
 
 ## Recorded on
 
-Claude Code 2.1.337. The table was produced by `verify.py` with the model `haiku`.
+Claude Code 2.1.337, model Haiku, terminal 110x44. The recording: `python3 runner/record.py 44-settings-reach --model haiku --rows 44 --claude-args "--settings '{\"env\":{\"CLAUDE_CODE_AUTO_COMPACT_WINDOW\":\"\"}}'"`. The table was produced by `verify.py` with the model `haiku`.
 
 ## Interfaces used
 
@@ -72,4 +96,4 @@ Claude Code 2.1.337. The table was produced by `verify.py` with the model `haiku
 - [`$.config.list`](../docs/DOLLAR_REFERENCE.md#ref-dollar-config-list) · [`mod/hooks/register.ts`](mod/hooks/register.ts)
 - [`$.settings.read`](../docs/DOLLAR_REFERENCE.md#ref-dollar-settings-read) · [`mod/hooks/register.ts`](mod/hooks/register.ts)
 
-[← 43 Big-read guard](../43-big-read-guard/) · [All demos](../README.md#demos)
+[← 43 Big-read guard](../43-big-read-guard/) · [All demos](../README.md#demos) · [45 Subagent hint →](../45-subagent-hint/)

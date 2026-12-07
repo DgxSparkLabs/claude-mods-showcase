@@ -63,6 +63,7 @@ def make_mod(dst, patch, log):
     p = os.path.join(dst, "hooks", "register.ts")
     s = open(p).read()
     s = s.replace("/*PATCH*/ {} /*END*/", json.dumps(patch)).replace("/*LOG*/ '' /*END*/", json.dumps(log))
+    s = re.sub(r"/\*DEMO\*/ .*? /\*END\*/", "/*DEMO*/ {} /*END*/", s).replace("/*DEMOLOG*/ '/tmp/settings-reach-demo' /*END*/", "/*DEMOLOG*/ '' /*END*/")
     open(p, "w").write(s)
 
 

@@ -1,0 +1,10 @@
+[
+ {"pane2": "rm -f /tmp/ways.log"},
+ {"sleep": 3},
+ {"type": "text", "text": "Use the Agent tool to delegate this to ONE helper agent. The helper must use the Write tool for each file and then the Read tool to read each back, one tool call per step: write work/a.txt containing 'alpha', work/b.txt containing 'beta', work/c.txt containing 'gamma', read each back, and report the three contents. After the helper reports, give me one sentence."},
+ {"wait_idle": true, "timeout": 180},
+ {"sleep": 3},
+ {"type": "text", "text": "Run exactly this with the Bash tool and show me the output: grep -E 'FIRE (prompt.submit|tool.call Read)' /tmp/ways.log | cut -c1-110"},
+ {"wait_idle": true, "timeout": 90},
+ {"sleep": 4}
+]
