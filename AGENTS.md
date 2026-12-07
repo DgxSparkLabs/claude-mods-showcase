@@ -32,7 +32,7 @@ A test harness that cannot be recorded (for example a headless check of many set
 
 ## Tables and diagrams
 
-Prefer markdown tables for tables and comparisons, and mermaid diagrams for flows, over picture files: markdown renders on its own. Demo recordings (recording.svg) are the usual exception.
+Prefer markdown tables and mermaid diagrams over picture files. Use a picture or an animation when markdown cannot show the thing, for example a terminal recording (recording.svg).
 
 ## Git
 
