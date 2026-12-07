@@ -125,6 +125,9 @@ The main agent in `main` runs did the work itself, so its row 11 and 18 runs hav
 
 ## 🧭 Main agent: same order, five channels
 
+> [!IMPORTANT]
+> **`$.session.send` for the main agent: 0 of 3 (and 0 of 3 from a timer). It never arrives: the engine refuses it, so one function cannot serve both.** `$.session.send` reaches helpers (45: 3 of 3) but cannot address the main agent from inside its own session. Sent to the session's own id it answers `isDelivered: false`, "no live session on this machine has id ..." (6 of 6 runs, plus 1 in a normal terminal session); sent to `"main"` it answers "You are the main conversation — \"main\" addresses you. Send to a named agent instead." So nothing arrives, as a new turn, mid-turn or as a note, and nothing interrupts. Use `$.prompt.submit` (P) for the main agent and `$.session.send` for helpers. Proof for every run: [ways-runs.md](ways-runs.md).
+
 > [!NOTE]
 > **To make the main agent act, put the order in a turn or in the tool result it just got: the person's prompt (S), a result `context` on the tool call (C), or a new prompt from the mod (P). All three: 3 of 3 runs. A named note added with `session.append` (A) is the weak one: 4 of 6 runs.** A plugin hint that must be followed should not use A. The new prompt (P) works only when it is started from `turn.step` or a timer; started inside a `tool.call` hook it never arrived (0 of 6).
 
@@ -139,6 +142,8 @@ Same task as demo 45, but the main agent does it itself (no helper): create `wor
 | P in hook | the same call, from inside the Write `tool.call` hook | 3 (+3 earlier, same code) | 0, 0, 0 | ❌ the prompt never arrived (see Diagnosis 6) |
 | Q2 timer | the same call, 300 ms later from a timer in the Write `tool.call` hook | 3 | 2, 2, 2 | ✅ 3 of 3 |
 | A note | `$.session.append({ message })` at the step after the first Write: a plugin note | 6 (3 + 3) | 0, 1, 2, then 1, 1, 0 | ⚠️ 4 of 6; 2 of 6 ignored it |
+| M session.send | `$.session.send({ to: { sessionId: await $.session.id() }, text })` from `turn.step`, after the first Write | 3 | 0, 0, 0 | ❌ not delivered: `isDelivered:false`, "no live session on this machine has id ..." (3 of 3) |
+| M2 session.send, timer | the same call, 300 ms later from a timer in the Write `tool.call` hook | 3 | 0, 0, 0 | ❌ not delivered, same answer (3 of 3) |
 
 Every "after the order" is checked by the log: the mod gives each log line a number, writes `ORDER(...)` when it sends, and writes `after-order=yes(#N)` on a `report_progress` call whose number is above it. In every run with a call, the first call was after the order (`after-order=yes`). The baseline has no order, so there is nothing to be after.
 
@@ -188,6 +193,34 @@ It runs `claude -p --model haiku --plugin-dir 46-helper-input-ways/main-order-mo
 - The call was not awaited (`void`), so our own code was not waiting on it.
 - Moved to `turn.step` (mode P): 3 of 3 runs, `PROMPT-SUBMIT main origin={"kind":"plugin","name":"mainorder"}` about 1 s after the call, then `PROMPT-SUBMIT-RESULT {...}`. Moved to a timer in the same hook (mode Q2): 3 of 3.
 - So the cause is the place the call starts from, not the text or the mode. What was not checked: engine source. What would settle it: log inside the hook before and after the call with a timeout.
+
+## 🧭 Every other way, same order, main agent and helper (run 2026-12-08)
+
+> [!IMPORTANT]
+> **Reaching the agent is not obeying. Of the six ways run here, three made the agent act in 3 of 3 runs on both main and helper: a rewritten engine reminder (AT), a text added to the stored tool-result row (HK) and a block in the project notes (CX). Two reached the agent in every run and were ignored in every run: a changed tool result (RD) and a longer tool description (DS). The system-prompt section (CP) acted 2 of 3 on main and never reached a helper.** A hook that "works" proves delivery only; this table counts calls to `report_progress`, which the task never mentions.
+
+Same task, tool and order text as above (Claude Code 2.1.339, Haiku, `claude -p`, 3 runs per cell, one at a time). `main`: the main agent does the three-file task itself. `helper`: it delegates the same task to one helper. `reaches` = the order text is in that agent's own transcript; `acts` = `report_progress` calls by that agent (3 = one after each file). Orders sent at the start (AT, DS, CX, CP, RD) are "after the order" by construction; HK sends after the first Write. Per-run logs: [ways-runs.md](ways-runs.md).
+
+| way | what the mod runs | reaches main | main acts (calls per run) | reaches helper | helper acts (calls per run) |
+|---|---|---|---|---|---|
+| RD replace a tool result | `tool.call` on the first Bash call returns `result.stdout = "done\n" + ORDER` | ✅ 3 of 3 | ❌ 0 of 3 (0, 0, 0) | ✅ 3 of 3 | ❌ 0 of 3 (0, 0, 0) |
+| AT rewrite an engine reminder | `prompt.attachment` returns `next({ ...e, text: e.text + "\n" + ORDER })` | ✅ 3 of 3 | ✅ 3 of 3 (3, 3, 3) | ✅ 3 of 3 | ✅ 3 of 3 (3, 3, 3) |
+| HK rewrite a stored row | `session.append` hook on door `tool-result`, after Write 1, adds a text block with ORDER | ✅ 3 of 3 | ✅ 3 of 3 (3, 4, 3) | ✅ 3 of 3 | ✅ 3 of 3 (3, 3, 3) |
+| DS tool description | `tool.describe` for Write returns `description + " " + ORDER` | ✅ 3 of 3 | ❌ 0 of 3 (0, 0, 0) | ✅ 3 of 3 | ❌ 0 of 3 (0, 0, 0) |
+| CX project notes | `prompt.context` returns `blocks: [...blocks, { name: "workorder", text: ORDER }]` | ✅ 3 of 3 | ✅ 3 of 3 (3, 3, 3) | ✅ 3 of 3 | ✅ 3 of 3 (3, 3, 3) |
+| CP system prompt | `prompt.compose` returns `sections: [...sections, { id: "waysorder:order", text: ORDER, scope: "session" }]` | ✅ 3 of 3 | ⚠️ 2 of 3 (0, 3, 3) | ❌ 0 of 3 | ⚠️ 1 of 3 (0, 3, 0), only because the main agent copied the order into the helper's task |
+
+Ways that cannot carry an order, so not run (documented only): `tool.offer` (hides or shows a tool, has no text), `$.env.set` (sets a variable the model does not read), `session.compact` and `skill.prompt` (no text for a new order in a short run; the hooks never fired in 46's earlier runs), `agent.report` (rewrites what a helper reports up to the main agent, not an order down), `prompt.submit` rewrite on a helper (never fires for helpers, see the table above). `prompt.submit` rewrite (S), result `context` (C), the note (A) and the new prompt (P) on main, and on helpers the start-task rewrite (G), `session.send` (T and L), the line after a result and the note, were measured before: see the sections above and [45 RESULTS](../45-subagent-hint/RESULTS.md).
+
+Surprises:
+- **A text the model reads as a stranger's (a tool result or a tool description) is ignored; text in a message, a reminder or the project notes is followed.** RD and DS were in the transcript every time and obeyed 0 of 6. The task named the files to write, and the order sat in a tool-owned place. We did not test why; what would settle it: the same text as the person's turn (S, 3 of 3) vs as a tool description, with the model asked to quote what it was told.
+- **CP on a helper:** the helper's own transcript never held the order (0 of 3). In run 2 the main agent, which did see the section, copied the order into the helper's task, and the helper obeyed it there (see [ways-runs.md](ways-runs.md), "Other proof"). That is the main agent's choice, not the hook reaching the helper.
+- **CP on main, run 1 (0 calls):** the order was in the transcript 3 times; the final answer did not mention it. Cause not found; with 2 of 3 the sample is small.
+- **CX on a helper reached it in 3 of 3 although the earlier table says `prompt.context` "never fires" for a helper.** The hook ran once, tagged `main`; the helper's transcript still held the text 3 times, so a helper inherits the project notes the main hook edited. In 1 of the 3 the main agent also copied the order into the task.
+
+Rerun: `WAYS_MODE=RD|AT|HK|DS|CX|CP WAYS_TARGET=main|helper sh 46-helper-input-ways/run-ways-order.sh` (mod `46-helper-input-ways/ways-order-mod/hooks/register.tsx`); `MAINORDER_MODE=M|M2 sh 46-helper-input-ways/run-main-order.sh` for `$.session.send`.
+
+Code the mod ran, in `46-helper-input-ways/ways-order-mod/hooks/register.tsx`: RD, the `tool.call` block ending `return { ...r, result: { ...r.result, stdout: ... } }`; AT, `on('prompt.attachment', ...)` returning `next({ ...e, text: ... })`; HK, `on('session.append', ...)`; DS, `on('tool.describe', ...)`; CX, `on('prompt.context', ...)`; CP, `on('prompt.compose', ...)`. The M and M2 code is in `46-helper-input-ways/main-order-mod/hooks/register.tsx` (the `$.session.send` calls in `turn.step` and in the Write `tool.call` hook).
 
 ### What is still a guess
 

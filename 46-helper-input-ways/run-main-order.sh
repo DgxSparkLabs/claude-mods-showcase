@@ -1,5 +1,5 @@
 #!/bin/sh
-# Usage: MAINORDER_MODE=Z|C|A|P|Q|Q2|S sh run-main-order.sh -> one headless run, MAIN agent only (no helper), fresh scratch folder.
+# Usage: MAINORDER_MODE=Z|C|A|P|Q|Q2|S|M|M2 sh run-main-order.sh -> one headless run, MAIN agent only (no helper), fresh scratch folder.
 # Prints the answer, the mod log, how many report_progress calls the main agent made, and whether the first came after the order.
 D="$(cd "$(dirname "$0")" && pwd)"; W="$(mktemp -d)"; cd "$W" || exit 1
 export MAINORDER_LOG="$W/mainorder.log"; export MAINORDER_MODE="${MAINORDER_MODE:-Z}"

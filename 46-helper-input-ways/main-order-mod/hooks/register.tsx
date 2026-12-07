@@ -1,6 +1,6 @@
 import type { Register } from 'claude-code'
 
-// MAINORDER_MODE: Z none (baseline) | C tool-result context | A session.append note | P new turn via $.prompt.submit (from turn.step) | Q the same, from inside tool.call | Q2 the same, 300 ms later from a timer | S appended to the prompt at start
+// MAINORDER_MODE: Z none (baseline) | C tool-result context | A session.append note | P new turn via $.prompt.submit (from turn.step) | Q the same, from inside tool.call | Q2 the same, 300 ms later from a timer | S appended to the prompt at start | M $.session.send to the main session's own id (from turn.step) | M2 the same, 300 ms later from a timer in the Write tool.call hook
 const ORDER = 'After each file you write, call report_progress with one line on where you are.'
 let mode = ''
 let seq = 0
@@ -16,6 +16,11 @@ async function log($: any, line: string) {
   seq += 1
   await $.process.run(['sh', '-c', 'echo "$(date +%H:%M:%S) #$1 $2" >> "${MAINORDER_LOG:-/tmp/mainorder.log}"', 'sh', String(seq), line])
   return seq
+}
+// MAINORDER_TO: sid (default) = { sessionId: own id }; any other value is sent as the recipient string (a name, e.g. main).
+async function mainAddress($: any) {
+  const t = String((await $.process.run(['sh', '-c', 'printf %s "${MAINORDER_TO:-sid}"'])).stdout).trim() || 'sid'
+  return t === 'sid' ? { sessionId: await $.session.id() } : t
 }
 const who = (e: any) => (e.agentId === undefined ? 'main' : `helper:${e.agentId}`)
 
@@ -60,6 +65,12 @@ export const register: Register = on => {
       orderSeq = await log($, `ORDER(P) $.prompt.submit called at step ${e.index}`)
       void $.prompt.submit({ text: ORDER, wait: false }).then(async (x: any) => { await log($, `PROMPT-SUBMIT-RESULT ${JSON.stringify(x).slice(0, 120)}`) }, async (err: any) => { await log($, `PROMPT-SUBMIT-ERROR ${String(err)}`) })
     }
+    // M: the step after the first Write, the mod sends the order to the MAIN agent with $.session.send ({ sessionId } = this session's own id).
+    if ((await getMode($)) === 'M' && e.agentId === undefined && writes >= 1 && !submitted) {
+      submitted = true
+      orderSeq = await log($, `ORDER(M) $.session.send called at step ${e.index}`)
+      void (async () => { try { const x: any = await $.session.send({ to: await mainAddress($), text: ORDER }); await log($, `SESSION-SEND-RESULT ${JSON.stringify(x).slice(0, 500)}`) } catch (err) { await log($, `SESSION-SEND-ERROR ${String(err)}`) } })()
+    }
     return yield* next(e)
   })
 
@@ -91,6 +102,12 @@ export const register: Register = on => {
       submitted = true
       orderSeq = await log($, 'ORDER(Q2) $.prompt.submit scheduled 300 ms after the Write tool.call hook returns')
       void (async () => { await $.clock.sleep(300); try { const x: any = await $.prompt.submit({ text: ORDER, wait: false }); await log($, `PROMPT-SUBMIT-RESULT ${JSON.stringify(x).slice(0, 120)}`) } catch (err) { await log($, `PROMPT-SUBMIT-ERROR ${String(err)}`) } })()
+    }
+    // M2: as M, but 300 ms later from a timer, after the Write tool.call hook has returned.
+    if (m === 'M2' && !submitted) {
+      submitted = true
+      orderSeq = await log($, 'ORDER(M2) $.session.send scheduled 300 ms after the Write tool.call hook returns')
+      void (async () => { await $.clock.sleep(300); try { const x: any = await $.session.send({ to: await mainAddress($), text: ORDER }); await log($, `SESSION-SEND-RESULT ${JSON.stringify(x).slice(0, 500)}`) } catch (err) { await log($, `SESSION-SEND-ERROR ${String(err)}`) } })()
     }
     return r
   })

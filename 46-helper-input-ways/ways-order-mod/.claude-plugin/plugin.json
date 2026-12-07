@@ -1,0 +1,1 @@
+{ "name": "waysorder", "version": "0.1.0", "description": "Gives ONE order (call report_progress after each file) to the main agent or to a helper through one way chosen by WAYS_MODE and WAYS_TARGET, and logs whether the target acted on it." }
