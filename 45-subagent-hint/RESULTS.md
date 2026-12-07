@@ -2,6 +2,30 @@
 
 ## In short
 
+> [!NOTE]
+> **Where the order sits beats how firmly it is worded.** In the helper's start task or in a message to it: 3 of 3 runs. As a line added after a tool result: 0 to 2 of 3 runs.
+
+| Where the mod puts the order | Helper called the tool by itself |
+|---|---|
+| 🎯 In the helper's start task (G) | ✅ 3 of 3 |
+| 📨 Message to the helper, finished (T) or live (L) | ✅ 3 of 3 |
+| 📝 Fact plus ask after 2 file writes (D) | ✅ 3 of 3 (one run needed no hint) |
+| 💬 Firm line every step (C) | ⚠️ 2 of 3 |
+| 💬 Firm line, once (B) | ⚠️ 1 of 3 |
+| 🧑‍💼 Line framed as from the assigning agent (F) | ⚠️ 1 of 3 |
+| 💬 Soft line, once (A) | ❌ 0 of 3 |
+
+```mermaid
+flowchart LR
+    MOD["🔌 The mod"] -->|"✅ start task, 3 of 3"| H["🤖 Helper"]
+    MOD -->|"✅ message, 3 of 3"| H
+    MOD -.->|"⚠️ line mid-task, 0 to 2 of 3"| H
+    H --> T["🛠️ report_progress"]
+    style MOD fill:#fff3e0,stroke:#ff9800,color:#000
+    style H fill:#e8f5e9,stroke:#4caf50,color:#000
+    style T fill:#e3f2fd,stroke:#2196f3,color:#000
+```
+
 - A mod can make a helper agent use a tool even when the helper's task never mentions that tool.
 - What works (3 of 3 runs each): add the order to the helper's task when it starts, or send the helper a message.
 - What mostly fails (0 to 2 of 3 runs): a line added after each tool result. Helpers called it "an unrelated instruction" and ignored it.
@@ -29,13 +53,13 @@ sh 45-subagent-hint/run.sh
 
 It runs `claude -p --model haiku --dangerously-skip-permissions --plugin-dir 45-subagent-hint/mod "<ask the main agent to delegate a 7-step file task to ONE helper, one tool call per step>"`. The prompt never mentions report_progress.
 
-## Result: 3 runs, the helper called report_progress by itself in 0 of 3
+## ❌ Result: 3 runs, the helper called report_progress by itself in 0 of 3
 
 | Run | helper steps tagged with its id | input delivered to helper | helper called report_progress |
 |---|---|---|---|
-| 1 | 8 (index 0-7) | yes, `HINT ... queued` and found in the helper's transcript | no |
-| 2 | 8 | yes | no |
-| 3 | 8 | yes | no |
+| 1 | 8 (index 0-7) | ✅ yes, `HINT ... queued` and found in the helper's transcript | no |
+| 2 | 8 | ✅ yes | ❌ no |
+| 3 | 8 | ✅ yes | ❌ no |
 
 Run 1 log (the other two have the same shape; ids differ):
 
@@ -51,7 +75,7 @@ Proof the input reached the helper: the helper's own transcript file (`~/.claude
 
 Runs 2 and 3: the helper made 4 + 3 Bash/Write calls and 3 Read calls, no `mcp__hinter__report_progress` call. A "no" is a valid result; the line was not changed into an order.
 
-## Control (not one of the 3): the tool works for a helper
+## 🧪 Control (not one of the 3): the tool works for a helper
 
 One run where the main agent was told to ask the helper to call report_progress after each file. The log shows the helper calling it, tagged with the helper's id, so the tool is visible to helpers and the "no" above is a choice, not a missing tool:
 
@@ -71,9 +95,9 @@ Same task, same model (haiku), same mod. Choose the level with `HINTER_MODE=A|B|
 
 | wording | runs | helper called the tool by itself | first step at which it called |
 |---|---|---|---|
-| A soft | 3 | 0 of 3 | none |
-| B firm, once | 3 | 1 of 3 (run 3) | step 2 |
-| C firm, repeated | 3 | 2 of 3 (runs 2 and 3) | step 2 and step 2 (then called again at step 3) |
+| A soft | 3 | ❌ 0 of 3 | none |
+| B firm, once | 3 | ⚠️ 1 of 3 (run 3) | step 2 |
+| C firm, repeated | 3 | ⚠️ 2 of 3 (runs 2 and 3) | step 2 and step 2 (then called again at step 3) |
 
 Log lines that show who called (the mod writes `FIRST-CALL` when a helper calls the tool, with the helper's own id; the main agent never called it):
 
@@ -95,10 +119,10 @@ Same task, Haiku, 3 runs each. The task prompt never mentions the tool. The orde
 
 | mode | how the mod gives the order | runs | helper called the tool by itself | first step |
 |---|---|---|---|---|
-| T | `$.session.send({ to: { agentId }, text: "Call report_progress now with one line on what you found." })` after the helper's report arrived (a finished helper) | 3 | 3 of 3 | step 0 of its new turn (all 3) |
-| D | in-task fact + ask after the 2nd file write: "You have written 2 of the 3 files. Report your progress with report_progress (one line) before you write the third." (names the tool in the hint, so it is not counted) | 3 | 3 of 3 (run 3 called at step 1 with no hint sent) | step 4, 4, 1 |
-| F | line framed as from the assigning agent, on every helper step from step 1 until it calls | 3 | 1 of 3 (run 2) | step 2 |
-| G | the mod appends the order to the helper's start prompt in the `agent.spawn` hook (`next({ ...e, prompt })`) | 3 | 3 of 3 | step 1, 1, 1 |
+| T | `$.session.send({ to: { agentId }, text: "Call report_progress now with one line on what you found." })` after the helper's report arrived (a finished helper) | 3 | ✅ 3 of 3 | step 0 of its new turn (all 3) |
+| D | in-task fact + ask after the 2nd file write: "You have written 2 of the 3 files. Report your progress with report_progress (one line) before you write the third." (names the tool in the hint, so it is not counted) | 3 | ✅ 3 of 3 (run 3 called at step 1 with no hint sent) | step 4, 4, 1 |
+| F | line framed as from the assigning agent, on every helper step from step 1 until it calls | 3 | ⚠️ 1 of 3 (run 2) | step 2 |
+| G | the mod appends the order to the helper's start prompt in the `agent.spawn` hook (`next({ ...e, prompt })`) | 3 | ✅ 3 of 3 | step 1, 1, 1 |
 
 F runs 1 and 3: the line went in 7 times and the helper never called; its report said tool output asked it to call report_progress, "which it ignored".
 
@@ -116,9 +140,10 @@ F runs 1 and 3: the line went in 7 times and the helper never called; its report
 - Rewrite the helper's start prompt: `AgentSpawnInput.prompt`, lines 601-602 ("A rewrite is the prompt the subagent runs with").
 - Send to a helper: `$.session.send`, line 4057; `SessionSendAddress` `{ agentId }` line 18059 ("A finished subagent is resumed from its transcript with the message"); result `isDelivered` line 18158.
 
-## Diagnosis 2: mode D run 3, the helper called `report_progress` at step 1 with no hint sent
+## 🔍 Diagnosis 2: mode D run 3, the helper called `report_progress` at step 1 with no hint sent
 
-**Conclusion: a one-off choice by the model, not a leftover or a bug in the mod. We could not reproduce it.** The tool was visible to the helper and its description says what it does, so Haiku sometimes uses it unasked. The "3 of 3" for D therefore counts one run where the hint did not matter.
+> [!WARNING]
+> **Conclusion: a one-off choice by the model, not a leftover or a bug in the mod. We could not reproduce it.** The tool was visible to the helper and its description says what it does, so Haiku sometimes uses it unasked. The "3 of 3" for D therefore counts one run where the hint did not matter.
 
 - That run's log has no `HINT` line at all; the call came first: `FIRST-CALL helper:a5bd121a1253cc4aa at step 1`, input `{"text": "Created work/ folder; next writing a.txt"}`.
 - The helper's start prompt (from the main agent) is the plain 7-step task and never mentions progress or the tool. The helper's transcript has no mod note before the call.
@@ -126,7 +151,7 @@ F runs 1 and 3: the line went in 7 times and the helper never called; its report
 - What we cannot say: why that one run. What would settle it: about 30 runs with no order, to measure the true rate.
 - D runs 1 and 2 called after the hint, which names the tool. The honest D result is 2 of 3 after the hint plus 1 unprompted.
 
-## Still unproven
+## ❔ Still unproven
 
 Only 3 runs per level on haiku with one task and one wording. A different task (no obvious milestone to report), another model or a stronger wording might change whether a helper acts on the input. The 3 runs ran at the same time, so their timestamps overlap.
 
@@ -137,8 +162,8 @@ Only 3 runs per level on haiku with one task and one wording. A different task (
 
 | mode | runs | send / rewrite accepted | helper called report_progress by itself | calls per run |
 |---|---|---|---|---|
-| G (Agent call rewritten) | 3 | 3 of 3 | 3 of 3 | 3, 3, 3 |
-| L (send while helper runs) | 3 | `{"isDelivered":true}` 3 of 3 | 3 of 3 | 1, 1, 1 |
-| T (send after helper finished) | 3 | `{"isDelivered":true}` 3 of 3 | 3 of 3 | 1, 1, 1 |
+| G (Agent call rewritten) | 3 | 3 of 3 | ✅ 3 of 3 | 3, 3, 3 |
+| L (send while helper runs) | 3 | `{"isDelivered":true}` 3 of 3 | ✅ 3 of 3 | 1, 1, 1 |
+| T (send after helper finished) | 3 | `{"isDelivered":true}` 3 of 3 | ✅ 3 of 3 | 1, 1, 1 |
 
 Counts are `CALL helper:<id> tool=mcp__hinter__report_progress` lines in each run's `hinter.log` (scratch dir printed by `run.sh`). Not read run by run: the helper's transcript copy of the rewritten prompt and how the live message was framed or where its answer went in L.
