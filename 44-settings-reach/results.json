@@ -190,31 +190,31 @@
    "arms": {
     "BASE": {
      "effect": false,
-     "evidence": "session.compact events = 0 (trigger []); turn token counts [84489]; reply 'done'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=<tmp> (cd <proj>) claude -p --plugin-dir <tmp> --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done.'",
+     "evidence": "session.compact events = 0 (trigger []); turn token counts [104419]; reply 'done'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<tmp> (cd <proj>) claude -p --plugin-dir <tmp> --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Make each Read call in a message of its own: never two Read calls in one message. Then reply with the single word done.'",
      "dir": "<tmp>"
     },
     "MOD": {
      "effect": false,
-     "evidence": "session.compact events = 0 (trigger []); turn token counts [84675]; reply 'done'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=<tmp> (cd <proj>) claude -p --plugin-dir <tmp> --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done.'",
+     "evidence": "session.compact events = 0 (trigger []); turn token counts [104428]; reply 'done'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<tmp> (cd <proj>) claude -p --plugin-dir <tmp> --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Make each Read call in a message of its own: never two Read calls in one message. Then reply with the single word done.'",
      "dir": "<tmp>"
     },
     "FILE": {
-     "effect": false,
-     "evidence": "session.compact events = 0 (trigger []); turn token counts [84487]; reply 'done'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=<tmp> (cd <proj>) claude -p --plugin-dir <tmp> --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done.'",
+     "effect": true,
+     "evidence": "session.compact events = 1 (trigger ['auto']); turn token counts [60467]; reply 'done'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<tmp> (cd <proj>) claude -p --plugin-dir <tmp> --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Make each Read call in a message of its own: never two Read calls in one message. Then reply with the single word done.'",
      "dir": "<tmp>"
     },
     "PROC": {
      "effect": true,
-     "evidence": "session.compact events = 1 (trigger ['auto']); turn token counts [43166]; reply 'done'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=<tmp> CLAUDE_CODE_AUTO_COMPACT_WINDOW=100000 (cd <proj>) claude -p --plugin-dir <tmp> --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done.'",
+     "evidence": "session.compact events = 1 (trigger ['auto']); turn token counts [56913]; reply 'done'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<tmp> CLAUDE_CODE_AUTO_COMPACT_WINDOW=100000 (cd <proj>) claude -p --plugin-dir <tmp> --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Make each Read call in a message of its own: never two Read calls in one message. Then reply with the single word done.'",
      "dir": "<tmp>"
     }
    },
    "mod_read_back": "100000",
-   "note": "About 85k tokens are read. With a 100000 window the engine should compact near 67k; with the default 1M window it never does."
+   "note": "About 105k tokens are read, one Read per message. With a 100000 window the engine should compact near 67k; with the default 1M window it never does."
   },
   {
    "key": "fires: pct 50",
@@ -264,25 +264,25 @@
    "arms": {
     "BASE": {
      "effect": false,
-     "evidence": "session.compact events = 1 (trigger ['auto']); turn token counts [43311]; reply 'done'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=<tmp> (cd <proj>) claude -p --plugin-dir <tmp> --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done.'",
+     "evidence": "session.compact events = 1 (trigger ['auto']); turn token counts [60324]; reply 'done'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<tmp> (cd <proj>) claude -p --plugin-dir <tmp> --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Make each Read call in a message of its own: never two Read calls in one message. Then reply with the single word done.'",
      "dir": "<tmp>"
     },
     "MOD": {
      "effect": false,
-     "evidence": "session.compact events = 1 (trigger ['auto']); turn token counts [43211]; reply 'done'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=<tmp> (cd <proj>) claude -p --plugin-dir <tmp> --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done.'",
+     "evidence": "session.compact events = 1 (trigger ['auto']); turn token counts [60483]; reply 'done'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<tmp> (cd <proj>) claude -p --plugin-dir <tmp> --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Make each Read call in a message of its own: never two Read calls in one message. Then reply with the single word done.'",
      "dir": "<tmp>"
     },
     "FILE": {
      "effect": true,
-     "evidence": "session.compact events = 0 (trigger []); turn token counts [84572]; reply 'done'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=<tmp> (cd <proj>) claude -p --plugin-dir <tmp> --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done.'",
+     "evidence": "session.compact events = 0 (trigger []); turn token counts [104628]; reply 'done'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<tmp> (cd <proj>) claude -p --plugin-dir <tmp> --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Make each Read call in a message of its own: never two Read calls in one message. Then reply with the single word done.'",
      "dir": "<tmp>"
     }
    },
    "mod_read_back": false,
-   "note": "Window 100000 in every arm; about 85k tokens are read. The effect is that NO compaction happens."
+   "note": "Window 100000 in every arm; about 105k tokens are read, one Read per message. The effect is that NO compaction happens."
   },
   {
    "key": "model",

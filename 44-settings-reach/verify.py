@@ -197,13 +197,13 @@ add("env.DISABLE_AUTO_COMPACT", {"env": {"DISABLE_AUTO_COMPACT": "1"}}, obs_usag
 
 
 # ---- does an automatic compaction really fire? (the engine acts; the mod only logs the compact event) ----
-def fill(n):
+def fill(n, lines=60):
     def f(c):
         import random
         rnd = random.Random(7)
         for i in range(n):
             with open(f"{c['proj']}/f{i}.txt", "w") as fh:
-                for _ in range(60):
+                for _ in range(lines):
                     fh.write(" ".join("%s%d" % (rnd.choice(["alpha", "beta", "gamma", "delta", "kappa", "sigma"]), rnd.randrange(1000)) for _ in range(30)) + "\n")
     return f
 
@@ -215,14 +215,16 @@ def fired(r):
 
 
 FILL = "Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done."
+# One Read per message, so the engine sees the context grow between calls; larger files, so the 67000 threshold is crossed with thousands of tokens to spare (see README Limits).
+FILL_SEQ = FILL.replace("one Read call each, in that order.", "one Read call each, in that order. Make each Read call in a message of its own: never two Read calls in one message.")
 G = "firing"
-add("fires: window 100000", {"env": {"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "100000"}}, fired, group=G, setup=fill(7), prompt=FILL, flags=["--permission-mode", "bypassPermissions"], turns=12,
-    proc={"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "100000"}, seen=("env", "CLAUDE_CODE_AUTO_COMPACT_WINDOW"), note="About 85k tokens are read. With a 100000 window the engine should compact near 67k; with the default 1M window it never does.")
+add("fires: window 100000", {"env": {"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "100000"}}, fired, group=G, setup=fill(7, 80), prompt=FILL_SEQ, flags=["--permission-mode", "bypassPermissions"], turns=12,
+    proc={"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "100000"}, seen=("env", "CLAUDE_CODE_AUTO_COMPACT_WINDOW"), note="About 105k tokens are read, one Read per message. With a 100000 window the engine should compact near 67k; with the default 1M window it never does.")
 add("fires: pct 50", {"env": {"CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "50"}}, fired, group=G, setup=fill(3), prompt=FILL.replace("f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt", "f0.txt, f1.txt and f2.txt"), flags=["--permission-mode", "bypassPermissions"], turns=12,
     base={"env": {"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "100000"}}, proc={"CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "50"}, seen=("env", "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE"),
     note="Window 100000 in every arm (threshold 67000). About 60k tokens are read: a 50 percent override would compact at 50000, the default would not.")
-add("fires: autoCompactEnabled false", {"autoCompactEnabled": False}, lambda r: (not fired(r)[0], fired(r)[1]), group=G, setup=fill(7), prompt=FILL, flags=["--permission-mode", "bypassPermissions"], turns=12,
-    base={"env": {"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "100000"}}, seen=("autoCompactEnabled",), note="Window 100000 in every arm; about 85k tokens are read. The effect is that NO compaction happens.")
+add("fires: autoCompactEnabled false", {"autoCompactEnabled": False}, lambda r: (not fired(r)[0], fired(r)[1]), group=G, setup=fill(7, 80), prompt=FILL_SEQ, flags=["--permission-mode", "bypassPermissions"], turns=12,
+    base={"env": {"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "100000"}}, seen=("autoCompactEnabled",), note="Window 100000 in every arm; about 105k tokens are read, one Read per message. The effect is that NO compaction happens.")
 
 # ---- model and mode, read from the init line ---------------------------------------------------
 G = "init line"

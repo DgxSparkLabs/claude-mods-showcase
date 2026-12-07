@@ -64,7 +64,7 @@ Compaction rows, as proof lines (MOD vs FILE):
 |---|---|---|
 | `autoCompactWindow` 100000 | `rawMaxTokens = 1000000 (source 'model-default', threshold 967000)` | `rawMaxTokens = 100000 (source 'settings', threshold 67000)` |
 | `autoCompactEnabled` false | `isAutoCompactEnabled = True` | `isAutoCompactEnabled = False` |
-| fires: window 100000 (about 85k tokens read) | `session.compact events = 0` | `session.compact events = 1 (trigger ['auto'])` |
+| fires: window 100000 (about 105k tokens read) | `session.compact events = 0` | `session.compact events = 1 (trigger ['auto'])` |
 | fires: autoCompactEnabled false | `session.compact events = 1` (compacted anyway) | `session.compact events = 0` |
 
 The code every row runs. Only `PATCH` changes between rows (the value in the Patched value column of 44 RESULTS.md):
