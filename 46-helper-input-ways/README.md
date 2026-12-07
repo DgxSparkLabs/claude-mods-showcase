@@ -94,7 +94,7 @@ For the recorded run start it with `WAYS_MODE=R`. Ask the main agent to hand the
 ## Limits
 
 - What the recording shows: one run, Haiku. One row that reaches a helper (replace a Read result) and one that fires only for main ([`prompt.submit`](../docs/DOLLAR_REFERENCE.md#ref-prompt-submit)). It does not show the other rows.
-- The recording does not show main and helper under the same row. Side-by-side results for rows 10, 11, 13, 15, 18, 19, 21, 24, 30 are in [RESULTS.md](RESULTS.md) (one run per row and target; row 30 disagreed between runs).
+- The recording does not show main and helper under the same row. Side-by-side results for rows 10, 11, 13, 15, 18, 19, 21, 24, 30 are in [RESULTS.md](RESULTS.md) (one run per row and target; the first row 30 failure was a test-script bug, see RESULTS.md Diagnosis 1).
 - [`prompt.submit`](../docs/DOLLAR_REFERENCE.md#ref-prompt-submit) shows 3 lines for main in the recording: your two prompts and the helper's completion note re-entering the main loop. We did not check that third source in this run.
 - Rows 25 and 27 could not be observed in a short run.
 - The recording needs permission checks off (`--permission-mode bypassPermissions`).

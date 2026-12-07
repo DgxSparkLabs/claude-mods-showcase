@@ -53,13 +53,21 @@ export WAYS_MARKER=MARKER-PROC-ENV; claude -p --model haiku --dangerously-skip-p
 
 ## Conclusion
 
-A process variable reaches a helper's Bash. [`$.env.set`](../DOLLAR_REFERENCE.md#ref-dollar-env-set) reached it in 3 of 4 runs and failed in the first run. We do not know why. Do not rely on [`$.env.set`](../DOLLAR_REFERENCE.md#ref-dollar-env-set) for a helper until a repeat explains it. Use a variable exported before start when you need it to be sure.
+A process variable reaches a helper's Bash, and so does a variable set with [`$.env.set`](../DOLLAR_REFERENCE.md#ref-dollar-env-set). The one failed first run was a bug in our test script, not in Claude Code.
+
+## Diagnosis: why the first run printed an empty `WAYS_MARKER=`
+
+**Cause: our test script.** The first `run.sh` wrote `echo "WAYS_MARKER=$WAYS_MARKER"` inside a double-quoted shell string, so the shell expanded the variable (empty) before Claude Code saw the prompt. The helper was told to run `echo WAYS_MARKER=` and did.
+
+- Proof, first run, helper's Bash input: `{"command": "echo WAYS_MARKER=", ...}`, result `WAYS_MARKER=`.
+- Proof, fixed script: `mkdir -p work && echo "WAYS_MARKER=$WAYS_MARKER"`, result `WAYS_MARKER=MARKER-ENV-30`.
+- The prompt stored in the transcript differs: `echo WAYS_MARKER=.` (first) against `echo \"WAYS_MARKER=$WAYS_MARKER\".` (fixed).
+- Same mod code in both. Reproduced: first-version script 3 of 3 runs literal `echo WAYS_MARKER=`; fixed script 4 of 4 runs value printed (Claude Code 2.1.337, Haiku).
+- Timing was not the cause: `session.start` finished before the first model request in every run.
 
 ## Edge cases and surprises
 
-- Our own earlier result and the new runs disagree. Both are kept in 46 RESULTS.md.
 - In modes O and R the mod never sets the variable, so an empty `WAYS_MARKER=` there means nothing.
-- The mod's hook that sets the variable is in [`session.start`](../DOLLAR_REFERENCE.md#ref-session-start). A helper starts later. The first run may differ in timing. Not shown.
 - Settings the mod patches with `settings.read` (the `env` key) did not reach Bash at all: see [settings-a-mod-cannot-change.md](settings-a-mod-cannot-change.md), row `env`.
 
 ## How to rerun

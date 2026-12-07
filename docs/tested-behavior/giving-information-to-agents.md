@@ -27,7 +27,7 @@ Legend: ✅ works / proven, ⚠️ partly (see words), ❌ does not work or neve
 | Before or outside the turn | Project notes, date | [`on prompt.context`](../DOLLAR_REFERENCE.md#ref-prompt-context) `→ {claudeMd, currentDate}` | ✅ Works ([demo 06](../../06-engine-words/)) | ⚠️ Main agent only |
 | Before or outside the turn | Rewrite a skill's text | [`on skill.prompt`](../DOLLAR_REFERENCE.md#ref-skill-prompt) `→ {text}` | ✅ Works ([demo 37](../../37-launder-source-commit/)) | ➖ Not seen (no skill used) |
 | Before or outside the turn | Rewrite a tool's text | [`on tool.describe`](../DOLLAR_REFERENCE.md#ref-tool-describe) `→ {description}` | ✅ Works ([demo 08](../../08-custom-tools/)) | ✅ Works, all agents at once |
-| Before or outside the turn | Environment variables | [`$.env.set(name, value)`](../DOLLAR_REFERENCE.md#ref-dollar-env-set) | ✅ Works ([demo 33](../../33-env-redirect/)) | ⚠️ Reached it 3 of 4 runs |
+| Before or outside the turn | Environment variables | [`$.env.set(name, value)`](../DOLLAR_REFERENCE.md#ref-dollar-env-set) | ✅ Works ([demo 33](../../33-env-redirect/)) | ✅ Reaches it (first failed run was our test bug) |
 | After the helper | Rewrite the helper's report | [`on agent.report`](../DOLLAR_REFERENCE.md#ref-agent-report) `→ {text}` | ✅ Works ([demo 20](../../20-subagents/)) | ➖ Not for helpers |
 
 Notes:
@@ -51,7 +51,7 @@ Legend: ✅ works, ⚠️ works with a caveat, ❌ never fires, ➖ not observed
 | Tool description | [`on('tool.describe', ...)`](../DOLLAR_REFERENCE.md#ref-tool-describe)<br>`return next({ ...e, description: String(e.description) + ' MARKER-DESC-19' })`<br>46-helper-input-ways/mod/hooks/register.tsx:33,36 | ✅ WORKS | ⚠️ WORKS, hook tagged main |
 | Person's prompt | [`on('prompt.submit', async ($, e, next) => { ...log...; return next(e) })`](../DOLLAR_REFERENCE.md#ref-prompt-submit)<br>46-helper-input-ways/mod/hooks/register.tsx:27 | ✅ fires | ❌ never fires |
 | Notes and date | [`on('prompt.context', async ($, e, next) => { ...log...; return next(e) })`](../DOLLAR_REFERENCE.md#ref-prompt-context)<br>46-helper-input-ways/mod/hooks/register.tsx:29 | ✅ fires | ❌ never fires |
-| Environment variable | `await $.env.set('WAYS_MARKER', 'MARKER-ENV-30')`<br>46-helper-input-ways/mod/hooks/register.tsx:23 | ✅ WORKS | ⚠️ WORKS 3 of 4 runs |
+| Environment variable | `await $.env.set('WAYS_MARKER', 'MARKER-ENV-30')`<br>46-helper-input-ways/mod/hooks/register.tsx:23 | ✅ WORKS | ✅ Reaches it (first failed run was our test bug) |
 | Skill text | [`on('skill.prompt', ...)`](../DOLLAR_REFERENCE.md#ref-skill-prompt) (log only)<br>46-helper-input-ways/mod/hooks/register.tsx:31 | ➖ not observed | ➖ not observed |
 | Compaction | [`on('session.compact', ...)`](../DOLLAR_REFERENCE.md#ref-session-compact) (log only)<br>46-helper-input-ways/mod/hooks/register.tsx:69 | ➖ not observed | ➖ not observed |
 
@@ -88,7 +88,7 @@ Proof for each row is in [46 RESULTS.md](../../46-helper-input-ways/RESULTS.md),
 | Tool description (19) | [`tool.describe`](../DOLLAR_REFERENCE.md#ref-tool-describe) | works | works | `MARKER-DESC-19` 4 times in each transcript. The hook is always tagged `main` |
 | Person's prompt (21) | [`prompt.submit`](../DOLLAR_REFERENCE.md#ref-prompt-submit) | fires | never fires | 0 lines tagged helper in 3 runs |
 | Notes and date (24) | [`prompt.context`](../DOLLAR_REFERENCE.md#ref-prompt-context) | fires | never fires | 0 lines tagged helper in 3 runs |
-| Environment variable (30) | [`$.env.set`](../DOLLAR_REFERENCE.md#ref-dollar-env-set) | works | works in 3 of 4 runs | see [environment-and-helpers.md](environment-and-helpers.md) |
+| Environment variable (30) | [`$.env.set`](../DOLLAR_REFERENCE.md#ref-dollar-env-set) | works | works (first failed run was our test bug) | see [environment-and-helpers.md](environment-and-helpers.md) |
 | Rewrite a helper's start task (first G variant, [`agent.spawn`](../DOLLAR_REFERENCE.md#ref-agent-spawn) hook; this code is no longer in the mod, so the call is documented only, types lines 601-602) | [`agent.spawn`](../DOLLAR_REFERENCE.md#ref-agent-spawn) hook `next({...e, prompt})` | n/a | works 3 of 3 | 45 RESULTS.md line 92 |
 | Rewrite the Agent call | [`tool.call`](../DOLLAR_REFERENCE.md#ref-tool-call) on tool `Agent`, field `e.prompt` | the main agent's call | works 3 of 3 | 45 RESULTS.md line 121 |
 | Add a message row | [`$.session.append({agentId, message})`](../DOLLAR_REFERENCE.md#ref-dollar-session-append) | works (no agentId) | delivered 3 of 3, acted on 0 to 2 of 3 | 45 RESULTS.md lines 23 to 33, 65 to 67 |

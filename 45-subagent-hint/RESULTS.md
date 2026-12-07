@@ -116,6 +116,16 @@ F runs 1 and 3: the line went in 7 times and the helper never called; its report
 - Rewrite the helper's start prompt: `AgentSpawnInput.prompt`, lines 601-602 ("A rewrite is the prompt the subagent runs with").
 - Send to a helper: `$.session.send`, line 4057; `SessionSendAddress` `{ agentId }` line 18059 ("A finished subagent is resumed from its transcript with the message"); result `isDelivered` line 18158.
 
+## Diagnosis 2: mode D run 3, the helper called `report_progress` at step 1 with no hint sent
+
+**Conclusion: a one-off choice by the model, not a leftover or a bug in the mod. We could not reproduce it.** The tool was visible to the helper and its description says what it does, so Haiku sometimes uses it unasked. The "3 of 3" for D therefore counts one run where the hint did not matter.
+
+- That run's log has no `HINT` line at all; the call came first: `FIRST-CALL helper:a5bd121a1253cc4aa at step 1`, input `{"text": "Created work/ folder; next writing a.txt"}`.
+- The helper's start prompt (from the main agent) is the plain 7-step task and never mentions progress or the tool. The helper's transcript has no mod note before the call.
+- Reproduction: mode Z (the mod sends nothing, tool registered), 4 runs with the neutral description and 4 runs with the description D used ("Records a short progress report (one line) in a log file."). 0 of 8 helpers called the tool. Counting D run 3, 1 of 9 runs without any order called it.
+- What we cannot say: why that one run. What would settle it: about 30 runs with no order, to measure the true rate.
+- D runs 1 and 2 called after the hint, which names the tool. The honest D result is 2 of 3 after the hint plus 1 unprompted.
+
 ## Still unproven
 
 Only 3 runs per level on haiku with one task and one wording. A different task (no obvious milestone to report), another model or a stronger wording might change whether a helper acts on the input. The 3 runs ran at the same time, so their timestamps overlap.
