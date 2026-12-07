@@ -1,0 +1,1 @@
+{ "name": "settings-reach", "version": "0.1.0", "description": "Patches Claude Code settings through a settings.read hook, then logs what the engine itself reports, to test which settings a plugin can really change.", "author": { "name": "claude-mods-showcase" } }
