@@ -69,6 +69,18 @@ Pages in `docs/tested-behavior/` prefer this order: the question, what we expect
 
 Prefer markdown tables and mermaid diagrams to picture files. Use a picture or an animation when markdown can't show the thing, like a terminal recording.
 
+## Before you push: a stranger check
+
+Have someone who did not build the change look at it cold: a fresh agent or a person, with only the result and two older demos.
+
+They answer four questions:
+- What does this show? (Without the README, from the recording or the page alone.)
+- What do the older demos have that this lacks?
+- What is unclear, too fast or missing?
+- Is there anything private: names, internal notes, local paths?
+
+Fix what they find and ask again. Push when they find nothing.
+
 ## Git
 
 Work on a branch, not `master`, and commit only the files you changed: `git commit -m "..." -- <paths>`.
