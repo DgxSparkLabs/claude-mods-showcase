@@ -30,7 +30,7 @@ A test harness that cannot be recorded (for example a headless check of many set
 
 ## Tables and diagrams
 
-Show tables and comparisons as markdown tables, and flows as mermaid diagrams. Do not commit picture files for them; markdown renders on its own. Demo recordings (recording.svg) are the exception.
+Prefer markdown tables for tables and comparisons, and mermaid diagrams for flows, over picture files: markdown renders on its own. Demo recordings (recording.svg) are the usual exception.
 
 ## Git
 
