@@ -1,4 +1,5 @@
 #!/bin/sh
+# Main-agent order test (five channels, MAINORDER_MODE=Z|S|C|P|Q|Q2|A): sh run-main-order.sh
 # Usage: WAYS_TARGET=helper|main WAYS_MODE=P|O|R sh run.sh -> one headless run in a fresh scratch folder.
 # helper (default): the main agent delegates the task to ONE helper; each row is aimed at the helper loop.
 # main: the main agent does the same task itself, no helper; each row is aimed at the main loop.

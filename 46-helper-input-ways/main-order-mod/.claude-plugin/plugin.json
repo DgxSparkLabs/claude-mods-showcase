@@ -1,0 +1,1 @@
+{ "name": "mainorder", "version": "0.1.0", "description": "Gives the MAIN agent one order (call report_progress after each file) through one channel chosen by MAINORDER_MODE, and logs whether the agent acted on it." }

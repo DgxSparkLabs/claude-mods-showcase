@@ -7,7 +7,7 @@
 **How a mod can give an agent information.** Main agent vs helper, Claude Code 2.1.337. "on X" = the mod reacts when event X happens and changes it. "$...." = the mod calls it itself, any time.
 
 > [!NOTE]
-> **In short: most channels reach a helper, but where you put the order matters.** Putting the order in the helper's start task, or sending it a message, worked 3 of 3. A line added in the middle of its work was often ignored (0 to 2 of 3). Two channels reach the main agent only: the person's prompt and the project notes and date.
+> **In short: most channels reach a helper, but where you put the order matters.** Putting the order in the helper's start task, or sending it a message, worked 3 of 3. A line added in the middle of its work was often ignored (0 to 2 of 3). Two channels reach the main agent only: the person's prompt and the project notes and date. For the main agent the same order was followed 3 of 3 through the person's prompt, a tool-result `context` and a new prompt from the mod, but only 4 of 6 as a `session.append` note ([46](../../46-helper-input-ways/RESULTS.md#-main-agent-same-order-five-channels)).
 
 ```mermaid
 flowchart LR
@@ -94,6 +94,7 @@ Legend: ✅ works, ⚠️ works with a caveat, ❌ never fires, ➖ not observed
 | Environment variable | `await $.env.set('WAYS_MARKER', 'MARKER-ENV-30')`<br>46-helper-input-ways/mod/hooks/register.tsx:23 | ✅ WORKS | ✅ Reaches it (first failed run was our test bug) |
 | Skill text | [`on('skill.prompt', ...)`](../DOLLAR_REFERENCE.md#ref-skill-prompt) (log only)<br>46-helper-input-ways/mod/hooks/register.tsx:31 | ➖ not observed | ➖ not observed |
 | Compaction | [`on('session.compact', ...)`](../DOLLAR_REFERENCE.md#ref-session-compact) (log only)<br>46-helper-input-ways/mod/hooks/register.tsx:69 | ➖ not observed | ➖ not observed |
+| Order the agent must act on (same text, `report_progress` unasked) | person's prompt rewrite (`prompt.submit`): 3 of 3; tool-result `context`: 3 of 3; new prompt `$.prompt.submit({ text, wait: false })` from `turn.step`: 3 of 3; `$.session.append` note: 4 of 6 (calls counted in [46 RESULTS](../../46-helper-input-ways/RESULTS.md#-main-agent-same-order-five-channels))<br>46-helper-input-ways/main-order-mod/hooks/register.tsx:36-39,66-81,50-61 | ✅ WORKS, except the note (⚠️ 4 of 6) | ⚠️ start task and message 3 of 3; line after a result 0 to 2 of 3 (demo 45) |
 
 ## ❓ Question
 
