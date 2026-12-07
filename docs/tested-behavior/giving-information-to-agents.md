@@ -289,6 +289,6 @@ WAYS_MODE=R sh 46-helper-input-ways/run.sh          # replace Read result
 sh 45-subagent-hint/run.sh                          # wordings (HINTER_MODE=A|B|C ...)
 ```
 
-Each run prints the mod log and the marker counts in the target's transcript. Open question: acting on a line may differ for another task, model or wording. Source picture for the full 31-way list: `input_ways.png` in the review folder, not in this repo.
+Each run prints the mod log and the marker counts in the target's transcript. Open question: acting on a line may differ for another task, model or wording.
 
 [← Tested behavior](README.md) · [All demos](../../README.md#demos)
