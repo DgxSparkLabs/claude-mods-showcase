@@ -4,6 +4,8 @@ A mod changes how Claude Code itself works and looks. It is a plugin folder whos
 
 This is early access. Names change between Claude Code versions. A mod runs inside the session process. It can see and rewrite your prompts, tool calls, results and the screen. Installing one is full trust.
 
+What we tested and what surprised us: [docs/tested-behavior](docs/tested-behavior/README.md).
+
 ## Before you start
 
 - These demos were recorded on Claude Code 2.1.336. Run `claude --version` to see yours. Other versions can differ.
