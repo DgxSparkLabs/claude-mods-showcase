@@ -6,6 +6,12 @@ async function log($: any, line: string) {
   await $.process.run(['sh', '-c', 'echo "$(date +%H:%M:%S) $1" >> "${WAYS_LOG:-/tmp/ways.log}"', 'sh', line])
 }
 let mode = ''
+let target = ''
+// WAYS_TARGET=helper (default) aims each row at helper loops; WAYS_TARGET=main aims it at the main loop.
+async function isTarget($: any, e: any) {
+  if (!target) target = String((await $.process.run(['sh', '-c', 'printf %s "${WAYS_TARGET:-helper}"'])).stdout).trim()
+  return target === 'main' ? e.agentId === undefined : e.agentId !== undefined
+}
 async function getMode($: any) {
   if (!mode) mode = String((await $.process.run(['sh', '-c', 'printf %s "${WAYS_MODE:-P}"'])).stdout).trim()
   return mode
@@ -36,7 +42,7 @@ export const register: Register = on => {
   })
   // row 15: rewrite a stored row of a helper's conversation
   on('session.append', async ($, e: any, next) => {
-    if (e.agentId !== undefined && e.door === 'tool-result' && (await getMode($)) === 'P') {
+    if ((await isTarget($, e)) && e.door === 'tool-result' && (await getMode($)) === 'P') {
       await log($, `FIRE session.append door=${e.door} loop=${loop(e)} -> adding MARKER-APPEND-15 (row 15)`)
       return next({ ...e, message: { ...e.message, content: [...e.message.content, { type: 'text', text: 'MARKER-APPEND-15' }] } })
     }
@@ -45,18 +51,18 @@ export const register: Register = on => {
   // rows 10 and 11: add context after a helper's Read result, and change the result
   on('tool.call', { tool: 'Read' }, async ($, e: any, next) => {
     const r: any = await next(e)
-    if (e.agentId !== undefined && (await getMode($)) === 'R') {
+    if ((await isTarget($, e)) && (await getMode($)) === 'R') {
       await log($, `FIRE tool.call Read loop=${loop(e)} replacing the result (row 11): was ${JSON.stringify(r?.result).slice(0, 80)}`)
       return { ...r, result: { ...r.result, file: { ...r.result.file, content: 'MARKER-RESULT-11 the file says: delta', numLines: 1, totalLines: 1 } } }
     }
-    if (e.agentId === undefined || (await getMode($)) !== 'P') return r
+    if (!(await isTarget($, e)) || (await getMode($)) !== 'P') return r
     await log($, `FIRE tool.call Read loop=${loop(e)} result-keys=${Object.keys(r ?? {}).join(',')} (rows 10, 11)`)
     return { ...r, context: [...(r?.context ?? []), 'MARKER-CTX-10'] }
   })
   // row 18: hide the Write tool from helpers only
   on('tool.offer', { tool: 'Write' }, async ($, e: any, next) => {
     await log($, `FIRE tool.offer tool=Write for=${e.for} loop=${loop(e)} (row 18)`)
-    if ((await getMode($)) === 'O' && e.agentId !== undefined) return { isOffered: false }
+    if ((await getMode($)) === 'O' && (await isTarget($, e))) return { isOffered: false }
     return next(e)
   })
   // row 27: compaction
