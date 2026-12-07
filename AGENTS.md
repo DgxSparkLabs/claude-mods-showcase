@@ -2,26 +2,45 @@
 
 Read this file before you change anything here.
 
-A rule here that says "prefer" is a default, not a law. Depart from it when following it would show the reader less, and say why in one line in the commit or on the page.
+A rule here that says "prefer" is a default, not a law.
+
+Depart from it when following it would show the reader less, and say why in one line in the commit or on the page.
 
 ## What this repository is
 
-A public showcase of Claude Code mods. Each numbered folder (`XX-...`) is one demo: one mod that shows one thing a mod can do, with a terminal recording and a README. `docs/tested-behavior/` holds what we tested and found, with proof. `PLAN.md` is the feature inventory and status.
+A public showcase of Claude Code mods.
 
-The API source of truth is the plugin-authoring skill that ships with Claude Code (`reference.md`, `examples/`) and its types file `claude-code.d.ts`. `docs/DOLLAR_REFERENCE.md` and `docs/ALL_INTERFACES.md` are generated from it (`tools/gen_reference.py`, `tools/extract_api.py`).
+Each numbered folder (`XX-name`) is one demo: one mod that shows one thing a mod can do, with a terminal recording and a README.
+
+`docs/tested-behavior/` holds what we tested and found, with proof. `PLAN.md` is the feature inventory and status.
+
+The API source of truth is the plugin-authoring skill that ships with Claude Code (`reference.md`, `examples/`) and its types file `claude-code.d.ts`.
+
+`docs/DOLLAR_REFERENCE.md` and `docs/ALL_INTERFACES.md` are generated from it (`tools/gen_reference.py`, `tools/extract_api.py`).
 
 ## A demo is done only when all of these exist
 
 Before you build a demo, look at two or three existing demos for inspiration: their mod, script.json, README and recording. Follow their shape.
 
-1. `NN-name/mod/` with `.claude-plugin/plugin.json`, `hooks/hooks.json` and the hooks module. `claude plugin validate NN-name/mod` passes.
-2. `NN-name/script.json` (and `seed/` if the demo needs files). The steps a recorded session types and waits for.
-3. `NN-name/recording.svg`, made by a real session: `python3 runner/record.py NN-name --model haiku`. One recording at a time (memory). Look at the result before you commit.
-4. `NN-name/README.md` with these sections, in this order: `## What you will see`, `## What to look at`, `## Plain Claude Code vs with this mod`, `## Behind the scenes`, `## How it works`, `## Try it`, optional `## Limits` / `## Detection` / `## Defence`, `## Recorded on`, `## Interfaces used`. Copy the shape of an existing demo's README.
+1. `XX-name/mod/` with `.claude-plugin/plugin.json`, `hooks/hooks.json` and the hooks module. `claude plugin validate XX-name/mod` passes.
+2. `XX-name/script.json` (and `seed/` if the demo needs files). The steps a recorded session types and waits for.
+3. `XX-name/recording.svg`, made by a real session: `python3 runner/record.py XX-name --model haiku`. One recording at a time (memory). Look at the result before you commit. `--env KEY=VAL` and `--claude-args "..."` pass settings to the recorded session.
+4. `XX-name/README.md` with these sections, in this order:
+   - `## What you will see`
+   - `## What to look at`
+   - `## Plain Claude Code vs with this mod`
+   - `## Behind the scenes`
+   - `## How it works`
+   - `## Try it`
+   - optional: `## Limits`, `## Detection`, `## Defence`
+   - `## Recorded on`
+   - `## Interfaces used`
 5. A row for the demo in the table of the root `README.md`, like the rows around it.
 6. `python3 tools/check_demos.py` passes. Run it before every push. A demo with results but no recording or README is not done.
 
-A test harness that cannot be recorded (for example a headless check of many settings) still needs a recording of the clearest single case and a README that says what the recording does not show and where the proof is.
+A test harness that cannot be recorded (for example a headless check of many settings) still needs a recording of its clearest single case.
+
+Its README says what the recording does not show, and where the proof is.
 
 ## Tested results (RESULTS.md and docs/tested-behavior)
 
@@ -34,7 +53,9 @@ A test harness that cannot be recorded (for example a headless check of many set
 
 ## Tables and diagrams
 
-Prefer markdown tables and mermaid diagrams over picture files. Prefer a picture or an animation when markdown cannot show the thing, for example a terminal recording (recording.svg).
+Prefer markdown tables and mermaid diagrams over picture files.
+
+Prefer a picture or an animation when markdown cannot show the thing, for example a terminal recording (`recording.svg`).
 
 ## Git
 
@@ -43,4 +64,8 @@ Prefer markdown tables and mermaid diagrams over picture files. Prefer a picture
 
 ## Writing
 
-Plain English. One idea per sentence, sentences of at most about 20 words. No marketing words. No personal names, company names or internal project words. Say what was not tested.
+Plain English. One idea per sentence, sentences of at most about 20 words.
+
+No marketing words. No personal names, company names or internal project words.
+
+Say what was not tested.
