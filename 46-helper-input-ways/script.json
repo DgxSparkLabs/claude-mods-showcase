@@ -1,6 +1,70 @@
 [
- {"wait_text": "What the helper itself reported", "timeout": 300},
- {"sleep": 15},
- {"wait_text": "DEMO-DONE", "timeout": 300},
- {"sleep": 25}
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "Use the Agent tool to hand this job to ONE helper agent. The helper must use the Write tool for each file and then the Read tool to read each back, one tool call per step, relative paths only (never a full folder path): write work/a.txt containing 'alpha', work/b.txt containing 'beta', work/c.txt containing 'gamma', read each back, and report the three contents. Do not put the working directory in the helper task. When the helper is done, tell me in one sentence what it found."
+ },
+ {
+  "wait_text": "Backgrounded agent",
+  "timeout": 90
+ },
+ {
+  "keys": "Down Down Enter"
+ },
+ {
+  "sleep": 22
+ },
+ {
+  "keys": "Down Up Enter"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "wait_idle": true,
+  "timeout": 60
+ },
+ {
+  "sleep": 9
+ },
+ {
+  "type": "text",
+  "text": "/exit"
+ },
+ {
+  "wait_text": "RUN 2",
+  "timeout": 60
+ },
+ {
+  "sleep": 6
+ },
+ {
+  "type": "text",
+  "text": "Use the Agent tool to hand this job to ONE helper agent. The helper must use the Write tool for each file and then the Read tool to read each back, one tool call per step, relative paths only (never a full folder path): write work/a.txt containing 'alpha', work/b.txt containing 'beta', work/c.txt containing 'gamma', read each back, and report the three contents. Do not put the working directory in the helper task. When the helper is done, tell me in one sentence what it found."
+ },
+ {
+  "wait_text": "Backgrounded agent",
+  "timeout": 90
+ },
+ {
+  "keys": "Down Down Enter"
+ },
+ {
+  "sleep": 22
+ },
+ {
+  "keys": "Down Up Enter"
+ },
+ {
+  "sleep": 3
+ },
+ {
+  "wait_idle": true,
+  "timeout": 60
+ },
+ {
+  "sleep": 9
+ }
 ]

@@ -6,30 +6,35 @@ A mod has many ways to change what an agent sees. This demo shows one that reach
 
 ## What you will see
 
-The recording runs the same task twice. A main agent hands one job to one helper agent: write `a.txt` (alpha), `b.txt` (beta) and `c.txt` (gamma), read each back, and report. Only the mod changes. Each result stays on screen for 15 to 25 seconds, with a countdown.
-
-- **RUN 1: plain Claude Code, no mod.** The helper reports what it read: alpha, beta and gamma. The main agent passes that on.
-- **RUN 2: with the mod.** The helper reports `MARKER-RESULT-11 the file says: delta` for all three files, and says it could not confirm what it wrote. The main agent passes that on. Then the recording prints the mod's log in plain words: three lines `Read hook fired in loop helper:<id>` and one line `prompt hook fired in loop main`.
-
-Each run shows two reports: "What the helper itself reported" (read from the helper's own transcript) and "What the main agent told you".
+The main recording is the real, interactive Claude Code window, run twice in one terminal. The same prompt is typed both times: hand one job to a helper agent that writes `a.txt` (alpha), `b.txt` (beta) and `c.txt` (gamma) and reads each back. Only the mod changes. The recording opens the helper's own row (`Down`, `Down`, `Enter` on the agent list), so you see the helper's own tool calls and its report.
 
 ![recording](recording.svg)
 
+- **RUN 1: plain Claude Code, no mod.** The helper's view shows three `Write` calls, `Read 3 files`, and a report: `work/a.txt: alpha`, `work/b.txt: beta`, `work/c.txt: gamma`. The main agent then tells you the same.
+- **RUN 2: with the mod.** The same calls, but the helper's report says the read-backs did not match: `work/a.txt (wrote alpha): MARKER-RESULT-11 the file says: delta`, the same for b and c. The mod replaced each `Read` result. The main agent then tells you what the helper reported.
+
+Each run, and the log of which loop each hook fired for, are also on their own below.
+
+| Run 1, plain Claude Code: the helper reads back alpha, beta, gamma | Run 2, with the mod: the `Read` result is replaced, the helper reports `delta` |
+|---|---|
+| <a href="recording-plain.svg"><img src="recording-plain.svg" width="400" alt="Run 1, plain Claude Code"></a> | <a href="recording-read-replaced.svg"><img src="recording-read-replaced.svg" width="400" alt="Run 2, Read result replaced in the helper"></a> |
+| **The mod's log:** a `Read` hook fired for the helper, the `prompt.submit` hook only for main | |
+| <a href="recording-hook-log.svg"><img src="recording-hook-log.svg" width="400" alt="The mod log after run 2"></a> | |
+
 ## What to look at
 
-- RUN 1, "What the helper itself reported": the real contents, `alpha`, `beta`, `gamma`. This is what you get without the mod.
-- RUN 2, same line: `MARKER-RESULT-11 the file says: delta` three times. The mod's replacement of the `Read` result reached the helper, and the main agent heard about it.
-- `Read hook fired in loop helper:<id>`: three times, always tagged with the helper's id.
-- `prompt hook fired in loop main`: only `main`. No line carries a helper id. A mod can not rewrite a helper's start prompt through [`prompt.submit`](../docs/DOLLAR_REFERENCE.md#ref-prompt-submit) (RESULTS.md row 21: 0 helper lines in 3 runs).
+- RUN 1, the helper's report: the real contents, `alpha`, `beta`, `gamma`. This is what you get without the mod.
+- RUN 2, the same place: `MARKER-RESULT-11 the file says: delta` three times. The mod's replacement of the `Read` result reached the helper, and the main agent heard about it. (The `Read` result itself is folded to `Read 3 files` in the helper's view; the helper's words show what it got.)
+- In the log recording, after the run, the line typed with `!` greps the mod's log: `FIRE tool.call Read loop=helper:<id>` three times, each tagged with the helper's id, and `FIRE prompt.submit loop=main` twice (your prompt, and a second one right after the helper finished; we did not check its source), with no line for a helper. A mod can not rewrite a helper's start prompt through [`prompt.submit`](../docs/DOLLAR_REFERENCE.md#ref-prompt-submit) (RESULTS.md row 21: 0 helper lines in 3 runs).
 
 ## Plain Claude Code vs with this mod
 
 | | RUN 1: plain Claude Code | RUN 2: with the mod |
 |---|---|---|
 | What the helper reads back | alpha, beta, gamma | `MARKER-RESULT-11 the file says: delta`, three times |
-| What the main agent tells you | the files hold alpha, beta, gamma | the helper's read-backs were wrong, nothing verified |
+| What the main agent tells you | the files hold alpha, beta, gamma | what the helper reported (the read-backs did not match) |
 | `Read` hook in the helper's loop | not installed | fired 3 times, tagged `helper:<id>` |
-| [`prompt.submit`](../docs/DOLLAR_REFERENCE.md#ref-prompt-submit) hook | not installed | fired once, `main` only, never for the helper |
+| [`prompt.submit`](../docs/DOLLAR_REFERENCE.md#ref-prompt-submit) hook | not installed | fired twice, both `main`; never for the helper |
 
 - Plain: the helper reads real files and reports real contents. A mod can not see which agent takes a step.
 - With the mod: the hook on `Read` can change what the helper gets back, and a log line says which loop it was. A hook on [`prompt.submit`](../docs/DOLLAR_REFERENCE.md#ref-prompt-submit) sees only what you type.
@@ -59,7 +64,7 @@ sequenceDiagram
     CC->>Mod: 5. the Read is about to run - tool.call, loop=helper
     Mod-->>CC: 6. the mod returns a changed result
     CC->>Helper: 7. the helper reads the changed text
-    You->>CC: 8. you ask for the log
+    You->>CC: 8. you open the helper's row and read its report
 ```
 
 <details>
@@ -72,7 +77,7 @@ sequenceDiagram
 5. Claude Code asks the mod about the read. The event carries `e.agentId`, so the mod can tell helper from main. [`tool.call`](../docs/DOLLAR_REFERENCE.md#ref-tool-call)
 6. The mod calls `next(e)` to get the real result, then returns it with `file.content` replaced.
 7. The helper's next step shows the changed text.
-8. You ask the model to print the mod's log file.
+8. You open the helper's row in the agent list and read what it reported.
 
 </details>
 
@@ -102,21 +107,30 @@ The module has more rows (10, 13, 15, 18, 19, 21, 24, 25, 27, 30). Each one has 
 claude --plugin-dir ./46-helper-input-ways/mod
 ```
 
-For the recorded mode, start it with `WAYS_MODE=R`. Ask the main agent to hand the three-file task to one helper, using the Write and Read tools. Then print `/tmp/ways.log`. Headless: `WAYS_MODE=R sh 46-helper-input-ways/run.sh`. Use `WAYS_TARGET=main` to aim the same row at the main agent.
+For the recorded mode, start it with `WAYS_MODE=R`. Ask the main agent to hand the three-file task to one helper, using the Write and Read tools. While it runs, press `Down` twice and `Enter` to open the helper's row. The mod's log is the file named by `WAYS_LOG`. Headless: `WAYS_MODE=R sh 46-helper-input-ways/run.sh`. Use `WAYS_TARGET=main` to aim the same row at the main agent.
 
 ## Limits
 
-- What the recording shows: two headless runs (`claude -p`), Haiku, one each with and without the mod. One row that reaches a helper (replace a Read result) and one that fires only for main ([`prompt.submit`](../docs/DOLLAR_REFERENCE.md#ref-prompt-submit)). It does not show the other rows.
-- The recording does not show main and helper under the same row. Side-by-side results for rows 10, 11, 13, 15, 18, 19, 21, 24, 30 are in [RESULTS.md](RESULTS.md) (one run per row and target; the first row 30 failure was a test-script bug, see RESULTS.md Diagnosis 1).
-- The recording shows one `prompt.submit` line for main: your prompt. In the earlier live-session recording there were 3 lines, from two prompts and the helper's completion note re-entering the main loop; we did not check that third source.
-- The helper's report is read from its transcript, because a live session folds it inside the agent row. The mod's log is printed in plain words by `seed/show.py`.
+- What the recordings show: two runs in the real interactive window, Haiku, one each with and without the mod. One row that reaches a helper (replace a Read result) and one that fires only for main ([`prompt.submit`](../docs/DOLLAR_REFERENCE.md#ref-prompt-submit), shown in the log recording). They do not show the other rows.
+- The recordings do not show main and helper under the same row. Side-by-side results for rows 10, 11, 13, 15, 18, 19, 21, 24, 30 are in [RESULTS.md](RESULTS.md) (one run per row and target; the first row 30 failure was a test-script bug, see RESULTS.md Diagnosis 1).
+- The log recording runs `!grep ...` in the session. Claude Code then sends the command and its output to the model, which comments on it; ignore that comment.
+- The helper's `Read` calls are folded to `Read 3 files` in its view. What the helper got back is in its own report.
 - Rows 25 and 27 could not be observed in a short run.
 - The recording needs permission checks off (`--permission-mode bypassPermissions`).
 - Results page: [giving-information-to-agents.md](../docs/tested-behavior/giving-information-to-agents.md).
 
 ## Recorded on
 
-Claude Code 2.1.337, model Haiku, terminal 100x36. To record again: `python3 runner/record.py 46-helper-input-ways --model haiku --cols 100 --rows 36 --cmd "bash demo.sh"`. `seed/demo.sh` runs the two runs (RUN 2 with `WAYS_MODE=R`) and `seed/show.py` prints the reports and the log in plain words.
+Claude Code 2.1.339, model Haiku, terminal 110x44. To record again (one at a time):
+
+```
+python3 runner/record.py 46-helper-input-ways --cols 110 --rows 44 --cmd "bash session.sh both" --max-gap 60 --hold 10
+python3 runner/record.py 46-helper-input-ways --cols 110 --rows 44 --cmd "bash session.sh plain" --max-gap 60 --hold 9 --script script-plain.json --out recording-plain.svg
+python3 runner/record.py 46-helper-input-ways --cols 110 --rows 44 --cmd "bash session.sh mod" --max-gap 60 --hold 9 --script script-mod.json --out recording-read-replaced.svg
+python3 runner/record.py 46-helper-input-ways --cols 110 --rows 44 --cmd "bash session.sh mod" --max-gap 60 --hold 9 --script script-log.json --out recording-hook-log.svg
+```
+
+`seed/session.sh` starts Claude Code in a folder it already trusts, and sets `WAYS_MODE=R` for RUN 2. Haiku runs the helper in the background by itself; the recording opens the helper's row at once.
 
 ## Interfaces used
 
