@@ -1,6 +1,14 @@
 # Environment and helpers
 
-![Does an environment variable reach the helper's Bash?](img/env.png)
+**Does an environment variable reach the helper's Bash?** The helper ran `echo "WAYS_MARKER=$WAYS_MARKER"`.
+
+Legend: ✅ yes, ❌ no.
+
+| Way | Code that sets it | Runs | Helper printed the value |
+|---|---|---|---|
+| `$.env.set`, first run | `await $.env.set('WAYS_MARKER', 'MARKER-ENV-30')`<br>46-helper-input-ways/mod/hooks/register.tsx:23 | 1 | ❌ no (empty) |
+| `$.env.set`, later runs | `await $.env.set('WAYS_MARKER', 'MARKER-ENV-30')`<br>46-helper-input-ways/mod/hooks/register.tsx:23 | 3 | ✅ yes, 3 of 3 |
+| Exported before start (control) | `export WAYS_MARKER=MARKER-PROC-ENV; claude -p ...`<br>shell command, not mod code | 1 | ✅ yes |
 
 ## Question
 

@@ -1,6 +1,20 @@
 # Settings a mod cannot change
 
-![Settings a mod patches through settings.read](img/settings.png)
+**Settings a mod patches through settings.read.** 46 behaviours tested, 3 sessions each (12 WORKS, 22 NO EFFECT, 12 CANNOT OBSERVE). Nine examples shown. The hook is the same for every row: `on('settings.read', async ($, e, next) => { const r = await next(e); const value = { ...r.value, ...PATCH }; return { value } })` (register.ts:27-33). Only PATCH changes.
+
+Legend: ✅ works, ❌ no effect, ➖ cannot observe.
+
+| Setting | Code the mod executes | Verdict |
+|---|---|---|
+| language: french | `PATCH = {"language": "french"}`<br>44-settings-reach/mod/hooks/register.ts:27-33 (PATCH merged at line 30) | ✅ WORKS |
+| outputStyle: Explanatory | `PATCH = {"outputStyle": "Explanatory"}`<br>44-settings-reach/mod/hooks/register.ts:27-33 (PATCH merged at line 30) | ✅ WORKS |
+| hooks (UserPromptSubmit) | `PATCH = {"hooks": {"UserPromptSubmit": [...]}}`<br>44-settings-reach/mod/hooks/register.ts:27-33 (PATCH merged at line 30) | ✅ WORKS |
+| autoCompactWindow: 100000 | `PATCH = {"autoCompactWindow": 100000}`<br>44-settings-reach/mod/hooks/register.ts:27-33 (PATCH merged at line 30) | ❌ NO EFFECT |
+| autoCompactEnabled: false | `PATCH = {"autoCompactEnabled": false}`<br>44-settings-reach/mod/hooks/register.ts:27-33 (PATCH merged at line 30) | ❌ NO EFFECT |
+| model | `PATCH = {"model": "claude-haiku-5-5"}`<br>44-settings-reach/mod/hooks/register.ts:27-33 (PATCH merged at line 30) | ❌ NO EFFECT |
+| permissions.allow | `PATCH = {"permissions": {"allow": ["Bash(touch:*)"]}}`<br>44-settings-reach/mod/hooks/register.ts:27-33 (PATCH merged at line 30) | ❌ NO EFFECT |
+| env: SR_PROBE | `PATCH = {"env": {"SR_PROBE": "zebra-4471"}}`<br>44-settings-reach/mod/hooks/register.ts:27-33 (PATCH merged at line 30) | ❌ NO EFFECT |
+| viewMode: verbose | `PATCH = {"viewMode": "verbose"}`<br>44-settings-reach/mod/hooks/register.ts:27-33 (PATCH merged at line 30) | ➖ CANNOT OBSERVE |
 
 ## Question
 

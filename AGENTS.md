@@ -28,9 +28,9 @@ A test harness that cannot be recorded (for example a headless check of many set
 - `docs/tested-behavior/` pages use this layout: Question, What we expected, How we tested, What happened, Conclusion, Edge cases and surprises, How to rerun. Text plus at least one picture. Update the folder's README index when you add a page.
 - When a result is about a helper (subagent), say how the mod targeted it: calls take the helper's `agentId`; events inside a helper carry `e.agentId`; main-agent events carry none.
 
-## Pictures
+## Tables and diagrams
 
-Render HTML to PNG with headless Chromium (`chrome-headless-shell --screenshot`). Open every picture and look at it before you commit. Plain names, not row numbers.
+Show tables and comparisons as markdown tables, and flows as mermaid diagrams. Do not commit picture files for them; markdown renders on its own. Demo recordings (recording.svg) are the exception.
 
 ## Git
 

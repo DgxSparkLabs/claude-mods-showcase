@@ -1,8 +1,55 @@
 # Giving information to agents (main agent and helper)
 
-![Every way, main agent vs helper, with what the mod invokes](img/all-ways.png)
+**How a mod can give an agent information.** Main agent vs helper, Claude Code 2.1.337. "on X" = the mod reacts when event X happens and changes it. "$...." = the mod calls it itself, any time.
 
-![The comparison run, row by row](img/ways.png)
+Legend: ✅ works / proven, ⚠️ partly (see words), ❌ does not work or never fires, ➖ not applicable or not seen.
+
+| Group | Way | What the mod invokes | Main agent | Helper |
+|---|---|---|---|---|
+| At the helper's start | Change its task text | `on agent.spawn → next({...e, prompt})` | ➖ | ✅ Proven |
+| At the helper's start | New helper type, own rules | `$.agent.register({name, prompt, tools})` | ➖ | ✅ Proven |
+| At the helper's start | Mod starts its own helper | `$.agent.spawn({prompt})` | ➖ | ✅ Proven |
+| Messages | Send a message (new turn) | `$.session.send({to:{agentId}, text})` | ✅ Works (demo 04) | ✅ Proven |
+| Messages | Add a note to its history | `$.session.append({agentId, message})` | ✅ Works | ⚠️ Proven, often ignored |
+| Around tools | Give it new tools | `$.tool.register({name, inputSchema})` | ✅ Works (demo 08) | ✅ Proven |
+| Around tools | Line after a tool result | `on tool.call → {result, context}` | ✅ Works | ✅ Proven |
+| Around tools | Change a tool's result | `on tool.call → {result}` | ✅ Works (demo 01) | ✅ Proven |
+| Around tools | Hide or show a tool | `on tool.offer → {isOffered}` | ✅ Works (demo 34) | ✅ Proven |
+| Its history | Rewrite reminders, @files | `on prompt.attachment → next({...e, text})` | ✅ Works (demo 07) | ⚠️ Reaches it, edit not run |
+| Its history | Rewrite stored history | `on session.append → next({...e, message})` | ✅ Works (demo 17) | ✅ Proven |
+| Its history | Change what compaction keeps | `on session.compact → {instructions}` | ✅ Works (demo 21) | ➖ Not seen (no compaction) |
+| Before or outside the turn | Rewrite the person's ask | `on prompt.submit → next({...e, text})` | ✅ Works (demo 03) | ⚠️ Main agent only |
+| Before or outside the turn | System prompt | `on prompt.compose → sections` | ✅ Works (demo 06) | ❌ Does not work |
+| Before or outside the turn | Project notes, date | `on prompt.context → {claudeMd, currentDate}` | ✅ Works (demo 06) | ⚠️ Main agent only |
+| Before or outside the turn | Rewrite a skill's text | `on skill.prompt → {text}` | ✅ Works (demo 37) | ➖ Not seen (no skill used) |
+| Before or outside the turn | Rewrite a tool's text | `on tool.describe → {description}` | ✅ Works (demo 08) | ✅ Works, all agents at once |
+| Before or outside the turn | Environment variables | `$.env.set(name, value)` | ✅ Works (demo 33) | ⚠️ Reached it 3 of 4 runs |
+| After the helper | Rewrite the helper's report | `on agent.report → {text}` | ✅ Works (demo 20) | ➖ Not for helpers |
+
+Notes:
+
+- Often ignored: 0 of 3 with a soft line, 3 of 3 when it fits the task.
+- System prompt: a running helper keeps the one it started with. Use its task text or a helper type.
+- Limit for both: a mod cannot edit the messages sent to the model; it can only switch the model or answer in its place.
+- Tested 19:33: one helper run per row, a unique marker word found (or not) in the helper's own record. Two rows were not seen because a short run never compacts or loads a skill.
+
+**Giving information: main agent vs helper.** The code the mod runs, copied from the mod source. One run per row and target (Haiku, Claude Code 2.1.337).
+
+Legend: ✅ works, ⚠️ works with a caveat, ❌ never fires, ➖ not observed.
+
+| Way | Code the mod executes | Main | Helper |
+|---|---|---|---|
+| Line after a tool result | `on('tool.call', { tool: 'Read' }, ...)`<br>`return { ...r, context: [...(r?.context ?? []), 'MARKER-CTX-10'] }`<br>46-helper-input-ways/mod/hooks/register.tsx:52,60 | ✅ WORKS | ✅ WORKS |
+| Replace a tool result | `on('tool.call', { tool: 'Read' }, ...)`<br>`return { ...r, result: { ...r.result, file: { ...r.result.file, content: 'MARKER-RESULT-11 the file says: delta' } } }`<br>46-helper-input-ways/mod/hooks/register.tsx:52,56 | ✅ WORKS | ✅ WORKS |
+| Engine reminders | `on('prompt.attachment', async ($, e, next) => { ...log...; return next(e) })`<br>46-helper-input-ways/mod/hooks/register.tsx:39-42 | ✅ fires | ✅ fires |
+| Rewrite a stored row | `on('session.append', ...)`<br>`return next({ ...e, message: { ...e.message, content: [...e.message.content, { type: 'text', text: 'MARKER-APPEND-15' }] } })`<br>46-helper-input-ways/mod/hooks/register.tsx:44,47 | ✅ WORKS | ✅ WORKS |
+| Hide a tool | `on('tool.offer', { tool: 'Write' }, ...)`<br>`return { isOffered: false }`<br>46-helper-input-ways/mod/hooks/register.tsx:63,65 | ✅ WORKS | ✅ WORKS |
+| Tool description | `on('tool.describe', ...)`<br>`return next({ ...e, description: String(e.description) + ' MARKER-DESC-19' })`<br>46-helper-input-ways/mod/hooks/register.tsx:33,36 | ✅ WORKS | ⚠️ WORKS, hook tagged main |
+| Person's prompt | `on('prompt.submit', async ($, e, next) => { ...log...; return next(e) })`<br>46-helper-input-ways/mod/hooks/register.tsx:27 | ✅ fires | ❌ never fires |
+| Notes and date | `on('prompt.context', async ($, e, next) => { ...log...; return next(e) })`<br>46-helper-input-ways/mod/hooks/register.tsx:29 | ✅ fires | ❌ never fires |
+| Environment variable | `await $.env.set('WAYS_MARKER', 'MARKER-ENV-30')`<br>46-helper-input-ways/mod/hooks/register.tsx:23 | ✅ WORKS | ⚠️ WORKS 3 of 4 runs |
+| Skill text | `on('skill.prompt', ...)` (log only)<br>46-helper-input-ways/mod/hooks/register.tsx:31 | ➖ not observed | ➖ not observed |
+| Compaction | `on('session.compact', ...)` (log only)<br>46-helper-input-ways/mod/hooks/register.tsx:69 | ➖ not observed | ➖ not observed |
 
 ## Question
 
@@ -161,7 +208,17 @@ One field, `agentId`.
 
 ## Edge cases and surprises
 
-![Helper acts on the order](img/wording.png)
+**Does the helper act on the order?** 3 runs each, Haiku. Code from the mod source. The last column is the number of runs where the helper called the tool by itself. Where the order sits beats how firm it is.
+
+| Way | Code the mod executes | Helper acted |
+|---|---|---|
+| A soft line after a tool, once | `$.session.append({ agentId: e.agentId, message: { type: 'user', content: [{ type: 'text', text: HINT }] } })`<br>45-subagent-hint/mod/hooks/register.tsx:90 | 0 of 3 |
+| B firm line after a tool, once | `$.session.append({ agentId: e.agentId, message: { type: 'user', content: [{ type: 'text', text: HINT_B }] } })`<br>45-subagent-hint/mod/hooks/register.tsx:90 | 1 of 3 |
+| C firm line, every step | (same call as B, again on every helper step)<br>45-subagent-hint/mod/hooks/register.tsx:90 | 2 of 3 |
+| F line framed as from the assigning agent | `$.session.append({ agentId: e.agentId, message: { type: 'user', content: [{ type: 'text', text: HINT_F }] } })`<br>45-subagent-hint/mod/hooks/register.tsx:83 | 1 of 3 |
+| T message to the finished helper | `$.session.send({ to: { agentId }, text: SEND_TEXT })`<br>45-subagent-hint/mod/hooks/register.tsx:34 | 3 of 3 |
+| L message to the live helper | `$.session.send({ to: { agentId }, text: SEND_TEXT })` // at helper step 1<br>45-subagent-hint/mod/hooks/register.tsx:34 | 3 of 3 |
+| G order in the Agent call (start task) | `on('tool.call', { tool: 'Agent' }, ...)`<br>`return next({ ...e, prompt: rewritten })`<br>45-subagent-hint/mod/hooks/register.tsx:42,47 | 3 of 3 |
 
 1. **A soft line after a tool is often ignored.** We gave the helper one line of input in the middle of its task. It reached the model every time (the helper's transcript holds it). It was acted on rarely. Counts, 3 runs each: A soft, once 0 of 3; B firm, once 1 of 3; C firm, every step 2 of 3; F framed as from the assigning agent 1 of 3 (45 RESULTS.md lines 65 to 67, 91). Helpers said the input was "an unrelated instruction to call report_progress, which I ignored since it wasn't part of your request" (line 79).
 2. **Where the order sits beats how firm it is.** The same order worked 3 of 3 when it sat in the helper's start task (G, lines 92 and 121), or arrived as a message with `session.send` (T and L, lines 122 and 123). Small sample: 3 runs, one task, Haiku.

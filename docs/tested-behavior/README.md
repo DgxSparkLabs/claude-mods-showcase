@@ -28,8 +28,6 @@ Rules for every claim:
 | [settings-a-mod-cannot-change.md](settings-a-mod-cannot-change.md) | Which settings can a mod patch with `settings.read`, and which have no effect? |
 | [environment-and-helpers.md](environment-and-helpers.md) | Does an environment variable reach a helper's Bash? |
 
-Pictures are in [img/](img/).
-
 ## Words used
 
 - **Main agent**: the agent the person talks to.
