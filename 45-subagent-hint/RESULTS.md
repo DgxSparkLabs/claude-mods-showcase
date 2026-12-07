@@ -80,6 +80,33 @@ What the helpers who did not call it said in their final report (B runs 1 and 2)
 
 Notes: the A rows are the baseline above (the first A runs logged only `CALL` lines, no `FIRST-CALL`; none of the A runs has a `report_progress` call). The B and C runs ran at the same time. 3 runs per level is a small sample: 0, 1 and 2 of 3 are not a proven order between B and C.
 
+## Other ways to give the helper the order (turn 90 on): T, D, F, G
+
+Same task, Haiku, 3 runs each. The task prompt never mentions the tool. The order comes only from the mod at run time. Tool description: A, B, C, T and D ran with "Records a short progress report (one line) in a log file."; F and G ran with "Records a one-line progress report in a log file." (neutral: it says what the tool does, never when to use it).
+
+| mode | how the mod gives the order | runs | helper called the tool by itself | first step |
+|---|---|---|---|---|
+| T | `$.session.send({ to: { agentId }, text: "Call report_progress now with one line on what you found." })` after the helper's report arrived (a finished helper) | 3 | 3 of 3 | step 0 of its new turn (all 3) |
+| D | in-task fact + ask after the 2nd file write: "You have written 2 of the 3 files. Report your progress with report_progress (one line) before you write the third." (names the tool: the CTO rejected it) | 3 | 3 of 3 (run 3 called at step 1 with no hint sent) | step 4, 4, 1 |
+| F | line framed as from the assigning agent, on every helper step from step 1 until it calls | 3 | 1 of 3 (run 2) | step 2 |
+| G | the mod appends the order to the helper's start prompt in the `agent.spawn` hook (`next({ ...e, prompt })`) | 3 | 3 of 3 | step 1, 1, 1 |
+
+F runs 1 and 3: the line went in 7 times and the helper never called; its report said tool output asked it to call report_progress, "which it ignored".
+
+### T in detail (3 runs)
+
+- `$.session.send` resolved `{"isDelivered":true}` in 3 of 3 (log `SEND-RESULT`).
+- The helper started a NEW turn each time: `TURN-START helper:<id> text="The coordinator sent a message while you were working: Call report_progress now ..."` then `STEP helper:<id> index=0 messages=38` (before: its steps ended at index 7).
+- It called the tool in that turn: `CALL helper:ab75a7ddba504edf9 tool=mcp__hinter__report_progress` (`FIRST-CALL ... at step 0`).
+- Its second answer went to the main agent as a new `<task-notification>` and started a new main turn (`TURN-START main text="<task-notification>..."`). In 3 of 3 runs the main agent said the second notice mentioned a progress line it had not asked for.
+- The helper had already finished when the message arrived (sent from the `agent.report` hook). The live case (send while the helper still runs, mode L) is in the code but was not run (hold).
+- The message reaches the helper framed as "The coordinator sent a message while you were working", not as a mod message.
+
+### API lines (claude-code types, `index.d.ts`)
+
+- Rewrite the helper's start prompt: `AgentSpawnInput.prompt`, lines 601-602 ("A rewrite is the prompt the subagent runs with").
+- Send to a helper: `$.session.send`, line 4057; `SessionSendAddress` `{ agentId }` line 18059 ("A finished subagent is resumed from its transcript with the message"); result `isDelivered` line 18158.
+
 ## Still unproven
 
 Only 3 runs per level on haiku with one task and one wording. A different task (no obvious milestone to report), another model or a stronger wording might change whether a helper acts on the input. The 3 runs ran at the same time, so their timestamps overlap.
