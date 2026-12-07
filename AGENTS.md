@@ -22,10 +22,10 @@ A test harness that cannot be recorded (for example a headless check of many set
 ## Tested results (RESULTS.md and docs/tested-behavior)
 
 - A demo that measures something keeps `RESULTS.md` and a `run.sh` that reruns it. Each result has a verbatim proof line (a log line or a transcript quote), the model, the Claude Code version and the number of runs.
-- Label every claim: **tested** (with its proof) or **documented only** (types file line, not run). Never show a documented claim as tested.
+- Label every claim: **tested** (with its proof) or **documented only** (types file line, not run). Do not show a documented claim as tested.
 - A "does not work" or "does not reach" result needs at least 3 runs before a page states it. A rerun once flipped such a result (environment variables and helpers, 46).
-- Every result shows the exact code the mod executed, as a code block, with `file:line`. Pictures show it too, in a code column. Saying where and how is not enough.
-- `docs/tested-behavior/` pages use this layout: Question, What we expected, How we tested, What happened, Conclusion, Edge cases and surprises, How to rerun. Text plus at least one picture. Update the folder's README index when you add a page.
+- Every result shows the exact code the mod executed, as a code block, with `file:line`. Tables show it too, in a code column. Saying where and how is not enough.
+- `docs/tested-behavior/` pages use this layout: Question, What we expected, How we tested, What happened, Conclusion, Edge cases and surprises, How to rerun. Text plus at least one table or diagram. Update the folder's README index when you add a page.
 - When a result is about a helper (subagent), say how the mod targeted it: calls take the helper's `agentId`; events inside a helper carry `e.agentId`; main-agent events carry none.
 
 ## Tables and diagrams
@@ -35,7 +35,7 @@ Show tables and comparisons as markdown tables, and flows as mermaid diagrams. D
 ## Git
 
 - Work on a branch, not `master`. Commit only your own paths: `git commit -m "..." -- <paths>`.
-- Before any push, scan for secrets: `gitleaks git . --redact`. Never commit credentials, a copy of `.credentials.json`, tokens or keys. Shred temporary credential copies.
+- Before any push, scan for secrets: `gitleaks git . --redact`. Do not commit credentials, a copy of `.credentials.json`, tokens or keys. Shred temporary credential copies.
 - Do not rewrite published history.
 
 ## Writing
