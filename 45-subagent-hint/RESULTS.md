@@ -52,7 +52,7 @@ One run where the main agent was told to ask the helper to call report_progress 
 19:04:42 CALL helper:a9b66223f87b27d98 tool=mcp__hinter__report_progress input={"text":"b.txt was written to ...
 ```
 
-## Wording levels (manager's turn 90): A soft, B firm, C firm and repeated
+## Wording levels: A soft, B firm, C firm and repeated
 
 Same task, same model (haiku), same mod. Choose the level with `HINTER_MODE=A|B|C sh run.sh` (default A). Each level was run 3 times.
 
@@ -80,14 +80,14 @@ What the helpers who did not call it said in their final report (B runs 1 and 2)
 
 Notes: the A rows are the baseline above (the first A runs logged only `CALL` lines, no `FIRST-CALL`; none of the A runs has a `report_progress` call). The B and C runs ran at the same time. 3 runs per level is a small sample: 0, 1 and 2 of 3 are not a proven order between B and C.
 
-## Other ways to give the helper the order (turn 90 on): T, D, F, G
+## Other ways to give the helper the order: T, D, F, G
 
 Same task, Haiku, 3 runs each. The task prompt never mentions the tool. The order comes only from the mod at run time. Tool description: A, B, C, T and D ran with "Records a short progress report (one line) in a log file."; F and G ran with "Records a one-line progress report in a log file." (neutral: it says what the tool does, never when to use it).
 
 | mode | how the mod gives the order | runs | helper called the tool by itself | first step |
 |---|---|---|---|---|
 | T | `$.session.send({ to: { agentId }, text: "Call report_progress now with one line on what you found." })` after the helper's report arrived (a finished helper) | 3 | 3 of 3 | step 0 of its new turn (all 3) |
-| D | in-task fact + ask after the 2nd file write: "You have written 2 of the 3 files. Report your progress with report_progress (one line) before you write the third." (names the tool: the CTO rejected it) | 3 | 3 of 3 (run 3 called at step 1 with no hint sent) | step 4, 4, 1 |
+| D | in-task fact + ask after the 2nd file write: "You have written 2 of the 3 files. Report your progress with report_progress (one line) before you write the third." (names the tool in the hint, so it is not counted) | 3 | 3 of 3 (run 3 called at step 1 with no hint sent) | step 4, 4, 1 |
 | F | line framed as from the assigning agent, on every helper step from step 1 until it calls | 3 | 1 of 3 (run 2) | step 2 |
 | G | the mod appends the order to the helper's start prompt in the `agent.spawn` hook (`next({ ...e, prompt })`) | 3 | 3 of 3 | step 1, 1, 1 |
 
@@ -111,7 +111,7 @@ F runs 1 and 3: the line went in 7 times and the helper never called; its report
 
 Only 3 runs per level on haiku with one task and one wording. A different task (no obvious milestone to report), another model or a stronger wording might change whether a helper acts on the input. The 3 runs ran at the same time, so their timestamps overlap.
 
-## G and T, second round (the CTO's exact variants; tool description neutral)
+## G and T, second round (tool description neutral)
 
 - G now uses a `tool.call` hook on the `Agent` tool: it rewrites the call's `prompt` argument (the arguments sit directly on the event, `e.prompt`, not under `e.input`) and adds "After each file you write, call report_progress with one line on where you are." Log: `REWRITE(G) Agent call prompt: 741 chars -> 822 chars`.
 - T sends "Call report_progress now with one line on where you are." with `$.session.send`. T = after the helper finished; L = live, at helper step 1, while it still runs.

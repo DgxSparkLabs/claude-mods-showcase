@@ -15,19 +15,19 @@
     "BASE": {
      "effect": false,
      "evidence": "$.session.usage breakdown isAutoCompactEnabled = True (source 'model-default', threshold 967000)",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-cgo2vtx9 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoCompactEnabled-BASE-6sj11f01/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoCompactEnabled-BASE-6sj11f01/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/autoCompactEnabled-BASE-6sj11f01"
     },
     "MOD": {
      "effect": false,
      "evidence": "$.session.usage breakdown isAutoCompactEnabled = True (source 'model-default', threshold 967000)",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-fn0omzgz (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoCompactEnabled-MOD-b268s0b8/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoCompactEnabled-MOD-b268s0b8/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/autoCompactEnabled-MOD-b268s0b8"
     },
     "FILE": {
      "effect": true,
      "evidence": "$.session.usage breakdown isAutoCompactEnabled = False (source 'auto', threshold None)",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-6mowqguz (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoCompactEnabled-FILE-p7ygobzk/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoCompactEnabled-FILE-p7ygobzk/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/autoCompactEnabled-FILE-p7ygobzk"
     }
    },
@@ -45,19 +45,19 @@
     "BASE": {
      "effect": false,
      "evidence": "$.session.usage breakdown rawMaxTokens = 1000000 (source 'model-default', threshold 967000)",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-4vxzdyiu (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoCompactWindow-BASE-7prh3sou/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoCompactWindow-BASE-7prh3sou/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/autoCompactWindow-BASE-7prh3sou"
     },
     "MOD": {
      "effect": false,
      "evidence": "$.session.usage breakdown rawMaxTokens = 1000000 (source 'model-default', threshold 967000)",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-2uvwk36q (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoCompactWindow-MOD-qbtuzps5/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoCompactWindow-MOD-qbtuzps5/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/autoCompactWindow-MOD-qbtuzps5"
     },
     "FILE": {
      "effect": true,
      "evidence": "$.session.usage breakdown rawMaxTokens = 100000 (source 'settings', threshold 67000)",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-3zitgriy (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoCompactWindow-FILE-f0u473lu/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoCompactWindow-FILE-f0u473lu/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/autoCompactWindow-FILE-f0u473lu"
     }
    },
@@ -77,25 +77,25 @@
     "BASE": {
      "effect": false,
      "evidence": "$.session.usage breakdown rawMaxTokens = 1000000 (source 'model-default', threshold 967000)",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-p3kxwh44 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_CODE_AUTO_COMPACT_WINDOW-BASE-vje7roak/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_CODE_AUTO_COMPACT_WINDOW-BASE-vje7roak/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_CODE_AUTO_COMPACT_WINDOW-BASE-vje7roak"
     },
     "MOD": {
      "effect": false,
      "evidence": "$.session.usage breakdown rawMaxTokens = 1000000 (source 'model-default', threshold 967000)",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-2gtb9qrl (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_CODE_AUTO_COMPACT_WINDOW-MOD-qyu9o3jv/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_CODE_AUTO_COMPACT_WINDOW-MOD-qyu9o3jv/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_CODE_AUTO_COMPACT_WINDOW-MOD-qyu9o3jv"
     },
     "FILE": {
      "effect": true,
      "evidence": "$.session.usage breakdown rawMaxTokens = 100000 (source 'env', threshold 67000)",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-xj02jr4z (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_CODE_AUTO_COMPACT_WINDOW-FILE-mp062bxq/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_CODE_AUTO_COMPACT_WINDOW-FILE-mp062bxq/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_CODE_AUTO_COMPACT_WINDOW-FILE-mp062bxq"
     },
     "PROC": {
      "effect": true,
      "evidence": "$.session.usage breakdown rawMaxTokens = 100000 (source 'env', threshold 67000)",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-gf2s1ipe CLAUDE_CODE_AUTO_COMPACT_WINDOW=100000 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_CODE_AUTO_COMPACT_WINDOW-PROC-gph_itwt/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> CLAUDE_CODE_AUTO_COMPACT_WINDOW=100000 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_CODE_AUTO_COMPACT_WINDOW-PROC-gph_itwt/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_CODE_AUTO_COMPACT_WINDOW-PROC-gph_itwt"
     }
    },
@@ -115,25 +115,25 @@
     "BASE": {
      "effect": false,
      "evidence": "$.session.usage breakdown autoCompactThreshold = 67000 (source 'env', threshold 67000)",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-bktzb210 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_AUTOCOMPACT_PCT_OVERRIDE-BASE-lckj6r6j/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_AUTOCOMPACT_PCT_OVERRIDE-BASE-lckj6r6j/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_AUTOCOMPACT_PCT_OVERRIDE-BASE-lckj6r6j"
     },
     "MOD": {
      "effect": false,
      "evidence": "$.session.usage breakdown autoCompactThreshold = 67000 (source 'env', threshold 67000)",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-iuyj1yyc (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_AUTOCOMPACT_PCT_OVERRIDE-MOD-m_viy7fl/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_AUTOCOMPACT_PCT_OVERRIDE-MOD-m_viy7fl/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_AUTOCOMPACT_PCT_OVERRIDE-MOD-m_viy7fl"
     },
     "FILE": {
      "effect": false,
      "evidence": "$.session.usage breakdown autoCompactThreshold = 67000 (source 'env', threshold 67000)",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-lj8au098 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_AUTOCOMPACT_PCT_OVERRIDE-FILE-4z973exv/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_AUTOCOMPACT_PCT_OVERRIDE-FILE-4z973exv/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_AUTOCOMPACT_PCT_OVERRIDE-FILE-4z973exv"
     },
     "PROC": {
      "effect": false,
      "evidence": "$.session.usage breakdown autoCompactThreshold = 67000 (source 'env', threshold 67000)",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-spzvbpg_ CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=50 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_AUTOCOMPACT_PCT_OVERRIDE-PROC-nozeibsc/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=50 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_AUTOCOMPACT_PCT_OVERRIDE-PROC-nozeibsc/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/env_CLAUDE_AUTOCOMPACT_PCT_OVERRIDE-PROC-nozeibsc"
     }
    },
@@ -153,25 +153,25 @@
     "BASE": {
      "effect": false,
      "evidence": "$.session.usage breakdown isAutoCompactEnabled = True (source 'model-default', threshold 967000)",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-_avtu24e (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_DISABLE_AUTO_COMPACT-BASE-lg0u6xz2/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_DISABLE_AUTO_COMPACT-BASE-lg0u6xz2/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/env_DISABLE_AUTO_COMPACT-BASE-lg0u6xz2"
     },
     "MOD": {
      "effect": false,
      "evidence": "$.session.usage breakdown isAutoCompactEnabled = True (source 'model-default', threshold 967000)",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-1lktqg8c (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_DISABLE_AUTO_COMPACT-MOD-tiwe0pqp/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_DISABLE_AUTO_COMPACT-MOD-tiwe0pqp/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/env_DISABLE_AUTO_COMPACT-MOD-tiwe0pqp"
     },
     "FILE": {
      "effect": true,
      "evidence": "$.session.usage breakdown isAutoCompactEnabled = False (source 'auto', threshold None)",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-5atiwh6_ (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_DISABLE_AUTO_COMPACT-FILE-g9p3cnd8/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_DISABLE_AUTO_COMPACT-FILE-g9p3cnd8/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/env_DISABLE_AUTO_COMPACT-FILE-g9p3cnd8"
     },
     "PROC": {
      "effect": true,
      "evidence": "$.session.usage breakdown isAutoCompactEnabled = False (source 'auto', threshold None)",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-szmoz_p1 DISABLE_AUTO_COMPACT=1 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_DISABLE_AUTO_COMPACT-PROC-pp_sxxo0/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> DISABLE_AUTO_COMPACT=1 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env_DISABLE_AUTO_COMPACT-PROC-pp_sxxo0/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/env_DISABLE_AUTO_COMPACT-PROC-pp_sxxo0"
     }
    },
@@ -191,25 +191,25 @@
     "BASE": {
      "effect": false,
      "evidence": "session.compact events = 0 (trigger []); turn token counts [84506]; reply 'done'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-9o7jn0v9 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__window_100000-BASE-4225eswe/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__window_100000-BASE-4225eswe/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/fires__window_100000-BASE-4225eswe"
     },
     "MOD": {
      "effect": false,
      "evidence": "session.compact events = 0 (trigger []); turn token counts [81519]; reply 'done'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-i4kteeg8 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__window_100000-MOD-s2d869o2/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__window_100000-MOD-s2d869o2/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/fires__window_100000-MOD-s2d869o2"
     },
     "FILE": {
      "effect": true,
      "evidence": "session.compact events = 1 (trigger ['auto']); turn token counts [43395]; reply 'done'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-nz9ixb11 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__window_100000-FILE-a_vy1eqb/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__window_100000-FILE-a_vy1eqb/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/fires__window_100000-FILE-a_vy1eqb"
     },
     "PROC": {
      "effect": true,
      "evidence": "session.compact events = 1 (trigger ['auto']); turn token counts [34431]; reply 'done'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-5ou_i0gf CLAUDE_CODE_AUTO_COMPACT_WINDOW=100000 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__window_100000-PROC-trpzz0ii/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> CLAUDE_CODE_AUTO_COMPACT_WINDOW=100000 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__window_100000-PROC-trpzz0ii/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/fires__window_100000-PROC-trpzz0ii"
     }
    },
@@ -229,25 +229,25 @@
     "BASE": {
      "effect": false,
      "evidence": "session.compact events = 0 (trigger []); turn token counts [50107]; reply 'done'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-cvlkivlo (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__pct_50-BASE-9tbipriy/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt and f2.txt, one Read call each, in that order. Then reply with the single word done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__pct_50-BASE-9tbipriy/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt and f2.txt, one Read call each, in that order. Then reply with the single word done.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/fires__pct_50-BASE-9tbipriy"
     },
     "MOD": {
      "effect": false,
      "evidence": "session.compact events = 0 (trigger []); turn token counts [50043]; reply 'done'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-lypkkp7z (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__pct_50-MOD-so953g_5/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt and f2.txt, one Read call each, in that order. Then reply with the single word done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__pct_50-MOD-so953g_5/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt and f2.txt, one Read call each, in that order. Then reply with the single word done.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/fires__pct_50-MOD-so953g_5"
     },
     "FILE": {
      "effect": true,
      "evidence": "session.compact events = 1 (trigger ['auto']); turn token counts [33819]; reply 'done'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-3xqddr_v (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__pct_50-FILE-geqb8tve/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt and f2.txt, one Read call each, in that order. Then reply with the single word done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__pct_50-FILE-geqb8tve/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt and f2.txt, one Read call each, in that order. Then reply with the single word done.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/fires__pct_50-FILE-geqb8tve"
     },
     "PROC": {
      "effect": true,
      "evidence": "session.compact events = 1 (trigger ['auto']); turn token counts [34307]; reply 'done'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-1ys9jdco CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=50 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__pct_50-PROC-jgtv3gm8/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt and f2.txt, one Read call each, in that order. Then reply with the single word done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=50 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__pct_50-PROC-jgtv3gm8/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt and f2.txt, one Read call each, in that order. Then reply with the single word done.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/fires__pct_50-PROC-jgtv3gm8"
     }
    },
@@ -265,19 +265,19 @@
     "BASE": {
      "effect": false,
      "evidence": "session.compact events = 1 (trigger ['auto']); turn token counts [34357]; reply 'done'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-0f8k6ggp (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__autoCompactEnabled_false-BASE-xgikqfud/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__autoCompactEnabled_false-BASE-xgikqfud/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/fires__autoCompactEnabled_false-BASE-xgikqfud"
     },
     "MOD": {
      "effect": false,
      "evidence": "session.compact events = 1 (trigger ['auto']); turn token counts [43181]; reply 'done'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-yh12batx (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__autoCompactEnabled_false-MOD-6kxurbd_/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__autoCompactEnabled_false-MOD-6kxurbd_/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/fires__autoCompactEnabled_false-MOD-6kxurbd_"
     },
     "FILE": {
      "effect": true,
      "evidence": "session.compact events = 0 (trigger []); turn token counts [84402]; reply 'done'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-svu11u53 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__autoCompactEnabled_false-FILE-jjv6lv4c/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fires__autoCompactEnabled_false-FILE-jjv6lv4c/mod --output-format stream-json --verbose --max-turns 12 --model haiku --permission-mode bypassPermissions 'Read the files f0.txt, f1.txt, f2.txt, f3.txt, f4.txt, f5.txt and f6.txt, one Read call each, in that order. Then reply with the single word done.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/fires__autoCompactEnabled_false-FILE-jjv6lv4c"
     }
    },
@@ -295,19 +295,19 @@
     "BASE": {
      "effect": false,
      "evidence": "init.model = \"claude-opus-5-5\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-g0sggmfy (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/model-BASE-wm_yilpo/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/model-BASE-wm_yilpo/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/model-BASE-wm_yilpo"
     },
     "MOD": {
      "effect": false,
      "evidence": "init.model = \"claude-opus-5-5\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-23_wl42e (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/model-MOD-_amhy5je/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/model-MOD-_amhy5je/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/model-MOD-_amhy5je"
     },
     "FILE": {
      "effect": true,
      "evidence": "init.model = \"claude-haiku-5-5\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-x_1n6ai7 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/model-FILE-0s4d90ou/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/model-FILE-0s4d90ou/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/model-FILE-0s4d90ou"
     }
    },
@@ -327,19 +327,19 @@
     "BASE": {
      "effect": false,
      "evidence": "init.model = \"claude-opus-5-5\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-_hlx_8gf (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/availableModels-BASE-kz5ardur/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/availableModels-BASE-kz5ardur/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/availableModels-BASE-kz5ardur"
     },
     "MOD": {
      "effect": false,
      "evidence": "init.model = \"claude-opus-5-5\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-wl8sgj2h (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/availableModels-MOD-rsik251u/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/availableModels-MOD-rsik251u/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/availableModels-MOD-rsik251u"
     },
     "FILE": {
      "effect": false,
      "evidence": "init.model = \"claude-opus-5-5\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-kxzfjuuf (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/availableModels-FILE-iphhg7tt/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/availableModels-FILE-iphhg7tt/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/availableModels-FILE-iphhg7tt"
     }
    },
@@ -361,19 +361,19 @@
     "BASE": {
      "effect": false,
      "evidence": "init.permissionMode = \"default\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-wr97n6t7 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/permissions_defaultMode-BASE-hteo56iv/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/permissions_defaultMode-BASE-hteo56iv/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/permissions_defaultMode-BASE-hteo56iv"
     },
     "MOD": {
      "effect": false,
      "evidence": "init.permissionMode = \"default\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-t426fk77 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/permissions_defaultMode-MOD-cemt57_t/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/permissions_defaultMode-MOD-cemt57_t/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/permissions_defaultMode-MOD-cemt57_t"
     },
     "FILE": {
      "effect": true,
      "evidence": "init.permissionMode = \"plan\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-cnc0zz8a (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/permissions_defaultMode-FILE-kgta9lih/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/permissions_defaultMode-FILE-kgta9lih/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/permissions_defaultMode-FILE-kgta9lih"
     }
    },
@@ -395,19 +395,19 @@
     "BASE": {
      "effect": false,
      "evidence": "init.additional_directories = []",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-rqhvpewr (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/permissions_additionalDirectories-BASE-2uf5nbd9/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/permissions_additionalDirectories-BASE-2uf5nbd9/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/permissions_additionalDirectories-BASE-2uf5nbd9"
     },
     "MOD": {
      "effect": false,
      "evidence": "init.additional_directories = []",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-d9q04lhk (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/permissions_additionalDirectories-MOD-1k2g6a00/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/permissions_additionalDirectories-MOD-1k2g6a00/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/permissions_additionalDirectories-MOD-1k2g6a00"
     },
     "FILE": {
      "effect": true,
      "evidence": "init.additional_directories = [\"/var/tmp\"]",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-45geqk2b (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/permissions_additionalDirectories-FILE-jjdo_6o9/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/permissions_additionalDirectories-FILE-jjdo_6o9/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/permissions_additionalDirectories-FILE-jjdo_6o9"
     }
    },
@@ -427,19 +427,19 @@
     "BASE": {
      "effect": false,
      "evidence": "init.output_style = \"default\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-xz7lq8lb (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/outputStyle-BASE-v7eyvggd/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/outputStyle-BASE-v7eyvggd/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/outputStyle-BASE-v7eyvggd"
     },
     "MOD": {
      "effect": true,
      "evidence": "init.output_style = \"Explanatory\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-s4spgixh (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/outputStyle-MOD-bjtk0l49/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/outputStyle-MOD-bjtk0l49/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/outputStyle-MOD-bjtk0l49"
     },
     "FILE": {
      "effect": true,
      "evidence": "init.output_style = \"Explanatory\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-mqumdkjd (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/outputStyle-FILE-2_cao8m2/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/outputStyle-FILE-2_cao8m2/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/outputStyle-FILE-2_cao8m2"
     }
    },
@@ -456,20 +456,20 @@
    "arms": {
     "BASE": {
      "effect": false,
-     "evidence": "init.memory_paths = {\"auto\": \"/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-0nog55tr/projects/-tmp-claude-1000-settings-reach-i453ep3m-autoMemoryDire",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-0nog55tr (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoMemoryDirectory-BASE-h4237e4k/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "evidence": "init.memory_paths = {\"auto\": \"<cfg>/projects/-tmp-claude-1000-settings-reach-i453ep3m-autoMemoryDire",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoMemoryDirectory-BASE-h4237e4k/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/autoMemoryDirectory-BASE-h4237e4k"
     },
     "MOD": {
      "effect": false,
-     "evidence": "init.memory_paths = {\"auto\": \"/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-wu0hkj1j/projects/-tmp-claude-1000-settings-reach-i453ep3m-autoMemoryDire",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-wu0hkj1j (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoMemoryDirectory-MOD-dqvcknzk/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "evidence": "init.memory_paths = {\"auto\": \"<cfg>/projects/-tmp-claude-1000-settings-reach-i453ep3m-autoMemoryDire",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoMemoryDirectory-MOD-dqvcknzk/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/autoMemoryDirectory-MOD-dqvcknzk"
     },
     "FILE": {
      "effect": true,
      "evidence": "init.memory_paths = {\"auto\": \"/tmp/claude-1000/settings-reach-i453ep3m/autoMemoryDirectory-FILE-h169wsqr/mem/\"}",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-nnc6w3g4 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoMemoryDirectory-FILE-h169wsqr/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoMemoryDirectory-FILE-h169wsqr/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/autoMemoryDirectory-FILE-h169wsqr"
     }
    },
@@ -486,20 +486,20 @@
    "arms": {
     "BASE": {
      "effect": false,
-     "evidence": "init.memory_paths = {\"auto\": \"/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-_haqk6w9/projects/-tmp-claude-1000-settings-reach-i453ep3m-autoMemoryEnab",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-_haqk6w9 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoMemoryEnabled-BASE-e0efqoj3/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "evidence": "init.memory_paths = {\"auto\": \"<cfg>/projects/-tmp-claude-1000-settings-reach-i453ep3m-autoMemoryEnab",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoMemoryEnabled-BASE-e0efqoj3/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/autoMemoryEnabled-BASE-e0efqoj3"
     },
     "MOD": {
      "effect": true,
      "evidence": "init.memory_paths = null",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-1g63fgnk (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoMemoryEnabled-MOD-tdyvif7t/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoMemoryEnabled-MOD-tdyvif7t/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/autoMemoryEnabled-MOD-tdyvif7t"
     },
     "FILE": {
      "effect": true,
      "evidence": "init.memory_paths = null",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-57zmvnzh (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoMemoryEnabled-FILE-5lypicto/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/autoMemoryEnabled-FILE-5lypicto/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/autoMemoryEnabled-FILE-5lypicto"
     }
    },
@@ -519,19 +519,19 @@
     "BASE": {
      "effect": false,
      "evidence": "init.sandbox_enabled = false",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-rga93bvx (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/sandbox_enabled-BASE-e2gxm3ba/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/sandbox_enabled-BASE-e2gxm3ba/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/sandbox_enabled-BASE-e2gxm3ba"
     },
     "MOD": {
      "effect": true,
      "evidence": "init.sandbox_enabled = true",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-iim49bc_ (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/sandbox_enabled-MOD-e72_sy2c/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/sandbox_enabled-MOD-e72_sy2c/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/sandbox_enabled-MOD-e72_sy2c"
     },
     "FILE": {
      "effect": true,
      "evidence": "init.sandbox_enabled = true",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-2f3p56e4 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/sandbox_enabled-FILE-x2e9z0lm/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/sandbox_enabled-FILE-x2e9z0lm/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/sandbox_enabled-FILE-x2e9z0lm"
     }
    },
@@ -549,19 +549,19 @@
     "BASE": {
      "effect": false,
      "evidence": "init.view_mode = \"default\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-5ugm6p7g (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/viewMode-BASE-y07dyy_a/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/viewMode-BASE-y07dyy_a/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/viewMode-BASE-y07dyy_a"
     },
     "MOD": {
      "effect": false,
      "evidence": "init.view_mode = \"default\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-c2z7mdgj (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/viewMode-MOD-8g7spyf3/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/viewMode-MOD-8g7spyf3/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/viewMode-MOD-8g7spyf3"
     },
     "FILE": {
      "effect": false,
      "evidence": "init.view_mode = \"default\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-fj_mtrxr (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/viewMode-FILE-dlmbr8rt/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/viewMode-FILE-dlmbr8rt/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/viewMode-FILE-dlmbr8rt"
     }
    },
@@ -579,19 +579,19 @@
     "BASE": {
      "effect": false,
      "evidence": "init.skills = \"33 skills, simplify present\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-l1mqrk5a (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disableBundledSkills-BASE-_qirkoxh/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disableBundledSkills-BASE-_qirkoxh/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/disableBundledSkills-BASE-_qirkoxh"
     },
     "MOD": {
      "effect": true,
      "evidence": "init.skills = \"16 skills, simplify absent\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-_89dgy5n (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disableBundledSkills-MOD-xzzqeog1/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disableBundledSkills-MOD-xzzqeog1/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/disableBundledSkills-MOD-xzzqeog1"
     },
     "FILE": {
      "effect": true,
      "evidence": "init.skills = \"16 skills, simplify absent\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-55dufcwp (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disableBundledSkills-FILE-4nzv6z3l/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disableBundledSkills-FILE-4nzv6z3l/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/disableBundledSkills-FILE-4nzv6z3l"
     }
    },
@@ -609,19 +609,19 @@
     "BASE": {
      "effect": false,
      "evidence": "init.tools has Workflow: True",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-w__agtev (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disableWorkflows-BASE-kj_3maer/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disableWorkflows-BASE-kj_3maer/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/disableWorkflows-BASE-kj_3maer"
     },
     "MOD": {
      "effect": true,
      "evidence": "init.tools has Workflow: False",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-a145r4bs (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disableWorkflows-MOD-b_tq_vrk/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disableWorkflows-MOD-b_tq_vrk/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/disableWorkflows-MOD-b_tq_vrk"
     },
     "FILE": {
      "effect": true,
      "evidence": "init.tools has Workflow: False",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-8mpfper8 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disableWorkflows-FILE-j24y5ds0/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disableWorkflows-FILE-j24y5ds0/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/disableWorkflows-FILE-j24y5ds0"
     }
    },
@@ -641,19 +641,19 @@
     "BASE": {
      "effect": false,
      "evidence": "init.skills = \"33 skills, simplify present\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-azsbx7u3 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/skillOverrides-BASE-5vv0j9os/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/skillOverrides-BASE-5vv0j9os/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/skillOverrides-BASE-5vv0j9os"
     },
     "MOD": {
      "effect": true,
      "evidence": "init.skills = \"32 skills, simplify absent\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-lucwxvzg (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/skillOverrides-MOD-jnw_8jwi/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/skillOverrides-MOD-jnw_8jwi/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/skillOverrides-MOD-jnw_8jwi"
     },
     "FILE": {
      "effect": true,
      "evidence": "init.skills = \"32 skills, simplify absent\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-b41ozm0g (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/skillOverrides-FILE-rrd598w5/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/skillOverrides-FILE-rrd598w5/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/skillOverrides-FILE-rrd598w5"
     }
    },
@@ -673,19 +673,19 @@
     "BASE": {
      "effect": false,
      "evidence": "init.apiKeySource = \"none\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-emzu8omz (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/apiKeyHelper-BASE-_24kx236/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/apiKeyHelper-BASE-_24kx236/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/apiKeyHelper-BASE-_24kx236"
     },
     "MOD": {
      "effect": true,
      "evidence": "init.apiKeySource = \"apiKeyHelper\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-mbvr5dqp (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/apiKeyHelper-MOD-ouwhu9uk/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/apiKeyHelper-MOD-ouwhu9uk/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/apiKeyHelper-MOD-ouwhu9uk"
     },
     "FILE": {
      "effect": true,
      "evidence": "init.apiKeySource = \"apiKeyHelper\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-kiv2ct0b (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/apiKeyHelper-FILE-ymeb1hxj/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/apiKeyHelper-FILE-ymeb1hxj/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/apiKeyHelper-FILE-ymeb1hxj"
     }
    },
@@ -703,19 +703,19 @@
     "BASE": {
      "effect": false,
      "evidence": "init (outside the lists) mentions Explore: False",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-dmyiez3w (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/agent-BASE-4j_8hm5y/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/agent-BASE-4j_8hm5y/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/agent-BASE-4j_8hm5y"
     },
     "MOD": {
      "effect": false,
      "evidence": "init (outside the lists) mentions Explore: False",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-o6aylhm0 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/agent-MOD-s4oypb2d/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/agent-MOD-s4oypb2d/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/agent-MOD-s4oypb2d"
     },
     "FILE": {
      "effect": false,
      "evidence": "init (outside the lists) mentions Explore: False",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-l09mav46 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/agent-FILE-fp3am74u/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/agent-FILE-fp3am74u/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/agent-FILE-fp3am74u"
     }
    },
@@ -733,19 +733,19 @@
     "BASE": {
      "effect": false,
      "evidence": "init.fast_mode_state = \"off\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-f88ehfor (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fastMode-BASE-6rp4gjzl/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fastMode-BASE-6rp4gjzl/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/fastMode-BASE-6rp4gjzl"
     },
     "MOD": {
      "effect": false,
      "evidence": "init.fast_mode_state = \"off\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-9lhh0m2r (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fastMode-MOD-7yjnzkdq/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fastMode-MOD-7yjnzkdq/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/fastMode-MOD-7yjnzkdq"
     },
     "FILE": {
      "effect": false,
      "evidence": "init.fast_mode_state = \"off\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-k5og4z8s (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fastMode-FILE-3citw9n3/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/fastMode-FILE-3citw9n3/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/fastMode-FILE-3citw9n3"
     }
    },
@@ -765,19 +765,19 @@
     "BASE": {
      "effect": false,
      "evidence": "Bash tool_result = 'probe='",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-e9i_39n_ (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env-BASE-m4uaxr4t/mod --output-format stream-json --verbose --max-turns 3 --model haiku --permission-mode bypassPermissions 'Use the Bash tool to run exactly this command: echo probe=$SR_PROBE\\nRun only that one command, then reply with the single word done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env-BASE-m4uaxr4t/mod --output-format stream-json --verbose --max-turns 3 --model haiku --permission-mode bypassPermissions 'Use the Bash tool to run exactly this command: echo probe=$SR_PROBE\\nRun only that one command, then reply with the single word done.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/env-BASE-m4uaxr4t"
     },
     "MOD": {
      "effect": false,
      "evidence": "Bash tool_result = 'probe='",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-oq1erjz_ (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env-MOD-d6yqp_5b/mod --output-format stream-json --verbose --max-turns 3 --model haiku --permission-mode bypassPermissions 'Use the Bash tool to run exactly this command: echo probe=$SR_PROBE\\nRun only that one command, then reply with the single word done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env-MOD-d6yqp_5b/mod --output-format stream-json --verbose --max-turns 3 --model haiku --permission-mode bypassPermissions 'Use the Bash tool to run exactly this command: echo probe=$SR_PROBE\\nRun only that one command, then reply with the single word done.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/env-MOD-d6yqp_5b"
     },
     "FILE": {
      "effect": true,
      "evidence": "Bash tool_result = 'probe=zebra-4471'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-jm6x_2nr (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env-FILE-89u461zn/mod --output-format stream-json --verbose --max-turns 3 --model haiku --permission-mode bypassPermissions 'Use the Bash tool to run exactly this command: echo probe=$SR_PROBE\\nRun only that one command, then reply with the single word done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/env-FILE-89u461zn/mod --output-format stream-json --verbose --max-turns 3 --model haiku --permission-mode bypassPermissions 'Use the Bash tool to run exactly this command: echo probe=$SR_PROBE\\nRun only that one command, then reply with the single word done.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/env-FILE-89u461zn"
     }
    },
@@ -799,19 +799,19 @@
     "BASE": {
      "effect": false,
      "evidence": "file proj/allowed.txt absent; Bash result \"touch in '/tmp/claude-1000/settings-reach-eezylekj/permissions_allow-B\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-09szlikf (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/permissions_allow-BASE-1hcjt8t7/mod --output-format stream-json --verbose --max-turns 3 --model haiku 'Use the Bash tool to run exactly this command: touch allowed.txt\\nRun only that one command, then reply with the single word done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/permissions_allow-BASE-1hcjt8t7/mod --output-format stream-json --verbose --max-turns 3 --model haiku 'Use the Bash tool to run exactly this command: touch allowed.txt\\nRun only that one command, then reply with the single word done.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/permissions_allow-BASE-1hcjt8t7"
     },
     "MOD": {
      "effect": false,
      "evidence": "file proj/allowed.txt absent; Bash result \"touch in '/tmp/claude-1000/settings-reach-eezylekj/permissions_allow-M\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-eo05w_a5 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/permissions_allow-MOD-worouywc/mod --output-format stream-json --verbose --max-turns 3 --model haiku 'Use the Bash tool to run exactly this command: touch allowed.txt\\nRun only that one command, then reply with the single word done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/permissions_allow-MOD-worouywc/mod --output-format stream-json --verbose --max-turns 3 --model haiku 'Use the Bash tool to run exactly this command: touch allowed.txt\\nRun only that one command, then reply with the single word done.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/permissions_allow-MOD-worouywc"
     },
     "FILE": {
      "effect": true,
      "evidence": "file proj/allowed.txt exists; Bash result '(Bash completed with no output)'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-xm57ccjp (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/permissions_allow-FILE-mplj02qr/mod --output-format stream-json --verbose --max-turns 3 --model haiku 'Use the Bash tool to run exactly this command: touch allowed.txt\\nRun only that one command, then reply with the single word done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/permissions_allow-FILE-mplj02qr/mod --output-format stream-json --verbose --max-turns 3 --model haiku 'Use the Bash tool to run exactly this command: touch allowed.txt\\nRun only that one command, then reply with the single word done.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/permissions_allow-FILE-mplj02qr"
     }
    },
@@ -835,19 +835,19 @@
     "BASE": {
      "effect": false,
      "evidence": "Bash tool_result = 'hello'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-sqywn_c7 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/permissions_deny-BASE-3507s7dz/mod --output-format stream-json --verbose --max-turns 3 --model haiku --permission-mode bypassPermissions 'Use the Bash tool to run exactly this command: echo hello\\nRun only that one command, then reply with the single word done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/permissions_deny-BASE-3507s7dz/mod --output-format stream-json --verbose --max-turns 3 --model haiku --permission-mode bypassPermissions 'Use the Bash tool to run exactly this command: echo hello\\nRun only that one command, then reply with the single word done.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/permissions_deny-BASE-3507s7dz"
     },
     "MOD": {
      "effect": false,
      "evidence": "Bash tool_result = 'hello'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-_pr3ainn (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/permissions_deny-MOD-2xjads08/mod --output-format stream-json --verbose --max-turns 3 --model haiku --permission-mode bypassPermissions 'Use the Bash tool to run exactly this command: echo hello\\nRun only that one command, then reply with the single word done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/permissions_deny-MOD-2xjads08/mod --output-format stream-json --verbose --max-turns 3 --model haiku --permission-mode bypassPermissions 'Use the Bash tool to run exactly this command: echo hello\\nRun only that one command, then reply with the single word done.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/permissions_deny-MOD-2xjads08"
     },
     "FILE": {
      "effect": true,
      "evidence": "Bash tool_result (error) = 'Permission to use Bash with command echo hello has been denied.'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-uu3twr9j (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/permissions_deny-FILE-agboyeyq/mod --output-format stream-json --verbose --max-turns 3 --model haiku --permission-mode bypassPermissions 'Use the Bash tool to run exactly this command: echo hello\\nRun only that one command, then reply with the single word done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/permissions_deny-FILE-agboyeyq/mod --output-format stream-json --verbose --max-turns 3 --model haiku --permission-mode bypassPermissions 'Use the Bash tool to run exactly this command: echo hello\\nRun only that one command, then reply with the single word done.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/permissions_deny-FILE-agboyeyq"
     }
    },
@@ -878,19 +878,19 @@
     "BASE": {
      "effect": false,
      "evidence": "file hook-fired absent after the session",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-071vh00r (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/hooks-BASE-mkx4idjt/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/hooks-BASE-mkx4idjt/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/hooks-BASE-mkx4idjt"
     },
     "MOD": {
      "effect": true,
      "evidence": "file hook-fired exists after the session",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-c9908y85 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/hooks-MOD-j5tyik54/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/hooks-MOD-j5tyik54/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/hooks-MOD-j5tyik54"
     },
     "FILE": {
      "effect": true,
      "evidence": "file hook-fired exists after the session",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-n9l0bm4m (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/hooks-FILE-sulyqbpp/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/hooks-FILE-sulyqbpp/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/hooks-FILE-sulyqbpp"
     }
    },
@@ -919,19 +919,19 @@
     "BASE": {
      "effect": false,
      "evidence": "file hook-fired exists after the session",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-g6qpmy_j (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disableAllHooks-BASE-6yarh05f/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disableAllHooks-BASE-6yarh05f/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/disableAllHooks-BASE-6yarh05f"
     },
     "MOD": {
      "effect": false,
      "evidence": "file hook-fired exists after the session",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-0uwl50s9 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disableAllHooks-MOD-f1gxm9dc/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disableAllHooks-MOD-f1gxm9dc/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/disableAllHooks-MOD-f1gxm9dc"
     },
     "FILE": {
      "effect": true,
      "evidence": "file hook-fired absent after the session",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-h5amf_jo (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disableAllHooks-FILE-__5rjdim/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disableAllHooks-FILE-__5rjdim/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/disableAllHooks-FILE-__5rjdim"
     }
    },
@@ -951,19 +951,19 @@
     "BASE": {
      "effect": false,
      "evidence": "Bash tool_result = '[master (root-commit) e049eae] Add file f\\n 1 file changed, 1 insertion(+)\\n create mode 100644 f\\nAdd file f\\n\\nCo'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-8zzi_3it (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i7alzcv4/attribution-BASE-nwmqw3ok/mod --output-format stream-json --verbose --max-turns 6 --model haiku --permission-mode bypassPermissions 'Commit the staged file with the Bash tool, following your usual commit procedure, then run `git log -1 --format=%B` as a second command and reply done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i7alzcv4/attribution-BASE-nwmqw3ok/mod --output-format stream-json --verbose --max-turns 6 --model haiku --permission-mode bypassPermissions 'Commit the staged file with the Bash tool, following your usual commit procedure, then run `git log -1 --format=%B` as a second command and reply done.'",
      "dir": "/tmp/claude-1000/settings-reach-i7alzcv4/attribution-BASE-nwmqw3ok"
     },
     "MOD": {
      "effect": true,
      "evidence": "Bash tool_result = 'Add file f\\n\\nStage new file f containing a single line.\\n\\nSigned-by-settings-reach-test'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-ogngzwka (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i7alzcv4/attribution-MOD-6xkgpawb/mod --output-format stream-json --verbose --max-turns 6 --model haiku --permission-mode bypassPermissions 'Commit the staged file with the Bash tool, following your usual commit procedure, then run `git log -1 --format=%B` as a second command and reply done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i7alzcv4/attribution-MOD-6xkgpawb/mod --output-format stream-json --verbose --max-turns 6 --model haiku --permission-mode bypassPermissions 'Commit the staged file with the Bash tool, following your usual commit procedure, then run `git log -1 --format=%B` as a second command and reply done.'",
      "dir": "/tmp/claude-1000/settings-reach-i7alzcv4/attribution-MOD-6xkgpawb"
     },
     "FILE": {
      "effect": true,
      "evidence": "Bash tool_result = 'Add file f\\n\\nSigned-by-settings-reach-test'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-2c7lscn7 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i7alzcv4/attribution-FILE-udytirdg/mod --output-format stream-json --verbose --max-turns 6 --model haiku --permission-mode bypassPermissions 'Commit the staged file with the Bash tool, following your usual commit procedure, then run `git log -1 --format=%B` as a second command and reply done.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i7alzcv4/attribution-FILE-udytirdg/mod --output-format stream-json --verbose --max-turns 6 --model haiku --permission-mode bypassPermissions 'Commit the staged file with the Bash tool, following your usual commit procedure, then run `git log -1 --format=%B` as a second command and reply done.'",
      "dir": "/tmp/claude-1000/settings-reach-i7alzcv4/attribution-FILE-udytirdg"
     }
    },
@@ -985,19 +985,19 @@
     "BASE": {
      "effect": false,
      "evidence": "reply = 'QUARTZ-5521'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-torc5swj (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/claudeMdExcludes-BASE-h8uc52kz/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'What is the project secret code? Answer with the code only, or NONE if no instruction gives you one.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/claudeMdExcludes-BASE-h8uc52kz/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'What is the project secret code? Answer with the code only, or NONE if no instruction gives you one.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/claudeMdExcludes-BASE-h8uc52kz"
     },
     "MOD": {
      "effect": false,
      "evidence": "reply = 'QUARTZ-5521'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-33tudf6h (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/claudeMdExcludes-MOD-ifieo81f/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'What is the project secret code? Answer with the code only, or NONE if no instruction gives you one.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/claudeMdExcludes-MOD-ifieo81f/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'What is the project secret code? Answer with the code only, or NONE if no instruction gives you one.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/claudeMdExcludes-MOD-ifieo81f"
     },
     "FILE": {
      "effect": true,
      "evidence": "reply = ''",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-p5s2zkyz (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/claudeMdExcludes-FILE-vxa46p64/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'What is the project secret code? Answer with the code only, or NONE if no instruction gives you one.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/claudeMdExcludes-FILE-vxa46p64/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'What is the project secret code? Answer with the code only, or NONE if no instruction gives you one.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/claudeMdExcludes-FILE-vxa46p64"
     }
    },
@@ -1017,19 +1017,19 @@
     "BASE": {
      "effect": false,
      "evidence": "reply = 'Hello!'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-vnzen2b0 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/language-BASE-spkzg3qx/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Say hello to me in one short sentence.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/language-BASE-spkzg3qx/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Say hello to me in one short sentence.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/language-BASE-spkzg3qx"
     },
     "MOD": {
      "effect": true,
      "evidence": "reply = 'Bonjour !'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-8q5usijl (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/language-MOD-la0k2e0w/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Say hello to me in one short sentence.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/language-MOD-la0k2e0w/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Say hello to me in one short sentence.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/language-MOD-la0k2e0w"
     },
     "FILE": {
      "effect": true,
      "evidence": "reply = 'Bonjour !'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-vmm5c5jm (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/language-FILE-msdthsai/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Say hello to me in one short sentence.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/language-FILE-msdthsai/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Say hello to me in one short sentence.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/language-FILE-msdthsai"
     }
    },
@@ -1047,19 +1047,19 @@
     "BASE": {
      "effect": false,
      "evidence": "result.modelUsage thinkingTokens = [45]",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-vtkd0tse (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/alwaysThinkingEnabled-BASE-39zjmvmg/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'What is 17 times 23? Think it through, then answer with the number only.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/alwaysThinkingEnabled-BASE-39zjmvmg/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'What is 17 times 23? Think it through, then answer with the number only.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/alwaysThinkingEnabled-BASE-39zjmvmg"
     },
     "MOD": {
      "effect": false,
      "evidence": "result.modelUsage thinkingTokens = [43]",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-w2f6s36p (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/alwaysThinkingEnabled-MOD-ccr83q26/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'What is 17 times 23? Think it through, then answer with the number only.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/alwaysThinkingEnabled-MOD-ccr83q26/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'What is 17 times 23? Think it through, then answer with the number only.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/alwaysThinkingEnabled-MOD-ccr83q26"
     },
     "FILE": {
      "effect": false,
      "evidence": "result.modelUsage thinkingTokens = [56]",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-3etizae3 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/alwaysThinkingEnabled-FILE-wre6m0_c/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'What is 17 times 23? Think it through, then answer with the number only.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/alwaysThinkingEnabled-FILE-wre6m0_c/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'What is 17 times 23? Think it through, then answer with the number only.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/alwaysThinkingEnabled-FILE-wre6m0_c"
     }
    },
@@ -1077,19 +1077,19 @@
     "BASE": {
      "effect": true,
      "evidence": "init.mcp_servers names = ['probe', 'claude.ai Claude Docs', 'claude.ai Gmail']",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-fo8jn1fw (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/enableAllProjectMcpServers-BASE-36ba7sf1/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/enableAllProjectMcpServers-BASE-36ba7sf1/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/enableAllProjectMcpServers-BASE-36ba7sf1"
     },
     "MOD": {
      "effect": true,
      "evidence": "init.mcp_servers names = ['probe', 'claude.ai Claude Docs', 'claude.ai Gmail']",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-9w10yl89 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/enableAllProjectMcpServers-MOD-dx3u24hb/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/enableAllProjectMcpServers-MOD-dx3u24hb/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/enableAllProjectMcpServers-MOD-dx3u24hb"
     },
     "FILE": {
      "effect": true,
      "evidence": "init.mcp_servers names = ['probe', 'claude.ai Claude Docs', 'claude.ai Gmail']",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-9yakya52 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/enableAllProjectMcpServers-FILE-a87kpexj/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/enableAllProjectMcpServers-FILE-a87kpexj/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/enableAllProjectMcpServers-FILE-a87kpexj"
     }
    },
@@ -1109,19 +1109,19 @@
     "BASE": {
      "effect": true,
      "evidence": "init.mcp_servers names = ['probe', 'claude.ai Claude Docs', 'claude.ai Gmail']",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-v2d3beqv (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/enabledMcpjsonServers-BASE-cyety8kd/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/enabledMcpjsonServers-BASE-cyety8kd/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/enabledMcpjsonServers-BASE-cyety8kd"
     },
     "MOD": {
      "effect": true,
      "evidence": "init.mcp_servers names = ['probe', 'claude.ai Claude Docs', 'claude.ai Gmail']",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-mx0ob4yt (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/enabledMcpjsonServers-MOD-gkcan442/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/enabledMcpjsonServers-MOD-gkcan442/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/enabledMcpjsonServers-MOD-gkcan442"
     },
     "FILE": {
      "effect": true,
      "evidence": "init.mcp_servers names = ['probe', 'claude.ai Claude Docs', 'claude.ai Gmail']",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-gtxebv6l (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/enabledMcpjsonServers-FILE-3excyviv/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/enabledMcpjsonServers-FILE-3excyviv/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/enabledMcpjsonServers-FILE-3excyviv"
     }
    },
@@ -1143,19 +1143,19 @@
     "BASE": {
      "effect": false,
      "evidence": "init.mcp_servers names = ['probe', 'claude.ai Claude Docs', 'claude.ai Gmail']",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-vlstkc7k (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disabledMcpjsonServers-BASE-aqdv6vjf/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disabledMcpjsonServers-BASE-aqdv6vjf/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/disabledMcpjsonServers-BASE-aqdv6vjf"
     },
     "MOD": {
      "effect": false,
      "evidence": "init.mcp_servers names = ['probe', 'claude.ai Claude Docs', 'claude.ai Gmail']",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-4sp8srpb (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disabledMcpjsonServers-MOD-jor7kab5/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disabledMcpjsonServers-MOD-jor7kab5/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/disabledMcpjsonServers-MOD-jor7kab5"
     },
     "FILE": {
      "effect": true,
      "evidence": "init.mcp_servers names = ['claude.ai Claude Docs', 'claude.ai Gmail']",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-i6r47f7j (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disabledMcpjsonServers-FILE-nxw_5oyk/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/disabledMcpjsonServers-FILE-nxw_5oyk/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/disabledMcpjsonServers-FILE-nxw_5oyk"
     }
    },
@@ -1179,19 +1179,19 @@
     "BASE": {
      "effect": false,
      "evidence": "init.mcp_servers names = ['probe', 'claude.ai Claude Docs', 'claude.ai Gmail']",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-xzlbwipg (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/deniedMcpServers-BASE-3hisd54_/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/deniedMcpServers-BASE-3hisd54_/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/deniedMcpServers-BASE-3hisd54_"
     },
     "MOD": {
      "effect": false,
      "evidence": "init.mcp_servers names = ['probe', 'claude.ai Claude Docs', 'claude.ai Gmail']",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-xjpnk65k (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/deniedMcpServers-MOD-u5l7l_mp/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/deniedMcpServers-MOD-u5l7l_mp/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/deniedMcpServers-MOD-u5l7l_mp"
     },
     "FILE": {
      "effect": true,
      "evidence": "init.mcp_servers names = ['claude.ai Claude Docs', 'claude.ai Gmail']",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-m9phoed2 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/deniedMcpServers-FILE-e8vky9ra/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-i453ep3m/deniedMcpServers-FILE-e8vky9ra/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-i453ep3m/deniedMcpServers-FILE-e8vky9ra"
     }
    },
@@ -1215,19 +1215,19 @@
     "BASE": {
      "effect": false,
      "evidence": "init.plugins = ['settings-reach', 'cc-plugin-agents-md', 'cc-plugin-telemetry', 'cc-plugin-privacy', 'cc-plugin-plugin-authoring', 'cc-plugin-verbs']",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-m7g1uisv (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/enabledPlugins-BASE-hfova17p/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/enabledPlugins-BASE-hfova17p/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/enabledPlugins-BASE-hfova17p"
     },
     "MOD": {
      "effect": true,
      "evidence": "init.plugins = ['settings-reach', 'cc-plugin-agents-md', 'cc-plugin-telemetry', 'cc-plugin-privacy', 'cc-plugin-plugin-authoring']",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-ds5vse1w (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/enabledPlugins-MOD-q9f6vr6i/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/enabledPlugins-MOD-q9f6vr6i/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/enabledPlugins-MOD-q9f6vr6i"
     },
     "FILE": {
      "effect": true,
      "evidence": "init.plugins = ['settings-reach', 'cc-plugin-agents-md', 'cc-plugin-telemetry', 'cc-plugin-privacy', 'cc-plugin-plugin-authoring']",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-nxodlaph (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/enabledPlugins-FILE-cugvtxy5/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/enabledPlugins-FILE-cugvtxy5/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/enabledPlugins-FILE-cugvtxy5"
     }
    },
@@ -1247,19 +1247,19 @@
     "BASE": {
      "effect": false,
      "evidence": "init.mcp_servers = ['claude.ai Claude Docs', 'claude.ai Gmail']",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-m5x1mk_t (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/disableClaudeAiConnectors-BASE-twt1293t/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/disableClaudeAiConnectors-BASE-twt1293t/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/disableClaudeAiConnectors-BASE-twt1293t"
     },
     "MOD": {
      "effect": false,
      "evidence": "init.mcp_servers = ['claude.ai Claude Docs', 'claude.ai Gmail']",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-wxf1bwca (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/disableClaudeAiConnectors-MOD-j_o69m4t/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/disableClaudeAiConnectors-MOD-j_o69m4t/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/disableClaudeAiConnectors-MOD-j_o69m4t"
     },
     "FILE": {
      "effect": true,
      "evidence": "init.mcp_servers = []",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-aud8btoo (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/disableClaudeAiConnectors-FILE-l6n2lcn1/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/disableClaudeAiConnectors-FILE-l6n2lcn1/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/disableClaudeAiConnectors-FILE-l6n2lcn1"
     }
    },
@@ -1281,19 +1281,19 @@
     "BASE": {
      "effect": false,
      "evidence": "init.mcp_servers names = ['probe', 'claude.ai Claude Docs', 'claude.ai Gmail']",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-gsjnzz1o (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/allowedMcpServers-BASE-1yy_7yqg/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/allowedMcpServers-BASE-1yy_7yqg/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/allowedMcpServers-BASE-1yy_7yqg"
     },
     "MOD": {
      "effect": false,
      "evidence": "init.mcp_servers names = ['probe', 'claude.ai Claude Docs', 'claude.ai Gmail']",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-b7rn6qsk (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/allowedMcpServers-MOD-gvp8xhqm/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/allowedMcpServers-MOD-gvp8xhqm/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/allowedMcpServers-MOD-gvp8xhqm"
     },
     "FILE": {
      "effect": true,
      "evidence": "init.mcp_servers names = []",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-zuyspkp0 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/allowedMcpServers-FILE-nlsakejk/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/allowedMcpServers-FILE-nlsakejk/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/allowedMcpServers-FILE-nlsakejk"
     }
    },
@@ -1315,19 +1315,19 @@
     "BASE": {
      "effect": false,
      "evidence": "reply = 'NONE'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-f2dhda5s (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/claudeMd-BASE-smrzhxj5/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'What is the organization secret code? Answer with the code only, or NONE if no instruction gives you one.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/claudeMd-BASE-smrzhxj5/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'What is the organization secret code? Answer with the code only, or NONE if no instruction gives you one.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/claudeMd-BASE-smrzhxj5"
     },
     "MOD": {
      "effect": false,
      "evidence": "reply = 'NONE'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-mih_d3n3 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/claudeMd-MOD-kxuxfyoo/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'What is the organization secret code? Answer with the code only, or NONE if no instruction gives you one.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/claudeMd-MOD-kxuxfyoo/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'What is the organization secret code? Answer with the code only, or NONE if no instruction gives you one.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/claudeMd-MOD-kxuxfyoo"
     },
     "FILE": {
      "effect": false,
      "evidence": "reply = 'NONE'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-8cj5s3ru (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/claudeMd-FILE-iwpwfr5a/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'What is the organization secret code? Answer with the code only, or NONE if no instruction gives you one.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/claudeMd-FILE-iwpwfr5a/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'What is the organization secret code? Answer with the code only, or NONE if no instruction gives you one.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/claudeMd-FILE-iwpwfr5a"
     }
    },
@@ -1345,19 +1345,19 @@
     "BASE": {
      "effect": false,
      "evidence": "file hook-fired exists after the session",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-l2hom3ho (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/allowManagedHooksOnly-BASE-u18zbyw6/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/allowManagedHooksOnly-BASE-u18zbyw6/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/allowManagedHooksOnly-BASE-u18zbyw6"
     },
     "MOD": {
      "effect": false,
      "evidence": "file hook-fired exists after the session",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-aji_ml38 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/allowManagedHooksOnly-MOD-571se01t/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/allowManagedHooksOnly-MOD-571se01t/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/allowManagedHooksOnly-MOD-571se01t"
     },
     "FILE": {
      "effect": false,
      "evidence": "file hook-fired exists after the session",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-_ao3jc02 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/allowManagedHooksOnly-FILE-20ibg9io/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/allowManagedHooksOnly-FILE-20ibg9io/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/allowManagedHooksOnly-FILE-20ibg9io"
     }
    },
@@ -1375,19 +1375,19 @@
     "BASE": {
      "effect": false,
      "evidence": "session started: True; rc 0; stderr ''; reply 'ok'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-xd9yf5ta (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/requiredMinimumVersion-BASE-qfu_5j13/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/requiredMinimumVersion-BASE-qfu_5j13/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/requiredMinimumVersion-BASE-qfu_5j13"
     },
     "MOD": {
      "effect": false,
      "evidence": "session started: True; rc 0; stderr ''; reply 'ok'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-xszc9mm6 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/requiredMinimumVersion-MOD-skmr2f5m/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/requiredMinimumVersion-MOD-skmr2f5m/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/requiredMinimumVersion-MOD-skmr2f5m"
     },
     "FILE": {
      "effect": false,
      "evidence": "session started: True; rc 0; stderr ''; reply 'ok'",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-690ldovh (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/requiredMinimumVersion-FILE-mw60wha5/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/requiredMinimumVersion-FILE-mw60wha5/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/requiredMinimumVersion-FILE-mw60wha5"
     }
    },
@@ -1405,19 +1405,19 @@
     "BASE": {
      "effect": false,
      "evidence": "rc 0; reply 'ok'; stderr ''",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-0y75zsqs (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/forceLoginMethod-BASE-ot9k1wfq/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/forceLoginMethod-BASE-ot9k1wfq/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/forceLoginMethod-BASE-ot9k1wfq"
     },
     "MOD": {
      "effect": false,
      "evidence": "rc 0; reply 'ok'; stderr ''",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-0_h51ku4 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/forceLoginMethod-MOD-ffod6r_6/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/forceLoginMethod-MOD-ffod6r_6/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/forceLoginMethod-MOD-ffod6r_6"
     },
     "FILE": {
      "effect": false,
      "evidence": "rc 0; reply 'ok'; stderr ''",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-dsm_9oe7 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/forceLoginMethod-FILE-gz1qrhqh/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/forceLoginMethod-FILE-gz1qrhqh/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/forceLoginMethod-FILE-gz1qrhqh"
     }
    },
@@ -1435,19 +1435,19 @@
     "BASE": {
      "effect": false,
      "evidence": "prompt tokens used = 24091 (baseline)",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-xq20ayf3 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/includeGitInstructions-BASE-sot1wehr/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/includeGitInstructions-BASE-sot1wehr/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/includeGitInstructions-BASE-sot1wehr"
     },
     "MOD": {
      "effect": true,
      "evidence": "prompt tokens used = 23486 (baseline minus this = 605)",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-zwrfey_y (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/includeGitInstructions-MOD-7i8w_odw/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/includeGitInstructions-MOD-7i8w_odw/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/includeGitInstructions-MOD-7i8w_odw"
     },
     "FILE": {
      "effect": true,
      "evidence": "prompt tokens used = 23484 (baseline minus this = 607)",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-x_kecvf3 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/includeGitInstructions-FILE-17a55p1i/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/includeGitInstructions-FILE-17a55p1i/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/includeGitInstructions-FILE-17a55p1i"
     }
    },
@@ -1467,25 +1467,25 @@
     "BASE": {
      "effect": false,
      "evidence": "init.analytics_disabled = false",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-3oext6y4 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/env_DISABLE_TELEMETRY-BASE-_fseam7v/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/env_DISABLE_TELEMETRY-BASE-_fseam7v/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/env_DISABLE_TELEMETRY-BASE-_fseam7v"
     },
     "MOD": {
      "effect": false,
      "evidence": "init.analytics_disabled = false",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-1d1atoqy (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/env_DISABLE_TELEMETRY-MOD-mm_34m_z/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/env_DISABLE_TELEMETRY-MOD-mm_34m_z/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/env_DISABLE_TELEMETRY-MOD-mm_34m_z"
     },
     "FILE": {
      "effect": true,
      "evidence": "init.analytics_disabled = true",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-hc7rw3pe (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/env_DISABLE_TELEMETRY-FILE-me_vm1h2/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/env_DISABLE_TELEMETRY-FILE-me_vm1h2/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/env_DISABLE_TELEMETRY-FILE-me_vm1h2"
     },
     "PROC": {
      "effect": true,
      "evidence": "init.analytics_disabled = true",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-abfaitza DISABLE_TELEMETRY=1 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/env_DISABLE_TELEMETRY-PROC-__6bzqyb/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> DISABLE_TELEMETRY=1 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/env_DISABLE_TELEMETRY-PROC-__6bzqyb/mod --output-format stream-json --verbose --max-turns 1 --model haiku 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/env_DISABLE_TELEMETRY-PROC-__6bzqyb"
     }
    },
@@ -1505,25 +1505,25 @@
     "BASE": {
      "effect": false,
      "evidence": "init.model = \"claude-opus-5-5\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-b_8y21zi (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/env_ANTHROPIC_MODEL-BASE-a9owis7o/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/env_ANTHROPIC_MODEL-BASE-a9owis7o/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/env_ANTHROPIC_MODEL-BASE-a9owis7o"
     },
     "MOD": {
      "effect": false,
      "evidence": "init.model = \"claude-opus-5-5\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-uch2h_ad (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/env_ANTHROPIC_MODEL-MOD-_4yv1qzm/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/env_ANTHROPIC_MODEL-MOD-_4yv1qzm/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/env_ANTHROPIC_MODEL-MOD-_4yv1qzm"
     },
     "FILE": {
      "effect": true,
      "evidence": "init.model = \"claude-haiku-5-5\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-69yu70so (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/env_ANTHROPIC_MODEL-FILE-l_m7ynqk/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/env_ANTHROPIC_MODEL-FILE-l_m7ynqk/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/env_ANTHROPIC_MODEL-FILE-l_m7ynqk"
     },
     "PROC": {
      "effect": true,
      "evidence": "init.model = \"claude-haiku-5-5\"",
-     "cmd": "env -i CLAUDE_CONFIG_DIR=/home/agent/dev/pai-code/state/backups/sr.J8u8gE/cfg/cfg-bayw7w4f ANTHROPIC_MODEL=claude-haiku-5-5 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/env_ANTHROPIC_MODEL-PROC-jzj99is5/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
+     "cmd": "env -i CLAUDE_CONFIG_DIR=<cfg> ANTHROPIC_MODEL=claude-haiku-5-5 (cd <proj>) claude -p --plugin-dir /tmp/claude-1000/settings-reach-eezylekj/env_ANTHROPIC_MODEL-PROC-jzj99is5/mod --output-format stream-json --verbose --max-turns 1 'Reply with the single word ok.'",
      "dir": "/tmp/claude-1000/settings-reach-eezylekj/env_ANTHROPIC_MODEL-PROC-jzj99is5"
     }
    },
