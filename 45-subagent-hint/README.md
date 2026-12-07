@@ -18,6 +18,7 @@ The helper's own output is folded inside the agent row in a live session. So a s
 ## What to look at
 
 - RUN 1 ends with `none. The progress log has 0 lines.` Without the mod, nobody asks the helper to report.
+  In RUN 1 the `report_progress` tool does not exist. The fair "before" is the tool offered with no order: 0 of 8 helpers called it (see [RESULTS.md](RESULTS.md), mode Z).
 - RUN 2 starts with `REWRITE  the mod added one order to the helper task`: the order is "After each file you write, call report_progress with one line on where you are." The task got 81 characters longer.
 - Then three or four lines, `helper <id>... reported: "..."`. The helper wrote them itself, one after each step.
 - The last block is the helper's final report. It is the result the main agent gets back.
