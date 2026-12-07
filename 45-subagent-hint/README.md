@@ -6,18 +6,29 @@ A mod reaches a helper agent (sub-agent): it sees each step of the helper and ca
 
 ## What you will see
 
-You ask the main agent to hand a three-file task to one helper. Your prompt never mentions progress reports. The mod adds one sentence to the helper's task: "After each file you write, call report_progress with one line on where you are." The helper writes `a.txt`, `b.txt` and `c.txt` and calls the mod's `report_progress` tool after each file. Then you ask the model to print the mod's log. The log shows the rewrite, and three `report_progress` calls tagged with the helper's id, none from `main`.
+The recording runs the same task twice. A main agent hands a three-file job to one helper agent. Your prompt never mentions progress reports. Only the mod changes. Each result stays on screen for about 12 seconds.
+
+- **RUN 1: plain Claude Code, no mod.** The main agent hands the job to the helper. The helper writes the three files and the main agent tells you so. The progress log is empty: no helper reported anything on the way.
+- **RUN 2: with the mod.** The mod adds one order to the helper's task. The recording prints the `REWRITE` line, then the helper's own progress reports as plain lines (`helper afea... reported: "Wrote work/a.txt (alpha); writing work/b.txt next"`, one after each step), then the helper's final report.
+
+The helper's own output is folded inside the agent row in a live session. So a small script reads the mod's log and prints it in plain words.
 
 ![recording](recording.svg)
 
 ## What to look at
 
-- The first log line `REWRITE(G) Agent call prompt: 558 chars -> 639 chars`: the mod made the helper's task 81 characters longer.
-- `CALL main tool=Agent`, then `CALL helper:<id> tool=...`: every step carries who took it. Main never calls `report_progress`.
-- `FIRST-CALL helper:<id> at step 2`, `at step 4`: the helper called the tool by itself, after each file.
-- The helper's own output is folded inside the agent row. The log is the proof here, and it is written by the mod.
+- RUN 1 ends with `none. The progress log has 0 lines.` Without the mod, nobody asks the helper to report.
+- RUN 2 starts with `REWRITE  the mod added one order to the helper task`: the order is "After each file you write, call report_progress with one line on where you are." The task got 81 characters longer.
+- Then three or four lines, `helper <id>... reported: "..."`. The helper wrote them itself, one after each step.
+- The last block is the helper's final report. It is the result the main agent gets back.
 
 ## Plain Claude Code vs with this mod
+
+| | RUN 1: plain Claude Code | RUN 2: with the mod |
+|---|---|---|
+| Helper's task | as the main agent wrote it | the same text plus one order |
+| Progress reports from the helper | none (empty log) | three or four, one per step |
+| What the mod can see | nothing about the helper | every step, tagged with the helper's id |
 
 - Plain: the main agent writes the helper's task. A mod can not see which agent takes a step, and can not add to a helper's task.
 - With the mod: every [`turn.step`](../docs/DOLLAR_REFERENCE.md#ref-turn-step) and [`tool.call`](../docs/DOLLAR_REFERENCE.md#ref-tool-call) event inside a helper carries `agentId`. The mod can rewrite the `Agent` call, so the helper starts with a longer task, or it can send the helper a line later.
@@ -98,15 +109,15 @@ For the recorded mode, start it with `HINTER_MODE=G` set. Ask the main agent to 
 
 ## Limits
 
-- What the recording shows: one run, mode G, Haiku. It shows the order reaching the helper through the log.
-- What the recording does not show: the helper's transcript. The proof that other modes reach it is in [RESULTS.md](RESULTS.md): the order as a soft line (A) got 0 of 3 helpers to act; G got 3 of 3 in each round.
+- What the recording shows: two headless runs (`claude -p`), mode G, Haiku. They show the order reaching the helper and the helper's own reports.
+- What the recording does not show: the helper's transcript. The progress lines come from the mod's log, which records each helper call. The proof that other modes reach it is in [RESULTS.md](RESULTS.md): the order as a soft line (A) got 0 of 3 helpers to act; G got 3 of 3 in each round.
 - This is a tested order in the task text. A line added with [`$.session.append`](../docs/DOLLAR_REFERENCE.md#ref-dollar-session-append) is a hint. The helper may skip it (RESULTS.md: B run 1 and 2).
 - The recording needs permission checks off (`--permission-mode bypassPermissions`). In auto mode the permission check blocked the rewritten `Agent` call twice in our first try.
 - Tested results page: [giving-information-to-agents.md](../docs/tested-behavior/giving-information-to-agents.md).
 
 ## Recorded on
 
-Claude Code 2.1.337, model Haiku, terminal 110x44. To record again: `python3 runner/record.py 45-subagent-hint --model haiku --rows 44 --env HINTER_MODE=G --claude-args "--permission-mode bypassPermissions"`.
+Claude Code 2.1.337, model Haiku, terminal 100x30. To record again: `python3 runner/record.py 45-subagent-hint --model haiku --cols 100 --rows 30 --cmd "bash demo.sh"`. `seed/demo.sh` runs the two runs and `seed/show.py` prints the log in plain words.
 
 ## Interfaces used
 
