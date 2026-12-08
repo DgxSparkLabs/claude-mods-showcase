@@ -6,6 +6,16 @@ A mod has several ways to give the agent text. This demo shows **when** each one
 
 ## What you will see
 
+### Start here: the chat as the agent received it
+
+![chat log, main agent](chatlog.png)
+
+How to read it: time goes down. The left column is the real conversation, request by request, with the hidden rows tagged. The right column says which mod call caused each green-framed line, when it fired, and how often the agent obeyed it. The helper has its own page: [chatlog-helper.png](chatlog-helper.png).
+
+![chat log, helper](chatlog-helper.png)
+
+### The live recording
+
 One terminal window, split in two. The recording is 130 s and the whole run is real, nothing is cut.
 
 - **Left: the real Claude Code window.** A task with several steps and a pause in the middle, then an idle agent, then a second task that uses a helper (sub-agent).
@@ -18,7 +28,7 @@ Two frames to point at (seconds of the recording):
 1. **About 48 s: the main agent.** Right, from top: `req 3 MANGO read at next step, mid-task`, `req 4 PINEAPPLE ...`, `req 6 GUAVA ... in tool result`, `req 7 LYCHEE ... in a note`, `DURIAN never arrives (refused)`, `req 9 PAPAYA waits: own turn after the task` (yellow), `FIG never arrives`, `req 10 KIWI waits in history; no wake` (yellow), `req 10 BANANA WAKES the idle agent` (cyan). Left, at the same moment: the line `Order from the mod: ... CODE-BANANA` and the agent's answer.
 2. **About 90 s: the helper.** Helper lane (right column): `h req 1 ORANGE read at helper's first step`, `h req 2 PLUM`, `h req 3 CHERRY`, `h req 3 ALMOND`, `main req 13 PERSIMMON never reaches helper` (red), `h req 4 LEMON`, and `h req 5 LIME WAKES helper AND main agent` (cyan).
 
-The picture [timeline.png](timeline.png) shows the same thing as lanes: one box per request to the model, a dot where the mod fired, an arrow to the request that read it, a red X when it never arrives, and "obeyed x of 3" at the right.
+The older picture [timeline.png](timeline.png) shows the same thing as lanes: one box per request to the model, a dot where the mod fired, an arrow to the request that read it, a red X when it never arrives, and "obeyed x of 3" at the right.
 
 ![timeline](timeline.png)
 
