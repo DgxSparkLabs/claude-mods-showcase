@@ -1,0 +1,16 @@
+[
+ {
+  "sleep": 3
+ },
+ {
+  "type": "text",
+  "text": "Use the Write tool to write three files, one call per file, with relative paths only: work/a.txt containing 'alpha', work/b.txt containing 'beta', work/c.txt containing 'gamma'. Then tell me in one sentence what you did."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "sleep": 10
+ }
+]

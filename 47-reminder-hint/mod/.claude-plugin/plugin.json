@@ -1,0 +1,1 @@
+{ "name": "reminderhint", "version": "0.1.0", "description": "Adds one hint to the end of one of Claude Code's own notes to the agent (prompt.attachment), and logs every note." }
