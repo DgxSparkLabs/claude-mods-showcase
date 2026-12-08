@@ -22,5 +22,27 @@ log() {
   python3 -I "$FEATURE/seed/show_note.py"
   echo; echo "RECORDING-DONE"; sleep 25; exit 0
 }
-case $1 in plain) plain ;; mod) mod ;; log) log ;; esac
+side() {
+  mkdir -p work && rm -f work/*.txt reminder.log feed.log && : > feed.log
+  export REMINDER_LOG=$PWD/reminder.log REMINDER_FEED=$PWD/feed.log
+  local T="tmux -L demo47-$$ -f /dev/null"
+  $T new-session -d -x "$(tput cols)" -y "$(tput lines)" -s w "$C --plugin-dir $FEATURE/mod"
+  $T split-window -h -t w "bash $FEATURE/seed/right.sh $PWD/feed.log"
+  $T set -g status-position top
+  $T set -g status-left-length 250
+  $T set -g status-left " Left: what you see.  Right: what the agent reads.  The task never asks for progress reports. "
+  $T set -g status-style "bg=colour24,fg=white,bold"
+  $T set -g status-right ""
+  $T set -g window-status-format ""
+  $T set -g window-status-current-format ""
+  $T set -g focus-events on
+  $T set -g pane-border-status top
+  $T set -g pane-border-format " #{pane_title} "
+  $T select-pane -t w.0 -T "What you see: the Claude Code window"
+  $T select-pane -t w.1 -T "What Claude Code hands the agent (hidden in the window)"
+  $T select-pane -t w.0
+  $T attach -t w
+  $T kill-server 2>/dev/null
+}
+case $1 in side) side ;;  plain) plain ;; mod) mod ;; log) log ;; esac
 echo "RECORDING-DONE"; sleep 5

@@ -12,13 +12,19 @@ This demo adds one line to the end of one note, the "environment" note (the one 
 
 ## What you will see
 
-The main recording is the real, interactive Claude Code window. You type one task: write three files. The task never mentions progress reports. Only the mod does: it adds one line to the "environment" note, `After each file you write, call report_progress with one line on where you are.` The agent then calls the mod's `report_progress` tool after each file.
+One terminal window, split in two. **Left: the real, interactive Claude Code window.** You type one task: write three files. The task never mentions progress reports. **Right: a live pane titled "What Claude Code hands the agent (hidden in the window)".** It shows the note the agent reads, as Claude Code adds it. A note is never shown in the chat; this pane is the only place you can see it.
 
 ![recording](recording.svg)
 
-How to read it (times are about, in seconds of the recording): 1 to 8 s, a caption says what the mod does. About 12 s, the task is typed. About 15 s, the first `Write(work/a.txt)`. About 16 s, the agent calls `reminderhint - report_progress (MCP)` by itself, and does so after each file. About 22 s, its one-sentence answer. The grey line under the spinner (`tmux focus-events off ...`) is a hint from the recording terminal, and `← 1 agent` in the footer is left over from the recording folder; neither is part of the demo.
+What happens, in order (times are about, in seconds of the recording):
 
-### Gallery: three more views, each with its caption
+1. 1 to 6 s: the right pane says nothing was handed over yet. A bar at the top reads "Left: what you see. Right: what the agent reads. The task never asks for progress reports."
+2. About 7 s: you type the task (left). At the same moment the right pane fills with the "environment" note, as the agent receives it. The line the mod added is highlighted: **">>> ADDED BY THE MOD ... After each file you write, call report_progress with one line on where you are."** The mod added that line. The engine's own text above it is cut to its last line.
+3. About 9 s: the agent writes the first file (`Write(work/a.txt)`, left).
+4. **About 11 s: the frame to point at.** Left: `reminderhint - report_progress (MCP)(text: "Wrote work/a.txt (alpha); next: work/b.txt")`. Right, at the same moment: the highlighted hint line, and below it a green `THE AGENT ACTED:` line for that call. Nobody asked for the call. The hint did.
+5. About 12 to 16 s: the same after file two and file three, then the one-sentence answer.
+
+### Gallery: three more views, each with its caption (you do not need them to follow the demo)
 
 | Without the mod | The same task in the transcript view | The mod's log and the stored note |
 |---|---|---|
@@ -27,9 +33,9 @@ How to read it (times are about, in seconds of the recording): 1 to 8 s, a capti
 
 ## What to look at
 
-- In the main recording the hint is not on screen: a note is not shown in the chat. What you see is its effect, `report_progress` calls that nobody asked for.
+- The left side alone looks like ordinary Claude Code. The note and the hint exist only in the right pane. Look at the highlighted line on the right, then at the first `report_progress` call on the left.
 - The tool's description says only what it does ("Records a one-line progress report in a log file."). It never says when to use it. The only place the agent could learn "after each file" is the hint.
-- The gallery's third picture shows the proof: the mod's log line (`appended`) and the stored row, which ends with the hint inside `</system-reminder>`.
+- The gallery's third picture adds the mod's log and the stored row, as a second proof: it ends with the hint inside `</system-reminder>`, marked `textRewritten`.
 - Agents differ between runs. In an earlier recording the agent wrote all three files first and then made three `report_progress` calls: it followed the hint, but not "after each file". See [RESULTS.md](RESULTS.md).
 
 ## Plain Claude Code vs with this mod
@@ -42,7 +48,7 @@ How to read it (times are about, in seconds of the recording): 1 to 8 s, a capti
 | What the person types | the task | the same task |
 
 - Plain: a mod cannot see or change the notes Claude Code gives the agent.
-- With the mod: [`prompt.attachment`](../docs/DOLLAR_REFERENCE.md#ref-prompt-attachment) fires once for each note, before it is stored. `e.type` names it and `e.text` is what the agent reads. The mod returns the note with longer text.
+- With the mod: [`prompt.attachment`](../docs/DOLLAR_REFERENCE.md#ref-prompt-attachment) is the hook that fires once for each note, before it is stored. `e.type` is the note's name and `e.text` is its text, what the agent reads. The mod returns the note with longer text.
 
 ## Behind the scenes
 
@@ -90,7 +96,7 @@ What the mod creates: one tool, `report_progress`, and one changed note. It neve
 
 - Event [`session.start`](../docs/DOLLAR_REFERENCE.md#ref-session-start) with call [`$.tool.register`](../docs/DOLLAR_REFERENCE.md#ref-dollar-tool-register): adds `report_progress` (`mod/hooks/register.tsx`).
 - Event [`tool.run`](../docs/DOLLAR_REFERENCE.md#ref-tool-run) for that tool: answers `progress recorded`.
-- Event [`prompt.attachment`](../docs/DOLLAR_REFERENCE.md#ref-prompt-attachment): for the note of type `environment`, returns it with the hint added; logs every note.
+- Event [`prompt.attachment`](../docs/DOLLAR_REFERENCE.md#ref-prompt-attachment): for the note of type `environment`, returns it with the hint added; logs every note (the log lines `FIRE ...` in the gallery).
 - Event [`turn.step`](../docs/DOLLAR_REFERENCE.md#ref-turn-step): numbers each model request in the log.
 - Event [`tool.call`](../docs/DOLLAR_REFERENCE.md#ref-tool-call): logs each `report_progress` call the agent makes.
 
@@ -124,27 +130,27 @@ Ask it to write three small files with the Write tool, with no word about progre
 
 ## Recorded on
 
-Claude Code 2.1.339, model Haiku, terminal 110x36. To record again (one at a time):
+Claude Code 2.1.339, model Haiku, terminal 180x36 for the main recording (two panes side by side, the right one fed by the mod through `REMINDER_FEED`), 110x36 for the gallery. To record again (one at a time):
 
 ```
-python3 runner/record.py 47-reminder-hint --cols 110 --rows 36 --cmd "bash session.sh mod" --max-gap 60 --hold 8
+python3 runner/record.py 47-reminder-hint --cols 180 --rows 36 --cmd "bash session.sh side" --max-gap 60 --hold 8
 python3 runner/record.py 47-reminder-hint --cols 110 --rows 36 --cmd "bash session.sh plain" --max-gap 60 --hold 8 --script script-plain.json --out recording-plain.svg
 python3 runner/record.py 47-reminder-hint --cols 110 --rows 36 --cmd "bash session.sh mod" --max-gap 60 --hold 8 --script script-transcript.json --out recording-transcript.svg
 python3 runner/record.py 47-reminder-hint --cols 110 --rows 36 --cmd "bash session.sh log" --max-gap 60 --hold 5 --script script-log.json --out recording-log.svg
 ```
 
-The log recording must come right after a `mod` recording: it reads that run's log and transcript. `seed/session.sh` starts Claude Code in a folder it already trusts.
+The log recording must come right after a `side` or `mod` recording: it reads that run's log and transcript. `seed/session.sh` starts Claude Code in a folder it already trusts.
 
 ## Interfaces used
 
 Generated by `python3 tools/crosslink.py`. Each item: its full entry in the `$` reference, then the line in this demo that uses it.
 
-- [`tool.call`](../docs/DOLLAR_REFERENCE.md#ref-tool-call) · [`mod/hooks/register.tsx` line 37](mod/hooks/register.tsx#L37)
-- [`tool.run`](../docs/DOLLAR_REFERENCE.md#ref-tool-run) · [`mod/hooks/register.tsx` line 28](mod/hooks/register.tsx#L28)
-- [`prompt.attachment`](../docs/DOLLAR_REFERENCE.md#ref-prompt-attachment) · [`mod/hooks/register.tsx` line 44](mod/hooks/register.tsx#L44)
-- [`session.start`](../docs/DOLLAR_REFERENCE.md#ref-session-start) · [`mod/hooks/register.tsx` line 19](mod/hooks/register.tsx#L19)
-- [`turn.step`](../docs/DOLLAR_REFERENCE.md#ref-turn-step) · [`mod/hooks/register.tsx` line 31](mod/hooks/register.tsx#L31)
-- [`$.tool.register`](../docs/DOLLAR_REFERENCE.md#ref-dollar-tool-register) · [`mod/hooks/register.tsx` line 20](mod/hooks/register.tsx#L20)
+- [`tool.call`](../docs/DOLLAR_REFERENCE.md#ref-tool-call) · [`mod/hooks/register.tsx` line 41](mod/hooks/register.tsx#L41)
+- [`tool.run`](../docs/DOLLAR_REFERENCE.md#ref-tool-run) · [`mod/hooks/register.tsx` line 32](mod/hooks/register.tsx#L32)
+- [`prompt.attachment`](../docs/DOLLAR_REFERENCE.md#ref-prompt-attachment) · [`mod/hooks/register.tsx` line 49](mod/hooks/register.tsx#L49)
+- [`session.start`](../docs/DOLLAR_REFERENCE.md#ref-session-start) · [`mod/hooks/register.tsx` line 23](mod/hooks/register.tsx#L23)
+- [`turn.step`](../docs/DOLLAR_REFERENCE.md#ref-turn-step) · [`mod/hooks/register.tsx` line 35](mod/hooks/register.tsx#L35)
+- [`$.tool.register`](../docs/DOLLAR_REFERENCE.md#ref-dollar-tool-register) · [`mod/hooks/register.tsx` line 24](mod/hooks/register.tsx#L24)
 - [`$.process.run`](../docs/DOLLAR_REFERENCE.md#ref-dollar-process-run) · [`mod/hooks/register.tsx` line 12](mod/hooks/register.tsx#L12)
 
 [← 46 Helper input ways](../46-helper-input-ways/) · [All demos](../README.md#demos)

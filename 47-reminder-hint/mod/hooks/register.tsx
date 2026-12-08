@@ -11,6 +11,10 @@ async function log($: any, line: string) {
   seq += 1
   await $.process.run(['sh', '-c', 'echo "$(date +%H:%M:%S) #$1 $2" >> "${REMINDER_LOG:-/tmp/reminder.log}"', 'sh', String(seq), line])
 }
+// The feed: what the demo's right-hand pane shows (REMINDER_FEED = a file it tails). Plain lines; \x1b[7m is reverse video.
+async function feed($: any, line: string) {
+  await $.process.run(['sh', '-c', '[ -n "$REMINDER_FEED" ] && printf "%s\\n" "$1" >> "$REMINDER_FEED"', 'sh', line])
+}
 async function hintOn($: any) {
   return String((await $.process.run(['sh', '-c', 'printf %s "${REMINDER_HINT:-1}"'])).stdout).trim() !== '0'
 }
@@ -37,6 +41,7 @@ export const register: Register = on => {
   on('tool.call', { tool: 'mcp__reminderhint__report_progress' }, async ($, e: any, next) => {
     const r = await next(e)
     await log($, `AGENT CALLED report_progress (at STEP ${step}): ${JSON.stringify(String(e.text).slice(0, 80))}`)
+    await feed($, `\x1b[1;32mTHE AGENT ACTED:\x1b[0m it called report_progress: ${JSON.stringify(String(e.text).slice(0, 60))}`)
     return r
   })
 
@@ -45,6 +50,13 @@ export const register: Register = on => {
     const first = String(e.text).replace(/\s+/g, ' ').slice(0, 60)
     if (e.type === NOTE && (await hintOn($))) {
       await log($, `FIRE prompt.attachment type=${e.type} request=${step + 1} appended: ${JSON.stringify(HINT)}`)
+      const tail = String(e.text).trimEnd().split('\n').slice(-1)[0].slice(0, 70)
+      await feed($, '\x1b[1mNote type "environment", as Claude Code hands it to the agent (end of the note):\x1b[0m')
+      await feed($, `  | ... ${tail}`)
+      await feed($, '\x1b[7m >>> ADDED BY THE MOD, as one more line of the note: \x1b[0m')
+      await feed($, `\x1b[7m ${HINT} \x1b[0m`)
+      await feed($, '  | </system-reminder>')
+      await feed($, '')
       return next({ ...e, text: String(e.text) + '\n' + HINT })
     }
     await log($, `FIRE prompt.attachment type=${e.type} request=${step + 1} left as it is: ${JSON.stringify(first)}`)

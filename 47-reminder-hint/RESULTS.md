@@ -15,7 +15,7 @@ Claude Code adds small messages of its own to what the agent reads, next to your
 
 | Run | How | Hint added to | `report_progress` calls | Proof |
 |---|---|---|---|---|
-| Live window, with the mod | interactive `claude`, recorded twice | the `environment` note | 3 (one after each file), 3 in the second recording | [recording.svg](recording.svg) at about 16 s: `reminderhint - report_progress (MCP)(text: "Wrote work/a.txt (alpha); next: work/b.txt")` |
+| Live window, with the mod | interactive `claude`, recorded twice | the `environment` note | 3 (one after each file), 3 in the second recording | [recording.svg](recording.svg) at about 11 s (right pane shows the hint at the same time): `reminderhint - report_progress (MCP)(text: "Wrote work/a.txt (alpha); next: work/b.txt")` |
 | Live window, plain | same task, no mod | nothing | 0 | [recording-plain.svg](recording-plain.svg): three `Write` calls and the answer |
 | Headless, hint on the `environment` note | `claude -p`, 3 runs | the `environment` note | 3, 3, 3 (at model requests 2, 4, 6: one after each Write) | [measure-runs.md](measure-runs.md), "hint run 1 to 3" |
 | Headless, same mod, hint off | `claude -p`, 3 runs | nothing (the mod only logs) | 0, 0, 0 | [measure-runs.md](measure-runs.md), "no-hint run 1 to 3" |
