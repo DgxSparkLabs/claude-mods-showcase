@@ -138,7 +138,7 @@ Same task as demo 45, but the main agent does it itself (no helper): create `wor
 | Z baseline | nothing (tool offered, no order) | 3 | 0, 0, 0 | ✅ n/a: it never calls the tool unasked |
 | S in the task | `prompt.submit` rewrite: order appended to the person's prompt | 3 | 3, 3, 3 | ✅ 3 of 3, first call after the first file |
 | C tool-result context | `tool.call` on Write returns `context: [ORDER]`, on every Write | 3 | 3, 3, 3 | ✅ 3 of 3, first call after the first file |
-| P new turn | `$.prompt.submit({ text, wait: false })` from `turn.step`, after the first Write | 3 | 2, 2, 2 | ✅ 3 of 3 (order came after file 1, so file 1 has no call) |
+| P new prompt | `$.prompt.submit({ text, wait: false })` from `turn.step`, after the first Write | 3 | 2, 2, 2 | ✅ 3 of 3 (order came after file 1, so file 1 has no call) |
 | P in hook | the same call, from inside the Write `tool.call` hook | 3 (+3 earlier, same code) | 0, 0, 0 | ❌ the prompt never arrived (see Diagnosis 6) |
 | Q2 timer | the same call, 300 ms later from a timer in the Write `tool.call` hook | 3 | 2, 2, 2 | ✅ 3 of 3 |
 | A note | `$.session.append({ message })` at the step after the first Write: a plugin note | 6 (3 + 3) | 0, 1, 2, then 1, 1, 0 | ⚠️ 4 of 6; 2 of 6 ignored it |
@@ -227,4 +227,4 @@ Code the mod ran, in `46-helper-input-ways/ways-order-mod/hooks/register.tsx`: R
 - One task, one model (Haiku), 3 runs per channel (6 for A). 3 of 3 is not a rate; 4 of 6 for A is a small sample.
 - The order was harmless and fits the task. We did not test an order that conflicts with the person's request; a model may refuse that on any channel.
 - The tool-result channel (C) was not tried on helpers, so "C works on main" says nothing about helpers.
-- P's order arrives mid-turn only because the main agent was still working (`absorbed_mid_turn`). Once the session is idle, it starts a new turn instead (documented, not run here).
+- P's order arrives mid-turn because the main agent was still working (`absorbed_mid_turn`): `wait: false` joins the running turn. When the agent is idle, the same call starts a turn at once (measured in [demo 48](../48-when-it-arrives/RESULTS.md), 3 of 3). With the default wait it waits until the task ends and then starts its own turn.

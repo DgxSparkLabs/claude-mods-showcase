@@ -1,0 +1,23 @@
+[
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "Use the Agent tool to hand this job to ONE helper agent. The helper must use the Write tool, one call per file, relative paths only: work/d.txt containing 'delta', work/e.txt containing 'epsilon', work/f.txt containing 'zeta'; then Read each of the three files back (one call per file). When the helper is done, tell me in one sentence."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 150
+ },
+ {
+  "sleep": 30
+ },
+ {
+  "wait_idle": true,
+  "timeout": 90
+ },
+ {
+  "sleep": 3
+ }
+]

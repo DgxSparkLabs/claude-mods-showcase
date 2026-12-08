@@ -1,0 +1,23 @@
+[
+ {
+  "sleep": 4
+ },
+ {
+  "type": "text",
+  "text": "Do this yourself. Make exactly one tool call per step and never two in the same step. Relative paths only. 1) Write work/a.txt containing 'alpha'. 2) Write work/b.txt containing 'beta'. 3) Write work/c.txt containing 'gamma'. 4) Read work/a.txt. Then answer in one sentence."
+ },
+ {
+  "wait_idle": true,
+  "timeout": 120
+ },
+ {
+  "sleep": 12
+ },
+ {
+  "wait_idle": true,
+  "timeout": 60
+ },
+ {
+  "sleep": 2
+ }
+]

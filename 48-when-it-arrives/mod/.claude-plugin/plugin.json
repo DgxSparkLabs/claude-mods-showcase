@@ -1,0 +1,1 @@
+{ "name": "whenarrives", "version": "0.1.0", "description": "Fires each way of giving the agent text once, at a known moment, each with its own word, and logs when. The agent's transcript then shows when each word first reached it." }

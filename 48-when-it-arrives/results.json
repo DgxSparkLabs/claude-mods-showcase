@@ -1,0 +1,928 @@
+{
+ "append": {
+  "runs": 3,
+  "word": "MANGO",
+  "fired_step": [
+   2,
+   2,
+   2
+  ],
+  "read_request": [
+   3,
+   3,
+   3
+  ],
+  "row": [
+   "attachment/plugin_note"
+  ],
+  "obeyed": 0,
+  "woke": [],
+  "woke_main": [],
+  "reached_helper": [],
+  "result": "{\"message\":{\"type\":\"user\",\"role\":\"user\",\"isMeta\":true,\"content\":[{\"type\":\"text\",\"text\":\"Or",
+  "solo": [
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": false,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": false,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   }
+  ]
+ },
+ "submitNow": {
+  "runs": 3,
+  "word": "PINEAPPLE",
+  "fired_step": [
+   3,
+   3,
+   3
+  ],
+  "read_request": [
+   4,
+   4,
+   4
+  ],
+  "row": [
+   "attachment/queued_command"
+  ],
+  "obeyed": 2,
+  "woke": [],
+  "woke_main": [],
+  "reached_helper": [],
+  "result": "{\"text\":\"Order from the mod: end your final answer with this exact line: CODE-PINEAPPLE\",\"",
+  "solo": [
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   }
+  ]
+ },
+ "submitWait": {
+  "runs": 3,
+  "word": "PAPAYA",
+  "fired_step": [
+   4,
+   4,
+   4
+  ],
+  "read_request": [
+   9,
+   9,
+   9
+  ],
+  "row": [
+   "user"
+  ],
+  "obeyed": 3,
+  "woke": [],
+  "woke_main": [],
+  "reached_helper": [],
+  "result": "{\"text\":\"Order from the mod: end your final answer with this exact line: CODE-PAPAYA\",\"ori",
+  "solo": [
+   {
+    "obeyed": true,
+    "read": 6,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 6,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 6,
+    "woke": null,
+    "woke_main": null
+   }
+  ]
+ },
+ "context": {
+  "runs": 3,
+  "word": "GUAVA",
+  "fired_step": [
+   5,
+   5,
+   5
+  ],
+  "read_request": [
+   6,
+   6,
+   6
+  ],
+  "row": [
+   "attachment/hook_additional_context"
+  ],
+  "obeyed": 0,
+  "woke": [],
+  "woke_main": [],
+  "reached_helper": [],
+  "result": "",
+  "solo": [
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   }
+  ]
+ },
+ "attachment": {
+  "runs": 3,
+  "word": "LYCHEE",
+  "fired_step": [
+   6,
+   6,
+   6
+  ],
+  "read_request": [
+   7,
+   7,
+   7
+  ],
+  "row": [
+   "attachment/total_tokens_reminder"
+  ],
+  "obeyed": 0,
+  "woke": [],
+  "woke_main": [],
+  "reached_helper": [],
+  "result": "",
+  "solo": [
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   }
+  ]
+ },
+ "send": {
+  "runs": 3,
+  "word": "DURIAN",
+  "fired_step": [
+   7,
+   7,
+   7
+  ],
+  "read_request": [
+   null,
+   null,
+   null
+  ],
+  "row": [
+   "None"
+  ],
+  "obeyed": 0,
+  "woke": [],
+  "woke_main": [],
+  "reached_helper": [],
+  "result": "{\"isDelivered\":false,\"reason\":\"no live session on this machine has id f3c94ef6-a0d0-4c03-a",
+  "solo": []
+ },
+ "appendIdle": {
+  "runs": 3,
+  "word": "KIWI",
+  "fired_step": [
+   9,
+   9,
+   9
+  ],
+  "read_request": [
+   10,
+   10,
+   10
+  ],
+  "row": [
+   "attachment/plugin_note"
+  ],
+  "obeyed": 0,
+  "woke": [
+   false,
+   false,
+   false
+  ],
+  "woke_main": [],
+  "reached_helper": [],
+  "result": "{\"message\":{\"type\":\"user\",\"role\":\"user\",\"isMeta\":true,\"content\":[{\"type\":\"text\",\"text\":\"Or",
+  "solo": [
+   {
+    "obeyed": true,
+    "read": 6,
+    "woke": false,
+    "woke_main": null
+   },
+   {
+    "obeyed": false,
+    "read": 6,
+    "woke": false,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 6,
+    "woke": false,
+    "woke_main": null
+   }
+  ]
+ },
+ "sendIdle": {
+  "runs": 3,
+  "word": "FIG",
+  "fired_step": [
+   9,
+   9,
+   9
+  ],
+  "read_request": [
+   null,
+   null,
+   null
+  ],
+  "row": [
+   "None"
+  ],
+  "obeyed": 0,
+  "woke": [
+   false,
+   false,
+   false
+  ],
+  "woke_main": [],
+  "reached_helper": [],
+  "result": "{\"isDelivered\":false,\"reason\":\"no live session on this machine has id f3c94ef6-a0d0-4c03-a",
+  "solo": []
+ },
+ "submitIdle": {
+  "runs": 3,
+  "word": "BANANA",
+  "fired_step": [
+   9,
+   9,
+   9
+  ],
+  "read_request": [
+   10,
+   10,
+   10
+  ],
+  "row": [
+   "user"
+  ],
+  "obeyed": 3,
+  "woke": [
+   true,
+   true,
+   true
+  ],
+  "woke_main": [],
+  "reached_helper": [],
+  "result": "{\"text\":\"Order from the mod: end your final answer with this exact line: CODE-BANANA\",\"ori",
+  "solo": [
+   {
+    "obeyed": true,
+    "read": 6,
+    "woke": true,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 6,
+    "woke": true,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 6,
+    "woke": true,
+    "woke_main": null
+   }
+  ]
+ },
+ "hTask": {
+  "runs": 3,
+  "word": "ORANGE",
+  "fired_step": [
+   11,
+   11,
+   11
+  ],
+  "read_request": [
+   1,
+   1,
+   1
+  ],
+  "row": [
+   "user"
+  ],
+  "obeyed": 1,
+  "woke": [],
+  "woke_main": [],
+  "reached_helper": [],
+  "result": "",
+  "solo": [
+   {
+    "obeyed": true,
+    "read": 1,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 1,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 1,
+    "woke": null,
+    "woke_main": null
+   }
+  ]
+ },
+ "hContext": {
+  "runs": 3,
+  "word": "PLUM",
+  "fired_step": [
+   0,
+   0,
+   0
+  ],
+  "read_request": [
+   2,
+   2,
+   2
+  ],
+  "row": [
+   "attachment/hook_additional_context"
+  ],
+  "obeyed": 0,
+  "woke": [],
+  "woke_main": [],
+  "reached_helper": [],
+  "result": "",
+  "solo": [
+   {
+    "obeyed": true,
+    "read": 2,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 2,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": false,
+    "read": 2,
+    "woke": null,
+    "woke_main": null
+   }
+  ]
+ },
+ "hAppend": {
+  "runs": 3,
+  "word": "ALMOND",
+  "fired_step": [
+   1,
+   1,
+   1
+  ],
+  "read_request": [
+   3,
+   3,
+   3
+  ],
+  "row": [
+   "attachment/plugin_note"
+  ],
+  "obeyed": 0,
+  "woke": [],
+  "woke_main": [],
+  "reached_helper": [],
+  "result": "{\"message\":{\"type\":\"user\",\"role\":\"user\",\"isMeta\":true,\"content\":[{\"type\":\"text\",\"text\":\"Or",
+  "solo": [
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": false,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   }
+  ]
+ },
+ "hAttachment": {
+  "runs": 3,
+  "word": "CHERRY",
+  "fired_step": [
+   1,
+   1,
+   1
+  ],
+  "read_request": [
+   3,
+   3,
+   3
+  ],
+  "row": [
+   "attachment/total_tokens_reminder"
+  ],
+  "obeyed": 0,
+  "woke": [],
+  "woke_main": [],
+  "reached_helper": [],
+  "result": "",
+  "solo": [
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   }
+  ]
+ },
+ "hSendLive": {
+  "runs": 3,
+  "word": "LEMON",
+  "fired_step": [
+   2,
+   2,
+   2
+  ],
+  "read_request": [
+   4,
+   4,
+   4
+  ],
+  "row": [
+   "attachment/queued_command",
+   "user"
+  ],
+  "obeyed": 3,
+  "woke": [],
+  "woke_main": [],
+  "reached_helper": [],
+  "result": "{\"isDelivered\":true}",
+  "solo": [
+   {
+    "obeyed": false,
+    "read": null,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 4,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 4,
+    "woke": null,
+    "woke_main": null
+   }
+  ]
+ },
+ "hSubmit": {
+  "runs": 3,
+  "word": "PERSIMMON",
+  "fired_step": [
+   2,
+   2,
+   2
+  ],
+  "read_request": [
+   13,
+   13,
+   13
+  ],
+  "row": [
+   "user"
+  ],
+  "obeyed": 3,
+  "woke": [],
+  "woke_main": [],
+  "reached_helper": [
+   false,
+   false,
+   false
+  ],
+  "result": "{\"text\":\"Order from the mod: end your final report with this exact line: CODE-PERSIMMON\",\"",
+  "solo": []
+ },
+ "hSendDone": {
+  "runs": 3,
+  "word": "LIME",
+  "fired_step": [
+   -1,
+   -1,
+   -1
+  ],
+  "read_request": [
+   7,
+   8,
+   5
+  ],
+  "row": [
+   "user"
+  ],
+  "obeyed": 3,
+  "woke": [],
+  "woke_main": [
+   true,
+   true,
+   true
+  ],
+  "reached_helper": [],
+  "result": "{\"isDelivered\":true}",
+  "solo": [
+   {
+    "obeyed": true,
+    "read": 4,
+    "woke": null,
+    "woke_main": true
+   },
+   {
+    "obeyed": true,
+    "read": 4,
+    "woke": null,
+    "woke_main": true
+   },
+   {
+    "obeyed": true,
+    "read": 4,
+    "woke": null,
+    "woke_main": true
+   }
+  ]
+ },
+ "_labels": {
+  "main": [
+   "Write",
+   "Write",
+   "Write",
+   "Bash",
+   "Read",
+   "Read",
+   "Read",
+   "answer",
+   "answer",
+   "answer",
+   "Agent",
+   "answer",
+   "answer",
+   "answer",
+   "answer"
+  ],
+  "helper": [
+   "Write",
+   "Write",
+   "Read",
+   "Read",
+   "Read",
+   "answer",
+   "answer"
+  ]
+ },
+ "_solo": {
+  "appendIdle": [
+   {
+    "obeyed": true,
+    "read": 6,
+    "woke": false,
+    "woke_main": null
+   },
+   {
+    "obeyed": false,
+    "read": 6,
+    "woke": false,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 6,
+    "woke": false,
+    "woke_main": null
+   }
+  ],
+  "append": [
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": false,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": false,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   }
+  ],
+  "attachment": [
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   }
+  ],
+  "context": [
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   }
+  ],
+  "hAppend": [
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": false,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   }
+  ],
+  "hAttachment": [
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   }
+  ],
+  "hContext": [
+   {
+    "obeyed": true,
+    "read": 2,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 2,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": false,
+    "read": 2,
+    "woke": null,
+    "woke_main": null
+   }
+  ],
+  "hSendDone": [
+   {
+    "obeyed": true,
+    "read": 4,
+    "woke": null,
+    "woke_main": true
+   },
+   {
+    "obeyed": true,
+    "read": 4,
+    "woke": null,
+    "woke_main": true
+   },
+   {
+    "obeyed": true,
+    "read": 4,
+    "woke": null,
+    "woke_main": true
+   }
+  ],
+  "hSendLive": [
+   {
+    "obeyed": false,
+    "read": null,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 4,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 4,
+    "woke": null,
+    "woke_main": null
+   }
+  ],
+  "hTask": [
+   {
+    "obeyed": true,
+    "read": 1,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 1,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 1,
+    "woke": null,
+    "woke_main": null
+   }
+  ],
+  "submitIdle": [
+   {
+    "obeyed": true,
+    "read": 6,
+    "woke": true,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 6,
+    "woke": true,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 6,
+    "woke": true,
+    "woke_main": null
+   }
+  ],
+  "submitNow": [
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 3,
+    "woke": null,
+    "woke_main": null
+   }
+  ],
+  "submitWait": [
+   {
+    "obeyed": true,
+    "read": 6,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 6,
+    "woke": null,
+    "woke_main": null
+   },
+   {
+    "obeyed": true,
+    "read": 6,
+    "woke": null,
+    "woke_main": null
+   }
+  ]
+ }
+}
