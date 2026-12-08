@@ -12,7 +12,7 @@
 > - **Helper:** everything except `$.prompt.submit` reaches it at its next step. `$.prompt.submit` from a helper's step never reaches the helper; it starts a main-agent turn (3 of 3). `$.session.send` to a finished helper wakes the helper and the main agent (3 of 3).
 > - **Obeyed** differs a lot: see the table.
 
-Claude Code 2.1.339, model Haiku, 2026-12-08. A step is one request to the model. Proof for every run: [runs.md](runs.md). The picture: [timeline.png](timeline.png).
+Claude Code 2.1.339, model Haiku, 2026-12-08. A step is one request to the model. Proof for every run: [runs.md](runs.md). The picture: [chatlog.png](chatlog.png).
 
 ## The numbers (3 runs each)
 

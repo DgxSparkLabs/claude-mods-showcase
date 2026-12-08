@@ -4,33 +4,29 @@
 
 A mod has several ways to give the agent text. This demo shows **when** each one reaches the agent, which ones **wake** an idle agent, and how often the agent **obeys** it. Main agent and helper are shown side by side.
 
+![recording](recording.svg)
+
 ## What you will see
-
-### Start here: the chat as the agent received it
-
-![chat log, main agent](chatlog.png)
-
-How to read it: time goes down. The left column is the real conversation, request by request, with the hidden rows tagged. The right column says which mod call caused each green-framed line, when it fired, and how often the agent obeyed it. The helper has its own page: [chatlog-helper.png](chatlog-helper.png).
-
-![chat log, helper](chatlog-helper.png)
-
-### The live recording
 
 One terminal window, split in two. The recording is 130 s and the whole run is real, nothing is cut.
 
 - **Left: the real Claude Code window.** A task with several steps and a pause in the middle, then an idle agent, then a second task that uses a helper (sub-agent).
 - **Right: a live timeline.** A line appears at the moment the agent first reads a message. Each line says what it does in plain words, then the function's name and, small, how often the agent obeyed it when it was the only one sent. Colours: green = read mid-task, yellow = waits for a new turn, cyan = wakes the agent, red = never arrives. Main agent on the left lane, helper on the right lane.
 
-![recording](recording.svg)
-
 Two frames to point at (seconds of the recording):
 
 1. **About 48 s: the main agent.** Right, from top: `req 3 MANGO read at next step, mid-task`, `req 4 PINEAPPLE ...`, `req 6 GUAVA ... in tool result`, `req 7 LYCHEE ... in a note`, `DURIAN never arrives (refused)`, `req 9 PAPAYA waits: own turn after the task` (yellow), `FIG never arrives`, `req 10 KIWI waits in history; no wake` (yellow), `req 10 BANANA WAKES the idle agent` (cyan). Left, at the same moment: the line `Order from the mod: ... CODE-BANANA` and the agent's answer.
 2. **About 90 s: the helper.** Helper lane (right column): `h req 1 ORANGE read at helper's first step`, `h req 2 PLUM`, `h req 3 CHERRY`, `h req 3 ALMOND`, `main req 13 PERSIMMON never reaches helper` (red), `h req 4 LEMON`, and `h req 5 LIME WAKES helper AND main agent` (cyan).
 
-The older picture [timeline.png](timeline.png) shows the same thing as lanes: one box per request to the model, a dot where the mod fired, an arrow to the request that read it, a red X when it never arrives, and "obeyed x of 3" at the right.
+### The chat as the agent received it
 
-![timeline](timeline.png)
+Time goes down. The left column is the real conversation, request by request, including the lines the person never sees (tagged). The right column says which mod call caused each green-framed line, when it fired, and how often the agent obeyed it when it was the only one sent. The page with both parts: [chatlog.html](chatlog.html).
+
+![chat log, main agent](chatlog.png)
+
+The helper's own conversation, the same way:
+
+![chat log, helper](chatlog-helper.png)
 
 ## What to look at
 
@@ -113,7 +109,7 @@ if (at('append', 2)) { await fire($, 'append', W.append, '$.session.append user 
 WHEN_LOG=/path/to/when.log claude --plugin-dir ./48-when-it-arrives/mod
 ```
 
-Use the task in `script.json`. Set `WHEN_ONLY=<way>` to fire one way only. Then `python3 -I 48-when-it-arrives/analyze.py when.log <transcript.jsonl>` prints, per way, the request that read it. One headless way on its own: `sh 48-when-it-arrives/run-solo.sh submitNow 1 /path/to/out`. Rebuild the picture: `python3 -I 48-when-it-arrives/summarize.py RUN_DIR... && python3 -I 48-when-it-arrives/make_lanes.py`.
+Use the task in `script.json`. Set `WHEN_ONLY=<way>` to fire one way only. Then `python3 -I 48-when-it-arrives/analyze.py when.log <transcript.jsonl>` prints, per way, the request that read it. One headless way on its own: `sh 48-when-it-arrives/run-solo.sh submitNow 1 /path/to/out`.
 
 ## Limits
 
