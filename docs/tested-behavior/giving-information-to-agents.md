@@ -283,6 +283,9 @@ One field, `agentId`.
 9. **A subagent's first request waits at most 3 seconds for [`turn.start`](../DOLLAR_REFERENCE.md#ref-turn-start) hooks.** Documented only (types line 6752, reference line 255), not run.
 10. **A wrong result shape breaks the helper.** Our first row 11 try used the wrong shape and the helper got a Read error. Keep `{type, file:{filePath, content, ...}}` (46 RESULTS.md row 11).
 11. **A first main run never called the tool we hooked.** With "do it yourself", Haiku used Bash for every step, so the Read and Write hooks never ran. Name the tools in the prompt.
+12. **In auto mode, rewriting the helper's start task stops the helper.** Way G above was measured outside auto mode. In auto mode, Claude Code reviews the Agent call first, and then refuses it if a hook changed its input ("a hook changed this call's input"). The helper never starts. Our self-compaction plugin hit this on 12-08, so it now puts the helper's instructions on the helper's first own note instead, and leaves the Agent call untouched.
+13. **The note for a request comes before the step hook for that request.** On a single model request, the [`prompt.attachment`](../DOLLAR_REFERENCE.md#ref-prompt-attachment) note (type `total_tokens_reminder`) runs before [`turn.step`](../DOLLAR_REFERENCE.md#ref-turn-step). A line that `turn.step` prepares therefore reaches the model one request late. Decide in the note hook itself if the line must ride on the same request.
+14. **A prompt the mod sends while a turn is running is stored differently.** If a turn is still running, [`$.prompt.submit`](../DOLLAR_REFERENCE.md#ref-dollar-prompt-submit) is saved in the transcript as an `attachment` row of type `queued_command`, not as a `user` row. A script that counts only `user` rows will miss it. Ours did, and reported missed wakes that had in fact arrived.
 
 ## 🔁 How to rerun
 
